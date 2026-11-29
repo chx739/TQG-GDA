@@ -217,7 +217,7 @@ def _raw_graphs(raw, name, schema, ids, index):
             start, length, digest = record['spans'][field]
             if min(start, length) < 0:
                 raise ValueError('invalid TU byte range')
-            with path.open('rb') as stream:
+            with path.open('rb', buffering=0) as stream:
                 stream.seek(start)
                 buf = stream.read(length)
             if len(buf) != length or sha256(buf).hexdigest() != digest:
@@ -270,7 +270,7 @@ def _encode(gid, record, pre):
     return Graph(str(gid), torch.from_numpy(x), torch.from_numpy(nt), torch.from_numpy(edges), edge_types)
 
 
-def load_task(config, *, roles, preprocessing=None):
+def load_task(config, *, roles, preprocessing=None, checkpoint_source_ids=None):
     """Read selected roles; fit source transforms only when train is requested.
 
     Manifest roles use zero-based TU graph indices; graph IDs and sidecar keys
@@ -289,20 +289,37 @@ def load_task(config, *, roles, preprocessing=None):
     if manifest['dataset'] != name or not name or Path(name).name != name:
         raise ValueError('dataset identity mismatch')
     role_ids = manifest['roles']
-    if set(role_ids) != {'train', 'val', 'A', 'H'} or set(manifest['source_labels']) != {'train','val'}:
-        raise ValueError('expected four graph roles with two source-only label files')
+    scope = config.get('role_scope')
+    if scope == 'target':
+        if (set(role_ids) not in ({'A'}, {'A', 'H'}) or 'source_labels' in manifest
+                or not checkpoint_source_ids or preprocessing is None):
+            raise ValueError('target-only roles require unlabeled graphs and authenticated source identities')
+    else:
+        if scope not in (None, 'source'):
+            raise ValueError('invalid role scope')
+        expected = {'train', 'val'} if scope == 'source' else {'train', 'val', 'A', 'H'}
+        if set(role_ids) != expected or set(manifest.get('source_labels', {})) != {'train','val'}:
+            raise ValueError('manifest roles or source-only label files differ from the requested scope')
+    if set(roles) - set(role_ids):
+        raise ValueError('requested roles are outside this manifest')
     for values in role_ids.values():
         if not isinstance(values, list) or not values or any(type(i) is not int or i < 0 for i in values):
             raise ValueError('each role needs a nonempty list of zero-based TU IDs')
     all_ids = [i for values in role_ids.values() for i in values]
     if len(all_ids) != len(set(all_ids)):
         raise ValueError('graph IDs repeated or overlapping across roles')
+    if scope == 'target':
+        source_ids = set(map(str, checkpoint_source_ids))
+        fit_ids = preprocessing.get('fit_ids')
+        if (not isinstance(fit_ids, list) or not fit_ids or not set(map(str, fit_ids)) <= source_ids
+                or source_ids.intersection(map(str, all_ids))):
+            raise ValueError('target overlaps source or preprocessing does not belong to the source')
     if 'tu_index' not in manifest:
         raise ValueError('stage loading requires tu_index; first prepare the raw TU inputs with python -m cela.data index')
     raw = _raw_dir(config, name)
     schema = _schema(manifest, raw, name)
     if preprocessing is not None and (preprocessing.get('dataset') != name or preprocessing.get('version') != 1
-            or preprocessing.get('fit_ids') != role_ids['train']
+            or (scope != 'target' and preprocessing.get('fit_ids') != role_ids['train'])
             or any(preprocessing.get(k) != v for k, v in schema.items())):
         raise ValueError('frozen preprocessing does not match source identities or feature schema')
     labels = {}

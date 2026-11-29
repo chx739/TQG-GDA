@@ -1,0 +1,57 @@
+{
+  "protocol": "cela-s2-mutagenicity-p1-v1",
+  "stage": "approved_for_implementation",
+  "dataset": "Mutagenicity",
+  "domain_files": {
+    "mutagenicity_node": "data/node_Mutagenicity_{domain}.npy",
+    "mutagenicity_edge": "data/idx_Mutagenicity_{domain}.npy"
+  },
+  "source_domain": 1,
+  "target_domains": [0, 2, 3],
+  "seeds": [3405, 3406, 3407, 3408, 3409],
+  "source_split": {"salt": "cela-v3-s2-source-v1", "stratify": true, "train_fraction": 0.8},
+  "target_split": {"salt": "cela-v3-s2-ah-v1", "stratify": false, "holdout_fraction": 0.3},
+  "backbone_normalization": {
+    "applies_to": ["gine_sum", "gine_meanmax", "cela"],
+    "module": "torch.nn.LayerNorm", "normalized_shape": [64], "scope": "per_node",
+    "positions_in_each_layer": ["message_mlp_after_first_linear_before_relu", "after_gine_conv_before_relu"]
+  },
+  "cela": {
+    "layers": 2, "hidden": 64, "graph_budget_inputs": ["prefix_context", "conditional_prior"],
+    "blocks": 4, "tokens": 10, "source_orders": 1, "adapt_orders": 4, "inference_orders": 8,
+    "epochs": 100, "batch_size": 16, "learning_rate": 0.001, "optimizer": "adam",
+    "checkpoint_selection": "min_source_validation_ce_earliest_tie", "joint_weight": 1.0,
+    "ridge": 0.01, "max_iter": 100, "tolerance": 1e-6, "warmup_epochs": 0, "calibrate_prior": true
+  },
+  "gine": {
+    "readouts": ["sum", "mean_max_concat"], "layers": 2, "hidden": 64,
+    "combine_layer_readouts": "concat", "append_graph_budget": false, "degree_feature": "log1p",
+    "epochs": 100, "batch_size": 16, "learning_rate": 0.001, "optimizer": "adam",
+    "checkpoint_selection": "min_source_validation_ce_earliest_tie"
+  },
+  "wl_svm": {
+    "use_bond_types": true, "heights": [1, 2, 3, 4], "C": [0.1, 1, 10],
+    "normalizations": ["l2", "raw"], "l2_norm_scope": "full_signature_counts_before_source_projection",
+    "classifier": "binary_linear_kernel_c_svm",
+    "calibration": "source_training_oof_platt", "folds": 5, "class_weight": null,
+    "selection": "min_source_validation_nll", "tie_order": ["lower_height", "lower_C", "l2_first"]
+  },
+  "probe": {
+    "enabled": true, "fit_role": "source_train", "evaluation_role": "source_validation",
+    "freeze_cela": true, "models": ["shared_linear", "shared_linear_plus_class_centered_interaction"],
+    "objective": "mean_chosen_edge_nll_within_observed_multicandidate_group", "l2": 0.01,
+    "report_single_candidate_groups_separately": true,
+    "bootstrap": {"unit": "graph", "paired": true, "samples": 2000, "seed": "source_seed"}
+  },
+  "methods": ["structural_only", "prior_calibrated", "prior_only", "v2_global", "zero", "gine_sum", "gine_meanmax", "wl_svm"],
+  "primary_contrasts": [
+    ["structural_only", "zero"], ["structural_only", "prior_only"],
+    ["structural_only", "gine_sum"], ["structural_only", "gine_meanmax"], ["structural_only", "wl_svm"]
+  ],
+  "evaluation": {
+    "scored_role": "H", "primary_metric": "accuracy", "accuracy_ba_decisions": "natural_argmax",
+    "all_pairs": "unique_pairs_in_methods_order", "delta": "left_minus_right",
+    "equal_positive_budget": "left_natural_positives",
+    "a_graph_bootstrap": 200, "h_paired_bootstrap": 2000
+  }
+}

@@ -44,10 +44,11 @@ class PrefixGIN(nn.Module):
             nn.Embedding(num_edge_types, hidden) for _ in range(2) if typed_edges
         )
 
-    def forward(self, x, degree, edges, edge_type):
+    def layer_nodes(self, x, degree, edges, edge_type):
         h = self.input(torch.cat((x, degree.log1p().unsqueeze(1)), 1)).relu()
         src, dst = edges.T
         row, col = torch.cat((src, dst)), torch.cat((dst, src))
+        layers = []
         for i, layer in enumerate(self.layers):
             messages = h[row]
             if len(self.edge_embeddings):
@@ -55,7 +56,21 @@ class PrefixGIN(nn.Module):
                 messages = (messages + torch.cat((emb, emb))).relu()
             neighbors = torch.zeros_like(h).index_add_(0, col, messages)
             h = layer((1 + self.eps[i]) * h + neighbors).relu()
-        return h
+            layers.append(h)
+        return layers
+
+    def forward(self, x, degree, edges, edge_type):
+        return self.layer_nodes(x, degree, edges, edge_type)[-1]
+
+
+def make_encoder(backbone, input_dim, hidden, num_edge_types, typed_edges):
+    if backbone == 'prefix_gin':
+        return PrefixGIN(input_dim, hidden, num_edge_types, typed_edges)
+    if backbone in ('pyg_gin', 'pyg_gin_layernorm'):
+        from .warmup import PrefixConvEncoder
+        return PrefixConvEncoder(input_dim, hidden, num_edge_types, typed_edges,
+                                 layer_norm=backbone == 'pyg_gin_layernorm')
+    raise ValueError(f'unknown GIN backbone: {backbone}')
 
 
 def _cell_lse(u, cells, size):
@@ -92,7 +107,7 @@ def _mass_history(scores, cells, removed, tail, num_groups, reference):
 
 class Model(nn.Module):
     def __init__(self, input_dim, num_classes, num_edge_types, common_types,
-                 hidden=64, blocks=4, *, typed_edges=None):
+                 hidden=64, blocks=4, *, typed_edges=None, backbone=None, warmup_encoder=None):
         super().__init__()
         self.hidden = int(hidden)
         self.num_classes = int(num_classes)
@@ -108,7 +123,12 @@ class Model(nn.Module):
         num_coarse = 1 + len(self.common_types)
         if typed_edges is None:
             typed_edges = num_edge_types > 1
-        self.encoder = PrefixGIN(input_dim, hidden, num_edge_types, typed_edges)
+        if warmup_encoder is not None:  # Legacy direct constructor keyword.
+            if backbone is not None:
+                raise ValueError('specify either backbone or the legacy warmup_encoder')
+            backbone = 'pyg_gin' if warmup_encoder else 'prefix_gin'
+        self.encoder = make_encoder('pyg_gin' if backbone is None else backbone,
+                                    input_dim, hidden, num_edge_types, typed_edges)
         self.type_emb = nn.Embedding(num_coarse * (num_coarse + 1) // 2, edge_dim)
         self.path_emb = nn.Embedding(3, edge_dim)
         self.mark_emb = nn.Embedding(num_edge_types, edge_dim)
@@ -129,7 +149,16 @@ class Model(nn.Module):
 
     def prior_logits(self, graph):
         x, budget = self._x_budget(graph)
-        return self.prior_head(torch.cat((_pool(self.prior_node(x)), budget)))
+        return self._prior_from_inputs(x, budget)
+
+    def _prior_from_inputs(self, x, budget):
+        first, activation, last = self.prior_head
+        h = activation(first(torch.cat((_pool(self.prior_node(x)), budget))))
+        # The prior depends on class differences, including differences in bias.
+        # Cancel the common intercept before adding the input-dependent evidence.
+        projected = F.linear(h, last.weight).double()
+        bias = last.bias.double()
+        return (projected - projected.amax()) + (bias - bias.amax())
 
     def _scores(self, layout, h, context):
         """Apply the MLP to the exact feature vector without tiling pair features per mark."""
@@ -145,7 +174,17 @@ class Model(nn.Module):
         base = F.linear(pair, wp, self.shared[0].bias) + F.linear(context, wc) + wj.T[token]
         mark = self.mark_emb.weight
         activations = (base[:, None, :] + F.linear(mark, wm)).relu()
-        scores = self.shared[2](activations).squeeze(-1) + (self.w - self.w.mean())[token, None]
+        # The output intercept is common to every candidate. Eliminate it in the
+        # affine map itself: adding a large float32 bias can erase real contrasts.
+        # Keep its parameter and its zero derivative for existing checkpoints.
+        output = self.shared[2]
+        shared = F.linear(activations, output.weight, output.bias * 0).squeeze(-1).double()
+        # With §3.4's centered w, (w_j - mean(w)) - max_present(w - mean(w))
+        # equals w_j - max_present(w). Cancel that common mean before rounding.
+        token_bias = self.w.double()[token]
+        # Both the actual numerator and the reverse cache use these same relative
+        # scores in float64. All offsets depend only on the block-start candidates.
+        scores = (shared - shared.amax()) + (token_bias - token_bias.amax())[:, None]
 
         # Pair groups have identical pair features and token statistics for each mark.
         ng, nt = len(layout.group_key), self.num_edge_types
@@ -172,17 +211,22 @@ class Model(nn.Module):
             context_k, expand_groups(count.log1p()[:, None]),
             expand_groups(self.type_emb(keys // 3)), expand_groups(self.path_emb(keys % 3)), mark_k,
         ), dim=2)
-        a = self.group_head(z.flatten(0, 1))
+        # For each class the output intercept is shared by *all* groups. It
+        # cancels even in the component-conditional model. Remove it before the
+        # float32 affine addition can round away identifiable group contrasts.
+        first, activation, last = self.group_head
+        features = activation(first(z.flatten(0, 1)))
+        a = F.linear(features, last.weight, last.bias * 0).double()
         a = a - a.mean(1, keepdim=True)
         k = group[:, None] * nt + torch.arange(nt, device=h.device)
         cells = k * NUM_TOKENS + token[:, None]
-        return scores, a, cells
+        return scores, a, cells, pair
 
-    def trace(self, graph, order, *, reference=False):
-        """Score one order (integer positions into graph.edges), retaining autograd."""
+    def trace(self, graph, order, *, reference=False, observe_block=None):
+        """Score one order, optionally exposing its block candidates to a diagnostic."""
         x, budget = self._x_budget(graph)
         n, m = len(x), len(graph.edges)
-        prior = self.prior_head(torch.cat((_pool(self.prior_node(x)), budget)))
+        prior = self._prior_from_inputs(x, budget)
 
         def array(t):
             return t.detach().cpu().numpy() if torch.is_tensor(t) else np.asarray(t)
@@ -196,8 +240,9 @@ class Model(nn.Module):
             raise ValueError("order must be a permutation of all edge indices")
         if m == 0:
             empty_ids = ids([])
-            return Trace(prior, x.new_empty(0, 0, NUM_TOKENS), x.new_empty(0, 0, self.num_classes),
-                         empty_ids, empty_ids, x.new_empty(0))
+            return Trace(prior, x.new_empty(0, 0, NUM_TOKENS, dtype=torch.float64),
+                         x.new_empty(0, 0, self.num_classes), empty_ids, empty_ids,
+                         x.new_empty(0, dtype=torch.float64))
 
         edges = array(graph.edges)[order]
         marks = array(graph.edge_type)[order]
@@ -227,11 +272,13 @@ class Model(nn.Module):
             degree = x.new_tensor(layout.degree)
             h = self.encoder(x, degree, edge_index[:start], edge_type[:start])
             context = torch.cat((_pool(h), budget, x.new_tensor([start / m])))
-            scores, a, cells = self._scores(layout, h, context)
+            scores, a, cells, pair = self._scores(layout, h, context)
 
             # Suffix choices only index outputs and implement the reverse mass cache.
             # Neither the encoder nor the stratum scores see a remaining true edge.
             removed = np.searchsorted(rows, real_ids[start:stop])
+            if observe_block is not None:
+                observe_block(layout, pair, scores, removed, marks[start:stop])
             keep = np.ones(len(rows), dtype=bool)
             keep[removed] = False
             removed = ids(removed)
@@ -261,6 +308,7 @@ def edge_log_probs(trace, eta=None, components=None):
         return trace.a.new_empty(0, c, dtype=torch.float64)
     step = torch.arange(m, device=trace.a.device)
     a = trace.a.double()
+    a = a - a[step, trace.true_k, None, :]
     logits = a[:, :, None, :] + trace.log_w.double()[:, :, :, None]
     log_z = torch.logsumexp(logits, dim=(1, 2))
     observed = trace.true_u.double()[:, None] + a[step, trace.true_k]
@@ -269,23 +317,36 @@ def edge_log_probs(trace, eta=None, components=None):
         return source
 
     eta = torch.as_tensor(eta, dtype=torch.float64, device=trace.a.device)
-    # Use the source normalization precision for both component log-sums.
+    # Express each tilt relative to the observed token *before* combining it
+    # with source logits. This cancels any common (even very large) component
+    # constant while preserving every representable within-component contrast.
+    observed_eta = eta[trace.true_j, None]
     same_component = logits
     if components is not None:
         component = torch.as_tensor(components, dtype=torch.long, device=trace.a.device)
         chosen = component[None, :] == component[trace.true_j, None]
         same_component = same_component.masked_fill(~chosen[:, None, :, None], -torch.inf)
+        eta = torch.where(chosen, eta, observed_eta)
     # Without component labels this is the global, fully connected case.
     # The selected component always contains at least the actual edge.
     shift = torch.logsumexp(same_component, dim=(1, 2)) - torch.logsumexp(
-        same_component + eta[None, None, :, None], dim=(1, 2)
+        same_component + (eta - observed_eta)[:, None, :, None], dim=(1, 2)
     )
-    return source + (eta[trace.true_j, None] + shift)
+    return source + shift
+
+
+def shifted_prior_logits(prior, nu):
+    """Apply a class bias without erasing prior odds between equally tilted classes."""
+    prior = prior.double()
+    if nu is None:
+        return prior
+    offset = torch.as_tensor(nu, dtype=prior.dtype, device=prior.device)
+    return prior + (offset - offset.amax(dim=-1, keepdim=True))
 
 
 def order_logits(trace, eta=None, components=None, nu=None):
-    logits = trace.prior_logits.double() + edge_log_probs(trace, eta, components).sum(0, dtype=torch.float64)
-    return logits if nu is None else logits + torch.as_tensor(nu, device=logits.device)
+    prior = shifted_prior_logits(trace.prior_logits, nu)
+    return prior + edge_log_probs(trace, eta, components).sum(0, dtype=torch.float64)
 
 
 def source_loss(trace, label, mean_source_edges, lambda_g=1.0):

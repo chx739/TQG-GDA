@@ -7,7 +7,7 @@ from .adaptation import fit_modes
 from .artifacts import digest, output_file, read_json, write_json
 from .data import load_task
 from .metrics import equal_positive_corrections, metrics
-from .model import Model, edge_log_probs, source_loss
+from .model import Model, edge_log_probs, shifted_prior_logits, source_loss
 import torch
 
 
@@ -28,6 +28,8 @@ class Settings:
     tolerance: float = 1e-6
     calibrate_prior: bool = True
     bootstrap_samples: int = 0
+    warmup_epochs: int = 0
+    backbone: str = 'pyg_gin'
 
     def __post_init__(self):
         for name in ('hidden', 'blocks', 'source_orders', 'adapt_orders', 'inference_orders',
@@ -41,6 +43,10 @@ class Settings:
             raise ValueError('seed must be an integer in [0,2^63)')
         if type(self.bootstrap_samples) is not int or self.bootstrap_samples < 0:
             raise ValueError('invalid bootstrap_samples')
+        if type(self.warmup_epochs) is not int or self.warmup_epochs < 0:
+            raise ValueError('warmup_epochs must be a nonnegative integer')
+        if self.backbone not in ('pyg_gin', 'pyg_gin_layernorm', 'prefix_gin'):
+            raise ValueError(f'unknown GIN backbone: {self.backbone}')
         if type(self.calibrate_prior) is not bool:
             raise ValueError('calibrate_prior must be boolean')
         for name in ('learning_rate', 'joint_weight', 'ridge', 'tolerance'):
@@ -61,7 +67,7 @@ def ensemble(traces, eta, components, nu):
     """Average per-order posteriors; also return MC likelihood-weighted sensitivity."""
     log_joint = []
     for trace in traces:
-        prior = torch.log_softmax(trace.prior_logits.double() + nu, dim=-1)
+        prior = shifted_prior_logits(trace.prior_logits, nu).log_softmax(-1)
         log_joint.append(prior + edge_log_probs(trace, eta, components).double().sum(0))
     joint = torch.stack(log_joint)
     per_order = joint.log_softmax(dim=1)
@@ -74,7 +80,7 @@ def ensemble(traces, eta, components, nu):
 def make_model(pre, settings):
     return Model(pre['input_dim'], pre['num_classes'], pre['num_edge_types'],
                  pre['common_types'], hidden=settings.hidden, blocks=settings.blocks,
-                 typed_edges=pre['typed_edges'])
+                 typed_edges=pre['typed_edges'], backbone=settings.backbone)
 
 
 @torch.no_grad()
@@ -94,6 +100,13 @@ def train(config, output):
     task = load_task(config['data'], roles=('train', 'val'))
     gs, ys = task.graphs['train'], task.labels['train']
     model = make_model(task.preprocessing, cfg)
+    warmup_info = None
+    if cfg.warmup_epochs:
+        from .warmup import load_warmup_encoder, train_warmup
+        warmup = train_warmup(task, cfg)
+        warmup_info = dict(best_epoch=warmup['best_epoch'], validation_ce=warmup['validation_ce'],
+                           encoder_sha256=load_warmup_encoder(model.encoder, warmup))
+        del warmup
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg.learning_rate)
     mean_m = sum(len(g.edges) for g in gs) / len(gs)
     shuffle = torch.Generator().manual_seed(cfg.seed)
@@ -126,6 +139,8 @@ def train(config, output):
                       preprocessing=task.preprocessing, dataset=config['data']['dataset'],
                       source_ids=[g.id for role in ('train', 'val') for g in task.graphs[role]],
                       best_epoch=best_epoch, validation_ce=history)
+    if warmup_info is not None:
+        checkpoint['warmup'] = warmup_info
     with output_file(output) as tmp:
         with tmp.open('wb') as stream:
             torch.save(checkpoint, stream)
@@ -138,8 +153,12 @@ def source_model(source, config):
         raise ValueError('incompatible source checkpoint')
     if checkpoint['dataset'] != config['data']['dataset']:
         raise ValueError('different dataset from source checkpoint')
-    cfg = Settings(**checkpoint['settings'])
-    if cfg != Settings(**config.get('settings', {})):
+    fitted, requested = dict(checkpoint['settings']), dict(config.get('settings', {}))
+    if 'backbone' not in fitted:  # Before separate settings, only warm starts used PyG.
+        fitted['backbone'] = 'pyg_gin' if fitted.get('warmup_epochs', 0) else 'prefix_gin'
+        requested.setdefault('backbone', fitted['backbone'])
+    cfg = Settings(**fitted)
+    if cfg != Settings(**requested):
         raise ValueError('configuration differs from the fitted checkpoint')
     model = make_model(checkpoint['preprocessing'], cfg)
     model.load_state_dict(checkpoint['model'])
@@ -164,7 +183,7 @@ def adapt(config, source, output):
     models = {}
     prior_logits = torch.stack([model.prior_logits(g).double() for g in pool])
     for name, (eta, components, nu) in modes.items():
-        prior = (prior_logits + nu).softmax(1).mean(0)
+        prior = shifted_prior_logits(prior_logits, nu).softmax(1).mean(0)
         models[name] = dict(eta=eta.tolist(), components=components.tolist(), nu=nu.tolist(),
                             class_prior=prior.tolist())
     write_json(output, dict(version=1, kind='cela-adaptation', source_sha256=digest(source),
@@ -196,7 +215,8 @@ def predict(config, source, adaptation, output):
             log_prior = torch.tensor(m['class_prior'],dtype=torch.float64).clamp_min(1e-8).log()
             modes[name] = dict(log_probability=log_p.tolist(), probability=log_p.exp().tolist(),
                                prediction=int(log_p.argmax()), ba_prediction=int((log_p-log_prior).argmax()),
-                               likelihood_weighted_probability=log_gen.exp().tolist(), order_sd=spread.tolist())
+                               likelihood_weighted_probability=log_gen.exp().tolist(),
+                               likelihood_weighted_log_probability=log_gen.tolist(), order_sd=spread.tolist())
         records.append(dict(id=g.id, modes=modes))
     write_json(output, dict(version=1, kind='cela-predictions', source_sha256=digest(source),
                             adaptation_sha256=digest(adaptation), class_values=cp['preprocessing']['class_values'],

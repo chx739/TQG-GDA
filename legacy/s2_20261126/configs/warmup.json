@@ -1,0 +1,68 @@
+{
+  "tsba": "/home/hxchen/research/GDA/TSBA/experiments",
+  "historical": "r7/attempt-016/C",
+  "r7_input": "6ba3ee00899cdd9b85f6e533e3db6f5261761e4cf1bee3b6598cab714f001301",
+  "seed": 3405,
+  "targets": [
+    1,
+    2,
+    3
+  ],
+  "datasets": {
+    "mutagenicity_edge": {
+      "dataset": "Mutagenicity",
+      "typed": true,
+      "r5_input": "5ba5e365d86685e367176fe05f90465a836c20cad0463b467cbec1405f7a6a99",
+      "counts": [
+        [
+          868,
+          216
+        ],
+        [
+          777,
+          307
+        ],
+        [
+          762,
+          322
+        ],
+        [
+          747,
+          338
+        ]
+      ]
+    },
+    "proteins_edge": {
+      "dataset": "PROTEINS",
+      "typed": false,
+      "r5_input": "91247688ee617048c7fc36acc8147d356d826c3a293b327d4d27e287f0e9f3b7",
+      "counts": [
+        [
+          222,
+          56
+        ],
+        [
+          207,
+          71
+        ],
+        [
+          189,
+          89
+        ],
+        [
+          196,
+          83
+        ]
+      ]
+    }
+  },
+  "cela": {
+    "seed": 3405,
+    "epochs": 100,
+    "warmup_epochs": 100
+  },
+  "inputs_sha256": "1bbac54bc5bc7f0315c233fd1951000e95e19e3be9e11e928c6d2f16e5a100cc",
+  "bootstrap_samples": 2000,
+  "protocol": "cela-native-gin-warmup-v1",
+  "executor": "TSBA-experiment"
+}

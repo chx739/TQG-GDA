@@ -1,0 +1,99 @@
+{
+  "protocol": "cela-s4a-mutagenicity-p1-source-and-unlabelled-A-v1",
+  "status": "preregistered_pending_user_confirmation",
+  "registration_date": "2026-11-29",
+  "dataset": "Mutagenicity",
+  "reference": {
+    "s2_root": "experiments/s2_Mutagenicity单源P1与强基线_20261128",
+    "s2_run": "results/p1-001", "s2_commit": "f09f63ed8b800d98e1b016c5d49e0ddc3279951f",
+    "s2_plan_sha256": "f0e07b9868a0f5120c5214b00a1f1758a9d193ec1932f316ebb7bcf638512ddd",
+    "s2_data_registry_sha256": "ae4dd420bdb163a0a97b29ca16c3040e860a39399985674e44d7f9d472f1dcfd",
+    "s2_frozen_metadata_sha256": "6d32b7491141c2ca6d993da0f650a22bdcd00a5694076ac4e63d7edb40705352",
+    "s3_source_root": "experiments/s3_共享结构偏移与源损失诊断_20261129/results/dev-001/source",
+    "s3_seed3405_lambda0": {
+      "mutagenicity_node": {"validation_sha256": "e035b6b0837d063d61909d06fdd55e3346689f06b64dbcd7baa501b863bbcd9a", "checkpoint_sha256": "f5d6d9db08b96b95098622b0c41883369ec3a893112482d2e71084edee38d146"},
+      "mutagenicity_edge": {"validation_sha256": "a16f9ce5a27f7d9298878b45addbe9c76abf3e86be50d65b6ad84a1ddf48992c", "checkpoint_sha256": "f1087575e79fd1a47adff7420f2ed643e9d50d2c48b6f7162427e993dcac5df2"}
+    }
+  },
+  "design": {
+    "settings": {"mutagenicity_node": "data/node_Mutagenicity_{domain}.npy", "mutagenicity_edge": "data/idx_Mutagenicity_{domain}.npy"},
+    "source_domain": 1, "target_domains": [0, 2, 3], "seeds": [3405, 3406, 3407, 3408, 3409],
+    "replication_subset": [3406, 3407, 3408, 3409], "source_train": 867, "source_validation": 217,
+    "A_graphs_per_setting_target": {"0": 759, "2": 759, "3": 759},
+    "rosters": "reuse_ordered_S2_source_and_A_H_memberships_for_each_setting_without_resplitting",
+    "target_graph_input_role": "A", "target_label_access": false, "H_inference": false, "H_scoring": false,
+    "historical_H_predictions_or_scores": false, "S3_oracle_outputs_or_labels": false
+  },
+  "arms": [
+    {"id": "cela_lambda0", "joint_weight": 0.0, "new_seeds": [3406,3407,3408,3409], "reuse": "S3_lambda0_seed3405"},
+    {"id": "cela_lambda01", "joint_weight": 0.1, "new_seeds": [3405,3406,3407,3408,3409]},
+    {"id": "cela_lambda1", "joint_weight": 1.0, "new_seeds": [], "reuse": "S2_all_seeds"},
+    {"id": "gine_meanmax", "new_seeds": [], "reuse": "S2_source_validation_all_seeds"},
+    {"id": "wl_svm", "new_seeds": [], "reuse": "S2_source_validation_all_seeds"}
+  ],
+  "training": {
+    "inherit": "S2_verified_source_model_preprocessing_initialization_shuffle_and_all_scientific_settings_except_joint_weight",
+    "layers": 2, "hidden": 64, "backbone": "typed_GINE", "normalization": "two_per_node_LayerNorm64_per_layer",
+    "prefix_blocks_max": 4, "last_block_single_edge": true, "tokens": 10, "graph_budget": ["prefix_context","conditional_prior"],
+    "optimizer": "adam", "learning_rate": 0.001, "batch_size": 16, "epochs": 100, "warmup_epochs": 0,
+    "source_orders": 1, "source_phase": "train/{zero_based_epoch}", "joint_nll_denominator": "1+mean_training_edges",
+    "checkpoint": "min_source_validation_classification_ce_earliest_tie"
+  },
+  "source_validation": {
+    "eta": 0, "nu": 0, "phase": "validation", "orders": 8, "cela_ensemble": "uniform_mean_order_posteriors",
+    "classification_methods": ["cela_lambda0","cela_lambda01","cela_lambda1","gine_meanmax","wl_svm"],
+    "classification": ["accuracy","balanced_accuracy","auroc","classification_nll"], "decision": "natural_argmax", "positive_raw_class": 1,
+    "structure_methods": ["cela_lambda0","cela_lambda01","cela_lambda1"],
+    "all_candidate_edge_step_nll": "minus_log_P_of_observed_single_typed_edge_given_prefix_and_true_source_class_all_legal_edges",
+    "observed_group_token_step_nll": "logsumexp_j(log_W[t,k_obs,j])-log_W[t,k_obs,j_obs]",
+    "structure_aggregation": "sum_steps_then_mean_orders_then_mean_graphs_nats_per_graph",
+    "also_report_nats_per_step": "sum_order_averaged_graph_loss_over_sum_graph_edge_counts",
+    "empty_graph_nll": 0, "zero_step_denominator": null
+  },
+  "A_structure": {
+    "only_mode": "structural_only", "fit_class_labels": false, "nu": 0,
+    "predeclared_excluded_modes": ["prior_only","prior_calibrated","v2_global"],
+    "phase": "adapt", "orders": 4, "ridge": 0.01, "solver": "L-BFGS-B", "bounds": null, "max_iter": 100,
+    "ftol": 1e-6, "gtol": 1e-6, "loss_denominator_in_optimizer": "max(1,mean_A_edges)",
+    "graph_bootstrap_replicates_per_fit": 200, "graphs_per_bootstrap_draw": "size_of_A_with_replacement", "bootstrap_seed": "model_seed",
+    "reuse": "S2_lambda1_structural_only_parameters_and_structure_diagnostics_authenticated_by_pre_H_fit_seal",
+    "new_fits": ["cela_lambda0","cela_lambda01"],
+    "component_support": "finite_log_mass_tokens_in_observed_group_keep_singletons",
+    "eta_gauge": "zero_mean_in_each_component",
+    "metrics": ["component_count_L","effective_dimension_J_minus_L","eta_l2","conditional_nll_zero","conditional_nll_fitted","nll_reduction_nat_per_graph","solver_status","valid_bootstraps"],
+    "nll_reduction": "unpenalized_token_conditional_nll_zero_minus_fitted_on_same_A"
+  },
+  "A_classification_gradient": {
+    "role": "same_unlabelled_A", "phase": "predict", "orders": 8, "point": "eta=0,nu=0",
+    "components": "fixed_from_same_cell_A_fit", "coordinates": "component_centered_Euclidean_token_contrasts",
+    "outcome": "gradient_of_log_pstar1_minus_log_pstar0_after_uniform_posterior_ensemble",
+    "per_graph": ["b_l2","abs_cos_b_eta","graph_id","order_digest"],
+    "absolute_cosine": "abs(dot(b,eta_hat))/(norm(b)*norm(eta_hat))",
+    "undefined_cosine": "null_if_either_norm_zero_report_valid_and_total_graphs",
+    "summary": ["mean","median","valid_count","total_count"], "fit_failure": "flag_and_keep_cell_in_coverage_no_substitute",
+    "comparison": "average_across_graphs_within_cell_then_equal_weight_seeds_show_each_setting_and_target"
+  },
+  "decision": {
+    "scope": "separately_per_setting_from_source_validation_only_before_A_diagnostics",
+    "primary": "five_seed_equal_weight_mean", "sensitivity": "repeat_same_table_and_screen_for_3406_to_3409",
+    "descriptive_margins_pending_review": {"accuracy_min_delta_pp_vs_gine_meanmax": -1.0, "accuracy_min_delta_pp_vs_lambda1": 0.0, "max_group_token_nll_ratio_to_lambda1": 1.05},
+    "rule": "compare_unrounded_means_all_inclusive_prefer_0.1_then_0_else_keep_1_as_reference",
+    "all_candidate_edge_nll_and_WL": "report_separately_without_additional_numeric_gates",
+    "if_exploratory_seed_changes_conclusion": "flag_as_seed_sensitive",
+    "common_candidate": "only_if_same_new_candidate_in_both_settings",
+    "A_diagnostics": "run_all_cells_after_source_screen_no_selection_from_A"
+  },
+  "wall_time_estimate": {
+    "parallel_jobs": 2, "cpu_workers_per_job": [12,16],
+    "new_source_job_minutes": [198,252], "new_A_fit_job_minutes": [118,151], "A_gradient_job_minutes": [15,35],
+    "total_wall_hours_including_source_replay_IO_and_verification": [3,4.5],
+    "excludes": ["implementation", "approval_wait", "queue_wait"]
+  },
+  "expected": {
+    "source_units": 10, "new_zero_models": 8, "new_point_one_models": 10, "new_source_models": 18,
+    "reused_zero_models": 2, "reused_one_models": 10, "reused_gine_results": 10, "reused_wl_results": 10,
+    "source_classification_rows": 50, "source_structure_rows_with_both_nlls": 30,
+    "A_cells": 90, "new_A_point_fits": 60, "reused_A_point_fits": 30, "new_A_bootstrap_refits": 12000,
+    "A_graph_model_gradient_slots": 68310, "gradient_order_traces": 546480, "H_predictions": 0, "H_scores": 0
+  }
+}

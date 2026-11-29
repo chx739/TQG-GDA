@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
+from cela.adaptation import _order_response, _structural_risk, prefix_moments
 from cela.model import Model, Trace, edge_log_probs, order_logits, source_loss
 from cela.structure import NUM_TOKENS, block_bounds, prefix_layout
 
@@ -21,8 +22,8 @@ def graph(x, edges, marks, types=None):
 
 class ModelTests(unittest.TestCase):
     def test_declared_single_mark_uses_typed_prefix_messages(self):
-        typed = Model(1, 2, 1, [], hidden=8, typed_edges=True)
-        untyped = Model(1, 2, 1, [], hidden=8, typed_edges=False)
+        typed = Model(1, 2, 1, [], hidden=8, typed_edges=True, backbone="prefix_gin")
+        untyped = Model(1, 2, 1, [], hidden=8, typed_edges=False, backbone="prefix_gin")
         self.assertEqual(len(typed.encoder.edge_embeddings), 2)
         self.assertEqual(len(untyped.encoder.edge_embeddings), 0)
 
@@ -78,18 +79,24 @@ class ModelTests(unittest.TestCase):
         new_edges = mapping[self.g.edges].sort(dim=1).values
         inv = mapping.argsort()
         relabeled = graph(self.g.x[inv], new_edges, self.g.edge_type, self.g.node_type[inv])
-        original = self.model.trace(self.g, self.order)
-        rel = self.model.trace(relabeled, self.order)
-        torch.testing.assert_close(original.log_w, rel.log_w)
-        torch.testing.assert_close(order_logits(original, self.eta, self.components),
-                                   order_logits(rel, self.eta, self.components))
         altered = graph(self.g.x, self.g.edges[self.order].clone(), self.g.edge_type[self.order].clone())
         altered.edges[-2:] = torch.tensor([[0, 5], [2, 5]])
         altered.edge_type[-2:] = 1 - altered.edge_type[-2:]
-        changed = self.model.trace(altered, torch.arange(len(altered.edges)))
-        torch.testing.assert_close(original.prior_logits, changed.prior_logits)
-        for prob in (lambda t: edge_log_probs(t), lambda t: edge_log_probs(t, self.eta, self.components)):
-            torch.testing.assert_close(prob(original)[:-2], prob(changed)[:-2])
+        for dtype, bias in ((torch.float64, 0.), (torch.float32, 1e8)):
+            model = self.model.to(dtype)
+            with torch.no_grad():
+                model.shared[2].bias.fill_(bias)
+            original = model.trace(self.g, self.order)
+            rel = model.trace(relabeled, self.order)
+            # Relabeling reorders the floating-point sums in the encoder.
+            atol = 10 * torch.finfo(dtype).eps
+            torch.testing.assert_close(original.log_w, rel.log_w, rtol=0, atol=atol)
+            torch.testing.assert_close(order_logits(original, self.eta, self.components),
+                                       order_logits(rel, self.eta, self.components), rtol=0, atol=7 * atol)
+            changed = model.trace(altered, torch.arange(len(altered.edges)))
+            torch.testing.assert_close(original.prior_logits, changed.prior_logits)
+            for prob in (edge_log_probs, lambda t: edge_log_probs(t, self.eta, self.components)):
+                torch.testing.assert_close(prob(original)[:-2], prob(changed)[:-2], rtol=0, atol=1e-14)
 
     @torch.no_grad()
     def test_all_typed_sequences_sum_to_one_per_class(self):
@@ -118,7 +125,9 @@ class ModelTests(unittest.TestCase):
 
     def test_float32_source_double_zero_tilt_recovers_exactly(self):
         tr = self.model.float().trace(self.g, self.order)
-        self.assertEqual(tr.log_w.dtype, torch.float32)
+        self.assertEqual(tr.a.dtype, torch.float64)
+        self.assertEqual(tr.log_w.dtype, torch.float64)
+        self.assertEqual(tr.true_u.dtype, tr.log_w.dtype)
         eta = torch.zeros(NUM_TOKENS, dtype=torch.float64, requires_grad=True)
         source = edge_log_probs(tr)
         for components in (None, self.components):
@@ -127,6 +136,127 @@ class ModelTests(unittest.TestCase):
             self.assertTrue(torch.equal(log_p, source))
             gradient, = torch.autograd.grad(log_p.sum(), eta)
             self.assertTrue(gradient.isfinite().all())
+
+    def test_float32_shared_intercept_preserves_probabilities_and_gradients(self):
+        model = self.model.float().eval()
+        pairs = list(itertools.combinations(range(4), 2))
+        orders = [graph(self.g.x[:4], edges, marks) for edges in itertools.permutations(pairs, 2)
+                  for marks in itertools.product((0, 1), repeat=2)]
+        components = torch.arange(NUM_TOKENS) // 2
+
+        def probabilities():
+            with torch.no_grad():
+                values = []
+                for g in orders:
+                    tr = model.trace(g, [0, 1])
+                    values.append(torch.stack([edge_log_probs(tr).sum(0),
+                                               edge_log_probs(tr, self.eta, components).sum(0)]))
+                return torch.stack(values).exp()
+
+        def gradients(reference=False):
+            tr = model.trace(self.g, self.order, reference=reference)
+            return torch.autograd.grad(source_loss(tr, 2, 9), tuple(model.parameters()))
+
+        baseline = probabilities()
+        torch.testing.assert_close(baseline.sum(0), torch.ones_like(baseline[0]), atol=2e-14, rtol=0)
+        self.assertGreater(baseline[:, 0, 0].std().item(), 1e-5)
+        self.assertGreater((baseline[:, 0] - baseline[:, 1]).abs().max().item(), 1e-5)
+        base_grad = gradients()
+        for bias in (100., 1e8, -1e30):
+            with torch.no_grad():
+                model.shared[2].bias.fill_(bias)
+            torch.testing.assert_close(probabilities(), baseline, rtol=0, atol=0)
+            for expected, actual in zip(base_grad, gradients(), strict=True):
+                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+        for expected, actual in zip(base_grad, gradients(reference=True), strict=True):
+            torch.testing.assert_close(actual, expected, rtol=2e-5, atol=2e-7)
+
+    def test_common_group_intercepts_preserve_each_class_choice_distribution(self):
+        model = self.model.float().eval()
+        graphs = [graph(self.g.x[:4], [edge], [mark])
+                  for edge in itertools.combinations(range(4), 2) for mark in (0, 1)]
+        def distributions():
+            result = []
+            for g in graphs:
+                trace = model.trace(g, [0])
+                result.append(torch.stack([edge_log_probs(trace)[0],
+                                           edge_log_probs(trace, self.eta, self.components)[0]]))
+            return torch.stack(result).exp()
+        with torch.no_grad():
+            baseline = distributions()
+            torch.testing.assert_close(baseline.sum(0), torch.ones_like(baseline[0]), atol=2e-14, rtol=0)
+            self.assertGreater((baseline[:, :, 0] - baseline[:, :, 1]).abs().max().item(), 1e-6)
+            for scale in (1e8, 1e20):
+                model.group_head[-1].bias.copy_(torch.tensor([scale, -scale, scale]))
+                torch.testing.assert_close(distributions(), baseline, atol=0, rtol=0)
+        loss = source_loss(model.trace(self.g, self.order), 1, len(self.g.edges))
+        last = model.group_head[-1]
+        wgrad, bgrad = torch.autograd.grad(loss, [last.weight, last.bias])
+        self.assertGreater(wgrad.abs().max().item(), 0.)
+        self.assertTrue(torch.equal(bgrad, torch.zeros_like(bgrad)))
+
+    def test_prior_keeps_class_bias_contrasts_and_cancels_common_intercept(self):
+        model = self.model.float().eval()
+        with torch.no_grad():
+            bias = model.prior_head[-1].bias
+            bias.zero_()
+            tr = model.trace(self.g, self.order)
+            original = order_logits(tr).softmax(0)
+            bias.fill_(1e20)
+            torch.testing.assert_close(model.prior_logits(self.g), tr.prior_logits, atol=0, rtol=0)
+            torch.testing.assert_close(order_logits(model.trace(self.g, self.order)).softmax(0),
+                                       original, atol=0, rtol=0)
+            bias.copy_(torch.tensor([1., -1., 0.]))
+            torch.testing.assert_close(model.prior_logits(self.g).log_softmax(0),
+                                       (tr.prior_logits + bias).log_softmax(0))
+
+    def test_equal_large_class_tilts_retain_source_odds(self):
+        from cela.pipeline import ensemble
+        tr = self.model.trace(graph(self.g.x[:3], [], []), [])
+        tr.prior_logits = torch.tensor([0., 2., 0.], dtype=torch.float64)
+        nu = torch.tensor([5e16, 5e16, -1e17], dtype=torch.float64)
+        expected = torch.tensor([0., 2., -1.5e17], dtype=torch.float64).softmax(0)
+        torch.testing.assert_close(order_logits(tr, nu=nu).softmax(0), expected)
+        for logp in ensemble([tr], None, None, nu)[:2]:
+            torch.testing.assert_close(logp.exp(), expected)
+
+    def test_large_component_constants_in_cross_component_groups(self):
+        # A new graph can compare A's two components in the same group.
+        lw = torch.full((3, 2, NUM_TOKENS), -torch.inf, dtype=torch.double)
+        lw[:, :, :4] = torch.tensor([[2., 1., 4., .3], [.4, 2., 1., 5.]], dtype=torch.double).log()
+        a = torch.tensor([[.7, -.5, 1.1], [1.3, 2.1, -.3]], dtype=torch.double).expand(3, -1, -1)
+        k, j = torch.tensor([0, 1, 0]), torch.tensor([0, 1, 3])
+        tr = Trace(a.new_zeros(3), lw, a, k, j, lw[torch.arange(3), k, j])
+        ids = torch.tensor([0, 0, 1, 1, 2, 3, 4, 5, 6, 7])
+        eta = a.new_tensor([-.25, .5, .75, -.5] + [0.] * 6)
+        for base, gauge in ((eta, 1e15), (torch.zeros_like(eta), torch.finfo(eta.dtype).max)):
+            for groups in (torch.zeros_like(ids), ids):
+                shift = torch.where(groups % 2 == 0, torch.ones_like(eta), -torch.ones_like(eta)) * gauge
+                shifted = base + shift
+                log_p = edge_log_probs(tr, base, groups)
+                for comp in (groups, None) if groups.max() == 0 else (groups,):
+                    torch.testing.assert_close(edge_log_probs(tr, shifted, comp), log_p, atol=0, rtol=0)
+                if not base.any():
+                    torch.testing.assert_close(log_p, edge_log_probs(tr), atol=0, rtol=0)
+                d, matrix, observed = prefix_moments(tr, shifted, groups)
+                ref_d, ref_matrix, ref_observed = prefix_moments(tr, base, groups)
+                for actual, expected in ((d, ref_d), (matrix, ref_matrix), (observed, ref_observed)):
+                    torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+                torch.testing.assert_close(d[1:], log_p.cumsum(0)[:-1], atol=2e-14, rtol=0)
+                response = _order_response(tr, shifted.numpy(), groups.numpy())
+                for actual, expected in zip(response, _order_response(tr, base.numpy(), groups.numpy())):
+                    np.testing.assert_array_equal(actual, expected)
+                np.testing.assert_allclose(response[1], log_p.sum(0).log_softmax(0), atol=2e-14, rtol=0)
+
+        # Only within-component cells co-occur in each observed training group.
+        mass = np.full((2, NUM_TOKENS), -np.inf)
+        mass[0, :2] = np.log([2., .3])
+        mass[1, 2:4] = np.log([.4, 5.])
+        def risk(offset):
+            return _structural_risk(mass, np.array([0, 3]), np.ones(2), offset.numpy(), information=True)
+        shift = torch.where(ids % 2 == 0, torch.ones_like(eta), -torch.ones_like(eta)) * 1e15
+        for actual, expected in zip(risk(eta + shift), risk(eta)):
+            np.testing.assert_array_equal(actual, expected)
 
     def test_cross_component_strata_and_log_odds(self):
         # One abstract candidate in every (k,j) cell, including unseen comparisons.

@@ -13,7 +13,8 @@ python -m experiments.s1_流程验收_20261126.scripts.run --task synthetic --ou
 | 内容 | 入口 |
 |---|---|
 | 方法流程、默认参数、概率口径和参考实现 | [方法说明](docs/method.md) |
-| 数据协议、角色和原始图索引 | [数据说明](data/README.md) |
+| S2 已批准方案 · Mutagenicity 两种划域，仅 P1→P0/P2/P3，五个种子，八种方法 | [实验设置](experiments/s2_Mutagenicity单源P1与强基线_20261128/README.md) |
+| TU 划域文件和 S1 样例输入 | [划域索引](data/) · [S1 数据说明](experiments/s1_流程验收_20261126/fixtures/README.md) |
 | 合成、Mutagenicity、PROTEINS 的复现命令和实测结果 | [实验目录](experiments/README.md) |
 | 独立复核的发现和回归依据 | [审查记录](docs/review.md) |
 

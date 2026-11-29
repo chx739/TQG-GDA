@@ -1,0 +1,26 @@
+{
+  "protocol": "cela-s3-oracle-and-source-loss-v1",
+  "dataset": "Mutagenicity",
+  "s2_run": "p1-001",
+  "s2_freeze_sha256": "6d32b7491141c2ca6d993da0f650a22bdcd00a5694076ac4e63d7edb40705352",
+  "s2_final_sha256": "684f2fca1b83d1e1e5aa485fa74aa4a29b0d7f5493a87b9d1eefe9a538025560",
+  "oracle": {
+    "setting": "mutagenicity_node", "source": 1, "target": 0,
+    "seeds": [3405, 3406, 3407, 3408, 3409],
+    "eligible": "node_P0_A_minus_all_S2_H_and_both_entire_P1_domains",
+    "rank_salt": "cela-s3-oracle-node-P1-P0-v1", "fit_size": 249, "eval_size": 249,
+    "rank": "ascending sha256(utf8(salt+'|'+decimal_gid)), then integer gid",
+    "fit": "unweighted mean natural graph NLL", "center_eta": true, "class_bias": "fixed_zero",
+    "sphere": "exact_euclidean_norm_of_S2_unlabelled_eta_for_same_seed",
+    "free": "unrestricted_norm_no_ridge", "max_iter": 250,
+    "orders": 8, "ensemble": "uniform_mean_posteriors", "phase": "predict",
+    "methods": ["zero", "hat", "sphere", "free", "gine_meanmax"],
+    "bootstrap_samples": 2000, "bootstrap_seed": 20261129, "bootstrap_unit": "evaluation_graph_shared_across_seeds"
+  },
+  "source_ablation": {
+    "settings": ["mutagenicity_node", "mutagenicity_edge"], "source": 1, "seed": 3405,
+    "joint_weight": 0.0, "reference_joint_weight": 1.0, "checkpoint": "minimum_source_validation_ce_earliest_tie",
+    "roles": ["train", "val"], "comparators": ["cela_lambda1", "gine_meanmax"],
+    "training": "all_other_architecture_rng_and_training_settings_inherited_from_sealed_S2_source"
+  }
+}
