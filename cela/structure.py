@@ -53,10 +53,12 @@ class Prefix:
     token_count: np.ndarray # [pair stratum, token]
 
 
-def prefix_layout(n, prefix_edges, u, v, coarse_type, num_coarse_types):
+def prefix_layout(n, prefix_edges, u, v, coarse_type, num_coarse_types, *, group_by_path=True):
     """Build topology for the supplied remaining node pairs at block entry."""
     s, t = prefix_edges.T
-    if len(s):
+    if not group_by_path:
+        degree = np.bincount(prefix_edges.reshape(-1), minlength=n)
+    elif len(s):
         row = np.concatenate((s, t))
         col = np.concatenate((t, s))
         adjacency = csr_matrix((np.ones(len(row), dtype=bool), (row, col)), shape=(n, n))
@@ -71,7 +73,8 @@ def prefix_layout(n, prefix_edges, u, v, coarse_type, num_coarse_types):
     roles = np.minimum(degree, 3)
     token = unordered_categories(roles[u], roles[v], 4)
     type_pair = unordered_categories(coarse_type[u], coarse_type[v], num_coarse_types)
-    group_key, group, group_count = np.unique(type_pair * 3 + path, return_inverse=True,
+    keys = type_pair * 3 + path if group_by_path else type_pair
+    group_key, group, group_count = np.unique(keys, return_inverse=True,
                                               return_counts=True)
     token_count = np.bincount(group * NUM_TOKENS + token,
                               minlength=len(group_key) * NUM_TOKENS)

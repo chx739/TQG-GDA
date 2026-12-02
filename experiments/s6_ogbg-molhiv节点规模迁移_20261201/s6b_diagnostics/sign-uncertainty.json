@@ -1,0 +1,40 @@
+{
+  "notice": "DIAGNOSTIC ONLY - NOT FOR UDA REPORTING OR MODEL SELECTION",
+  "method": "Paired class-stratified graph bootstrap percentile CI; fixed models and fitted eta, conditional on this seed and split, unadjusted for scale multiplicity",
+  "repetitions": 2000,
+  "seed": 3405,
+  "roles": {
+    "H0_H": {
+      "-1": {
+        "delta_auc": 0.00022409888658237403,
+        "percentile_95_ci": [
+          -0.0002596303547839215,
+          0.0008021855538780894
+        ]
+      },
+      "+1": {
+        "delta_auc": -2.358935648235516e-05,
+        "percentile_95_ci": [
+          -0.0004835818078882808,
+          0.0004423004340441593
+        ]
+      }
+    },
+    "H3_H": {
+      "-1": {
+        "delta_auc": 0.0032681372002445336,
+        "percentile_95_ci": [
+          0.00048825008554829726,
+          0.006424917431474852
+        ]
+      },
+      "+1": {
+        "delta_auc": -0.002822132594093515,
+        "percentile_95_ci": [
+          -0.005651954922775841,
+          -0.00041332323414857336
+        ]
+      }
+    }
+  }
+}

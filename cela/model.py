@@ -107,12 +107,14 @@ def _mass_history(scores, cells, removed, tail, num_groups, reference):
 
 class Model(nn.Module):
     def __init__(self, input_dim, num_classes, num_edge_types, common_types,
-                 hidden=64, blocks=4, *, typed_edges=None, backbone=None, warmup_encoder=None):
+                 hidden=64, blocks=4, *, typed_edges=None, backbone=None, warmup_encoder=None,
+                 group_by_path=True):
         super().__init__()
         self.hidden = int(hidden)
         self.num_classes = int(num_classes)
         self.num_edge_types = int(num_edge_types)
         self.blocks = int(blocks)
+        self.group_by_path = group_by_path
         self.common_types = tuple(int(t) for t in common_types)
         if len(set(self.common_types)) != len(self.common_types) or len(self.common_types) > 4:
             raise ValueError("common_types must be the at most four distinct source-fitted types")
@@ -130,13 +132,13 @@ class Model(nn.Module):
         self.encoder = make_encoder('pyg_gin' if backbone is None else backbone,
                                     input_dim, hidden, num_edge_types, typed_edges)
         self.type_emb = nn.Embedding(num_coarse * (num_coarse + 1) // 2, edge_dim)
-        self.path_emb = nn.Embedding(3, edge_dim)
+        self.path_emb = nn.Embedding(3, edge_dim) if group_by_path else None
         self.mark_emb = nn.Embedding(num_edge_types, edge_dim)
         # f consists of pair features, graph context, edge mark embedding and token.
         self.feature_dim = hidden * 5 + 4 + edge_dim + NUM_TOKENS
         self.shared = _mlp(self.feature_dim, hidden, 1)
         self.w = nn.Parameter(torch.zeros(NUM_TOKENS))
-        self.group_head = _mlp(2 * self.feature_dim + 2 * hidden + 4 + 1 + edge_dim * 3,
+        self.group_head = _mlp(2 * self.feature_dim + 2 * hidden + 4 + 1 + edge_dim * (2 + group_by_path),
                                hidden, num_classes)
         self.prior_node = _mlp(input_dim, hidden, hidden)
         self.prior_head = _mlp(hidden * 2 + 3, hidden, num_classes)
@@ -160,7 +162,7 @@ class Model(nn.Module):
         bias = last.bias.double()
         return (projected - projected.amax()) + (bias - bias.amax())
 
-    def _scores(self, layout, h, context):
+    def _scores(self, layout, h, context, *, pair_graph=None, group_graph=None):
         """Apply the MLP to the exact feature vector without tiling pair features per mark."""
         def ids(a):
             return torch.as_tensor(a, dtype=torch.long, device=h.device)
@@ -169,9 +171,12 @@ class Model(nn.Module):
         pair = torch.cat((hu + hv, (hu - hv).abs(), hu * hv), 1)
         token, group = ids(layout.token), ids(layout.group)
         # Linear([pair,context,mark,onehot(token)]) is a sum of four projections.
-        widths = (pair.shape[1], len(context), self.mark_emb.embedding_dim, NUM_TOKENS)
+        widths = (pair.shape[1], context.shape[-1], self.mark_emb.embedding_dim, NUM_TOKENS)
         wp, wc, wm, wj = self.shared[0].weight.split(widths, dim=1)
-        base = F.linear(pair, wp, self.shared[0].bias) + F.linear(context, wc) + wj.T[token]
+        projected_context = F.linear(context, wc)
+        if pair_graph is not None:
+            projected_context = projected_context[pair_graph]
+        base = F.linear(pair, wp, self.shared[0].bias) + projected_context + wj.T[token]
         mark = self.mark_emb.weight
         activations = (base[:, None, :] + F.linear(mark, wm)).relu()
         # The output intercept is common to every candidate. Eliminate it in the
@@ -184,7 +189,14 @@ class Model(nn.Module):
         token_bias = self.w.double()[token]
         # Both the actual numerator and the reverse cache use these same relative
         # scores in float64. All offsets depend only on the block-start candidates.
-        scores = (shared - shared.amax()) + (token_bias - token_bias.amax())[:, None]
+        if pair_graph is None:
+            scores = (shared - shared.amax()) + (token_bias - token_bias.amax())[:, None]
+        else:
+            def per_graph_max(values):
+                return values.new_full((len(context),), -torch.inf).scatter_reduce(
+                    0, pair_graph, values, reduce="amax")[pair_graph]
+            scores = (shared - per_graph_max(shared.amax(1))[:, None]
+                      + (token_bias - per_graph_max(token_bias))[:, None])
 
         # Pair groups have identical pair features and token statistics for each mark.
         ng, nt = len(layout.group_key), self.num_edge_types
@@ -194,7 +206,8 @@ class Model(nn.Module):
         maxval = pair.new_full(mean.shape, -torch.inf).scatter_reduce_(
             0, group[:, None].expand_as(pair), pair, reduce="amax", include_self=True
         )
-        context_k = context.expand(ng, nt, -1)
+        group_context = context if group_graph is None else context[group_graph, None, :]
+        context_k = group_context.expand(ng, nt, -1)
         mark_k = mark.expand(ng, nt, -1)
 
         def expand_groups(value):
@@ -205,11 +218,13 @@ class Model(nn.Module):
                               expand_groups(frequencies)), dim=2)
 
         keys = ids(layout.group_key)
+        key_embeddings = ([expand_groups(self.type_emb(keys // 3)), expand_groups(self.path_emb(keys % 3))]
+                          if self.group_by_path else [expand_groups(self.type_emb(keys))])
         z = torch.cat((
             summarize(mean, count_j / count[:, None]),
             summarize(maxval, (count_j > 0).to(pair.dtype)),
             context_k, expand_groups(count.log1p()[:, None]),
-            expand_groups(self.type_emb(keys // 3)), expand_groups(self.path_emb(keys % 3)), mark_k,
+            *key_embeddings, mark_k,
         ), dim=2)
         # For each class the output intercept is shared by *all* groups. It
         # cancels even in the component-conditional model. Remove it before the
@@ -268,7 +283,7 @@ class Model(nn.Module):
         for start, stop in block_bounds(m, self.blocks):
             rows = np.flatnonzero(live)
             layout = prefix_layout(n, edges[:start], all_u[rows], all_v[rows], coarse,
-                                   len(self.common_types) + 1)
+                                   len(self.common_types) + 1, group_by_path=self.group_by_path)
             degree = x.new_tensor(layout.degree)
             h = self.encoder(x, degree, edge_index[:start], edge_type[:start])
             context = torch.cat((_pool(h), budget, x.new_tensor([start / m])))

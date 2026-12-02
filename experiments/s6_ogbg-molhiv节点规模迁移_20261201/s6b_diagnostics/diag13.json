@@ -1,0 +1,1063 @@
+{
+  "notice": "DIAGNOSTIC ONLY - NOT FOR UDA REPORTING OR MODEL SELECTION",
+  "description": "All tags and seeds fixed. raw_mean_log_odds is the arithmetic mean of eight log-odds, posterior_average is logit of mean posterior.",
+  "roles": {
+    "val": {
+      "graphs": 2056,
+      "positives": 62,
+      "max_abs_zero_replay_error": 1.9539925233402755e-14,
+      "max_abs_prior_order_spread": 0.0,
+      "spearman": {
+        "g": {
+          "n": -0.08510781087633534,
+          "m": -0.11624494676459562
+        },
+        "ell": {
+          "n": -7.859221262956883e-05,
+          "m": 0.10980948446209031
+        },
+        "z": {
+          "n": -0.029439995063413722,
+          "m": 0.03013596407786639
+        },
+        "y": {
+          "n": 0.004822409890407214,
+          "m": -0.018130871192760866
+        }
+      },
+      "ablation": {
+        "g": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.7346030025560553,
+            "average_precision": 0.09597397817432884,
+            "pr_auc_trapezoid": 0.08806422968732752
+          },
+          "posterior_average": {
+            "roc_auc": 0.7346030025560553,
+            "average_precision": 0.09597397817432884,
+            "pr_auc_trapezoid": 0.08806422968732752
+          }
+        },
+        "ell": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6754133367845472,
+            "average_precision": 0.10371068627898603,
+            "pr_auc_trapezoid": 0.09922662195933593
+          },
+          "posterior_average": {
+            "roc_auc": 0.6735367392500081,
+            "average_precision": 0.08888678712934886,
+            "pr_auc_trapezoid": 0.0807498908650969
+          }
+        },
+        "z": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.779313747694697,
+            "average_precision": 0.18494242113585116,
+            "pr_auc_trapezoid": 0.18010214994046594
+          },
+          "posterior_average": {
+            "roc_auc": 0.7808425275827482,
+            "average_precision": 0.1869385046625329,
+            "pr_auc_trapezoid": 0.18225190633153687
+          }
+        },
+        "g+ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.7408273206716924,
+            "average_precision": 0.1078344278877168,
+            "pr_auc_trapezoid": 0.09963634250983486
+          },
+          "posterior_average": {
+            "roc_auc": 0.7408515870191219,
+            "average_precision": 0.10784064954619703,
+            "pr_auc_trapezoid": 0.09964240739525554
+          }
+        },
+        "ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6756883553887469,
+            "average_precision": 0.09680575531413227,
+            "pr_auc_trapezoid": 0.08825327331889428
+          },
+          "posterior_average": {
+            "roc_auc": 0.6756883553887469,
+            "average_precision": 0.09680575531413227,
+            "pr_auc_trapezoid": 0.08825327331889428
+          }
+        },
+        "g+ell/sqrt(m)": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.7571423949267155,
+            "average_precision": 0.1429667695013647,
+            "pr_auc_trapezoid": 0.13768758365625053
+          },
+          "posterior_average": {
+            "roc_auc": 0.7579836283042676,
+            "average_precision": 0.14335340359230267,
+            "pr_auc_trapezoid": 0.13806453629200796
+          }
+        }
+      },
+      "per_graph_csv": {
+        "filename": "val-per-graph.csv",
+        "sha256": "ab24303fde040113df43abe46449f6bd2365a26f70755278430f76a5bed95f51"
+      }
+    },
+    "H0_H": {
+      "graphs": 3084,
+      "positives": 56,
+      "max_abs_zero_replay_error": 1.4210854715202004e-14,
+      "max_abs_prior_order_spread": 0.0,
+      "spearman": {
+        "g": {
+          "n": -0.1365820500848593,
+          "m": -0.13574413513740544
+        },
+        "ell": {
+          "n": 0.0013033666317337053,
+          "m": 0.051830237512637385
+        },
+        "z": {
+          "n": -0.09914751845694798,
+          "m": -0.06217318255382903
+        },
+        "y": {
+          "n": 0.029844033652810662,
+          "m": 0.031485541577310136
+        }
+      },
+      "ablation": {
+        "g": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6005496320060388,
+            "average_precision": 0.054351816678446255,
+            "pr_auc_trapezoid": 0.048171698108341605
+          },
+          "posterior_average": {
+            "roc_auc": 0.6005496320060388,
+            "average_precision": 0.054351816678446255,
+            "pr_auc_trapezoid": 0.048171698108341605
+          }
+        },
+        "ell": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6749504623513871,
+            "average_precision": 0.037947460328712705,
+            "pr_auc_trapezoid": 0.03603340430748957
+          },
+          "posterior_average": {
+            "roc_auc": 0.6739125306661634,
+            "average_precision": 0.03790505251787499,
+            "pr_auc_trapezoid": 0.03584225106772339
+          }
+        },
+        "z": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6502936874882054,
+            "average_precision": 0.0708126360799891,
+            "pr_auc_trapezoid": 0.06258000774935321
+          },
+          "posterior_average": {
+            "roc_auc": 0.6513729005472731,
+            "average_precision": 0.06702172811525837,
+            "pr_auc_trapezoid": 0.05929081926183025
+          }
+        },
+        "g+ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6077561804113985,
+            "average_precision": 0.05719928245432736,
+            "pr_auc_trapezoid": 0.051420675636914694
+          },
+          "posterior_average": {
+            "roc_auc": 0.6077325910549161,
+            "average_precision": 0.05708393493827609,
+            "pr_auc_trapezoid": 0.05131335192365075
+          }
+        },
+        "ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.664924985846386,
+            "average_precision": 0.03415285231566128,
+            "pr_auc_trapezoid": 0.03257982735482223
+          },
+          "posterior_average": {
+            "roc_auc": 0.6649308831855066,
+            "average_precision": 0.034154076730301276,
+            "pr_auc_trapezoid": 0.03258102307067268
+          }
+        },
+        "g+ell/sqrt(m)": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.6241625778448764,
+            "average_precision": 0.06144125488078691,
+            "pr_auc_trapezoid": 0.05560195873455212
+          },
+          "posterior_average": {
+            "roc_auc": 0.6235492545763351,
+            "average_precision": 0.06135345390693636,
+            "pr_auc_trapezoid": 0.055515019738175686
+          }
+        }
+      },
+      "max_abs_structural_replay_error": 2.1316282072803006e-14,
+      "alpha": [
+        {
+          "alpha": -5,
+          "roc_auc": 0.6525759577278732,
+          "average_precision": 0.0661176933622533,
+          "pr_auc_trapezoid": 0.05958208338070915,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 704,
+          "worsened_pair_count": 500,
+          "gained_credit": 704.0,
+          "lost_credit": 500.0,
+          "net_credit": 204.0,
+          "delta_roc_auc": 0.0012030571806001132,
+          "transition": [
+            [
+              58412,
+              0,
+              704
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              500,
+              0,
+              109952
+            ]
+          ]
+        },
+        {
+          "alpha": -2,
+          "roc_auc": 0.6517385355727495,
+          "average_precision": 0.06751219600170624,
+          "pr_auc_trapezoid": 0.05972623492491219,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 266,
+          "worsened_pair_count": 204,
+          "gained_credit": 266.0,
+          "lost_credit": 204.0,
+          "net_credit": 62.0,
+          "delta_roc_auc": 0.000365635025476505,
+          "transition": [
+            [
+              58850,
+              0,
+              266
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              204,
+              0,
+              110248
+            ]
+          ]
+        },
+        {
+          "alpha": -1,
+          "roc_auc": 0.6515969994338554,
+          "average_precision": 0.06753661750217049,
+          "pr_auc_trapezoid": 0.059754418483277505,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 142,
+          "worsened_pair_count": 104,
+          "gained_credit": 142.0,
+          "lost_credit": 104.0,
+          "net_credit": 38.0,
+          "delta_roc_auc": 0.00022409888658237403,
+          "transition": [
+            [
+              58974,
+              0,
+              142
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              104,
+              0,
+              110348
+            ]
+          ]
+        },
+        {
+          "alpha": -0.5,
+          "roc_auc": 0.6514908473296849,
+          "average_precision": 0.06700579684311525,
+          "pr_auc_trapezoid": 0.05927291603227425,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 74,
+          "worsened_pair_count": 54,
+          "gained_credit": 74.0,
+          "lost_credit": 54.0,
+          "net_credit": 20.0,
+          "delta_roc_auc": 0.0001179467824117758,
+          "transition": [
+            [
+              59042,
+              0,
+              74
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              54,
+              0,
+              110398
+            ]
+          ]
+        },
+        {
+          "alpha": 0,
+          "roc_auc": 0.6513729005472731,
+          "average_precision": 0.06702172811525837,
+          "pr_auc_trapezoid": 0.05929081926183025,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 0,
+          "worsened_pair_count": 0,
+          "gained_credit": 0.0,
+          "lost_credit": 0.0,
+          "net_credit": 0.0,
+          "delta_roc_auc": 0.0,
+          "transition": [
+            [
+              59116,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              110452
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "roc_auc": 0.6513257218343084,
+          "average_precision": 0.06675012556773537,
+          "pr_auc_trapezoid": 0.05905746178205666,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 53,
+          "worsened_pair_count": 61,
+          "gained_credit": 53.0,
+          "lost_credit": 61.0,
+          "net_credit": -8.0,
+          "delta_roc_auc": -4.717871296471032e-05,
+          "transition": [
+            [
+              59063,
+              0,
+              53
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              61,
+              0,
+              110391
+            ]
+          ]
+        },
+        {
+          "alpha": 1,
+          "roc_auc": 0.6513493111907908,
+          "average_precision": 0.06682472578298038,
+          "pr_auc_trapezoid": 0.059131016397888564,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 113,
+          "worsened_pair_count": 117,
+          "gained_credit": 113.0,
+          "lost_credit": 117.0,
+          "net_credit": -4.0,
+          "delta_roc_auc": -2.358935648235516e-05,
+          "transition": [
+            [
+              59003,
+              0,
+              113
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              117,
+              0,
+              110335
+            ]
+          ]
+        },
+        {
+          "alpha": 2,
+          "roc_auc": 0.6510957256086054,
+          "average_precision": 0.06686646348625788,
+          "pr_auc_trapezoid": 0.059173840693910996,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 215,
+          "worsened_pair_count": 262,
+          "gained_credit": 215.0,
+          "lost_credit": 262.0,
+          "net_credit": -47.0,
+          "delta_roc_auc": -0.00027717493866767314,
+          "transition": [
+            [
+              58901,
+              0,
+              215
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              262,
+              0,
+              110190
+            ]
+          ]
+        },
+        {
+          "alpha": 5,
+          "roc_auc": 0.6504234289488583,
+          "average_precision": 0.06622111440305654,
+          "pr_auc_trapezoid": 0.05865328545248173,
+          "positive_negative_pairs": 169568,
+          "improved_pair_count": 453,
+          "worsened_pair_count": 614,
+          "gained_credit": 453.0,
+          "lost_credit": 614.0,
+          "net_credit": -161.0,
+          "delta_roc_auc": -0.0009494715984147953,
+          "transition": [
+            [
+              58663,
+              0,
+              453
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              614,
+              0,
+              109838
+            ]
+          ]
+        }
+      ],
+      "gradient": {
+        "mean_norm": 0.1552008637470656,
+        "median_norm": 0.10336345506498065,
+        "p95_norm": 0.4518100404847358,
+        "covariance_singular_values": [
+          0.018955561224676037,
+          0.014858119701909681,
+          0.003911609780550216,
+          0.003009145199454339,
+          0.002652833644406793,
+          0.001216753379846579,
+          0.0008595707347422288,
+          0.0002748355427483193,
+          2.6807069355868077e-05,
+          1.0583167817702905e-18
+        ],
+        "first_share": 0.4141912675739122,
+        "first_two_share": 0.7388507888698356
+      },
+      "posterior_average_gradient": {
+        "mean_norm": 0.15348501420368268,
+        "median_norm": 0.10320708721008301,
+        "p95_norm": 0.4363937491632548,
+        "covariance_singular_values": [
+          0.021161798612856005,
+          0.011564391673067834,
+          0.0046496374688649415,
+          0.003996367541219591,
+          0.003048908437156605,
+          0.0019497195651777246,
+          0.0010324077511676812,
+          0.00033450173023539186,
+          3.088272762705752e-05,
+          1.2984638410399157e-18
+        ],
+        "first_share": 0.4430063209512487,
+        "first_two_share": 0.6850981536375642
+      },
+      "abs_structural_change": {
+        "p50": 0.002712931141001129,
+        "p95": 0.01297959994686576,
+        "max": 0.05544343766671744
+      },
+      "abs_zero": {
+        "p50": 3.7613155929610134,
+        "p95": 6.687501948154868,
+        "max": 25.260746575421706
+      },
+      "per_graph_csv": {
+        "filename": "H0_H-per-graph.csv",
+        "sha256": "baee51296dc41c272318b7e7165477f006bc6e4a8a2ae847e5d7e4637722209c"
+      }
+    },
+    "H3_H": {
+      "graphs": 3085,
+      "positives": 179,
+      "max_abs_zero_replay_error": 1.1191048088221578e-13,
+      "max_abs_prior_order_spread": 2.86102294921875e-06,
+      "spearman": {
+        "g": {
+          "n": -0.2813051989440118,
+          "m": -0.290713829625911
+        },
+        "ell": {
+          "n": -0.25611819615945147,
+          "m": -0.2275314643604296
+        },
+        "z": {
+          "n": -0.3286599071404473,
+          "m": -0.3090671315232919
+        },
+        "y": {
+          "n": 0.14817363423359162,
+          "m": 0.1329832929877801
+        }
+      },
+      "ablation": {
+        "g": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.4687143148254238,
+            "average_precision": 0.06577491394453316,
+            "pr_auc_trapezoid": 0.06390812584389208
+          },
+          "posterior_average": {
+            "roc_auc": 0.4687143148254238,
+            "average_precision": 0.06577491394453316,
+            "pr_auc_trapezoid": 0.06390812584389208
+          }
+        },
+        "ell": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.4522159892651305,
+            "average_precision": 0.07336582686148452,
+            "pr_auc_trapezoid": 0.07116452298282956
+          },
+          "posterior_average": {
+            "roc_auc": 0.4566548885565215,
+            "average_precision": 0.06886294067752521,
+            "pr_auc_trapezoid": 0.06681714751515486
+          }
+        },
+        "z": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.4257613798459746,
+            "average_precision": 0.10876199134229408,
+            "pr_auc_trapezoid": 0.10760341416412117
+          },
+          "posterior_average": {
+            "roc_auc": 0.45026664154686696,
+            "average_precision": 0.12450135771075624,
+            "pr_auc_trapezoid": 0.12299857855305352
+          }
+        },
+        "g+ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.4693525627962951,
+            "average_precision": 0.06634504798664292,
+            "pr_auc_trapezoid": 0.06459705074049613
+          },
+          "posterior_average": {
+            "roc_auc": 0.4693640973981783,
+            "average_precision": 0.06635358155794335,
+            "pr_auc_trapezoid": 0.0646054648238887
+          }
+        },
+        "ell/m": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.4858047499490555,
+            "average_precision": 0.07651677028535113,
+            "pr_auc_trapezoid": 0.07331549839023385
+          },
+          "posterior_average": {
+            "roc_auc": 0.48579898264811394,
+            "average_precision": 0.07651233977623646,
+            "pr_auc_trapezoid": 0.07331115157816373
+          }
+        },
+        "g+ell/sqrt(m)": {
+          "raw_mean_log_odds": {
+            "roc_auc": 0.46640162714783895,
+            "average_precision": 0.07379720991326674,
+            "pr_auc_trapezoid": 0.07214715154452891
+          },
+          "posterior_average": {
+            "roc_auc": 0.4674705002556837,
+            "average_precision": 0.07417443200695328,
+            "pr_auc_trapezoid": 0.07251693712799846
+          }
+        }
+      },
+      "max_abs_structural_replay_error": 3.446132268436486e-13,
+      "alpha": [
+        {
+          "alpha": -5,
+          "roc_auc": 0.47067135227827606,
+          "average_precision": 0.14007078472179796,
+          "pr_auc_trapezoid": 0.13867673529279387,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 19559,
+          "worsened_pair_count": 8945,
+          "gained_credit": 19559.0,
+          "lost_credit": 8945.0,
+          "net_credit": 10614.0,
+          "delta_roc_auc": 0.020404710731409106,
+          "transition": [
+            [
+              266398,
+              0,
+              19559
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              8945,
+              0,
+              225272
+            ]
+          ]
+        },
+        {
+          "alpha": -2,
+          "roc_auc": 0.45798521264038566,
+          "average_precision": 0.13077018516688396,
+          "pr_auc_trapezoid": 0.12934388534817015,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 7551,
+          "worsened_pair_count": 3536,
+          "gained_credit": 7551.0,
+          "lost_credit": 3536.0,
+          "net_credit": 4015.0,
+          "delta_roc_auc": 0.007718571093518707,
+          "transition": [
+            [
+              278406,
+              0,
+              7551
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3536,
+              0,
+              230681
+            ]
+          ]
+        },
+        {
+          "alpha": -1,
+          "roc_auc": 0.45353477874711157,
+          "average_precision": 0.12749225677839174,
+          "pr_auc_trapezoid": 0.12601695860982265,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 3469,
+          "worsened_pair_count": 1769,
+          "gained_credit": 3469.0,
+          "lost_credit": 1769.0,
+          "net_credit": 1700.0,
+          "delta_roc_auc": 0.0032681372002445336,
+          "transition": [
+            [
+              282488,
+              0,
+              3469
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1769,
+              0,
+              232448
+            ]
+          ]
+        },
+        {
+          "alpha": -0.5,
+          "roc_auc": 0.45189109797875326,
+          "average_precision": 0.12577419507585474,
+          "pr_auc_trapezoid": 0.1242668734342231,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 1757,
+          "worsened_pair_count": 912,
+          "gained_credit": 1757.0,
+          "lost_credit": 912.0,
+          "net_credit": 845.0,
+          "delta_roc_auc": 0.0016244564318862534,
+          "transition": [
+            [
+              284200,
+              0,
+              1757
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              912,
+              0,
+              233305
+            ]
+          ]
+        },
+        {
+          "alpha": 0,
+          "roc_auc": 0.45026664154686696,
+          "average_precision": 0.12450135771075624,
+          "pr_auc_trapezoid": 0.12299857855305352,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 0,
+          "worsened_pair_count": 0,
+          "gained_credit": 0.0,
+          "lost_credit": 0.0,
+          "net_credit": 0.0,
+          "delta_roc_auc": 0.0,
+          "transition": [
+            [
+              285957,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              234217
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "roc_auc": 0.4488094368422874,
+          "average_precision": 0.12358791621364254,
+          "pr_auc_trapezoid": 0.12209355476349432,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 850,
+          "worsened_pair_count": 1608,
+          "gained_credit": 850.0,
+          "lost_credit": 1608.0,
+          "net_credit": -758.0,
+          "delta_roc_auc": -0.0014572047045796213,
+          "transition": [
+            [
+              285107,
+              0,
+              850
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1608,
+              0,
+              232609
+            ]
+          ]
+        },
+        {
+          "alpha": 1,
+          "roc_auc": 0.44744450895277355,
+          "average_precision": 0.1221457962406106,
+          "pr_auc_trapezoid": 0.1206401087309022,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 1703,
+          "worsened_pair_count": 3171,
+          "gained_credit": 1703.0,
+          "lost_credit": 3171.0,
+          "net_credit": -1468.0,
+          "delta_roc_auc": -0.002822132594093515,
+          "transition": [
+            [
+              284254,
+              0,
+              1703
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3171,
+              0,
+              231046
+            ]
+          ]
+        },
+        {
+          "alpha": 2,
+          "roc_auc": 0.4455816707486341,
+          "average_precision": 0.11835705815642628,
+          "pr_auc_trapezoid": 0.11672918810885972,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 3490,
+          "worsened_pair_count": 5927,
+          "gained_credit": 3490.0,
+          "lost_credit": 5927.0,
+          "net_credit": -2437.0,
+          "delta_roc_auc": -0.004684970798232899,
+          "transition": [
+            [
+              282467,
+              0,
+              3490
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5927,
+              0,
+              228290
+            ]
+          ]
+        },
+        {
+          "alpha": 5,
+          "roc_auc": 0.44324014656634125,
+          "average_precision": 0.10936330830141508,
+          "pr_auc_trapezoid": 0.10701598266754914,
+          "positive_negative_pairs": 520174,
+          "improved_pair_count": 8479,
+          "worsened_pair_count": 12134,
+          "gained_credit": 8479.0,
+          "lost_credit": 12134.0,
+          "net_credit": -3655.0,
+          "delta_roc_auc": -0.007026494980525747,
+          "transition": [
+            [
+              277478,
+              0,
+              8479
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              12134,
+              0,
+              222083
+            ]
+          ]
+        }
+      ],
+      "gradient": {
+        "mean_norm": 0.3689370766856107,
+        "median_norm": 0.2575412589128386,
+        "p95_norm": 1.0424083125007244,
+        "covariance_singular_values": [
+          0.12130903865984626,
+          0.08428511171563795,
+          0.019947843884089017,
+          0.012896132360733403,
+          0.007845266852999676,
+          0.0049325520438237664,
+          0.0028950668662778667,
+          0.0014223303048724002,
+          0.00015813483949227806,
+          6.66418633146023e-18
+        ],
+        "first_share": 0.47443520539971834,
+        "first_two_share": 0.8040711890882364
+      },
+      "posterior_average_gradient": {
+        "mean_norm": 0.38193729981699637,
+        "median_norm": 0.2621106137948322,
+        "p95_norm": 1.1102995117860008,
+        "covariance_singular_values": [
+          0.13455579133899484,
+          0.08141313457332652,
+          0.02590305996912971,
+          0.016794015224654315,
+          0.012382652600329775,
+          0.0066072014768956185,
+          0.0051282052264042585,
+          0.0026179722786576986,
+          0.00014482398544092413,
+          8.30824086904812e-18
+        ],
+        "first_share": 0.4712214062040663,
+        "first_two_share": 0.75633445392471
+      },
+      "abs_structural_change": {
+        "p50": 0.01847202799201897,
+        "p95": 0.10784152944888965,
+        "max": 0.7202751420438389
+      },
+      "abs_zero": {
+        "p50": 4.551701304489079,
+        "p95": 18.79539448355592,
+        "max": 31.863903779982003
+      },
+      "m_slices": [
+        {
+          "bin": 1,
+          "m_min": 28,
+          "m_max": 34,
+          "graphs": 617,
+          "positives": 18,
+          "prevalence": 0.029173419773095625,
+          "auc": {
+            "CELA zero": 0.5924689296976443,
+            "仅结构/m": 0.6313299944351697,
+            "普通 GIN": 0.5136338341680579,
+            "同输入 GINE": 0.5052865887590429,
+            "WL-SVM": 0.5754961973659803
+          }
+        },
+        {
+          "bin": 2,
+          "m_min": 34,
+          "m_max": 37,
+          "graphs": 617,
+          "positives": 25,
+          "prevalence": 0.04051863857374392,
+          "auc": {
+            "CELA zero": 0.5279729729729731,
+            "仅结构/m": 0.5537837837837838,
+            "普通 GIN": 0.638445945945946,
+            "同输入 GINE": 0.5704054054054054,
+            "WL-SVM": 0.6319594594594595
+          }
+        },
+        {
+          "bin": 3,
+          "m_min": 37,
+          "m_max": 41,
+          "graphs": 617,
+          "positives": 23,
+          "prevalence": 0.03727714748784441,
+          "auc": {
+            "CELA zero": 0.6231152100717319,
+            "仅结构/m": 0.5602400819792124,
+            "普通 GIN": 0.7310057092665788,
+            "同输入 GINE": 0.6529790660225443,
+            "WL-SVM": 0.5688039818474602
+          }
+        },
+        {
+          "bin": 4,
+          "m_min": 41,
+          "m_max": 50,
+          "graphs": 617,
+          "positives": 29,
+          "prevalence": 0.04700162074554295,
+          "auc": {
+            "CELA zero": 0.49736101337086563,
+            "仅结构/m": 0.46627961529439366,
+            "普通 GIN": 0.6325944170771756,
+            "同输入 GINE": 0.6030377668308703,
+            "WL-SVM": 0.6803893971381657
+          }
+        },
+        {
+          "bin": 5,
+          "m_min": 50,
+          "m_max": 247,
+          "graphs": 617,
+          "positives": 84,
+          "prevalence": 0.13614262560777957,
+          "auc": {
+            "CELA zero": 0.4516215491825248,
+            "仅结构/m": 0.46515679442508706,
+            "普通 GIN": 0.5895872420262664,
+            "同输入 GINE": 0.46897614580541414,
+            "WL-SVM": 0.6345260430626285
+          }
+        }
+      ],
+      "H3_pair_decomposition": {
+        "CELA zero": {
+          "within_pairs": 101068,
+          "cross_pairs": 419106,
+          "within_bin_auc": 0.5087267977995014,
+          "across_bin_auc": 0.4361688928337938
+        },
+        "仅结构/m": {
+          "within_pairs": 101068,
+          "cross_pairs": 419106,
+          "within_bin_auc": 0.5089048957137768,
+          "across_bin_auc": 0.4802341173831918
+        },
+        "普通 GIN": {
+          "within_pairs": 101068,
+          "cross_pairs": 419106,
+          "within_bin_auc": 0.6150116753077136,
+          "across_bin_auc": 0.4420337575696839
+        },
+        "同输入 GINE": {
+          "within_pairs": 101068,
+          "cross_pairs": 419106,
+          "within_bin_auc": 0.5351941267265604,
+          "across_bin_auc": 0.5262630456256889
+        },
+        "WL-SVM": {
+          "within_pairs": 101068,
+          "cross_pairs": 419106,
+          "within_bin_auc": 0.626706771678474,
+          "across_bin_auc": 0.6312054706923784
+        }
+      },
+      "per_graph_csv": {
+        "filename": "H3_H-per-graph.csv",
+        "sha256": "12f739c89ee80234aa6658471b17263930f2eda0d37b0173edbaaadf33c8c4f5"
+      }
+    }
+  }
+}

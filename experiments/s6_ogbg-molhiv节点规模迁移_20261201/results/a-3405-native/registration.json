@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "dataset": "ogbg-molhiv",
+    "phase": "A",
+    "seed": 3405,
+    "domain_file_numbers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw_dir": "/home/hxchen/research/GDA/CELA/datasets/ogbg-molhiv/hiv/raw",
+    "archive_sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b",
+    "raw_label_sha256": "88f950d08c606556cca1c1ffef05229f46d64043ad7fa617e8938a3ae9779993",
+    "node_index_sha256_by_file_number": [
+      "d9ef6ddd362515af58d5955cc13467fac097e7e76f20b072612a7c6542e4689b",
+      "91c316e1e6f3f024e9a3785be35e985eb0ecdc50f414b1c6e2cad2db6ea607ec",
+      "c81ea9de06955b56002ec6a2f24ebfb440114b4ebbebfb4d9232fccc30749565",
+      "a3bb21606010f066ecdaa638bb54cc4b27e9511a74b8ece93ef769d9ca27c6f8"
+    ],
+    "source": "H1",
+    "targets": [
+      "H0",
+      "H3"
+    ],
+    "source_train_fraction": 0.8,
+    "target_A_fraction": 0.7,
+    "source_selection": "highest source-validation ROC-AUC, earliest exact tie",
+    "secondary_metrics": [
+      "average_precision",
+      "trapezoidal_pr_auc"
+    ],
+    "gin": {
+      "layers": 3,
+      "hidden": 128,
+      "readout": "last_sum",
+      "norm": "BatchNorm",
+      "edges": "untyped",
+      "lr": 0.0001,
+      "weight_decay": 1e-12,
+      "epochs": 100,
+      "patience": 20,
+      "batch": 64
+    },
+    "gine": {
+      "layers": 2,
+      "hidden": 128,
+      "readout": "mean_max_concat_both_layers",
+      "norm": "per_node_LayerNorm_twice_per_layer",
+      "edges": "OGB three bond features",
+      "lr": 0.001,
+      "weight_decay": 0,
+      "epochs": 100,
+      "patience": 20,
+      "batch": 64
+    },
+    "wl": {
+      "heights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "C": [
+        0.1,
+        1,
+        10
+      ],
+      "normalizations": [
+        "l2",
+        "raw"
+      ],
+      "atom_column": 0,
+      "bond_column": 0,
+      "readout": "linear SVM decision_function"
+    },
+    "published_performance_roles": [
+      "val"
+    ],
+    "target_scoring": "deferred until completion of phase B",
+    "source_and_target_labels_in_training": "H1 source only; aggregate prevalence in each complete domain only after all model predictions are frozen",
+    "stage_B": "requires user confirmation after review of A"
+  },
+  "files": {
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/configs/phase_a.json": "f5a1d046a60c3e084b85dd0b8c6b8182e286239747598a36f77bd0c166ec21be",
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/run.sh": "cdaf20c0c862045626d68b290a43df02c48b03d77dfae8b36dcf1a77f50a50fb",
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/scripts/data.py": "94f5779f6a2a9301133ac1b587b2b5156fde1869cc1dc067af5e1ebe6ce0ec9c",
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/scripts/neural.py": "79abe3d589f6049a25b9d568bfad99f1886dc1c3143e2d92cd01e00b62e51dc3",
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/scripts/wl.py": "2313ea7ff72d617c0a9fc976a8d98e22ecaa72ad8f17c5142e0b975362ae5fcf",
+    "experiments/s6_ogbg-molhiv节点规模迁移_20261201/scripts/phase_a.py": "524864a5d1c0a31b35a973c1aee8ee598d82113f60cf7a4afeaae437cfc0ef71",
+    "legacy/s2_20261126/scripts/fixed_inputs.py": "c0433d96189bea8175a10e5c8a19e5d28eb21d92767e23d80d013325ae955758",
+    "cela/artifacts.py": "3034bd64b22a6733f1930e0c79ce223c445e9cb8a023049f6c9a8277f8944140"
+  }
+}

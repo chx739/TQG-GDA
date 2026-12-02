@@ -1,0 +1,13 @@
+{
+  "study":"S6-B","seed":3405,"native_node_domain_files":[0,1,2,3],"stage_a_freeze_sha256":"835231362fa926ba5b63fbee3d56d00eded8196863e42f2c1590ce804700f873",
+  "time_limit_hours":18,"source_domain":1,"target_domains":[0,3],"source_train":8225,"source_val":2056,
+  "target_counts":{"H0_A":7197,"H3_A":7199,"H0_H":3084,"H3_H":3085},
+  "raw_node_columns":[0],"raw_edge_columns":[0],"group_atoms":[6,8,7,16],"group_other":true,"group_path":false,
+  "hidden":128,"blocks":4,"joint_weight":1.0,"norm":"per_node_LayerNorm_twice_per_layer",
+  "source":{"batch":16,"lr":0.001,"epochs":100,"patience":20,"optimizer":"Adam","selection":"first maximum source validation ROC-AUC","K_train":1,"K_val":8},
+  "gine_same":{"hidden":128,"batch":64,"lr":0.001,"epochs":100,"patience":20,"node_degree_input":false,"budget_input":false,"readout":"both layers mean-max"},
+  "adapt":{"K_A":4,"K_I":8,"ridge":0.01,"max_iter":100,"ftol":1e-6,"gtol":1e-6,"nu":0,"negative_sampling":false},
+  "resource":{"H1":"one complete training epoch plus K8 full source validation","H0":"first 100 in domain including its largest","H3":"100 largest graphs including its maximum","peak_gpu_memory":"allocated and reserved","budget":"end-to-end wall clock including profiling, target fitting and scoring"},
+  "unblind":"only after the six methods are frozen for both target holdouts",
+  "ranking_net":"sum over within-domain positive-negative pairs of new minus old ordering credit; credit 1 if positive higher, 0.5 if tied, 0 otherwise"
+}
