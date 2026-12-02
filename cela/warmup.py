@@ -117,7 +117,7 @@ def _validation_ce(model, graphs, labels, batch_size):
     return value
 
 
-def train_warmup(task, cfg):
+def train_warmup(task, cfg, *, readout='sum'):
     """Fit complete source graphs with ordinary CE and select earliest best source validation CE."""
     if cfg.warmup_epochs < 1:
         raise ValueError('source warmup requires positive warmup_epochs')
@@ -128,7 +128,7 @@ def train_warmup(task, cfg):
         raise ValueError('warmup requires nonempty, labeled source train and validation graphs')
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(cfg.seed)
-        model = SourceClassifier(task.preprocessing, cfg.hidden, cfg.backbone)
+        model = SourceClassifier(task.preprocessing, cfg.hidden, cfg.backbone, readout=readout)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg.learning_rate)
     shuffle = torch.Generator().manual_seed(cfg.seed)
     history, best_ce = [], math.inf
@@ -152,7 +152,7 @@ def train_warmup(task, cfg):
             head = {k: v.detach().cpu().clone() for k, v in model.head.state_dict().items()}
     return dict(version=1, kind='cela-source-warmup', preprocessing=task.preprocessing,
                 settings=asdict(cfg), source_ids=[g.id for r in ('train', 'val') for g in task.graphs[r]],
-                best_epoch=best_epoch, validation_ce=history, encoder=encoder, head=head,
+                best_epoch=best_epoch, validation_ce=history, readout=model.readout, encoder=encoder, head=head,
                 encoder_sha256=encoder_digest(encoder))
 
 
@@ -161,7 +161,8 @@ def warmup_predict(checkpoint, graphs):
     """Return the independent source CE baseline's natural log probabilities in input order."""
     pre, settings = checkpoint['preprocessing'], checkpoint['settings']
     with torch.random.fork_rng(devices=[]):
-        model = SourceClassifier(pre, settings['hidden'], settings.get('backbone', 'pyg_gin'))
+        model = SourceClassifier(pre, settings['hidden'], settings.get('backbone', 'pyg_gin'),
+                                 readout=checkpoint.get('readout', 'sum'))
     load_warmup_encoder(model.encoder, checkpoint)
     _finite_state(checkpoint['head'], 'warmup classification head')
     model.head.load_state_dict(checkpoint['head'], strict=True)

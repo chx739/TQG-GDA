@@ -48,6 +48,7 @@ class WarmupTests(unittest.TestCase):
                 buf.seek(0)
                 ck = torch.load(buf, weights_only=True)
                 self.assertEqual(ck['source_ids'], [str(i) for i in range(7)])
+                self.assertEqual(len(ck['validation_ce']), cfg.warmup_epochs)
                 self.assertEqual(ck['best_epoch'], 1 + ck['validation_ce'].index(min(ck['validation_ce'])))
                 logp = warmup_predict(ck, task.graphs['val'])
                 self.assertEqual(logp.dtype, torch.float64)
@@ -87,6 +88,22 @@ class WarmupTests(unittest.TestCase):
                         self.assertGreater(buf.item(), ck['encoder'][name].item())
                 torch.optim.SGD(model.parameters(), lr=.01).step()
                 self.assertNotEqual(encoder_digest(model.encoder.state_dict()), ck['encoder_sha256'])
+
+    def test_checkpoint_readout_replays_meanmax_and_legacy_sum(self):
+        task = toy_task(True)
+        graphs, labels = task.graphs['val'], task.labels['val']
+        cfg = pipeline.Settings(seed=3, hidden=8, batch_size=2, warmup_epochs=2)
+        meanmax = train_warmup(task, cfg, readout='mean_max_concat')
+        self.assertEqual(meanmax['readout'], 'mean_max_concat')
+        self.assertEqual(meanmax['head']['weight'].shape[1], 4 * cfg.hidden)
+        self.assertAlmostEqual(F.nll_loss(warmup_predict(meanmax, graphs), labels).item(),
+                               min(meanmax['validation_ce']))
+
+        sum_ck = train_warmup(task, cfg)
+        self.assertEqual(sum_ck['readout'], 'sum')
+        expected = warmup_predict(sum_ck, graphs)
+        del sum_ck['readout']
+        torch.testing.assert_close(warmup_predict(sum_ck, graphs), expected, atol=0, rtol=0)
 
     def test_earliest_tie_single_node_training_and_invalid_checkpoints(self):
         task = toy_task(True)

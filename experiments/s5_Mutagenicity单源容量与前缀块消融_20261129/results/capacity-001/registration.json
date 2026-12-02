@@ -1,0 +1,107 @@
+{
+  "code": {
+    "cela/__init__.py": "4b0793708a3cdea8fc6ad469cb499c30a314a984833dd4dc8ebd272e1331db7c",
+    "cela/adaptation.py": "79b3465278129def15c1d31faf4ff7cd5bba00dbe4c6c0582d668780452ef5f4",
+    "cela/artifacts.py": "3034bd64b22a6733f1930e0c79ce223c445e9cb8a023049f6c9a8277f8944140",
+    "cela/data.py": "e13b0d56bd9ce7e0036b2ac7e19f4365190c199df89ce7899dd84a36f8e07bc8",
+    "cela/metrics.py": "a88d9a14ae7354e486f2b210bbdafb91cb7cccb2ad305890462f71454770b23d",
+    "cela/model.py": "d181540b211e00dd7895e5b0e1f1696cd45542384a4228991eeec39718a12df4",
+    "cela/pipeline.py": "f86039bccb357f7de011189b35682bbe97b5cddb6366fc48f8443b633c71c2c9",
+    "cela/structure.py": "731aa1a740f6656093419ca5ac4462d1b4da7ce773247e11104a882266f97236",
+    "cela/warmup.py": "dcd962715327e1478ff552a35f0c945dbe6f2c8ba8e9a486d241efec84b6b7f8",
+    "experiments/s2_Mutagenicity单源P1与强基线_20261128/scripts/inputs.py": "ce1ac5c4b73c808abfd396d8dff6b1c92a454ab146d1b5a8df693b95241bbe7b",
+    "experiments/s2_Mutagenicity单源P1与强基线_20261128/scripts/neural.py": "49d095b3970021d0f7224041c2dd9c546dc7efdded5fe4256afa2c7eaee19392",
+    "experiments/s2_Mutagenicity单源P1与强基线_20261128/scripts/protocol.py": "185d161f36bdb153e0b5eda46f2c631a82e13213d528c6ffdfa77486f4db3878",
+    "experiments/s2_Mutagenicity单源P1与强基线_20261128/scripts/units.py": "4bcbc08ef751806b9928a1866f9e265747d0c7a981706b9af8ae151277007afd",
+    "experiments/s3_共享结构偏移与源损失诊断_20261129/scripts/source_ablation.py": "12bf6fa066d0c9e6786a75245655fc4b50d3605c0377c9b4ad4bc731e71f43ce",
+    "experiments/s4a_Mutagenicity单源P1损失权重五种子复验_20261129/scripts/protocol.py": "6d132999951d0fd33f5c003a63cc6379effed15c24e159add9fd854d04c08af9",
+    "experiments/s4a_Mutagenicity单源P1损失权重五种子复验_20261129/scripts/source.py": "08e23c190db6cdb15ec5afbf92f4c4b210f03bb2712378a2a83fedce6f67c528",
+    "experiments/s4a_Mutagenicity单源P1损失权重五种子复验_20261129/scripts/target.py": "a703e96ed61fc863382f51f8fd2a1d258d6db3c34cae54b399288ac325c4e1e2",
+    "experiments/s5_Mutagenicity单源容量与前缀块消融_20261129/run.sh": "1428a97a15f63b3f750da008d912c854f85d59ddc9a7c4d1cc788499454be13c",
+    "experiments/s5_Mutagenicity单源容量与前缀块消融_20261129/scripts/source.py": "d0585969c69c4108662ab641dd343ad536adeb613d8506c328af6bb6c7cd1f9c",
+    "experiments/s5_Mutagenicity单源容量与前缀块消融_20261129/scripts/target.py": "23bd1fc3e3ca397ff8df7eb9f3ad34f51729ff018d80c42a4b58c82fde66c4a1",
+    "legacy/s2_20261126/scripts/fixed_inputs.py": "c0433d96189bea8175a10e5c8a19e5d28eb21d92767e23d80d013325ae955758",
+    "legacy/s2_20261126/scripts/full_inputs.py": "94ea5256c5fa55b95943a1fccfa06ce4fa2fc4f17b6a1c3d5952d7bc969fb62d",
+    "legacy/s2_20261126/scripts/full_workers.py": "3f69b9f583866b44ee6f597a33cd79f7fb68b4bd8183a27793dd84b25bf87523",
+    "legacy/s2_20261126/scripts/source.py": "3f38582221f029b7d42c52c5f5c413e3ff866615ab20d99b5831f33382ee19e9",
+    "legacy/s2_20261126/scripts/warm_run.py": "af88d4df5fb0be31fe9a451017a799e2af7c81c222ddddcd2aa4cf4f7ddc93ed"
+  },
+  "plan": {
+    "A_graphs_each": 759,
+    "H_access": false,
+    "dataset": "Mutagenicity",
+    "domain_index": "node_Mutagenicity",
+    "gine": "gine128",
+    "hidden": 128,
+    "reuse": "h64_b4_l1",
+    "s2_reference": "p1-001",
+    "s4a_final_sha256": "4bc86a4e51068aba109c99918d37d61c8f9c160a01a318c032d300e149796a0d",
+    "s4a_reference": "s4a-001",
+    "scan_blocks": 4,
+    "seed": 3405,
+    "selection": {
+      "denominator": "h128_b4_l1",
+      "order": [
+        "accuracy_desc",
+        "classification_nll_asc",
+        "token_nll_per_graph_asc",
+        "joint_weight_desc"
+      ],
+      "token_ratio_max": 1.05
+    },
+    "simplified_blocks": 2,
+    "source": {
+      "backbone": "pyg_gin_layernorm",
+      "batch_size": 16,
+      "checkpoint": "earliest minimum source validation classification NLL",
+      "epochs": 100,
+      "gine_readout": "mean_max_concat",
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "train_orders": 1,
+      "validation_orders": 8,
+      "warmup_epochs": 0
+    },
+    "source_domain": 1,
+    "source_graphs": [
+      867,
+      217
+    ],
+    "study": "S5",
+    "target": {
+      "allow_target_labels": false,
+      "bootstrap_samples": 0,
+      "calibrate_prior": false,
+      "max_iter": 100,
+      "modes": [
+        "zero",
+        "structural_only"
+      ],
+      "orders": 4,
+      "phase": "adapt",
+      "ridge": 0.01,
+      "roles": [
+        "A"
+      ],
+      "tolerance": 1e-06
+    },
+    "target_domains": [
+      0,
+      2,
+      3
+    ],
+    "units": {
+      "A_gain": "zero minus fitted unpenalized token NLL, nat/graph",
+      "epoch_seconds": "training and source validation, before checkpoint write",
+      "source_token_nll": "nat/graph"
+    },
+    "weights": {
+      "01": 0.1,
+      "03": 0.3,
+      "05": 0.5,
+      "1": 1.0
+    }
+  },
+  "plan_sha256": "d4cede1e8da20642f0d6838188e1532df8c20dcb96397c40da6a60d2b0e2bd5f",
+  "s4a_final_sha256": "4bc86a4e51068aba109c99918d37d61c8f9c160a01a318c032d300e149796a0d"
+}

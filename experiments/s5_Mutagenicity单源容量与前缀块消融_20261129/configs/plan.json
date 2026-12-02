@@ -1,0 +1,13 @@
+{
+  "study": "S5", "dataset": "Mutagenicity", "domain_index": "node_Mutagenicity", "seed": 3405,
+  "source_domain": 1, "source_graphs": [867,217], "target_domains": [0,2,3], "A_graphs_each": 759,
+  "s2_reference": "p1-001", "s4a_reference": "s4a-001",
+  "s4a_final_sha256": "4bc86a4e51068aba109c99918d37d61c8f9c160a01a318c032d300e149796a0d",
+  "reuse": "h64_b4_l1", "gine": "gine128", "weights": {"01":0.1,"03":0.3,"05":0.5,"1":1.0},
+  "hidden": 128, "scan_blocks": 4, "simplified_blocks": 2,
+  "selection": {"token_ratio_max":1.05,"denominator":"h128_b4_l1","order":["accuracy_desc","classification_nll_asc","token_nll_per_graph_asc","joint_weight_desc"]},
+  "source": {"epochs":100,"batch_size":16,"learning_rate":0.001,"optimizer":"Adam","backbone":"pyg_gin_layernorm","warmup_epochs":0,"train_orders":1,"validation_orders":8,"checkpoint":"earliest minimum source validation classification NLL","gine_readout":"mean_max_concat"},
+  "target": {"phase":"adapt","orders":4,"ridge":0.01,"max_iter":100,"tolerance":0.000001,"bootstrap_samples":0,"modes":["zero","structural_only"],"calibrate_prior":false,"roles":["A"],"allow_target_labels":false},
+  "units": {"source_token_nll":"nat/graph","A_gain":"zero minus fitted unpenalized token NLL, nat/graph","epoch_seconds":"training and source validation, before checkpoint write"},
+  "H_access": false
+}
