@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "dataset": "Mutagenicity",
+  "source": 1,
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "splits": [
+    "node",
+    "edge"
+  ],
+  "tracks": [
+    "A",
+    "B"
+  ],
+  "targets": [
+    "P0",
+    "P2",
+    "P3"
+  ],
+  "s3_splits": [
+    "S3",
+    "S3_alt"
+  ],
+  "lambda": [
+    0,
+    0.5,
+    1
+  ],
+  "reference": {
+    "algorithm": "Jointly stratify by ID memberships across the six A pools and S3 fit. Split every stratum in halves keyed by SHA-256(salt:id); assign odd stratum remainders via ID-blind integer allocation so each Ar contains exactly floor(N/2).",
+    "primary": "S7-RANK-20261202-main",
+    "sensitivity": "S7-RANK-20261202-alt"
+  },
+  "source_split": "B: fixed label-blind 60/15/25 after excluding union of evaluation IDs. Shared by both learners and five seeds within each setting.",
+  "selection": {
+    "bootstrap": 2000,
+    "seed": 82147,
+    "epsilon_scales": [
+      0,
+      0.5,
+      1,
+      2
+    ],
+    "default_scale": 1,
+    "min_cell": 5,
+    "source_fixed": "select paired top-k TP on source calibration, source ranks fit on that fold; use one lambda per setting/seed for every target",
+    "oracle": "same candidate rankings; top k on eligible judgement IDs; exclude entire global H, S3 eval and both P1; tie prefer GINE, midpoint, WL",
+    "inferential_family": "95% simultaneous per decision unit. Whole graphs shared across candidates. Additional scales descriptive."
+  },
+  "metrics": {
+    "primary": "equal_budget_delta_tp vs GINE",
+    "secondary": [
+      "frozen_acc",
+      "frozen_ba",
+      "n_positive",
+      "equal_acc",
+      "auc"
+    ],
+    "uncertainty": "paired graph-ID bootstrap stratification by overlapping membership pattern for pooled equal-weight directions; keep all model seeds, rank budget recomputed for each draw",
+    "report_reps": 2000
+  },
+  "independent_test": false
+}
