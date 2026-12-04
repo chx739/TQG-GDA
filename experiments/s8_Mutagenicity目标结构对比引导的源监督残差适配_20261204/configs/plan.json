@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "dataset": "Mutagenicity",
+  "independent_test": false,
+  "source": 1,
+  "tracks": {
+    "B": {
+      "model": "S7",
+      "train": "train",
+      "calibration": "cal",
+      "geometry_scope": "direction",
+      "reference": "独立源校准"
+    },
+    "A": {
+      "model": "S2",
+      "train": "train",
+      "calibration": "val",
+      "geometry_scope": "seed",
+      "reference": "源选模折非独立参考"
+    }
+  },
+  "splits": {
+    "node": [
+      "P0",
+      "P2",
+      "P3",
+      "S3"
+    ],
+    "edge": [
+      "P0",
+      "P2",
+      "P3"
+    ]
+  },
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "roles": {
+    "global_held_count": 1932,
+    "adaptation": {
+      "P0": 759,
+      "P2": 759,
+      "P3": 759,
+      "S3": 249
+    },
+    "evaluation": {
+      "P0": 325,
+      "P2": 325,
+      "P3": 326,
+      "S3": 249
+    },
+    "track_b": {
+      "node": {
+        "train": 623,
+        "val": 156,
+        "cal": 260
+      },
+      "edge": {
+        "train": 622,
+        "val": 156,
+        "cal": 260
+      }
+    }
+  },
+  "representations": {
+    "primary": "last_layer_128",
+    "sensitivity": "full_prehead_256",
+    "min_std": 1e-8
+  },
+  "reference": {
+    "primary": "s7_ref",
+    "sensitivity": "full_A_ref",
+    "fusion": 0.5
+  },
+  "geometry": {
+    "depth": 2,
+    "neighbors": 8,
+    "max_pairs": 4096,
+    "pair_sampling_salt": "s8-geometry-v1",
+    "permutation_salt": "s8-permuted-pair-v1",
+    "positive_distance": 1e-12,
+    "block_size": 128
+  },
+  "temperature": {
+    "initial": 1,
+    "min": 0.0001,
+    "penalty": 0.0001,
+    "gtol": 1e-10,
+    "maxiter": 200
+  },
+  "optimizer": {
+    "maxiter": 100,
+    "gtol": 0.000001,
+    "history_size": 10,
+    "c1": 0.0001,
+    "c2": 0.9,
+    "line_search_maxiter": 30
+  },
+  "rho_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "lambda_default": 1,
+  "lambda_grid": [
+    0.25,
+    1,
+    4,
+    10
+  ],
+  "primary_methods": [
+    "gine",
+    "wl",
+    "fixed_fusion",
+    "source_residual",
+    "uniform_pair",
+    "endpoint_brier",
+    "target_contrast"
+  ],
+  "mechanism_methods": [
+    "permuted_weight_pair",
+    "graph_kernel_brier",
+    "same_class_pair",
+    "diff_class_pair"
+  ],
+  "sensitivity": {
+    "track": "B",
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ],
+    "suites": [
+      "rep_256",
+      "full_A_ref",
+      "B_unseen_source",
+      "lambda_sweep"
+    ],
+    "core_methods": [
+      "fixed_fusion",
+      "source_residual",
+      "uniform_pair",
+      "endpoint_brier",
+      "target_contrast"
+    ],
+    "lambda_methods": [
+      "uniform_pair",
+      "endpoint_brier",
+      "target_contrast"
+    ],
+    "unseen": {
+      "salt": "s8-unseen-cal-v1",
+      "fit_fraction": 0.6,
+      "fit_count": 156,
+      "val_count": 104
+    }
+  },
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 87301,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "metrics": [
+      "natural_acc",
+      "natural_ba",
+      "auc",
+      "equal_acc"
+    ],
+    "contrasts": [
+      [
+        "target_contrast",
+        "fixed_fusion"
+      ],
+      [
+        "target_contrast",
+        "source_residual"
+      ],
+      [
+        "target_contrast",
+        "uniform_pair"
+      ],
+      [
+        "target_contrast",
+        "endpoint_brier"
+      ],
+      [
+        "target_contrast",
+        "permuted_weight_pair"
+      ],
+      [
+        "target_contrast",
+        "graph_kernel_brier"
+      ],
+      [
+        "source_residual",
+        "fixed_fusion"
+      ],
+      [
+        "uniform_pair",
+        "source_residual"
+      ],
+      [
+        "endpoint_brier",
+        "source_residual"
+      ],
+      [
+        "fixed_fusion",
+        "gine"
+      ],
+      [
+        "fixed_fusion",
+        "wl"
+      ]
+    ]
+  }
+}
