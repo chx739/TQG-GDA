@@ -1,0 +1,118 @@
+{
+  "seed": 3405,
+  "independent_test": false,
+  "salt": "s11b-active-risk-20261206",
+  "s10a_blind_sha256": "e8e90611ec4acbd95ca8009adaa45616ad474e52a441845144d1f41fe3a0058a",
+  "mutagenicity": {
+    "splits": [
+      "node",
+      "edge"
+    ],
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ],
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ]
+  },
+  "molhiv": {
+    "backbones": [
+      "full_gine",
+      "strict_gine"
+    ],
+    "cases": [
+      "H0",
+      "H3"
+    ]
+  },
+  "budgets": [
+    5,
+    10,
+    20,
+    30,
+    50
+  ],
+  "query_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "div_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ablation_budget": 20,
+  "wl_depth": 2,
+  "bootstrap": 200,
+  "bootstrap_budgets": [
+    10,
+    20,
+    30
+  ],
+  "parity": 0.000001,
+  "div": {
+    "pca": 64,
+    "eta": 0.5,
+    "heads": 5,
+    "epsilon": 1e-8,
+    "min_exact": 5,
+    "min_merged": 10,
+    "ce_tol": 0.05,
+    "auc_tol": 0.03
+  },
+  "query": {
+    "high_entropy_fraction": 0.5,
+    "kmeans_iterations": 60,
+    "candidate_multiple": 10,
+    "candidate_floor": 200
+  },
+  "updates": {
+    "tau": 0.5,
+    "dfr_rho": 1,
+    "beta": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2
+    ],
+    "kl": 0.5,
+    "mu": [
+      0,
+      0.25,
+      1,
+      4
+    ],
+    "min_gain_se": 1
+  },
+  "p0": {
+    "full_auc": 0.7,
+    "full_q5": 0.7,
+    "strict_auc": 0.675,
+    "previous_full": 0.669,
+    "previous_strict": 0.629,
+    "budget": 20,
+    "active_budgets": [
+      10,
+      20,
+      30
+    ],
+    "noninferiority": -0.005
+  }
+}
