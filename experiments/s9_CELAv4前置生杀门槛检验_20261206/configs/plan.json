@@ -1,0 +1,83 @@
+{
+  "seed": 3405,
+  "mutagenicity": {
+    "splits": [
+      "node",
+      "edge"
+    ],
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ],
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ]
+  },
+  "molhiv": {
+    "backbones": [
+      "full_gine",
+      "strict_gine"
+    ],
+    "cases": [
+      "H0",
+      "H3"
+    ]
+  },
+  "s8_sha256": "6e743d44e62cb0c3d73e21658d2bb81d5f26cc1b3912e31a5d6cf7a1de34e4a7",
+  "s8c_blind_sha256": "74b80a8b6d7798b7831a4d0a250ed3504aad92a667643d84145df6160d068389",
+  "diagnostic_only": true,
+  "independent_test": false,
+  "geometry": {
+    "max_k": 32,
+    "min_j": 20
+  },
+  "training": {
+    "width": 64,
+    "batch": 64,
+    "epochs": 80,
+    "patience": 15,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "mu_cls": 1,
+    "calibration_ridge": 0.0001
+  },
+  "eta": {
+    "ridge": 0.01,
+    "maxiter": 200,
+    "gtol": 1e-8,
+    "ftol": 0
+  },
+  "em": {
+    "kappa": 0.05,
+    "odds_cap": 5,
+    "tol": 1e-10,
+    "maxiter": 500
+  },
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "rho": [
+      0.001,
+      0.01,
+      0.1,
+      1
+    ],
+    "direction_rho": 0.01
+  },
+  "controls": {
+    "eta_shuffles": 20,
+    "graph_shuffles": 200,
+    "salt": "s9-permutations-v1"
+  },
+  "gates": {
+    "oracle_rho": 0.01,
+    "mut_auc": 0.005,
+    "mol_gine_auc": 0.03,
+    "mol_fusion_auc": 0.01
+  }
+}

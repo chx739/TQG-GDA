@@ -1,0 +1,117 @@
+{
+  "s8_sha256": "6e743d44e62cb0c3d73e21658d2bb81d5f26cc1b3912e31a5d6cf7a1de34e4a7",
+  "s8b_sha256": "252a05547f7656f4256ab293ef7476261cfed1601fc3202bb9a661ea26f47215",
+  "s8c_sha256": "74b80a8b6d7798b7831a4d0a250ed3504aad92a667643d84145df6160d068389",
+  "s9_sha256": "dd0d51dc63733932ddc65b6b7b66e922d19e2f54186f92a85ac8b1d317b25083",
+  "s6": {
+    "a": "835231362fa926ba5b63fbee3d56d00eded8196863e42f2c1590ce804700f873",
+    "b": "cfc2c3e024ab202d8ba030ea7845a844332986919a40263f50cfc58ceec29bf5"
+  },
+  "seed": 3405,
+  "salt": "s10a-registered-20261206",
+  "independent_test": false,
+  "diagnostic_only": true,
+  "mutagenicity": {
+    "splits": [
+      "node",
+      "edge"
+    ],
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ],
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ]
+  },
+  "molhiv": {
+    "backbones": [
+      "full_gine",
+      "strict_gine"
+    ],
+    "cases": [
+      "H0",
+      "H3"
+    ]
+  },
+  "priors": {
+    "mut": [
+      0.34,
+      0.5,
+      0.55
+    ],
+    "mol": [
+      0.03,
+      0.058,
+      0.14
+    ]
+  },
+  "pairs": 10000,
+  "bootstrap": 200,
+  "exposure": {
+    "alpha": [
+      0,
+      0.5,
+      1
+    ],
+    "ridge": 0.0001,
+    "background_axes": 2
+  },
+  "bridge": {
+    "w_axes": 5,
+    "x_axes": 8,
+    "folds": 5,
+    "seed": 42,
+    "tau_a": [
+      0.01,
+      0.001
+    ],
+    "tau_x": 0.01,
+    "weak_bound": 1,
+    "permutations": 200,
+    "bootstrap": 100
+  },
+  "laplacian": {
+    "operator": "pool_centered_normalized",
+    "wl_depth": 2,
+    "k": 15,
+    "lambda": [
+      0.1,
+      1,
+      10
+    ],
+    "primary": 1,
+    "rho": [
+      0.001,
+      0.01,
+      0.1,
+      1
+    ],
+    "trace_floor": 1e-8
+  },
+  "node": {
+    "sample_cap": 100000,
+    "ridge": 0.01,
+    "bounds": [
+      0.2,
+      5
+    ],
+    "rho": [
+      0.001,
+      0.01,
+      0.1,
+      1
+    ]
+  },
+  "oracle": {
+    "folds": 5,
+    "seed": 42,
+    "rho": 0.01,
+    "max_weight": 10
+  }
+}

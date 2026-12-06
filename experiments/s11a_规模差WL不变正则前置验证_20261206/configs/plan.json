@@ -1,0 +1,112 @@
+{
+  "seed": 3405,
+  "mutagenicity": {
+    "splits": [
+      "node",
+      "edge"
+    ],
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ],
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ]
+  },
+  "molhiv": {
+    "backbones": [
+      "full_gine",
+      "strict_gine"
+    ],
+    "cases": [
+      "H0",
+      "H3"
+    ]
+  },
+  "independent_test": false,
+  "s10a_blind_sha256": "e8e90611ec4acbd95ca8009adaa45616ad474e52a441845144d1f41fe3a0058a",
+  "salt": "s11a-source-size-20261206",
+  "bootstrap": 200,
+  "rho": [
+    0.001,
+    0.01,
+    0.1,
+    1
+  ],
+  "cv": {
+    "train_fraction": 0.7,
+    "nested_fraction": 0.8,
+    "fallback_rho": 0.01
+  },
+  "wl": {
+    "operator": "pool_centered_normalized",
+    "new_isolate_diagonal": "support_only",
+    "k": 15,
+    "depth": 2,
+    "ablation_depths": [
+      1,
+      3
+    ],
+    "trace_floor": 1e-8,
+    "size_scale_floor": 1e-8,
+    "gap": [
+      3,
+      2,
+      1
+    ],
+    "min_gap_edge_fraction": 0.1,
+    "same_sigma": 0.5,
+    "axes": 16
+  },
+  "grid": {
+    "iso": [
+      0.1,
+      1,
+      10
+    ],
+    "size": [
+      0.1,
+      0.3,
+      1,
+      3,
+      10
+    ],
+    "debias": [
+      0.1,
+      0.3,
+      1,
+      3,
+      10
+    ],
+    "gamma": [
+      0.5,
+      1
+    ],
+    "gap": [
+      0.1,
+      1,
+      10
+    ]
+  },
+  "gate_exposure": {
+    "lambda": 1,
+    "gamma": 0.5,
+    "min_auc_gain": 0.005,
+    "calibration_rho": 0.0001,
+    "pairs": 10000
+  },
+  "gate_p0": {
+    "full_q5_auc": 0.675,
+    "full_q5_same_v": 0.665,
+    "strict_h3_auc": 0.625,
+    "mut_fixed_noninferiority": -0.005,
+    "mut_iso_improvement": 0.02,
+    "h0_noninferiority": -0.01
+  },
+  "parity_tolerance": 0.000001
+}

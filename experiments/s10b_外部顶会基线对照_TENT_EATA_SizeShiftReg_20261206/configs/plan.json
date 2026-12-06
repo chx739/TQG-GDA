@@ -1,0 +1,97 @@
+{
+  "seed": 3405,
+  "mutagenicity": {
+    "splits": [
+      "node",
+      "edge"
+    ],
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ],
+    "cases": [
+      "P0",
+      "P2",
+      "P3"
+    ]
+  },
+  "molhiv": {
+    "backbones": [
+      "full_gine",
+      "strict_gine"
+    ],
+    "cases": [
+      "H0",
+      "H3"
+    ]
+  },
+  "s8_sha256": "6e743d44e62cb0c3d73e21658d2bb81d5f26cc1b3912e31a5d6cf7a1de34e4a7",
+  "s8b_blind_sha256": "252a05547f7656f4256ab293ef7476261cfed1601fc3202bb9a661ea26f47215",
+  "s8c_blind_sha256": "74b80a8b6d7798b7831a4d0a250ed3504aad92a667643d84145df6160d068389",
+  "s6": {
+    "a": "835231362fa926ba5b63fbee3d56d00eded8196863e42f2c1590ce804700f873",
+    "b": "cfc2c3e024ab202d8ba030ea7845a844332986919a40263f50cfc58ceec29bf5"
+  },
+  "independent_test": false,
+  "replay": {
+    "cpu": 0.00001,
+    "cuda": 0.0001
+  },
+  "adapt": {
+    "batch_size": 64,
+    "epochs": [
+      1,
+      5
+    ],
+    "adam_lr": 0.0001,
+    "entropy_multiple": 0.4,
+    "eata_cosine": 0.99,
+    "eata_ema_decay": 0.9,
+    "fisher": 100,
+    "sam_rho": 0.05,
+    "sgd_lr": 0.001,
+    "sgd_momentum": 0.9,
+    "sar_ema_decay": 0.9,
+    "sar_floor": 0.05,
+    "collapse_rate": 0.0001,
+    "collapse_batches": 3
+  },
+  "regularize": {
+    "ratios": [
+      0.5,
+      0.7
+    ],
+    "lambda": [
+      0,
+      0.1,
+      1,
+      10
+    ],
+    "bandwidths": [
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "bandwidth_floor": 0.000001
+  },
+  "source_protocol": {
+    "mut": {
+      "batch_size": 16,
+      "epochs": 100,
+      "patience": null,
+      "weight_decay": 0
+    },
+    "mol": {
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 20,
+      "lr": 0.001,
+      "weight_decay": 0
+    }
+  }
+}

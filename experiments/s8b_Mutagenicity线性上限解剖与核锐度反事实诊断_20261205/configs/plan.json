@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "track": "B",
+  "splits": [
+    "node",
+    "edge"
+  ],
+  "cases": [
+    "P0",
+    "P2",
+    "P3"
+  ],
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "s8_sha256": "6e743d44e62cb0c3d73e21658d2bb81d5f26cc1b3912e31a5d6cf7a1de34e4a7",
+  "diagnostic_only": true,
+  "independent_test": false,
+  "pooling": [
+    "mean",
+    "max",
+    "sum",
+    "logsumexp",
+    "q90",
+    "mean_max",
+    "mean_q90",
+    "mean_std"
+  ],
+  "align": {
+    "std_min": 1e-8,
+    "target_floor": 0.000001,
+    "coral_epsilon": 0.001
+  },
+  "oracle": {
+    "folds": 5,
+    "seed": 42,
+    "rho": [
+      0.01,
+      0.1,
+      1
+    ],
+    "theta_rho": 0.1,
+    "strong_mass_multiplier": 5,
+    "cv_mass": "matched",
+    "subspaces": [
+      "base_only",
+      "bias_only",
+      "size_affine",
+      "pool_4scalars",
+      "mean_only_64_nobias",
+      "mean_only_64_bias",
+      "max_only_64_nobias",
+      "max_only_64_bias",
+      "full_128_nobias",
+      "full_128_bias",
+      "full_128_from_zero"
+    ]
+  },
+  "source_rho": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1
+  ],
+  "pair": {
+    "gammas": [
+      1,
+      0.3,
+      0.1,
+      0.03,
+      0.01
+    ],
+    "hard_k": [
+      8,
+      1
+    ],
+    "mass": [
+      "raw_mass",
+      "matched_mass"
+    ],
+    "controls": [
+      "target_contrast",
+      "endpoint_brier",
+      "permuted_weight_pair"
+    ],
+    "permutation_salt": "s8-permuted-pair-v1"
+  },
+  "tolerances": {
+    "gine_decomposition": 0.00001,
+    "mean_max": 0.000001,
+    "s8_anchor": 1e-10,
+    "gradient_sum": 1e-11
+  }
+}

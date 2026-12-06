@@ -1,0 +1,79 @@
+{
+  "backbones": [
+    "full_gine",
+    "strict_gine"
+  ],
+  "targets": [
+    "H0",
+    "H3"
+  ],
+  "seed": 3405,
+  "independent_test": false,
+  "diagnostic_only": true,
+  "graph_count": 41127,
+  "role_counts": {
+    "train": 8225,
+    "val": 2056,
+    "H0_A": 7197,
+    "H0_H": 3084,
+    "H3_A": 7199,
+    "H3_H": 3085
+  },
+  "s6": {
+    "a": "835231362fa926ba5b63fbee3d56d00eded8196863e42f2c1590ce804700f873",
+    "b": "cfc2c3e024ab202d8ba030ea7845a844332986919a40263f50cfc58ceec29bf5"
+  },
+  "s8b_aggregate_sha256": "daf78e4e8aa2d6edc3a15b08bab00886c575c481aa72d5ed9cec6b20920a9b60",
+  "tolerances": {
+    "gine": 0.00001,
+    "head": 0.00001,
+    "mean_max": 0.00001,
+    "wl": 1e-10
+  },
+  "wl": {
+    "height": 3,
+    "C": 1,
+    "normalization": "l2"
+  },
+  "std_floor": 1e-8,
+  "alignment_floor": 0.000001,
+  "coral_epsilon": 0.001,
+  "em": {
+    "odds_cap": 5,
+    "tol": 1e-10,
+    "maxiter": 500
+  },
+  "pooling": [
+    "mean",
+    "max",
+    "sum",
+    "logsumexp",
+    "q90",
+    "mean_max",
+    "mean_q90",
+    "mean_std"
+  ],
+  "rho": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1
+  ],
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "vector_rho": [
+      0.01,
+      0.1
+    ]
+  },
+  "optimizer": {
+    "maxiter": 300,
+    "gtol": 0.000001,
+    "history_size": 10,
+    "c1": 0.0001,
+    "c2": 0.9,
+    "line_search_maxiter": 30
+  }
+}
