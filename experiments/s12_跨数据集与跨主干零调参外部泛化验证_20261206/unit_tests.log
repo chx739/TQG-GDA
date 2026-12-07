@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/bin/python
+rootdir: /home/hxchen
+plugins: anyio-4.2.0
+collecting ... collected 24 items
+
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_upstream_frozen_pins PASSED [  4%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tampered_upstream_pin_fails PASSED [  8%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_end_to_end_synthetic_all_backbones_and_oracle_veto[TU] PASSED [ 12%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[TU-0-0.0] PASSED [ 16%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[TU-1-0.25] PASSED [ 20%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[TU-2-1.0] PASSED [ 25%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_end_to_end_synthetic_all_backbones_and_oracle_veto[OGB] PASSED [ 29%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[OGB-0-0.0] PASSED [ 33%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[OGB-1-0.25] PASSED [ 37%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_minority_guardrails[OGB-2-1.0] PASSED [ 41%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_simatta_matches_frozen_query_planner[0.25] PASSED [ 45%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_simatta_matches_frozen_query_planner[0.75] PASSED [ 50%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tu_structure_only_archive[NCI1--packed0] PASSED [ 54%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tu_structure_only_archive[DD-1,3\n3,1\n1,1\n-packed1] PASSED [ 58%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tu_structure_rejects_out_of_roster_or_cross_graph_edges[0,1\n] PASSED [ 62%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tu_structure_rejects_out_of_roster_or_cross_graph_edges[1,2\n] PASSED [ 66%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_ogb_and_s6_structure_only[empty] PASSED [ 70%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_ogb_and_s6_structure_only[mixed-direction] PASSED [ 75%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_ogb_structure_rejects_invalid_local_index PASSED [ 79%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_s6_preparation_uses_frozen_roles_and_global_h_veto PASSED [ 83%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_headerless_s6_label_rows_keep_zero_based_graph_ids_and_skip_unselected PASSED [ 87%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tu_one_two_binary_labels_and_h_validation PASSED [ 91%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_same_size_auc_excludes_pairs_with_different_sizes PASSED [ 95%]
+research/GDA/CELA/repository/experiments/s12_跨数据集与跨主干零调参外部泛化验证_20261206/tests/test_s12.py::test_tent_only_layernorm_updates_and_h_is_inductive PASSED [100%]
+
+============================= 24 passed in 57.04s ==============================

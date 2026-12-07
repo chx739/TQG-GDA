@@ -1,0 +1,230 @@
+{
+  "seed": 3405,
+  "gpu_physical_id": 3,
+  "independent_test": true,
+  "salt": "s12-cross-dataset-backbone-zero-tuning-20261206",
+  "pinned_upstream_scripts": {
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_hypotheses.py": "8148b422d56919ff798ab0cab9ba98cb7a00d6f9572125a6d84c25db638a69ea",
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_query.py": "64c64d97adb88a25f9dcdc199a3d0cae95cefbeb80815bb995366673a1ce1e01",
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_update.py": "ed4cea995eddccd51a4760d2a3cbc378e2d8fe38d91947e44dcc9aa7b7437324",
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_oracle.py": "5e1820d7c9f3a8721b525caef98be391d85bacd33a42e13dd2da294c58d378d1",
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_io.py": "2a6fc5e33f7775fef475efc0e32ff7d8860bb59e4f15f2a89db80741f278ee34",
+    "experiments/s11b_v2_稀有阳性感知与方向锚定主动消歧_20261206/scripts/s11b_v2_blind.py": "29280f09da7097be3ee97dcdcf59003468aa763eec45adc792b8836f966f30af",
+    "experiments/s11a_规模差WL不变正则前置验证_20261206/scripts/s11_operators.py": "99c74cc5674e27745e389b19d9415b779d07cfe52de80a7f8d3634810452fd1b",
+    "experiments/s10a_路线B三载体无标签预检与同规模验证_20261206/scripts/s10_laplacian.py": "0b6a0614e8e2424aa413dbdcae4b307c3caefdd67bf16d3c2e725a8d1a28b487",
+    "experiments/s10a_路线B三载体无标签预检与同规模验证_20261206/scripts/s10_linear.py": "485a541dfcd4e3507c03c520882fd38aded10c8947033022aa8dbc337e4b2a09",
+    "experiments/s10a_路线B三载体无标签预检与同规模验证_20261206/scripts/s10_io.py": "9cd1bb1e8638056b9779d0bc1107f975815f20c520a012c66db353a7dfbb7d75",
+    "experiments/s10a_路线B三载体无标签预检与同规模验证_20261206/scripts/s10_stats.py": "6a42a88a101dd35f74544a58fe7e489e565c4734f50434f211c9171ebe4ae4d2",
+    "experiments/s9_CELAv4前置生杀门槛检验_20261206/scripts/s9_math.py": "40cea2f87d660e4fc1861b5bb65b5fa2d995389a6bffa0d0c0896d139a334ddc",
+    "experiments/s9_CELAv4前置生杀门槛检验_20261206/scripts/s9_io.py": "a0bf872e3aceb5f4e36a03a11a0b51044dbcf2bd5cb44bda516a85c2324b6563",
+    "experiments/s8c_ogbg-molhiv线性上限解剖与机制诊断_20261205/scripts/s8c_probes.py": "4ac40d9e5b25f88385786bd279909e9fb7c756eb7d07ce6409556d9c8493f774"
+  },
+  "dataset_pins": {
+    "NCI1.zip": "10e1458f3bd9224f14e6d7627e74dcfd13e48d376d73935e7bd2900590ef1d82",
+    "DD.zip": "d033d7aeb1a48c4b2b47cf0390e7fc9671de70d98c8df5b11e458d2ec5515cd2",
+    "bbbp.zip": "3efe483a096269cdd81e2a55028d92149a8dfc8262a287e71c929e723d75f13c",
+    "node_NCI1_0.npy": "d7796128611b8ebec101e17ab38abe7f37d08db7ecea421276a31d8a7efd10c7",
+    "node_NCI1_1.npy": "7427819476f78b84c3328eac5eb7d7d06c1e4750bdb3ea72ebef50e8012ac220",
+    "node_NCI1_2.npy": "e4421d525fd3da5ab2932e60c313cc9af4705fc627aa35cc2c1490efe2068281",
+    "node_NCI1_3.npy": "a7ca85c587b65a84588369d2f8b0b28c49689fda160819203c3cd22dfa14262d",
+    "node_DD_0.npy": "560107702c17c59898b7d9c248e59122c2b9b68e24848aba68299656455555b7",
+    "node_DD_1.npy": "c9486dd37e3fb708c970edf0bf12ab4a6b432e49a72c689ecb986c90352f332d",
+    "node_DD_2.npy": "b4a6e898a15a97308726b93654707d831af1a051015ca2aad2769fc8bcdd8f2f",
+    "node_DD_3.npy": "05d777578eedde43fdc1f95fe02c8dd37178cff8d23f5ce3033e6ab0ea0fdeb9",
+    "s6_graphs.npz": "b979e754015b1a80c97c81cf4bcabc9df29a8bb90cb9308814b0b30cb87b1fcc",
+    "s6_roles.json": "1eb19a4aa3e7eb0fe83dc6362eae25fbdff1353c0428b00dc1ceba90a8e1e962",
+    "s6_source_labels.json": "b38a3f27396f2ccd64dc663b85221734105e9ab2e4ef1ff7135abe6cca74b058",
+    "molhiv_raw_label": "88f950d08c606556cca1c1ffef05229f46d64043ad7fa617e8938a3ae9779993"
+  },
+  "datasets": {
+    "NCI1": {
+      "kind": "tu",
+      "directions": [
+        "up",
+        "down"
+      ],
+      "backbones": [
+        "gcn",
+        "gin",
+        "gine"
+      ],
+      "seeds": [
+        3405,
+        3406,
+        3407
+      ],
+      "epochs": 80,
+      "batch_size": 64
+    },
+    "DD": {
+      "kind": "tu",
+      "directions": [
+        "up",
+        "down"
+      ],
+      "backbones": [
+        "gcn",
+        "gin",
+        "gine"
+      ],
+      "seeds": [
+        3405,
+        3406,
+        3407
+      ],
+      "epochs": 80,
+      "batch_size": 32
+    },
+    "molbbbp": {
+      "kind": "ogb",
+      "directions": [
+        "up",
+        "down"
+      ],
+      "backbones": [
+        "gcn",
+        "gin",
+        "gine"
+      ],
+      "seeds": [
+        3405,
+        3406,
+        3407
+      ],
+      "epochs": 80,
+      "batch_size": 64
+    },
+    "molhiv": {
+      "kind": "s6_molhiv",
+      "directions": [
+        "up"
+      ],
+      "backbones": [
+        "gcn",
+        "gin"
+      ],
+      "seeds": [
+        3405,
+        3406,
+        3407
+      ],
+      "epochs": 40,
+      "batch_size": 128
+    }
+  },
+  "gnn": {
+    "width": 128,
+    "layers": 2,
+    "max_batch_nodes": 12000,
+    "max_batch_edges": 160000,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "tent_lr": 0.001,
+    "tent_steps": 1
+  },
+  "budgets": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "query_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "div_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "div_seed_budget": 20,
+  "bootstrap": 200,
+  "bootstrap_budget": 20,
+  "wl_depth": 2,
+  "wl_k": 15,
+  "wl_trace_floor": 1e-08,
+  "wl_size_scale_floor": 1e-08,
+  "rho_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "logit_clip": 12.0,
+  "div": {
+    "pca": 64,
+    "eta_grid": [
+      0.5,
+      0.2,
+      0.08,
+      0.03,
+      0.01
+    ],
+    "heads": 5,
+    "epsilon": 1e-08,
+    "min_exact": 5,
+    "min_merged": 10,
+    "ce_tol": 0.05,
+    "auc_tol": 0.03,
+    "max_same_v_corr": 0.98,
+    "dedup_corr": 0.995
+  },
+  "query": {
+    "gamma_jsd": 1.0,
+    "medoid_penalty": 0.5,
+    "candidate_fraction": 0.25,
+    "candidate_multiple": 10,
+    "candidate_floor": 200,
+    "high_entropy_fraction": 0.5,
+    "kmeans_iterations": 60
+  },
+  "updates": {
+    "tau": 0.5,
+    "tau_uni": 0.25,
+    "dfr_rho": 1.0,
+    "beta": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "kl": 0.5,
+    "mu": [
+      0,
+      0.25,
+      1,
+      4,
+      16,
+      64
+    ],
+    "dir_lambda": 1.0,
+    "min_gain_se": 1.0
+  },
+  "p2": {
+    "budget": 20,
+    "new_datasets": [
+      "NCI1",
+      "DD",
+      "molbbbp"
+    ],
+    "backbones": [
+      "gcn",
+      "gin",
+      "gine"
+    ],
+    "min_enrichment_molhiv": 2.5,
+    "direction_noninferiority": -0.005
+  }
+}
