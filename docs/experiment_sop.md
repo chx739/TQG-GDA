@@ -14,7 +14,7 @@
 | **Stage 1：Idea 与实验设计** | **主控会话** | 负责研究思路与 `EXPERIMENT_DESIGN.md`，预注册对照基线、评估指标、预算网格、零调参边界与通过门槛（Gate） | 严禁在看到实验结果后修改门槛或事后挑指标 | `EXPERIMENT_DESIGN.md` 落盘且关键口径明确 |
 | **Stage 2 & 3：实现、冒烟与干净子 Agent 自审** | **实现会话**（Orca Worker）+ **干净上下文审核子 Agent** | 按设计文档编写 `configs/plan.json`、`scripts/`、`run.sh`、`tests/`，在临时目录跑通 `pytest` 与合成冒烟；**完成后由实现会话自行拉起一个上下文完全干净的子 Agent 独立逐行 Review 并复跑测试**，修复至 0 待修 | **严禁读取真实 `A`/`H` 标签**；**严禁跑正式实验**；严禁修改 `cela/` 或既有 `experiments/s*`；审核子 Agent 严禁继承实现对话历史 | `pytest` 100% 通过且日志存至 `unit_tests.log`；干净子 Agent 独立 Review 确认为 **0 个待修问题**；临时目录与 `results/` 已清理 |
 | **Stage 4：正式全量运行与独立验证** | **运行会话**（Orca Worker） | 执行正式实验（Stage A / `blind` → `BLIND FREEZE <sha256>` → `score`）并运行 `bash run.sh verify --blind-sha256 <sha256>`；**先观察前几轮（前 1–3 个单元）确认无 OOM/NaN/报错，健康后切入低频定时检查或事件回调** | 严禁高频轮询盯屏空耗 token；严禁跳过 `BLIND FREEZE` 外部摘要核验；严禁篡改封存后的任何代码或清单 | 退出码 0，`INDEPENDENT VERIFY ... rescored=True`，五大产物完整非空 |
-| **Stage 5：终审、全物理轴审计与深度分析** | **主控会话（终审）** | 终审代码边界与实验合规性；读取完整 `results_aggregate.json` 对**全部物理轴**做 100% 无截断审计，亲笔撰写 `ANALYSIS.md`，更新 `experiments/README.md` 并推送 Git 里程碑 | 严禁仅复述自动生成的 `REPORT.md`；严禁只报亮点隐藏短板或失败案例 | `ANALYSIS.md` 落盘，关键数字与原始台账逐项一致，Git 干净推送 |
+| **Stage 5：独立实验报告（Codex）与主控终审** | **Codex（撰报告）+ 主控（终审与推送）** | **单个实验的 `ANALYSIS.md` 与结论报告由 Codex 基于完整 `results_aggregate.json` / 原始台账独立撰写**（保持冷静克制、零夸大、对照社区标准指标/口径、逐项列明已证实与未证实边界）；主控复核口径与合规性，更新 `experiments/README.md` 并推送 Git | 严禁报喜不报忧或过度乐观渲染；严禁只复述 `REPORT.md`；严禁脱离社区标准口径自说自话 | Codex `ANALYSIS.md` 落盘且数字与台账逐项一致，短板与边界明确，Git 干净推送 |
 
 ### 1.1 会话复用与上下文隔离策略
 - **主控会话（设计 / Idea / 终审）**：**固定长驻复用**（保留跨实验脉络，长了用 `/compact`）。
@@ -63,7 +63,7 @@
 - `EXPERIMENT_DESIGN.md`（预注册设计文档）
 - `blind_manifest.json`、`diagnostic_manifest.json`、`unit_tests.log`
 - `results_aggregate.json`、`REPORT.md`（程序自动生成的客观数据台账）
-- **`ANALYSIS.md`**（主控在完成全物理轴无截断审计后亲笔撰写的深度分析）
+- **`ANALYSIS.md`**（**单个实验默认由 Codex 在完成全物理轴无截断审计后独立撰写**，保持冷静、克制、严谨，客观列明证据边界、社区标准对照与失败案例）
 
 ### 4.2 全物理轴无截断审计要求（撰写 `ANALYSIS.md` 前必做）
 主控在撰写 `ANALYSIS.md` 时，必须对 `results_aggregate.json` 按物理维度（**全部数据集 × 全部偏移方向 × 全部主干 × 全部预算 × `single`/`+WL` 双视图 × 全部对照方法**）展开完整审计：
