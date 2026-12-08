@@ -10,12 +10,12 @@
 
 ## 核心结论摘要
 
-- **封存与复算**：`BLIND FREEZE 98be9c747b88bc0b49c81ebcb563e7e72767dd3523a9c516768dc8f39dff3acf`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)。
-- **12 方向等权宏均值**：
-  - **A（原强源模型）**：ACC **69.2344%** / AUC **75.9199%** / NLL **1.2353**（距 DisRFM-S `74.68%` −5.4456 pp）
-  - **B（仅源 V1）**：ACC **55.9081%** / AUC **54.8528%** / NLL **135.8775**（相对 A −13.3263 pp ACC）
-  - **C（完整 V1）**：ACC **56.1181%** / AUC **55.0827%** / NLL **134.9970**（相对 A −13.1163 pp ACC）
-- **核心差值**：$\Delta_{\mathrm{target}} = C - B = +0.2100\text{ pp}$ ACC（95% CI `[-0.0001, +0.4279]` 跨零）、$+0.2299\text{ pp}$ AUC（跨零）；$\Delta_{\mathrm{overall}} = C - A = -13.1163\text{ pp}$ ACC（1/0/11）。B/C 末轮恢复 MSE 飙升至约 `2.95–2.98×10^4`，存在严重训练失稳与残差爆炸。
+- **封存与复算**：`BLIND FREEZE 94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)。
+- **12 方向等权宏均值**（修复 PyTorch `segment_reduce("max")` 负梯度并列 Bug 改为 `amax(dim=0)` 后，训练完全收敛）：
+  - **A（原强源模型）**：ACC **70.8383%** / AUC **77.0957%** / NLL **1.0943**（距 DisRFM-E / H / S 分别 −2.08 / −3.48 / −3.84 pp）
+  - **B（仅源 V1）**：ACC **71.0740%** / AUC **77.0482%** / NLL **1.0751**（$\Delta_{\mathrm{source\_v1}} = B - A = +0.2357\text{ pp}$ ACC）
+  - **C（完整 V1）**：ACC **71.0868%** / AUC **77.0545%** / NLL **1.0742**（$\Delta_{\mathrm{overall}} = C - A = +0.2485\text{ pp}$ ACC）
+- **核心差值**：$\Delta_{\mathrm{overall}} = C - A = +0.2485\text{ pp}$ ACC（95% CI `[+0.0025, +0.4894]`，8/0/4，`downscale` 6/0/0 全胜 +0.40 pp，但 `source_M3` 0/0/3 退化 −0.28 pp ACC / −0.85 pp AUC）；$\Delta_{\mathrm{target}} = C - B = +0.0128\text{ pp}$ ACC（95% CI `[-0.0410, +0.0615]` 跨零，5/3/4）、$+0.0063\text{ pp}$ AUC（跨零）。相对 A 的微小增益中约 95% 来自仅源组合与源恢复（B），真实目标无标签输入几乎未带来额外净收益。
 
 ## 目录结构
 

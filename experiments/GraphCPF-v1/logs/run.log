@@ -1,0 +1,34 @@
+[Environment]
+timestamp=2026-12-09T01:11:34+08:00
+git_commit=c4585cc99191c3310ecfaac79b80b2b3ba2d5726
+GPU 0 NVIDIA GeForce RTX 3090 (0% utilization, 10 MiB at selection)
+Python executable /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+Python 3.12.4
+PyTorch 2.5.1
+CUDA (PyTorch build) 12.1
+PyG 2.6.1
+CUDA (driver) 12.2
+
+[Stage 1 prepare-source]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=1.586258794
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=1.599332800
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=1.610644448
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=1.614546957
+prepare-source exit=0 wall_seconds=6.439212359
+
+[Stage 2 blind]
+GPU before blind (index, name, utilization %, memory MiB) 0, NVIDIA GeForce RTX 3090, 0, 10
+BLIND FREEZE 94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84
+blind exit=0 wall_seconds=7130.594718362
+
+[Stage 3 score]
+SCORED 94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84 units=36
+score exit=0 wall_seconds=2.594451771
+
+[Stage 4 verify]
+INDEPENDENT VERIFY 94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84 units=36 rescored=True
+verify exit=0 wall_seconds=2.218029068

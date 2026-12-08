@@ -6,4 +6,4 @@
 
 | 实验 | 目录 | 范围 | 状态与核心结论 |
 |---|---|---|---|
-| GraphCPF v1 | [GraphCPF-v1](GraphCPF-v1/README.md) | Mutagenicity Edge Shift（2 层 `mean+max` GINE，A/B/C 严格对齐对照），12 方向 × 3 种子 | **已完成并独立校验（`rescored=True`），B/C 均发生严重退化与恢复 MSE/NLL 爆炸**：A 宏 ACC `69.23%`（AUC `75.92%` / NLL `1.24`），B `55.91%`（NLL `135.88`），C `56.12%`（NLL `135.00`）；$\Delta_{\mathrm{overall}} = C-A = -13.12\text{ pp}$，$\Delta_{\mathrm{target}} = C-B = +0.21\text{ pp}$（95% CI 跨零）。[独立分析](GraphCPF-v1/reports/ANALYSIS.md) · [客观台账](GraphCPF-v1/reports/REPORT.md) |
+| GraphCPF v1 | [GraphCPF-v1](GraphCPF-v1/README.md) | Mutagenicity Edge Shift（2 层 `mean+max` GINE，A/B/C 严格对齐对照，修复 `amax(dim=0)` 池化），12 方向 × 3 种子 | **已完成并独立校验（`rescored=True`），训练完全收敛**：A 宏 ACC `70.84%`（AUC `77.10%` / NLL `1.09`），B `71.07%`（AUC `77.05%` / NLL `1.08`），C `71.09%`（AUC `77.05%` / NLL `1.07`）；$\Delta_{\mathrm{overall}} = C-A = +0.25\text{ pp}$（8/0/4，`downscale` 6/0/0 +0.40 pp），$\Delta_{\mathrm{target}} = C-B = +0.01\text{ pp}$（95% CI 跨零，5/3/4，真实目标输入净增量几乎为零）。[独立分析](GraphCPF-v1/reports/ANALYSIS.md) · [客观台账](GraphCPF-v1/reports/REPORT.md) |
