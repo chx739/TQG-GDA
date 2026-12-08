@@ -1,6 +1,18 @@
 # SCDA 项目约定
 
-`docs/` 存放方法、实验 SOP 与社区基准，`data/` 存放固定域索引，`experiments/` 维护实验台账。首个实验为 SCDA S1（`experiments/SCDA-v1/`），代码、配置、入口及测试均在实验目录内。每个实验目录必备 `EXPERIMENT_DESIGN.md`，有独立研究构想时同时提供 `IDEA.md`。
+`docs/` 存放方法、实验 SOP 与社区基准，`data/` 存放固定域索引，`experiments/` 维护实验台账与标准模板（`experiments/_template/`）。每个实验目录视为独立微型深度学习仓库，**新建实验必须基于 `experiments/_template/` 创建**，严格遵循以下目录分工：
+
+- `README.md`：实验入口说明、核心结论摘要、复现命令与目录索引。
+- `docs/`：`EXPERIMENT_DESIGN.md`（必备）与 `IDEA.md`（有独立研究构想时提供）。
+- `src/`：所有 Python 核心代码（模型、算法、数据、训练、评分、隔离）。
+- `scripts/`：Shell 运行入口脚本（如 `run.sh`）。
+- `configs/`：实验配置与无标签资产锚点（如 `plan.json`）。
+- `tests/`：合成数据与隔离回归测试。
+- `logs/`：单元测试日志（`unit_tests.log`）与轻量运行日志。
+- `reports/`：追踪入库的报告与封存摘要（`ANALYSIS.md`、`REPORT.md`、`blind_manifest.json`、`diagnostic_manifest.json`、`results_aggregate.json` 及只读对照归档）。
+- `results/`：`.gitignore` 忽略的大体积中间产物（检查点、源标签分片、预测张量等）。
+
+首个实验为 SCDA S1（`experiments/SCDA-v1/`）。
 
 - 主社区标尺为 DisRFM。TU 报 Accuracy %，OGB 报 ROC-AUC %，四域必须报告全部 12 个有向任务及等权方向宏均值。[DisRFM 基准](docs/disrfm_baseline.md)
 - 严格按五阶段 SOP 分离主控设计与终审、实现及独立复核、正式运行、Codex 独立分析。未获用户审核通过前仅运行合成测试和无标签资产检查。[实验 SOP](docs/experiment_sop.md)

@@ -29,9 +29,9 @@ def data_assets(repo, plan):
 
 def code_paths(root):
     paths = [root / path for path in (
-        ".gitignore", "run.sh", "IDEA.md", "EXPERIMENT_DESIGN.md", "configs/plan.json", "tests/test_scda.py",
+        ".gitignore", "scripts/run.sh", "docs/IDEA.md", "docs/EXPERIMENT_DESIGN.md", "configs/plan.json", "tests/test_scda.py",
     )]
-    return paths + sorted((root / "scripts").glob("*.py"))
+    return paths + sorted((root / "src").glob("*.py"))
 
 
 def code_bytes(root):
@@ -55,7 +55,7 @@ def code_digest(hashes):
 def checked_code(root, digest):
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise ValueError("expected the external lowercase BLIND FREEZE SHA-256")
-    manifest = regular_file(root / "blind_manifest.json").read_bytes()
+    manifest = regular_file(root / "reports/blind_manifest.json").read_bytes()
     if hash_bytes(manifest) != digest:
         raise ValueError("blind manifest SHA-256 mismatch")
     source = code_bytes(root)
@@ -67,8 +67,8 @@ def checked_code(root, digest):
 class SourceLoader(importlib.abc.MetaPathFinder, importlib.abc.Loader):
     def __init__(self, root, files, stage):
         self.modules = {Path(path).stem: (str(root / path), value) for path, value in files.items()
-                        if Path(path).parent.name == "scripts" and path != "scripts/scda_entry.py"
-                        and (path != "scripts/scda_label_io.py" or stage not in BLIND_STAGES)}
+                        if Path(path).parent.name == "src" and path != "src/scda_entry.py"
+                        and (path != "src/scda_label_io.py" or stage not in BLIND_STAGES)}
 
     def find_spec(self, fullname, path=None, target=None):
         if fullname in self.modules:

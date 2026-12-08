@@ -103,7 +103,7 @@ def configure_runtime(temporary):
 
 def isolate_coordinator(root, stage, temporary, files, plan):
     raw, shards = protected_paths(root, plan)
-    sealed = [root / "blind_manifest.json", root / "results/blind"]
+    sealed = [root / "reports/blind_manifest.json", root / "results/blind"]
     allow_reads([*runtime_paths(root, files, plan), stage, temporary, *(p for p in sealed if p.exists())])
     check_denied([raw, *shards.values()])
 
@@ -121,7 +121,7 @@ def isolate_source(root, stage, source, files, plan):
 
 def start_worker(stack, root, stage, source, device, mode, code_digest):
     command = "train-source" if mode == "train" else "blind-source"
-    argv = [sys.executable, "-IB", str(root / "scripts/scda_entry.py"), command,
+    argv = [sys.executable, "-IB", str(root / "src/scda_entry.py"), command,
             "--source", str(source), "--stage-dir", str(stage), "--device", device,
             "--code-sha256", code_digest, "--wait-for-coordinator"]
     if mode == "variance":
@@ -149,7 +149,7 @@ def blind_session(root, args, files, plan, code_digest):
         stage = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix=".blind-", dir=results)))
         temporary = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix=".runtime-", dir=results)))
         workers = {}
-        if not (results / "blind").exists() and not (root / "blind_manifest.json").exists():
+        if not (results / "blind").exists() and not (root / "reports/blind_manifest.json").exists():
             for source in plan["domains"]:
                 (stage / f"M{source}").mkdir(mode=0o700)
                 for mode in ("train", "blind", "variance"):

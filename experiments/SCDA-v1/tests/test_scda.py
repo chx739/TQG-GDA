@@ -15,7 +15,7 @@ import torch
 from torch.nn import functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
 
 import scda_blind as blind
 import scda_core as core
@@ -514,19 +514,19 @@ def test_end_to_end_seal_score_rescore(synthetic_pipeline, capsys):
     root, repo, code, accessed = synthetic_pipeline
     digest = local_blind(root, repo)
     assert accessed == []
-    assert hashlib.sha256((root / "blind_manifest.json").read_bytes()).hexdigest() == digest
+    assert hashlib.sha256((root / "reports/blind_manifest.json").read_bytes()).hexdigest() == digest
     assert f"BLIND FREEZE {digest}" in capsys.readouterr().out
     pipeline.score_or_verify(root, repo, digest)
     assert len(accessed) == 2
     pipeline.score_or_verify(root, repo, digest, verify=True)
     assert len(accessed) == 4
     assert "rescored=True" in capsys.readouterr().out
-    result = json.loads((root / "results_aggregate.json").read_bytes())
+    result = json.loads((root / "reports/results_aggregate.json").read_bytes())
     assert result["unit_count"] == 2 and set(result["directions"]) == {"M0->M1", "M1->M0"}
     diag = result["units"][0]
     assert len(diag["diag_fit_ids"]) == len(diag["diag_eval_ids"]) == 20
     assert set(diag["diag_fit_ids"]).isdisjoint(diag["diag_eval_ids"])
-    assert "| M1->M0 |" in (root / "REPORT.md").read_text()
+    assert "| M1->M0 |" in (root / "reports/REPORT.md").read_text()
     with pytest.raises(FileExistsError):
         local_blind(root, repo)
 
@@ -543,7 +543,7 @@ def test_tampering_fails_before_opening_label_records(synthetic_pipeline, corrup
         pipeline.score_or_verify(root, repo, digest)
         accessed.clear()
     files = {
-        "manifest": root / "blind_manifest.json", "code": code,
+        "manifest": root / "reports/blind_manifest.json", "code": code,
         "inner_manifest": root / "results/blind/blind_manifest.json",
         "last_prediction": root / "results/blind/seed0_M1_M0.pt",
         "extra_prediction": root / "results/blind/unregistered.pt",
@@ -566,7 +566,7 @@ def test_verify_rejects_tampered_score_before_opening_labels(synthetic_pipeline)
     digest = local_blind(root, repo)
     pipeline.score_or_verify(root, repo, digest)
     accessed.clear()
-    report = root / "results_aggregate.json"
+    report = root / "reports/results_aggregate.json"
     report.write_bytes(report.read_bytes() + b"altered")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         pipeline.score_or_verify(root, repo, digest, verify=True)
@@ -578,7 +578,7 @@ def test_interrupted_manifest_publication_recovers(synthetic_pipeline, monkeypat
     atomic = pipeline.atomic_write
 
     def fail_at_publication(path, contents):
-        if path == root / "blind_manifest.json":
+        if path == root / "reports/blind_manifest.json":
             raise OSError("interrupted root manifest publication")
         atomic(path, contents)
 
@@ -586,10 +586,10 @@ def test_interrupted_manifest_publication_recovers(synthetic_pipeline, monkeypat
     with pytest.raises(OSError):
         local_blind(root, repo)
     assert (root / "results/blind/blind_manifest.json").exists()
-    assert not (root / "blind_manifest.json").exists()
+    assert not (root / "reports/blind_manifest.json").exists()
     monkeypatch.setattr(pipeline, "atomic_write", atomic)
     digest = local_blind(root, repo)
-    assert pipeline.sha_file(root / "blind_manifest.json") == digest
+    assert pipeline.sha_file(root / "reports/blind_manifest.json") == digest
     assert accessed == []
 
 
@@ -603,7 +603,7 @@ def test_interrupted_freeze_print_reemits_committed_digest(synthetic_pipeline, m
     monkeypatch.setattr(pipeline, "print", fail_at_print, raising=False)
     with pytest.raises(OSError):
         local_blind(root, repo)
-    original = pipeline.sha_file(root / "blind_manifest.json")
+    original = pipeline.sha_file(root / "reports/blind_manifest.json")
     monkeypatch.delattr(pipeline, "print")
     assert local_blind(root, repo) == original
     assert accessed == []
@@ -639,12 +639,13 @@ def test_entry_rejects_code_tamper_before_import_in_separate_process(tmp_path, s
     for name, content in entry.code_bytes(tmp_path).items():
         digest[name] = entry.hash_bytes(content)
     manifest = pipeline.json_bytes({"code": digest})
-    (tmp_path / "blind_manifest.json").write_bytes(manifest)
+    (tmp_path / "reports").mkdir(exist_ok=True)
+    (tmp_path / "reports/blind_manifest.json").write_bytes(manifest)
     marker = tmp_path / "imported"
-    path = tmp_path / "scripts/scda_pipeline.py"
+    path = tmp_path / "src/scda_pipeline.py"
     path.write_text(f"from pathlib import Path\nPath({str(marker)!r}).touch()\n")
     result = subprocess.run(
-        [sys.executable, "-IB", str(tmp_path / "scripts/scda_entry.py"), stage,
+        [sys.executable, "-IB", str(tmp_path / "src/scda_entry.py"), stage,
          "--blind-sha256", pipeline.sha(manifest)],
         capture_output=True, text=True, check=False,
     )
@@ -694,7 +695,7 @@ def synthetic_repository(tmp_path):
 
 def cli(root, *args):
     env = {**os.environ, "SCDA_PYTHON": sys.executable}
-    proc = subprocess.run(["bash", "run.sh", *args], cwd=root, env=env, check=False,
+    proc = subprocess.run(["bash", "scripts/run.sh", *args], cwd=root, env=env, check=False,
                           capture_output=True, text=True)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     return proc.stdout
@@ -708,7 +709,7 @@ def test_landlock_launchers_and_assembly(tmp_path):
     # Run inside the actual launcher policy with synthetic sentinel files.
     sentinel = root / "outside-stage.txt"
     sentinel.write_bytes(b"unlisted")
-    (root / "scripts/scda_pipeline.py").write_text(
+    (root / "src/scda_pipeline.py").write_text(
         "from pathlib import Path\n"
         "from scda_protection import check_denied\n"
         "def run(root, args, runtime_code, work=None):\n"
@@ -748,19 +749,19 @@ def test_full_synthetic_cli_blind_score_verify(tmp_path):
     digest = out.split("BLIND FREEZE ")[1].strip()
     assert out.count("SOURCE TRAIN ") == 12 and out.count("BLIND UNIT ") == 36
     assert out.rfind("SOURCE TRAIN ") < out.find("BLIND UNIT ")
-    manifest = json.loads((root / "blind_manifest.json").read_bytes())
+    manifest = json.loads((root / "reports/blind_manifest.json").read_bytes())
     assert set(manifest["checkpoints"]) == {data.checkpoint_filename(s, d) for s in range(3) for d in range(4)}
     assert len(manifest["predictions"]) == 36 and len(manifest["data_pins"]) == 8
     assert manifest["device"] == device
-    assert pipeline.sha_file(root / "blind_manifest.json") == digest
+    assert pipeline.sha_file(root / "reports/blind_manifest.json") == digest
     assert f"SCORED {digest} units=36" in cli(root, "score", "--blind-sha256", digest)
     assert f"INDEPENDENT VERIFY {digest} units=36 rescored=True" in cli(root, "verify", "--blind-sha256", digest)
-    result = json.loads((root / "results_aggregate.json").read_bytes())
+    result = json.loads((root / "reports/results_aggregate.json").read_bytes())
     benchmark = result["disrfm_table22"]
     assert benchmark["macro_mean_pct"] == {"DisRFM-E": 72.92, "DisRFM-S": 74.68, "DisRFM-H": 74.32}
     assert benchmark["macro_gap_pp"]["B7"]["DisRFM-S"] == result["macro_metrics"]["all"]["B7"]["acc"] * 100 - 74.68
     for direction, row in result["directions"].items():
         reference = plan["disrfm_table22"]["directions"][direction]["DisRFM-E"]["mean_pct"]
         assert benchmark["directions"][direction]["gap_pp"]["B7"]["DisRFM-E"] == row["B7"]["acc"]["mean"] * 100 - reference
-    report = (root / "REPORT.md").read_text()
+    report = (root / "reports/REPORT.md").read_text()
     assert all(f"Δ DisRFM-{name}" in report for name in "ESH")

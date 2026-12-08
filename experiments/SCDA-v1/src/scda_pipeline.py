@@ -120,7 +120,7 @@ def prepare_source(root, repo, source):
         plan = load_plan(root)
         if source not in plan["domains"]:
             raise ValueError("source outside the registered Mutagenicity domains")
-        check_absent(root, ("blind_manifest.json", "results/blind"))
+        check_absent(root, ("reports/blind_manifest.json", "results/blind"))
         path = source_shard_path(root, source)
         if path.exists():
             raise FileExistsError(f"source shard already exists: M{source}")
@@ -139,10 +139,11 @@ def publish_blind(root, repo):
     content = (root / "results/blind/blind_manifest.json").read_bytes()
     digest = sha(content)
     validate_bundle(root, repo, json.loads(content))
-    public = root / "blind_manifest.json"
+    public = root / "reports/blind_manifest.json"
     if public.exists():
         read_verified(public, digest)
     else:
+        public.parent.mkdir(exist_ok=True)
         atomic_write(public, content)
     print(f"BLIND FREEZE {digest}", flush=True)
     return digest
@@ -252,10 +253,10 @@ def source_pass(root, repo, source, stage, device, variance_only, code):
 
 def blind(root, repo, device, runtime_code, stage, advance):
     destination = root / "results/blind"
-    check_absent(root, ("diagnostic_manifest.json",))
+    check_absent(root, ("reports/diagnostic_manifest.json",))
     if destination.exists():
         return publish_blind(root, repo)
-    check_absent(root, ("blind_manifest.json",))
+    check_absent(root, ("reports/blind_manifest.json",))
     code = code_hashes(root)
     if code != runtime_code:
         raise ValueError("SCDA code changed before blind generation")
@@ -346,7 +347,7 @@ def validate_bundle(root, repo, manifest):
 def load_sealed(root, repo, digest):
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise ValueError("expected the external lowercase BLIND FREEZE SHA-256")
-    content = read_verified(root / "blind_manifest.json", digest)
+    content = read_verified(root / "reports/blind_manifest.json", digest)
     read_verified(root / "results/blind/blind_manifest.json", digest)
     return validate_bundle(root, repo, json.loads(content))
 
@@ -399,24 +400,25 @@ def score_or_verify(root, repo, digest, verify=False):
         plan, manifest, domains = load_sealed(root, repo, digest)
         published = {}
         if verify:
-            path = root / "diagnostic_manifest.json"
+            path = root / "reports/diagnostic_manifest.json"
             published[path.name] = path.read_bytes()
             diagnostic = json.loads(published[path.name])
             if (diagnostic["schema"] != 1 or diagnostic["blind_sha256"] != digest
                     or set(diagnostic["artifacts"]) != {"results_aggregate.json", "REPORT.md"}):
                 raise ValueError("diagnostic manifest does not match this blind seal")
             for name, expected in diagnostic["artifacts"].items():
-                published[name] = read_verified(root / name, expected)
+                published[name] = read_verified(root / "reports" / name, expected)
         else:
-            check_absent(root, ("diagnostic_manifest.json",))
+            check_absent(root, ("reports/diagnostic_manifest.json",))
         artifacts = score_artifacts(root, plan, manifest, domains, digest)
         if verify:
             if artifacts != published:
                 raise ValueError("independent rescore disagrees with published artifacts")
             print(f"INDEPENDENT VERIFY {digest} units={manifest['unit_count']} rescored=True", flush=True)
         else:
+            (root / "reports").mkdir(exist_ok=True)
             for name, content in artifacts.items():
-                atomic_write(root / name, content)
+                atomic_write(root / "reports" / name, content)
             print(f"SCORED {digest} units={manifest['unit_count']}", flush=True)
 
 
