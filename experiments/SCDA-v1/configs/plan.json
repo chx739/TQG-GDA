@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "protocol": {
+    "target_features": "full_T_transductive",
+    "target_labels": "sealed_unit_scoring_only",
+    "diagnostic_roles": "label_stratified_half_split_by_target_domain",
+    "execution": "freeze_E0a_E1_E2_E3_before_diagnostic_labels",
+    "variance_control": "whole_grid_if_any_B7_training_step_activates",
+    "interval": "fixed_direction_macro_mean_bootstrap_source_checkpoints_within_source_domain"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "raw": "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw",
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw/Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw/Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw/Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw/Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "algorithm": {
+    "rho": 0.5,
+    "source_budget": 0.01,
+    "lambda_dt": 1,
+    "tau": 1,
+    "kappa": 0.01,
+    "eps": 1e-12,
+    "inner_steps": 5,
+    "inner_step_radius": 0.2,
+    "init_radius": 0.05,
+    "outer_steps": 200,
+    "lr": 0.001,
+    "snapshots": [
+      0,
+      50,
+      100,
+      200
+    ],
+    "pair_count": 4096,
+    "budgets": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "main_budget": 0.1,
+    "e2_max_effective_step": 1
+  },
+  "diagnostic": {
+    "fit_steps": 600,
+    "fit_lr": 0.01,
+    "margin_gap_bins": 4,
+    "high_disagreement_fraction": 0.25,
+    "bootstrap_replicates": 4000,
+    "win_tolerance": 1e-12
+  },
+  "rng": {
+    "target_pairs": 81001,
+    "source_pairs": 81002,
+    "init": [
+      81003,
+      81004
+    ],
+    "e1_random": [
+      81005,
+      81006
+    ],
+    "shuffle_source": 81007,
+    "shuffle_target": 81008,
+    "train_random": 81009,
+    "diagnostic_split": 81010,
+    "bootstrap": 81011,
+    "e0_gradient": 81012
+  },
+  "graph_count": 4337,
+  "source_train": {
+    "hidden": 128,
+    "edge_dim": 3,
+    "layers": 3,
+    "pooling": "global_add_pool",
+    "lr": 0.001,
+    "wd": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 20,
+    "val_fraction": 0.15,
+    "fused_adam": true,
+    "float32_matmul_precision": "high"
+  },
+  "disrfm_table22": {
+    "source": "arXiv:2602.00656v2, Table 22 and Appendix I.1",
+    "url": "https://arxiv.org/html/2602.00656v2",
+    "metric": "accuracy_percent",
+    "runs": 5,
+    "macro_mean_pct": {
+      "DisRFM-E": 72.92,
+      "DisRFM-S": 74.68,
+      "DisRFM-H": 74.32
+    },
+    "directions": {
+      "M0->M1": {
+        "DisRFM-E": {
+          "mean_pct": 77.6,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 78.3,
+          "std_pct": 0.7
+        }
+      },
+      "M1->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 0.5
+        },
+        "DisRFM-S": {
+          "mean_pct": 76.6,
+          "std_pct": 0.9
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.3,
+          "std_pct": 1.4
+        }
+      },
+      "M0->M2": {
+        "DisRFM-E": {
+          "mean_pct": 70.2,
+          "std_pct": 1.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 71,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 71.3,
+          "std_pct": 0.4
+        }
+      },
+      "M2->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 1
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.8,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.1,
+          "std_pct": 1.3
+        }
+      },
+      "M0->M3": {
+        "DisRFM-E": {
+          "mean_pct": 66.1,
+          "std_pct": 0.3
+        },
+        "DisRFM-S": {
+          "mean_pct": 68.2,
+          "std_pct": 1
+        },
+        "DisRFM-H": {
+          "mean_pct": 67.7,
+          "std_pct": 0.9
+        }
+      },
+      "M3->M0": {
+        "DisRFM-E": {
+          "mean_pct": 66.8,
+          "std_pct": 4.7
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.5,
+          "std_pct": 1.1
+        },
+        "DisRFM-H": {
+          "mean_pct": 69.2,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M2": {
+        "DisRFM-E": {
+          "mean_pct": 77.9,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78.7,
+          "std_pct": 0.3
+        },
+        "DisRFM-H": {
+          "mean_pct": 79,
+          "std_pct": 1.4
+        }
+      },
+      "M2->M1": {
+        "DisRFM-E": {
+          "mean_pct": 82.3,
+          "std_pct": 0.1
+        },
+        "DisRFM-S": {
+          "mean_pct": 83.1,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 83.3,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M3": {
+        "DisRFM-E": {
+          "mean_pct": 67,
+          "std_pct": 0.8
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.8,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 68.3,
+          "std_pct": 1.9
+        }
+      },
+      "M3->M1": {
+        "DisRFM-E": {
+          "mean_pct": 69.9,
+          "std_pct": 3.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 72.8,
+          "std_pct": 3.7
+        },
+        "DisRFM-H": {
+          "mean_pct": 73,
+          "std_pct": 1.3
+        }
+      },
+      "M2->M3": {
+        "DisRFM-E": {
+          "mean_pct": 71.8,
+          "std_pct": 0.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 73.1,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 73.3,
+          "std_pct": 1.4
+        }
+      },
+      "M3->M2": {
+        "DisRFM-E": {
+          "mean_pct": 74.4,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.6,
+          "std_pct": 0.8
+        },
+        "DisRFM-H": {
+          "mean_pct": 76,
+          "std_pct": 1.6
+        }
+      }
+    }
+  }
+}
