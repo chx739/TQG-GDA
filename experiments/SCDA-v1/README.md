@@ -25,7 +25,7 @@ SCDA-v1/
 ├── scripts/                   # 运行入口脚本（run.sh）
 ├── configs/                   # 实验配置与资产锚点（plan.json）
 ├── tests/                     # 合成数据与 Landlock 回归测试（test_scda.py）
-├── logs/                      # 单元测试与运行日志（unit_tests.log）
+├── logs/                      # 单元测试明细日志（unit_tests.log）
 ├── reports/                   # 追踪入库的报告、封存清单与聚合台账
 │   ├── ANALYSIS.md            # Codex 独立分析报告（含 add_pool vs mean_pool 对比）
 │   ├── REPORT.md              # 自动生成的 E0–E3 客观台账

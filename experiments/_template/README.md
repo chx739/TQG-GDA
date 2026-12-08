@@ -31,7 +31,7 @@
 ├── scripts/           # Shell 运行脚本（run.sh 等）
 ├── configs/           # 配置文件与无标签资产锚点（plan.json / *.yaml）
 ├── tests/             # 单元测试与合成数据闭环测试
-├── logs/              # 单元测试日志（unit_tests.log）与运行日志
+├── logs/              # 单元测试明细日志（pytest -v -> unit_tests.log）与正式运行里程碑日志（run.log，禁进度条刷屏）
 ├── reports/           # 追踪入库的报告与封存摘要（ANALYSIS.md、REPORT.md、*_manifest.json、results_aggregate.json）
 └── results/           # 运行时生成（.gitignore 忽略）：检查点、源分片、预测张量等大体积产物
 ```
@@ -41,12 +41,12 @@
 在 `experiments/<EXPERIMENT_NAME>/` 目录下执行：
 
 ```bash
-# 1. 运行单元测试（禁止打开真实目标标签）
+# 1. 运行单元测试并保存明细日志（禁止打开真实目标标签）
 PYTHONPATH=/home/hxchen/anaconda3/lib/python3.12/site-packages \
-  /home/hxchen/anaconda3/envs/bfn4jet/bin/python -m pytest -p no:cacheprovider tests/
+  /home/hxchen/anaconda3/envs/bfn4jet/bin/python -m pytest -p no:cacheprovider -v tests/ | tee logs/unit_tests.log
 
-# 2. 正式运行（先用 nvidia-smi 确认空闲 GPU）
-CUDA_VISIBLE_DEVICES=0 bash scripts/run.sh <stage>
+# 2. 正式运行并保存阶段里程碑日志（先用 nvidia-smi 确认空闲 GPU）
+CUDA_VISIBLE_DEVICES=0 bash scripts/run.sh <stage> 2>&1 | tee -a logs/run.log
 ```
 
 ## 5. 关键文档

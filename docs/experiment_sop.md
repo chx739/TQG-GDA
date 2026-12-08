@@ -6,8 +6,8 @@
 |---|---|---|
 | 1. 环境与资产盘点 | 主控 | 核查 Python、PyTorch、PyG、Linux Landlock、空闲 GPU、固定划分与无标签资产 SHA-256。记录环境和资产锚点。 |
 | 2. Idea 与预注册 | 主控 | 从 `experiments/_template/` 初始化实验目录，记录研究问题、对照、指标、预算、失败判据和调参边界。在 `docs/` 落盘 `IDEA.md`（适用时）与 `EXPERIMENT_DESIGN.md`，并在根目录维护 `README.md`。 |
-| 3. 实现、冒烟与复核 | 实现会话和独立审核会话 | 按标准目录分工实现核心代码（`src/`）、运行入口（`scripts/`）、配置（`configs/`）与测试（`tests/`）。在临时目录用合成标签跑单测和双阶段闭环，保存 `logs/unit_tests.log`。独立审核会话复读实现、复跑测试并核验隔离、资产和数值边界。修复审核发现，清理实验目录中的 `results/`，提交主控审核。 |
-| 4. 正式运行与独立验证 | 运行会话 | 用户审核通过后，按预注册设计运行全方向和种子。外部记录盲摘要，独立评分和复算，核对 `INDEPENDENT VERIFY ... rescored=True` 与 `reports/` 产物完整性。 |
+| 3. 实现、冒烟与复核 | 实现会话和独立审核会话 | 按标准目录分工实现核心代码（`src/`）、运行入口（`scripts/`）、配置（`configs/`）与测试（`tests/`）。在临时目录用合成标签跑单测和双阶段闭环，以 `pytest -v` 保存明细日志到 `logs/unit_tests.log`。独立审核会话复读实现、复跑测试并核验隔离、资产和数值边界。修复审核发现，清理实验目录中的 `results/`，提交主控审核。 |
+| 4. 正式运行与独立验证 | 运行会话 | 用户审核通过后，按预注册设计运行全方向和种子，并将环境头、阶段耗时与关键里程碑输出（`SOURCE READY`、`BLIND FREEZE`、`SCORED`、`INDEPENDENT VERIFY`）记录到 `logs/run.log`（禁止进度条或逐 batch 刷屏）。外部记录盲摘要，独立评分和复算，核对 `INDEPENDENT VERIFY ... rescored=True` 与 `reports/` 产物完整性。 |
 | 5. 独立分析与终审 | Codex 和主控 | Codex 依据完整原始台账撰写单实验 `reports/ANALYSIS.md`。主控复核数字、边界、失败项、目录合规性与 `README.md`，更新 `experiments/README.md` 台账，审定 Git 里程碑。 |
 
 ## 操作系统隔离与双阶段封存
@@ -28,6 +28,6 @@
 ## 实验目录规范与 Git 归档
 
 - **模板优先**：每个新实验必须从 `experiments/_template/` 复制初始化，保持 `README.md`、`docs/`、`src/`、`scripts/`、`configs/`、`tests/`、`logs/`、`reports/`、`results/` 标准深度学习仓库布局；模型代码与运行脚本严格分离，追踪入库的报告/清单入 `reports/`，大体积产物入 `results/`（`.gitignore` 忽略）。
-- 正式产物位于 `reports/`，包括 `blind_manifest.json`、`diagnostic_manifest.json`、`results_aggregate.json`、自动生成的 `REPORT.md` 与 Codex 独立撰写的 `ANALYSIS.md`，并保留 `docs/` 设计、`logs/unit_tests.log` 单测日志与 `scripts/` 实验入口。
+- 正式产物位于 `reports/`，包括 `blind_manifest.json`、`diagnostic_manifest.json`、`results_aggregate.json`、自动生成的 `REPORT.md` 与 Codex 独立撰写的 `ANALYSIS.md`，并保留 `docs/` 设计、`logs/unit_tests.log`（`pytest -v` 明细）、`logs/run.log`（正式运行里程碑与耗时）及 `scripts/` 实验入口。
 - 审计覆盖所有适用的数据集、方向、种子、主干、预算、方法、诊断划分与规模分层。SCDA S1 检查 E0-a / E0-b、E1、E2、E3、退化回退、胜平负、源检查点聚类区间与种子稳定性。结论明确失败、局限与未证实的机制，按社区基准说明协议差异。[DisRFM 基准](disrfm_baseline.md)
 - Git 只归档代码、配置、设计、测试日志与小体积台账。严禁提交 `results/`、源标签分片、检查点、大型缓存、临时日志或无关未跟踪文件。已封存的代码、配置、清单和 `.gitignore` 保持原始内容。

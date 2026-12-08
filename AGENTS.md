@@ -8,7 +8,7 @@
 - `scripts/`：Shell 运行入口脚本（如 `run.sh`）。
 - `configs/`：实验配置与无标签资产锚点（如 `plan.json`）。
 - `tests/`：合成数据与隔离回归测试。
-- `logs/`：单元测试日志（`unit_tests.log`）与轻量运行日志。
+- `logs/`：带明细的单元测试日志（`pytest -v` 生成 `unit_tests.log`）与正式运行里程碑日志（`run.log`，含环境头、阶段耗时与封存/复算输出，禁止进度条或逐 batch 刷屏）。
 - `reports/`：追踪入库的报告与封存摘要（`ANALYSIS.md`、`REPORT.md`、`blind_manifest.json`、`diagnostic_manifest.json`、`results_aggregate.json` 及只读对照归档）。
 - `results/`：`.gitignore` 忽略的大体积中间产物（检查点、源标签分片、预测张量等）。
 
