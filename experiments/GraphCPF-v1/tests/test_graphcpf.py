@@ -20,7 +20,7 @@ from graphcpf_core import (SourceCoordinates, fit_coordinates, graph_balanced_we
 from graphcpf_data import EdgeAttributes, Graph, GraphInputs, batch_graphs
 from graphcpf_entry import code_bytes, data_assets, hash_bytes, json_bytes
 from graphcpf_label_io import read_labels
-from graphcpf_model import AttributeEncoder, Composition, SourceGINE
+from graphcpf_model import AttributeEncoder, Composition, SourceGINE, mean_max
 from graphcpf_pipeline import expected_artifacts
 from graphcpf_score import aggregate_units, evaluate_logits
 from graphcpf_storage import adapter_name, atomic_write, checkpoint_name, directions, unit_name
@@ -167,6 +167,18 @@ def test_code_uses_index_to_break_ties_and_keeps_top_two():
     i, w = coordinates.code(torch.tensor([[0., 0.], [100., 1.]]))
     assert i.tolist() == [[0, 1], [1, 2]]
     torch.testing.assert_close(w, torch.tensor([[.5, .5], [1., 0.]]))
+
+
+def test_mean_max_splits_signed_gradients_across_tied_maxima():
+    devices = ("cpu", "cuda") if os.getenv("GRAPHCPF_TEST_CUDA") == "1" else ("cpu",)
+    for device in devices:
+        for upstream_grad in (1.0, -1.0):
+            node_repr = torch.tensor([[3.0], [3.0], [1.0]], device=device, requires_grad=True)
+            maximum = mean_max(node_repr, (3,))[:, 1]
+            (gradient,) = torch.autograd.grad(maximum, node_repr, torch.full_like(maximum, upstream_grad))
+            expected = node_repr.new_tensor([[upstream_grad / 2], [upstream_grad / 2], [0.0]])
+            assert torch.equal(gradient, expected), (device, upstream_grad, gradient)
+            assert gradient.sum().item() == upstream_grad
 
 
 def test_zero_init_and_classification_gradient_through_frozen_head():

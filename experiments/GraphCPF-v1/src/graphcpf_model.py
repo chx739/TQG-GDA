@@ -37,7 +37,7 @@ def mean_max(node_repr, sizes):
         raise ValueError("empty graph")
     lengths = torch.as_tensor(sizes, device=node_repr.device)
     mean = torch.segment_reduce(node_repr, "mean", lengths=lengths, unsafe=True)
-    maximum = torch.segment_reduce(node_repr, "max", lengths=lengths, unsafe=True)
+    maximum = torch.stack([chunk.amax(dim=0) for chunk in node_repr.split(sizes, dim=0)], dim=0)
     return torch.cat((mean, maximum), dim=1)
 
 
