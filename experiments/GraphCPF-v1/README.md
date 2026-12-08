@@ -8,6 +8,15 @@
 
 核心关注两个差值：$\Delta_{\mathrm{target}} = \operatorname{Score}(C) - \operatorname{Score}(B)$ 与 $\Delta_{\mathrm{overall}} = \operatorname{Score}(C) - \operatorname{Score}(A)$，并以 DisRFM Table 22 作为外部社区标尺。
 
+## 核心结论摘要
+
+- **封存与复算**：`BLIND FREEZE 98be9c747b88bc0b49c81ebcb563e7e72767dd3523a9c516768dc8f39dff3acf`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)。
+- **12 方向等权宏均值**：
+  - **A（原强源模型）**：ACC **69.2344%** / AUC **75.9199%** / NLL **1.2353**（距 DisRFM-S `74.68%` −5.4456 pp）
+  - **B（仅源 V1）**：ACC **55.9081%** / AUC **54.8528%** / NLL **135.8775**（相对 A −13.3263 pp ACC）
+  - **C（完整 V1）**：ACC **56.1181%** / AUC **55.0827%** / NLL **134.9970**（相对 A −13.1163 pp ACC）
+- **核心差值**：$\Delta_{\mathrm{target}} = C - B = +0.2100\text{ pp}$ ACC（95% CI `[-0.0001, +0.4279]` 跨零）、$+0.2299\text{ pp}$ AUC（跨零）；$\Delta_{\mathrm{overall}} = C - A = -13.1163\text{ pp}$ ACC（1/0/11）。B/C 末轮恢复 MSE 飙升至约 `2.95–2.98×10^4`，存在严重训练失稳与残差爆炸。
+
 ## 目录结构
 
 ```text

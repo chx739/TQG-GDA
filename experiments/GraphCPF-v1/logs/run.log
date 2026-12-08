@@ -1,0 +1,38 @@
+[Environment]
+Timestamp 2026-12-08T22:52:53+08:00
+Git commit d1676bde0f90739465d2e225f2d6a7d627f7736a
+GPU 3 NVIDIA GeForce RTX 3090 (0% utilization, 10 MiB used at selection)
+Python 3.12.4
+PyTorch 2.5.1
+CUDA 12.1
+PyG 2.6.1
+
+[Stage 1 prepare-source]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=1.647558596
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=1.690484106
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=1.696618895
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=1.698577242
+prepare-source exit=0 wall_seconds=6.778683228
+
+[Stage 2 blind]
+BLIND FREEZE 98be9c747b88bc0b49c81ebcb563e7e72767dd3523a9c516768dc8f39dff3acf
+blind exit=0 wall_seconds=6048.695934949
+
+[Stage 3 score]
+SCORED 98be9c747b88bc0b49c81ebcb563e7e72767dd3523a9c516768dc8f39dff3acf units=36
+score exit=0 wall_seconds=3.273368461
+
+[Stage 4 verify]
+INDEPENDENT VERIFY 98be9c747b88bc0b49c81ebcb563e7e72767dd3523a9c516768dc8f39dff3acf units=36 rescored=True
+verify exit=0 wall_seconds=3.118375637
+
+[Published artifacts]
+reports/blind_manifest.json 9961 bytes
+reports/diagnostic_manifest.json 12738 bytes
+reports/results_aggregate.json 47559 bytes
+reports/REPORT.md 9955 bytes
+logs/unit_tests.log 3310 bytes

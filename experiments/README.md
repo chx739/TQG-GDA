@@ -6,4 +6,4 @@
 
 | 实验 | 目录 | 范围 | 状态与核心结论 |
 |---|---|---|---|
-| GraphCPF v1 | [GraphCPF-v1](GraphCPF-v1/README.md) | Mutagenicity Edge Shift（2 层 `mean+max` GINE，A/B/C 严格对齐对照），12 方向 × 3 种子 | **代码、设计、Landlock 隔离与两轮独立审核均已完成（27/27 测试通过），待用户批准启动正式运行**。[预注册设计](GraphCPF-v1/docs/EXPERIMENT_DESIGN.md) |
+| GraphCPF v1 | [GraphCPF-v1](GraphCPF-v1/README.md) | Mutagenicity Edge Shift（2 层 `mean+max` GINE，A/B/C 严格对齐对照），12 方向 × 3 种子 | **已完成并独立校验（`rescored=True`），B/C 均发生严重退化与恢复 MSE/NLL 爆炸**：A 宏 ACC `69.23%`（AUC `75.92%` / NLL `1.24`），B `55.91%`（NLL `135.88`），C `56.12%`（NLL `135.00`）；$\Delta_{\mathrm{overall}} = C-A = -13.12\text{ pp}$，$\Delta_{\mathrm{target}} = C-B = +0.21\text{ pp}$（95% CI 跨零）。[独立分析](GraphCPF-v1/reports/ANALYSIS.md) · [客观台账](GraphCPF-v1/reports/REPORT.md) |
