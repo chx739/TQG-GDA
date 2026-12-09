@@ -1,0 +1,44 @@
+[Environment]
+Timestamp 2026-12-09T23:27:55+08:00
+Git commit e857df4bd05b21d6593a570a161654c753b27cf9
+GPU index 0 | NVIDIA GeForce RTX 3090 | utilization 0% | memory 10 MiB | driver 535.161.08
+CUDA_VISIBLE_DEVICES=0
+Python 3.12.4 | PyTorch 2.5.1 | CUDA runtime 12.1 | PyG 2.6.1
+
+[Stage 1 prepare-source]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=1.596247008
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=1.656406524
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=1.592204846
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=1.573021110
+Stage 1 prepare-source exit=0 wall_seconds=6.438339046
+
+[Stage 2 blind]
+BLIND SOURCE M0 seed=0 units=3
+BLIND SOURCE M0 seed=1 units=3
+BLIND SOURCE M0 seed=2 units=3
+BLIND SOURCE M1 seed=0 units=3
+BLIND SOURCE M1 seed=1 units=3
+BLIND SOURCE M1 seed=2 units=3
+BLIND SOURCE M2 seed=0 units=3
+BLIND SOURCE M2 seed=1 units=3
+BLIND SOURCE M2 seed=2 units=3
+BLIND SOURCE M3 seed=0 units=3
+BLIND SOURCE M3 seed=1 units=3
+BLIND SOURCE M3 seed=2 units=3
+BLIND FREEZE a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb
+Stage 2 blind exit=0 wall_seconds=3809.322705395
+
+[Stage 3 score]
+SCORED a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb units=36
+Stage 3 score exit=0 wall_seconds=3.209853746
+
+[Stage 4 verify]
+INDEPENDENT VERIFY a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb units=36 rescored=True
+Stage 4 verify exit=0 wall_seconds=2.645360876
+
+[Artifact checks]
+All required artifacts are nonempty. Unit test log SHA-256 unchanged. Tracked experiment files unchanged.

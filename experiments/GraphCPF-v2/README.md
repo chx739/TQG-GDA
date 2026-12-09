@@ -9,6 +9,12 @@
 - **$C_2$**：v2 完整结构，源 CE + 第一路源条件预测 + 第二路目标条件预测（与 $B_2$ 逐项对齐）
 - **$B_{\mathrm{no\text{-}edge}}$**：令 $e_v \equiv 0$、隐藏宽度 `112`（严格对齐不含 $\chi$ 的 `14,336` 参数）的无边路由对照（4 代表方向 × 3 种子 = 12 单元）
 
+## 核心结论摘要
+
+- **封存与复算**：`BLIND FREEZE a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)。
+- **12 方向等权宏均值**：$A_0$ **70.84%** → $A_\mu$ **71.54%** → $B_{\mathrm{var}}$ **72.03%** → $B_2$ **72.58%** → **$C_2$ 72.75%**（AUC **79.00%** / NLL **0.6724**，距 DisRFM-E / H / S 分别 −0.17 / −1.57 / −1.93 pp）。
+- **核心差值**：$\Delta_{\mathrm{overall},\mu} = C_2 - A_\mu = +1.2069\text{ pp}$（12/0/0 全胜）；$\Delta_{\mathrm{cond\text{-}vs\text{-}var}} = B_2 - B_{\mathrm{var}} = +0.5535\text{ pp}$（11/0/1）；$\Delta_{\mathrm{target}} = C_2 - B_2 = +0.1692\text{ pp}$（95% CI `[+0.0667, +0.2793]`，4/0/8，`M3→M0/M1` 分别 `+1.72 / +1.38 pp`）；4 方向 $\Delta_{\mathrm{edge}} = B_2 - B_{\mathrm{no\text{-}edge}} = -0.4228\text{ pp}$（0/0/4）。
+
 ## 目录结构
 
 ```text
