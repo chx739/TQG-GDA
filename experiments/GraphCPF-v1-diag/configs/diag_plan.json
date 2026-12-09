@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "blind_manifest": "../GraphCPF-v1/reports/blind_manifest.json",
+  "blind_sha256": "94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84",
+  "v1_plan": "../GraphCPF-v1/configs/plan.json",
+  "phase1": {
+    "d2_seed_eval": 202601,
+    "d2_mask_repeats": 5,
+    "d2_mask_ratio": 0.15,
+    "d3c_logreg_C": 1.0,
+    "d3c_logreg_max_iter": 1000,
+    "bootstrap_replicates": 2000
+  },
+  "phase2_pilot": {
+    "pilot_directions": [[3, 0], [3, 1], [1, 0], [0, 3]],
+    "e1_variants": {
+      "B0_ce_only": {"architecture": "composition", "lambda_rec": 0.0},
+      "B_edge_only": {"architecture": "edge", "R": 32, "lambda_rec": 0.1},
+      "B_edge_only_r64": {"architecture": "edge", "R": 64, "lambda_rec": 0.1},
+      "B_node_mlp_ce": {"architecture": "node", "lambda_rec": 0.0},
+      "B_node_mlp_rec": {"architecture": "node", "lambda_rec": 0.1}
+    },
+    "e2_variants": {
+      "scan_lam05": {"lambda_rec": 0.5},
+      "scan_lam20": {"lambda_rec": 2.0},
+      "scan_lam100": {"lambda_rec": 10.0},
+      "target_only_rec_01": {"lambda_rec": 0.1, "second_branch_only": true},
+      "target_only_rec_10": {"lambda_rec": 1.0, "second_branch_only": true}
+    },
+    "e2_probe_epochs": [1, 5, 10, 25, 50, 100],
+    "e3_trigger_eta_dec_threshold": 0.10,
+    "e3_variants": {
+      "E3_dec_only": {"lambda_rec": 0.1, "projected_weight": 1.0, "full_weight": 0.0},
+      "E3_dec_weighted": {"lambda_rec": 0.1, "projected_weight": 10.0, "full_weight": 1.0}
+    },
+    "training": {
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "lr_min": 0.00001,
+      "epochs": 100,
+      "batch_size": 64
+    }
+  }
+}

@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v1-diag
+plugins: anyio-4.2.0, hydra-core-1.3.2
+collecting ... collected 22 items
+
+tests/test_diag.py::test_d1_orthogonality_and_exact_margin[cpu] PASSED   [  4%]
+tests/test_diag.py::test_d1_orthogonality_and_exact_margin[cuda] PASSED  [  9%]
+tests/test_diag.py::test_d2_fixed_masks_and_no_neighbor_shortcut[cpu] PASSED [ 13%]
+tests/test_diag.py::test_d2_fixed_masks_and_no_neighbor_shortcut[cuda] PASSED [ 18%]
+tests/test_diag.py::test_all_variants_zero_init_and_recovery_weights[cpu] PASSED [ 22%]
+tests/test_diag.py::test_all_variants_zero_init_and_recovery_weights[cuda] PASSED [ 27%]
+tests/test_diag.py::test_three_updates_gradient_probe_is_bit_identical[scan_lam05-cpu] PASSED [ 31%]
+tests/test_diag.py::test_three_updates_gradient_probe_is_bit_identical[scan_lam05-cuda] PASSED [ 36%]
+tests/test_diag.py::test_three_updates_gradient_probe_is_bit_identical[target_only_rec_10-cpu] PASSED [ 40%]
+tests/test_diag.py::test_three_updates_gradient_probe_is_bit_identical[target_only_rec_10-cuda] PASSED [ 45%]
+tests/test_diag.py::test_composition_training_matches_v1_step_alignment[cpu] PASSED [ 50%]
+tests/test_diag.py::test_composition_training_matches_v1_step_alignment[cuda] PASSED [ 54%]
+tests/test_diag.py::test_landlock_and_independent_phase1_phase2_scores[cpu] PASSED [ 59%]
+tests/test_diag.py::test_landlock_and_independent_phase1_phase2_scores[cuda] PASSED [ 63%]
+tests/test_diag.py::test_e3_requires_verified_phase1_seal[0.0999-True] PASSED [ 68%]
+tests/test_diag.py::test_e3_requires_verified_phase1_seal[0.1-False] PASSED [ 72%]
+tests/test_diag.py::test_e3_requires_verified_phase1_seal[0.11-False] PASSED [ 77%]
+tests/test_diag.py::test_v1_verifier_rejects_tampered_inventory[pin] PASSED [ 81%]
+tests/test_diag.py::test_v1_verifier_rejects_tampered_inventory[checkpoint] PASSED [ 86%]
+tests/test_diag.py::test_v1_verifier_rejects_tampered_inventory[adapter] PASSED [ 90%]
+tests/test_diag.py::test_v1_verifier_rejects_tampered_inventory[prediction] PASSED [ 95%]
+tests/test_diag.py::test_cluster_bootstrap_preserves_seed_pairing_and_bucket_ties PASSED [100%]
+
+======================== 22 passed in 138.40s (0:02:18) ========================
