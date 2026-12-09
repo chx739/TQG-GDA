@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v2
+plugins: anyio-4.2.0, hydra-core-1.3.2
+collecting ... collected 8 items
+
+tests/test_graphcpf_v2.py::test_fast_single_center_matches_brute_force[synthetic] PASSED [ 12%]
+tests/test_graphcpf_v2.py::test_fast_single_center_matches_brute_force[unlabeled-Mutagenicity] PASSED [ 25%]
+tests/test_graphcpf_v2.py::test_zero_center_information_leakage PASSED   [ 37%]
+tests/test_graphcpf_v2.py::test_zero_init_and_relationship_identities PASSED [ 50%]
+tests/test_graphcpf_v2.py::test_parameter_counts_and_bitwise_pairing PASSED [ 62%]
+tests/test_graphcpf_v2.py::test_raw_mean_head_matches_d3c_on_synthetic_units PASSED [ 75%]
+tests/test_graphcpf_v2.py::test_landlock_and_dual_stage_cli[cpu] PASSED  [ 87%]
+tests/test_graphcpf_v2.py::test_landlock_and_dual_stage_cli[cuda] PASSED [100%]
+
+========================= 8 passed in 71.44s (0:01:11) =========================
