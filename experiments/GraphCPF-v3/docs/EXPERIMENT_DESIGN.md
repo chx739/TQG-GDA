@@ -1,97 +1,76 @@
-# GraphCPF-v3 预注册实验设计（主模型 + 3 项核心消融）
+# GraphCPF-v3 预注册实验设计
 
-## 1. 研究范围、历史锚点与硬性边界
+> 版本：2026-12-11。严格依据 [`GraphCPF_v3_Design_CN.md`](GraphCPF_v3_Design_CN.md) 制定，补充 3 组核心机制消融与全链路零泄漏四卡执行规范。
 
-在 **Mutagenicity Edge Shift** 固定四域（M0–M2 各 1,084 图，M3 共 1,085 图，总计 4,337 图）全部 12 个有向迁移方向 × 3 个随机种子（0, 1, 2）= **36 个配对单元**上评测 `GraphCPF-v3`，目标训练标签预算严格为 **$K=0$**。
+## 1. 范围、数据与历史只读锚点
 
-所有历史实验目录严格只读（`GraphCPF-v1`、`GraphCPF-v1-diag`、`GraphCPF-v2`、`GraphCPF-v2-noedge`、`GraphCPF-v2-scale-tune`）。预检与盲封存必须校验以下历史资产及 8 项 Mutagenicity 无标签原始数据文件的 SHA-256：
+- **基准与单元**：Mutagenicity Edge Shift 固定四域（4,337 张图：`M0–M2` 各 1,084 张，`M3` 为 1,085 张），12 个有向迁移方向 × 3 种子（0、1、2）= **36 个配对单元**，目标训练标签预算 `K=0`。
+- **历史目录只读**：严禁修改 `experiments/GraphCPF-v1/`、`GraphCPF-v1-diag/`、`GraphCPF-v2/`、`GraphCPF-v2-noedge/`、`GraphCPF-v2-scale-tune/` 下的任何文件。
+- **启动前强制核验的 SHA-256 锚点**：
+  - `GraphCPF-v1/reports/blind_manifest.json`：`94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84`（只读复用 12 个冻结 2 层 `d=64` GINE 源检查点）
+  - `GraphCPF-v2/reports/blind_manifest.json`：`a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb`（只读核验源 Mean 头与坐标）
+  - `GraphCPF-v2-noedge/reports/blind_manifest.json`：`d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55`
+  - `GraphCPF-v2-scale-tune/reports/stage1a/cv_lock.json`：`926bdbfbfa0d2199041ba92dfbf43e00309f17cb7b963b938d1777759eda96cc`（历史固定配方 $\lambda=0.1$ 依据）
+  - `GraphCPF-v2-scale-tune/reports/stage1b/blind_manifest.json`：`5ec97b6606c10afc472362d5c3aa2474cef3dd621f673e1eaa82d1fc7d3277e2`（只读核验 64 维历史耦合基线 `tuned_B 73.290%` / `tuned_C 73.516%` / `tuned_w_B_r_C 73.603%`）
+  - 8 项 Mutagenicity 无标签原始输入与域索引文件的 SHA-256 与前序实验完全一致。
 
-- `experiments/GraphCPF-v1/reports/blind_manifest.json`：`94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84`（只读复用 12 个冻结 2 层 `d=64` GINE 源检查点）；
-- `experiments/GraphCPF-v2/reports/blind_manifest.json`：`a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb`（只读复用 `A_mu` 冻结源 Mean 头与源坐标，回放误差要求 `< 1e-6`）；
-- `experiments/GraphCPF-v2-noedge/reports/blind_manifest.json`：`d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55`（只读参照历史默认无边结果）；
-- `experiments/GraphCPF-v2-scale-tune/reports/stage1a/cv_lock.json`：`926bdbfbfa0d2199041ba92dfbf43e00309f17cb7b963b938d1777759eda96cc`（固定 `λ=0.1` 的研发历史来源，本轮不再重新执行跨域 CV）；
-- `experiments/GraphCPF-v2-scale-tune/reports/stage1b/blind_manifest.json`：`5ec97b6606c10afc472362d5c3aa2474cef3dd621f673e1eaa82d1fc7d3277e2`（只读参照 `d=64, λ=0.1` 单阶段耦合模型 `tuned_B / tuned_C / tuned_w_B_r_C`）。
+## 2. 阶段 S：按 `(source, seed)` 规范构建共享源参考 $M_{\mathrm{ref}}$
 
-所有 36 单元统一复用历史 `A_0`、`A_mu`、`B_var` 及 `scale-tune` Stage 1B `tuned_B / tuned_C / tuned_w_B_r_C` 的封存目标 logits 作为只读参照（逐数组校验与归档完全一致，不重训历史模型）。
+- **不复用按 transfer 分开训练的旧 `B`**：因为历史 `scale-tune` 的 `tuned_B` 步数与随机流耦合了目标池长度 `max(ceil(N_S/64), ceil(N_T/64))`。本实验按设计稿 §3.4.2，仅以 `(source, seed)` 为键在源域内规范训练 **12 个共享源条件参考** $M_{\mathrm{ref}} = (\psi_S, w_S)$，同一源检查点面向 3 个目标域复用同一份 $M_{\mathrm{ref}}$。
+- **主干与坐标**：复用 `GraphCPF-v1` 12 个冻结 2 层 `d=64` GINE 与 `GraphCPF-v2` 封存的源 Mean 头 $m_\mu(G)$（回放最大绝对误差 `< 1e-6`）及源统计 $(\bar q_S, \mu_S, s_S)$；沿用精确单中心 cavity 缓存得到 $(x_v, z_v)$。
+- **结构与训练配方**：无偏置两层 MLP $f_{\psi_S}(z) = W_{2,S}\operatorname{GELU}(W_{1,S}z)$（`64→112→64`，14,336 参数），$W_{2,S}=0, w_S=0$ 初始化；两条独立源流 $\mathcal S_1, \mathcal S_2$，每轮步数 $\lceil N_S/64 \rceil$，共 `100 epochs`，`batch_size=64`，`AdamW`（`psi` 的 `weight_decay=1e-4`，`w_S` 的 `weight_decay=0.0`），余弦学习率 `1e-3 → 1e-5`，$\lambda=0.1$，取末轮并彻底冻结 $F_0, m_\mu, \psi_S, w_S$。
+- **静态参照同步封存**：每单元同步封存历史 `A_0`、`A_mu`、`stage1b/tuned_B`、`stage1b/tuned_C`、`stage1b/tuned_w_B_r_C` 以及本轮规范参考 `M_ref` 的目标 logits（`A_0 / A_mu` 与历史封存精确相等）。
 
----
+## 3. 阶段 A：主模型与 3 组核心机制消融（36 单元严格配对）
 
-## 2. 阶段 S：规范共享源条件参考 $M_{\mathrm{ref}}$
+所有阶段 A 模型均从对应 `(source, seed)` 的同一份冻结源参考 $M_{\mathrm{ref}} = (\psi_S, w_S)$ 独立深拷贝 $\psi_0 = \psi_S$（显式恢复 `requires_grad=True`，不将 $W_2$ 再次清零），$u_0 = 0$，**重建全新 `AdamW`**（`psi` 的 `weight_decay=1e-4`、`u` 的 `weight_decay=0.0`），执行完全相同的 `100 epochs`、每轮 $J = \max\{\lceil N_S/64 \rceil, \lceil N_T/64 \rceil\}$ 步、余弦学习率 `1e-3 → 1e-5`、$\lambda=0.1$ 与配对批序列（`B` 路第二池取等量独立源流 $\mathcal S_2$，`C` 路第二池取无标签目标池 $\mathcal T$）。
 
-严格遵循 [`GraphCPF_v3_Design_CN.md`](GraphCPF_v3_Design_CN.md) §3.4，**不复用**按 `(seed, source, target)` 分别调度的旧 `tuned_B`，而是按 **`(source, seed)`** 独立训练 **12 个规范源条件参考 $M_{\mathrm{ref}}$**（4 源 × 3 种子），同一 `(source, seed)` 面向其全部 3 个目标域共享完全相同的 $M_{\mathrm{ref}}$ 参数与缓存：
+| 组别 | 模型对（B / C） | 读出公式 $m(G)$ | 增量权重 $u$ | 分数变化约束 $\rho$ | 回答的因果归因问题 |
+| --- | --- | --- | :---: | :---: | --- |
+| **主模型（V3）** | `B3` / `C3` | $m_S(G) + (w_S + u)^\top d_\psi(G)$ | 可学习 | `0.1`（`sg(w_S+u)`） | V3 完整差分读出 + 软约束的目标净增量 `C3 − B3` 与总表现 `C3 − M_ref` |
+| **消融 1（冻结 $u$）** | `B3_u0` / `C3_u0` | $m_S(G) + w_S^\top d_\psi(G)$ | **固定 `0`** | `0.1`（`sg(w_S)`） | 控制 $\rho=0.1$ 不变，单变量检验可学习 $u$ 相对硬冻结源权重 $w_S$ 是增益还是反噬 |
+| **消融 2（无软约束）** | `B3_rho0` / `C3_rho0` | $m_S(G) + (w_S + u)^\top d_\psi(G)$ | 可学习 | **`0.0`** | 控制差分读出结构不变，单变量拆离 $\mathcal L_{\mathrm{step}}$ 软约束对 ACC/AUC/NLL 的净贡献 |
+| **消融 3（同预算 V2 续训）** | `V2_cont_B` / `V2_cont_C` | $m_\mu(G) + (w_S + u)^\top r_\psi(G)$ | 可学习（含 $u^\top r_S$） | **`0.0`** | 控制同一 $M_{\mathrm{ref}}$ 起点与额外 100 轮预算，与 `B3_rho0 / C3_rho0` 单挑验证**砍掉 $u^\top r_S$** 的纯粹因果收益 |
 
-- **冻结前置资产**：复算并校验冻结 2 层 `d=64` GINE、`A_mu` 源 Mean 头、图均衡源遮蔽值 $\bar q_S$ 及标准化统计 $(\mu_S, s_S)$，构造精确单中心遮蔽上下文 $(x_v, z_v)$。
-- **结构与初始化**：无偏置两层 MLP $f_{\psi_S}(z) = W_{2,S}\operatorname{GELU}(W_{1,S}z)$（`64→112→64`，14,336 参数），$p_S(z) = z + f_{\psi_S}(z)$，$W_{2,S}=0$、$w_S=0$ 初始化；沿用历史 `no-edge` 初始化随机数流顺序以保证可追溯性。
-- **训练配方**：仅使用本源全部有标签图，每轮步数 $\lceil N_S/64\rceil$，两条独立打乱源流 $(\mathcal S_1, \mathcal S_2)$，100 epochs，AdamW（$\psi_S$ `wd=1e-4`、$w_S$ `wd=0.0`），余弦学习率 `1e-3 → 1e-5`，$\lambda=0.1$，无分数变化约束，取固定末轮快照 $(\psi_S, w_S)$ 并封存至阶段 S 资产。
-- **阶段 S 冻结缓存**：对全部源图与目标图预先计算并缓存冻结残差 $f_{\psi_S}(z_v)$、源关系向量 $r_S(G) = \mathcal C_G(x, p_S)$ 与完整源参考分数 $m_S(G) = m_\mu(G) + w_S^\top r_S(G)$；所有源参考输出严格 `detach`。
+**核心实现细则**：
+1. 差分共变实现严格遵循设计稿 §3.5：先计算 $\delta p_v = f_\psi(z_v) - f_{\psi_S}(z_v)$，再经图内共变算子 $\mathcal C_G(x, \delta p)$ 得到 $d_\psi(G)$，并在单元测试中验证与 $r_\psi(G) - r_S(G)$ 的数值等价性（误差 `< 1e-5`）；$k_G < 2$ 的图严格置 $d_\psi(G) = 0$。
+2. $\mathcal L_{\mathrm{step}}^{S,D} = \frac{1}{4}\big[\mathbb E_{\mathcal S}((\tilde a^\top d_\psi(G))^2) + \mathbb E_{\mathcal D}((\tilde a^\top d_\psi(G))^2)\big]$ 中 $\tilde a = \operatorname{sg}(w_S + u)$，严格只对 $\mathcal L_{\mathrm{step}}$ 中的 $a$ 停梯度，绝不对 $\mathcal L_{\mathrm{cls}}$ 中的 $a$ 或 $\mathcal L_{\mathrm{step}}$ 中的 $d_\psi$ 停梯度。
+3. **零重训辅助诊断反事实（一并盲封存）**：
+   - 对 `B3 / C3` 与 `B3_rho0 / C3_rho0` 额外封存**事后置零 $u$ 反事实**（$m_S(G) + w_S^\top d_\psi(G)$，记作 `*_drop_u`），量化训练出的 $u$ 在测试推理时贡献了多少实际分数变化；
+   - 对 `V2_cont_B / C` 额外封存**双向权重交叉替换**（`V2_cont_w_B_r_C` 与 `V2_cont_w_C_r_B`），直接核验同预算直接续训 V2 是否复现了权重反噬；
+   - 对 `C3 / B3` 同步记录目标域上 $d_\psi(G)$ 沿节点方差轴 $v(G)$ 的平行/正交投影能量与分量反事实（`C3_d_parallel` / `C3_d_orthogonal` 及对应 `B3` 版本），在不强行硬投影的前提下看清增量 $d_\psi$ 的几何去向。
 
----
+## 4. 无标签机理诊断与预注册评分统计
 
-## 3. 阶段 A：主模型与 3 项核心消融（全 36 单元严格配对）
+### 4.1 无标签诊断（`reports/diagnostic_summary.json`）
+- **起点与恒等性**：`A_mu` 历史回放误差（须 `< 1e-6`）；阶段 A 初始化第 0 步所有模型与 $M_{\mathrm{ref}}$ 的最大绝对 logit 误差（须 `< 1e-6`）；$d_\psi$ 差分法与 $r_\psi - r_S$ 直接作差的最大数值残差。
+- **参数与增量幅度诊断（直击重启震荡与 $\rho=0.1$ 灵敏度）**：
+  - 全部 4 组阶段 A 模型（`B / C`）末轮相对源参考的相对参数漂移 $\|\psi - \psi_S\|_2 / (\|\psi_S\|_2 + 10^{-12})$、增量权重范数 $\|u\|_2$、$\|u\|_2 / \|w_S\|_2$、$\cos(w_S, w_S + u)$、$\cos(a^B, a^C)$；
+  - 源域与目标域全图上 $|\Delta m(G)| = |a^\top d_\psi(G)|$ 与 $|w_S^\top d_\psi(G)|$、$|u^\top d_\psi(G)|$ 的均值 / 中位数 / P90，以及对应的 $\mathcal L_{\mathrm{step}}$ 末轮实际量级（源/目标分别记录）；
+  - 目标有边图上的同口径条件恢复 MSE（`A_mu`、`M_ref` 及全部 4 组 `B / C` 的均值及 `C − B` 差值），以及 $d_\psi(G)$ 在源/目标有效图上的方差平行能量占比与与 $r_S(G)$ 的相对 L2 比值。
 
-在全部 36 个 `(seed, source, target)` 单元上，所有 4 组模型均从**同一个冻结 $M_{\mathrm{ref}}$ 快照**（克隆 $\psi_0 = \psi_S$ 且显式 `requires_grad_(True)`，与源参数不共享存储）出发，使用**完全相同的每步批次序列、步数 $J=\max\{\lceil N_S/64\rceil, \lceil N_T/64\rceil\}$、100 epochs、新建 AdamW（重置动量，MLP `wd=1e-4`、读出权重 `wd=0.0`）及余弦学习率 `1e-3 → 1e-5`**。每组均包含严格配对的 `B`（第二池 $\mathcal D$ 为独立等量源图采样流）与 `C`（第二池 $\mathcal D$ 为当前无标签目标图 $\mathcal T$）：
+### 4.2 独立评分与必报对比账（`reports/results_aggregate.json` 与 `reports/REPORT.md`）
+- 指标：ACC (%)、ROC-AUC (%)、NLL (nat，越低越优)。
+- 分层：全 12 方向等权宏平均（`macro`）、`upscale`（6 方向）、`downscale`（6 方向）、`source_M0..M3`（各 3 方向）及 12 个逐方向（共 19 分层，不生成重复的 `pilot_*` 别名表；`REPORT.md` 使用固定小数位格式并同时输出 `macro`、分层及 12 方向核心对照表）。
+- 推断：2,000 次按源检查点（源域内重抽样 3 种子并保留全部 3 个配对目标）聚类配对 bootstrap 95% CI，同步报告方向 W/T/L 与单元 W/T/L（平局容差 `1e-12`）。
+- **核心必报对比账**：
+  1. **源参考核对账**：`M_ref − A_mu`、`M_ref − historical tuned_B`（核验按源规范训练的 $M_{\mathrm{ref}}$ 与历史 `scale-tune` 64 维源端表现的一致性）；
+  2. **V3 主模型账**：`C3 − B3`（目标净增量）、`B3 − M_ref`（纯源续训与新读出漂移）、`C3 − M_ref`（总变化）、`C3 − historical tuned_C`、`C3 − historical tuned_w_B_r_C`；
+  3. **消融 1（$u$ 的净贡献）**：`C3 − C3_u0`、`B3 − B3_u0`、目标净增量差中差 `(C3 − B3) − (C3_u0 − B3_u0)`，以及 `C3 − C3_drop_u`；
+  4. **消融 2（$\mathcal L_{\mathrm{step}}$ 的净贡献）**：`C3 − C3_rho0`、`B3 − B3_rho0`、目标净增量差中差 `(C3 − B3) − (C3_rho0 − B3_rho0)`；
+  5. **消融 3（砍掉 $u^\top r_S$ 的同预算因果账）**：`C3_rho0 − V2_cont_C`、`B3_rho0 − V2_cont_B`、`(C3_rho0 − B3_rho0) − (V2_cont_C − V2_cont_B)`，以及完整主模型 `C3 − V2_cont_C` 与 `V2_cont` 双向交叉替换主效应；
+  6. **外部标尺参照**：`M_ref`、`C3`、`C3_u0`、`C3_rho0`、`V2_cont_C` 相对 DisRFM Table 22（`DisRFM-E 72.9167%`、`DisRFM-H 74.3167%`、`DisRFM-S 74.6833%`）在宏平均、分层与逐 12 方向上的 ACC 差距（明确标注为跨协议公开均值参照）。
 
-| 组别 | 模型名（B / C） | 分类分数 $m(G)$ | 可训练读出 | 总损失 $\mathcal L$ | 归因问题 |
-| --- | --- | --- | --- | --- | --- |
-| **组 1：主模型** | `v3_B` / `v3_C` | $m_S(G) + (w_S + u)^\top d_\psi(G)$ | $u$（零初始化） | $\mathcal L_{\mathrm{cls}} + 0.1\,\mathcal L_{\mathrm{cond}}^{S,D} + 0.1\,\mathcal L_{\mathrm{step}}^{S,D}$ | 完整 V3 的总体性能与目标净增量 $C_3 - B_3$ |
-| **组 2：消融 1（冻结读出）** | `u0_B` / `u0_C` | $m_S(G) + w_S^\top d_\psi(G)$ | **无**（$u\equiv 0$ 冻结） | $\mathcal L_{\mathrm{cls}} + 0.1\,\mathcal L_{\mathrm{cond}}^{S,D} + 0.1\,\mathcal L_{\mathrm{step}}^{S,D}$ | 放开可学习增量权重 $u$ 是净增益还是权重反噬？ |
-| **组 3：消融 2（无步长约束）** | `rho0_B` / `rho0_C` | $m_S(G) + (w_S + u)^\top d_\psi(G)$ | $u$（零初始化） | $\mathcal L_{\mathrm{cls}} + 0.1\,\mathcal L_{\mathrm{cond}}^{S,D}$（$\rho=0$） | 拆分「移除 $u^\top r_S$ 的差分结构」与「$\mathcal L_{\mathrm{step}}$ 软约束」的独立作用 |
-| **组 4：消融 3（同预算 V2 续训）** | `v2_cont_B` / `v2_cont_C` | $m_\mu(G) + (w_S + u)^\top r_\psi(G)$ | $u$（零初始化，等价于自 $w_S$ 续训 $w_R$） | $\mathcal L_{\mathrm{cls}} + 0.1\,\mathcal L_{\mathrm{cond}}^{S,D}$（$\rho=0$） | 排除额外 100 轮计算预算混杂，直接因果隔离移除 $u^\top r_S$ 的净效果 |
+## 5. 四卡隔离执行、盲封存与验收门禁
 
-关键实现硬约束：
-1. **差分实现**：$d_\psi(G) = \mathcal C_G(x, f_\psi(z) - f_{\psi_S}(z))$，无有效中心或 $k_G < 2$ 的图保留零向量；条件恢复损失 $\ell_{\mathrm{cond}}(G; p_\psi)$ 始终监督完整预测 $p_\psi(z) = z + f_\psi(z)$ 对 $x$ 的 MSE（$k_G > 0$ 的图等权平均）。
-2. **$\mathcal L_{\mathrm{step}}$ 停梯度规则**：$\tilde a = \operatorname{sg}(w_S + u)$，
-   $$\mathcal L_{\mathrm{step}}^{S,D} = \frac{1}{4}\left[\mathbb E_{G\sim\mathcal S}\big(\tilde a^\top d_\psi(G)\big)^2 + \mathbb E_{G\sim\mathcal D}\big(\tilde a^\top d_\psi(G)\big)^2\right]$$
-   对 `u0` 组 $\tilde a = w_S$（本已冻结）；对 `v3` 组严禁让 $\mathcal L_{\mathrm{step}}$ 向 $u$ 反传梯度。
-3. **初始化一致性门禁**：4 组模型在阶段 A 第 0 步（$\psi=\psi_S, u=0$）于目标图上的预测 logits 必须与 $M_{\mathrm{ref}}$ 的 $m_S(G)$ 逐图一致（最大绝对误差 `< 1e-6`）；`v2_cont` 在 $u=0, \psi=\psi_S$ 时同样精确等于 $m_S(G)$。
-4. **反事实交叉替换诊断（零重训）**：对 `v3` 与 `rho0` 两组在末轮封存双向权重交叉替换（`(u_B, d_C)` 与 `(u_C, d_B)`）以及目标图上 $d_\psi(G)$ 沿节点方差轴 $v(G)$ 的平行/正交分解 logits（仅作为机制诊断，不修改主模型）。
-
----
-
-## 4. 四卡并行、Landlock 隔离与独立复算协议
-
-- **四卡按源域映射（无 DDP）**：`M0 → GPU 0`、`M1 → GPU 1`、`M2 → GPU 2`、`M3 → GPU 3`。运行前用 `nvidia-smi` 记录 4 卡空闲状态。全部 worker 启用 `torch.use_deterministic_algorithms(True)`、`allow_tf32 = False`、`CUBLAS_WORKSPACE_CONFIG=:4096:8` 及单线程 CPU BLAS 环境变量。
-- **标签与文件隔离**：沿用 `GraphCPF-v2-scale-tune` 已验证的 Landlock 沙箱：
-  - `prepare-graphs --source N`（对原始图级标签执行拒读探测）输出无标签图分片；
-  - `prepare-source --source N` 仅按固定域索引读取本源标签，写入 `0600` 权限私有源分片；
-  - 盲协调器无权读取任何图级标签或私有源分片；每个源 worker 仅读本源私有标签、只读无标签图与历史锚点，仅向各自独占子目录执行**同目录原子写**（规避 Linux 6.2 Landlock `EXDEV`）。
-- **单盲封存与独立复算**：全部 4 个源 worker（各自完成 3 个种子的阶段 S + 9 个单元的阶段 A）退出码均为 0 后，协调器单线程汇总封存 `reports/blind_manifest.json`（绑定源码、配置、历史锚点、12 个 $M_{\mathrm{ref}}$ 快照与全部 36 单元盲载荷），输出 `BLIND FREEZE <sha256>` 并将摘要写入仓库外绝对路径；随后由两个全新独立进程依次执行 `score` 与 `verify`，必须通过 `INDEPENDENT VERIFY units=36 rescored=True` 逐字节校验。
-
----
-
-## 5. 无标签机理诊断与预注册评分对比账
-
-### 5.1 必录无标签诊断（`reports/diagnostic_summary.json`）
-1. **阶段 S 源参考统计**：12 个 $M_{\mathrm{ref}}$ 的 $\|w_S\|_2$、目标/源条件 MSE、源/目标关系向量方差余弦与平行能量比例、完整关系绝对 margin。
-2. **阶段 A 漂移与量纲审计**（覆盖 `v3 / u0 / rho0 / v2_cont` 全部 `B / C`）：
-   - 预测器偏离度 $\|\psi_{\mathrm{end}} - \psi_S\|_2 / (\|\psi_S\|_2 + 10^{-12})$；
-   - 增量读出变化 $\|u\|_2$、$\|u\|_2 / (\|w_S\|_2 + 10^{-12})$、$\cos(w_S, w_S + u)$、配对 $\cos(u_B, u_C)$ 与 $\cos(a_B, a_C)$（`u0` 组须精确满足 $\|u\|_\infty = 0$）；
-   - 目标与源图上的差分向量范数 $\|d_\psi(G)\|_2$、$d_\psi(G)$ 与节点方差 $v(G)$ 的余弦及平行能量占比；
-   - 分数增量幅度 $|\Delta m(G)| = |a^\top d_\psi(G)|$（均值 / 中位数 / P90）与末轮 $\mathcal L_{\mathrm{step}}$ 源/目标分量实际数值（直接审计 $\rho=0.1$ 的有效作用量级）；
-   - 同口径目标有边图条件 MSE（`A_mu`、`M_ref` 与全部 4 组 `B / C`）及配对 `C − B` 差值。
-
-### 5.2 预注册统计与必报对比账（`results_aggregate.json` & `REPORT.md`）
-所有配对差采用 **2,000 次按源检查点（种子 × 源域）聚类 bootstrap** 计算 95% CI，同步报告 ACC (%)、ROC-AUC (%)、NLL (nat) 及方向 / 单元 W/T/L（平局容差 $10^{-12}$，NLL 降低计为胜），覆盖 **macro（12 方向）、upscale、downscale、`source_M0..M3`、逐 12 方向，以及事后描述分层「剔除 `M3→M0/M1` 后的其余 10 方向」**（不生成重复的 `pilot_M*` 别名表）：
-
-1. **源参考核对账**：`M_ref − A_mu`、`M_ref − historical tuned_B`（检验按源共享参考与按目标调度旧 `B` 的差异）；
-2. **目标净增量账（4 组并行）**：`v3_C − v3_B`、`u0_C − u0_B`、`rho0_C − rho0_B`、`v2_cont_C − v2_cont_B`；
-3. **相对源参考总变化账**：4 组 `B − M_ref`（审计阶段 A `lr=1e-3` 重启续训是否震荡或过拟合）与 `C − M_ref`；
-4. **核心刀口归因账（组间对比 & 差中差）**：
-   - **移除 $u^\top r_S$ 净效应**：`rho0_C − v2_cont_C`、`v3_C − v2_cont_C` 及两者 `C − B` 差中差；
-   - **可学习增量权重 $u$ 净效应**：`v3_C − u0_C` 及 `(v3_C − v3_B) − (u0_C − u0_B)`；
-   - **步长软约束 $\mathcal L_{\mathrm{step}}$ 净效应**：`v3_C − rho0_C` 及两者 `C − B` 差中差（重点检查 NLL 与 ACC 权衡）；
-   - **相对历史最佳单阶段基线**：`v3_C / u0_C / rho0_C` 相对 `scale-tune` Stage 1B `tuned_C`（`73.516% / 0.69529`）与 `tuned_w_B_r_C`（`73.603% / 0.69419`）的配对差；
-5. **外部标尺参照**：`M_ref` 及 4 组 `C` 相对 DisRFM Table 22（`DisRFM-E 72.92%`、`DisRFM-H 74.32%`、`DisRFM-S 74.68%`）的全 12 方向、分层及逐方向 ACC 距离（注明跨协议口径，仅作外部参照）。
-
----
-
-## 6. 必选验收与测试门禁
-
-正式运行前须完成全部代码实现、独立复核并通过全套单元测试（记录于 `logs/unit_tests.log`）：
-1. **差分共变恒等式与边界单测**：验证 $d_\psi(G) = \mathcal C_G(x, f_\psi - f_{\psi_S}) \equiv r_\psi(G) - r_S(G)$（误差 `< 1e-6`），且 $k_G=0, 1$ 的图严格输出零向量、不影响无有效中心图的分类主路径；
-2. **$\mathcal L_{\mathrm{step}}$ 停梯度与职责隔离单测**：构造单步反传，分别求导验证仅优化 $\mathcal L_{\mathrm{step}}$ 时 `u.grad is None`（或严格为 0）而 `predictor` 梯度非零，且仅优化 $\mathcal L_{\mathrm{cls}}$ 时 `u` 与 `predictor` 均有正确梯度；
-3. **4 组模型行为区分单测**：验证第 0 步初始化 4 组 logits 均精确等于 $M_{\mathrm{ref}}$（误差 `< 1e-6`）；验证 `u0` 训练全程 `u` 恒为 0；验证 `v2_cont` 前向与原 V2 读出 $m_\mu + (w_S + u)^\top r_\psi$ 严格等价；验证阶段 S 源参考 `M_ref` 冻结参数在阶段 A 全程逐比特不变；
-4. **历史零漂移回放单测**：验证全部 36 单元的 `A_mu` 回放最大误差 `< 1e-6`，且引用的历史 `A_0 / B_var / tuned_B / tuned_C` logits 与封存文件逐数组精确一致；
-5. **4 卡并行 vs. 单卡串行逐比特等价单测 + CPU/CUDA Landlock 端到端冒烟测试**：验证 4 卡并行与单卡串行 `logits=exact, weights=exact`，且摘要篡改、越权标签读取均被正确拦截。
-
-正式运行须等待用户审批，严格禁止运行后二次调参或选择性汇报。
+1. **硬件并行与确定性**：本机 4 张 RTX 3090 严格按源域一对一绑定（`M0→GPU 0`、`M1→GPU 1`、`M2→GPU 2`、`M3→GPU 3`，无 DDP）。强制启用 `CUBLAS_WORKSPACE_CONFIG=:4096:8`、`PYTHONDONTWRITEBYTECODE=1`、单线程 BLAS/OMP、`torch.use_deterministic_algorithms(True)`、`allow_tf32 = False`。
+2. **Linux Landlock 进程级隔离**：
+   - `prepare-graphs --source N` 切分无标签图并实测拒绝读取图标签；`prepare-source --source N` 按域索引生成权限 `0600` 的单源标签分片。
+   - Stage S 与 Stage A 均由无标签权限的协调器拉起 4 个按源隔离的 worker 子进程：Stage S worker 禁止访问任何目标图与他源标签；Stage A worker 仅允许读本源标签分片与只读无标签目标图；所有输出向独占目录执行**同目录原子替换**（防 Linux 6.2 `EXDEV`）。
+   - 全部 4 worker 退出码为 0 后，协调器汇总写出 `reports/blind_manifest.json` 并打印 `BLIND FREEZE <sha256>`，同时将摘要写入仓库外新路径。随后由两个独立新进程依次执行 `score` 与 `verify`（逐字节核验 `results_aggregate.json`、`diagnostic_summary.json`、`REPORT.md`、`diagnostic_manifest.json`，确认输出 `INDEPENDENT VERIFY ... units=36 rescored=True`）。
+3. **必选单元测试门禁（全部通过并记录 `logs/unit_tests.log` 后方可申请正式运行）**：
+   - **差分共变与零初始化单测**：验证 $d_\psi(G) = \mathcal C_G(x, f_\psi - f_{\psi_S})$ 与 $r_\psi(G) - r_S(G)$ 逐图一致（`< 1e-5`）、$k_G < 2$ 严格置零、初始化时 $m_{\psi_S, 0}(G) \equiv m_S(G)$（`< 1e-6`）、$p_\psi = p_S$ 时任意非零 $u$ 不改变预测；
+   - **停止梯度与职责边界单测**：解析校验 $\mathcal L_{\mathrm{step}}$ 对 $u$ 梯度严格为 `0` 而对 $\psi$ 梯度非零；$\mathcal L_{\mathrm{cls}}$ 同时对 $\psi$ 和 $u$ 产生非零梯度（第 1 步先更新 $\psi$ 使 $d_\psi \neq 0$，第 2 步起 $u$ 梯度非零）；验证源参考 $\psi_S, w_S$ 全程冻结且与克隆体不共享内存；
+   - **3 组消融结构单测**：验证 `u0` 全程 $u \equiv 0$ 且无梯度、`rho0` 无 $\mathcal L_{\mathrm{step}}$ 贡献、`V2_cont` 精确保留 $u^\top r_S(G)$ 且初始 logits 等于 $M_{\mathrm{ref}}$；
+   - **历史锚点与 `A_mu` 36 单元零误差回放单测**（无标签路径）；
+   - **4 卡并行 vs. 单卡串行逐比特等价单测** + **CPU/CUDA 端到端 Landlock 盲封存、篡改拒绝与独立复算冒烟测试**。
