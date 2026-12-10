@@ -11,9 +11,25 @@
 
 ## 核心结论摘要
 
-- **封存与复算**：`BLIND FREEZE a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)。
+- **封存与复算**：`BLIND FREEZE a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb`（`INDEPENDENT VERIFY units=36 rescored=True`），完整分析见 [reports/ANALYSIS.md](reports/ANALYSIS.md) 与 [reports/REPORT.md](reports/REPORT.md)；后续全 12 方向无边配对与机理分解见 [../GraphCPF-v2-noedge/README.md](../GraphCPF-v2-noedge/README.md)。
 - **12 方向等权宏均值**：$A_0$ **70.84%** → $A_\mu$ **71.54%** → $B_{\mathrm{var}}$ **72.03%** → $B_2$ **72.58%** → **$C_2$ 72.75%**（AUC **79.00%** / NLL **0.6724**，距 DisRFM-E / H / S 分别 −0.17 / −1.57 / −1.93 pp）。
 - **核心差值**：$\Delta_{\mathrm{overall},\mu} = C_2 - A_\mu = +1.2069\text{ pp}$（12/0/0 全胜）；$\Delta_{\mathrm{cond\text{-}vs\text{-}var}} = B_2 - B_{\mathrm{var}} = +0.5535\text{ pp}$（11/0/1）；$\Delta_{\mathrm{target}} = C_2 - B_2 = +0.1692\text{ pp}$（95% CI `[+0.0667, +0.2793]`，4/0/8，`M3→M0/M1` 分别 `+1.72 / +1.38 pp`）；4 方向 $\Delta_{\mathrm{edge}} = B_2 - B_{\mathrm{no\text{-}edge}} = -0.4228\text{ pp}$（0/0/4）。
+
+### 与 DisRFM-H 对比（Mutagenicity Edge Shift，ACC %）
+
+> 注：公开参照 [DisRFM Table 22](../../docs/disrfm_baseline.md) 使用 3 层 128 维端到端 HGCN（5 次运行均值）；本实验使用 2 层 64 维冻结 GINE（3 种子均值），跨协议差值仅作公开均值参照。
+
+| 分层 | $C_2$ | DisRFM-H | $C_2 - \text{DisRFM-H}$ (pp) |
+| --- | ---: | ---: | ---: |
+| **全 12 方向宏平均** | **72.75** | **74.32** | **-1.57** |
+| 大 → 小（`downscale`，6 方向） | 72.39 | 72.98 | -0.59 |
+| 小 → 大（`upscale`，6 方向） | 73.11 | 75.65 | -2.54 |
+| `source_M0`（3 方向） | **73.32** | 72.43 | **+0.89** |
+| `source_M1`（3 方向） | 72.90 | 74.53 | -1.63 |
+| `source_M2`（3 方向） | 75.96 | 77.57 | -1.60 |
+| `source_M3`（3 方向） | 68.82 | 72.73 | -3.91 |
+
+- 逐方向 2 胜 10 负：领先 `M0→M2`（+2.32 pp）与 `M0→M3`（+0.96 pp），`M2→M0` 近乎持平（-0.12 pp）；主要缺口集中在 `M3→M1`（-6.89 pp）、`M3→M0`（-3.43 pp）与 `M2→M3`（-3.10 pp），三项合计占总净缺口的 71.3%。
 
 ## 目录结构
 
