@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "raw": "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw",
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "graph_count": 4337,
+  "node_categories": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "edge_categories": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "graphcpf": {
+    "K": 32,
+    "R": 32,
+    "kmeans_max_iter": 50,
+    "tau_min": 0.001,
+    "sigma_min": 1e-06,
+    "epochs": 100,
+    "batch_size": 64,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "bootstrap_replicates": 2000,
+    "d": 64,
+    "lambda_cond": 0.5,
+    "no_edge_hidden_dim": 112,
+    "a_mu_C": 1.0,
+    "a_mu_max_iter": 1000
+  },
+  "disrfm_table22": {
+    "source": "arXiv:2602.00656v2, Table 22 and Appendix I.1",
+    "url": "https://arxiv.org/html/2602.00656v2",
+    "metric": "accuracy_percent",
+    "runs": 5,
+    "macro_mean_pct": {
+      "DisRFM-E": 72.9167,
+      "DisRFM-S": 74.6833,
+      "DisRFM-H": 74.3167
+    },
+    "directions": {
+      "M0->M1": {
+        "DisRFM-E": {
+          "mean_pct": 77.6,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 78.3,
+          "std_pct": 0.7
+        }
+      },
+      "M1->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 0.5
+        },
+        "DisRFM-S": {
+          "mean_pct": 76.6,
+          "std_pct": 0.9
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.3,
+          "std_pct": 1.4
+        }
+      },
+      "M0->M2": {
+        "DisRFM-E": {
+          "mean_pct": 70.2,
+          "std_pct": 1.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 71,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 71.3,
+          "std_pct": 0.4
+        }
+      },
+      "M2->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 1
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.8,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.1,
+          "std_pct": 1.3
+        }
+      },
+      "M0->M3": {
+        "DisRFM-E": {
+          "mean_pct": 66.1,
+          "std_pct": 0.3
+        },
+        "DisRFM-S": {
+          "mean_pct": 68.2,
+          "std_pct": 1
+        },
+        "DisRFM-H": {
+          "mean_pct": 67.7,
+          "std_pct": 0.9
+        }
+      },
+      "M3->M0": {
+        "DisRFM-E": {
+          "mean_pct": 66.8,
+          "std_pct": 4.7
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.5,
+          "std_pct": 1.1
+        },
+        "DisRFM-H": {
+          "mean_pct": 69.2,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M2": {
+        "DisRFM-E": {
+          "mean_pct": 77.9,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78.7,
+          "std_pct": 0.3
+        },
+        "DisRFM-H": {
+          "mean_pct": 79,
+          "std_pct": 1.4
+        }
+      },
+      "M2->M1": {
+        "DisRFM-E": {
+          "mean_pct": 82.3,
+          "std_pct": 0.1
+        },
+        "DisRFM-S": {
+          "mean_pct": 83.1,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 83.3,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M3": {
+        "DisRFM-E": {
+          "mean_pct": 67,
+          "std_pct": 0.8
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.8,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 68.3,
+          "std_pct": 1.9
+        }
+      },
+      "M3->M1": {
+        "DisRFM-E": {
+          "mean_pct": 69.9,
+          "std_pct": 3.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 72.8,
+          "std_pct": 3.7
+        },
+        "DisRFM-H": {
+          "mean_pct": 73,
+          "std_pct": 1.3
+        }
+      },
+      "M2->M3": {
+        "DisRFM-E": {
+          "mean_pct": 71.8,
+          "std_pct": 0.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 73.1,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 73.3,
+          "std_pct": 1.4
+        }
+      },
+      "M3->M2": {
+        "DisRFM-E": {
+          "mean_pct": 74.4,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.6,
+          "std_pct": 0.8
+        },
+        "DisRFM-H": {
+          "mean_pct": 76,
+          "std_pct": 1.6
+        }
+      }
+    }
+  },
+  "pilot_directions": [
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "v1_blind_manifest": "../GraphCPF-v1/reports/blind_manifest.json",
+  "v1_blind_sha256": "94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84",
+  "v2_blind_manifest": "../GraphCPF-v2/reports/blind_manifest.json",
+  "v2_blind_sha256": "a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb",
+  "historical_pins": {
+    "GraphCPF-v1-diag": {
+      "configs/diag_plan.json": "00622716d3d68b6b9f3c0fd78b222ddb89368dc31523158e5e90e0e966262df4",
+      "reports/phase1_d1_gate.json": "aa4d427472cb2f44e15e79e6a9d6fcd31eff5689a90c1ddc8785aff1e76f0e9b",
+      "reports/phase1_summary.json": "b95e455965c0b721d675ab8915fb1af8bff7dc0a3ac7ae8085218c2acb7df5ca",
+      "reports/phase1_summary.replay.json": "2031736f4a9e28d1728c8d899e720c644befa47f53d74b789cae95f57fe257b3",
+      "reports/phase2_full_gate.json": "aaa1a3eb0315712660e7fe6386fc3fb7ba63b228380ab23ed1b4ddb2a4cdcf30",
+      "reports/phase2_pilot_summary.json": "69b2e6a3a49cc1f0678514394a92a68152237087d0ed9a098ec91c7bf229c50a",
+      "reports/phase2_pilot_summary.replay.json": "c861ac0a913bc7402abbac7aa125185ca9b6e33b52acfa6e31a3aeabd7255b77",
+      "results/phase1_readonly.json": "1c7331c0062abb694de24958afff9e7b88cc7d359d02bcd5233863b2089e15a7",
+      "results/phase2_pilot/manifest.json": "a2a47574d1d6a5316923f0c222d3d45c5ab2f4df3c6570c0f18a710edd45d944"
+    },
+    "GraphCPF-v1": {
+      "blind_manifest.json": "94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84",
+      "diagnostic_manifest.json": "5e8d2a5b0e2364e8464ef626cba8071970a507efbe07b5842fdca12f53680b87"
+    },
+    "GraphCPF-v2": {
+      "blind_manifest.json": "a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb",
+      "diagnostic_manifest.json": "426134de193c88a10d2894acbcf73b5cdc10fdc012a898508979b16df177595e"
+    },
+    "GraphCPF-v2-noedge": {
+      "blind_manifest.json": "d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55",
+      "diagnostic_manifest.json": "dbcc35d8915a494450914f1a72814dfe0b13b55acebb8cd03b6f560bd1a31d2d"
+    }
+  },
+  "source_train": {
+    "epochs": 200,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "scale_tune": {
+    "gpu_by_source": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3
+    },
+    "widths": [
+      64,
+      128
+    ],
+    "folds": 5,
+    "fold_seed": 81011,
+    "acc_tolerance_pp": 0.15,
+    "A1": {
+      "gamma_R": [
+        0,
+        0.5,
+        1,
+        2,
+        5,
+        10
+      ],
+      "epochs": [
+        25,
+        50,
+        100
+      ]
+    },
+    "A2": {
+      "lambda": [
+        0.1,
+        0.25,
+        0.5,
+        1
+      ],
+      "wd_psi": [
+        0.0001,
+        0.01
+      ]
+    },
+    "default": {
+      "gamma_R": 0,
+      "epochs": 100,
+      "lambda": 0.5,
+      "wd_psi": 0.0001
+    }
+  }
+}

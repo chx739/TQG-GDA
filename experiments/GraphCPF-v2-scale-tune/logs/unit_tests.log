@@ -1,0 +1,331 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v2-scale-tune
+collecting ... collected 13 items
+
+tests/test_graphcpf_v2_scale_tune.py::test_exact_explicit_l2_derivative PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_parameter_groups_and_zero_gamma_matches_legacy_only_with_matched_decay PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_d128_exact_masking[synthetic] MASK ERROR fast_vs_brute=7.74860382e-07 center_leakage=0
+PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_d128_exact_masking[real-label-free] MASK ERROR fast_vs_brute=1.07288361e-06 center_leakage=0
+PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_parameter_budget_and_zero_init[64-14336] PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_parameter_budget_and_zero_init[128-57344] PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_cv_validation_label_isolation PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_checkpoint_cluster_bootstrap_reuses_seed_draw_across_targets PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_variance_width_contrasts_use_matched_and_historical_inputs PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_pinned_real_historical_preflight_without_graph_labels PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_historical_mean_replay_all_units_label_free Thu Dec 10 18:39:30 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:18:00.0 Off |                  N/A |
+| 32%   41C    P8              22W / 350W |     12MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
++---------------------------------------------------------------------------------------+
+HISTORICAL MEAN REPLAY units=36 max_abs_error=0
+PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_isolated_pipeline_all_stages[cpu] HISTORICAL PREFLIGHT assets=8 anchored_archive_files=66 rosters=[10, 10, 10, 10]
+GRAPH READY M0 graphs=10 sha256=9dd34a8d8fab4f4ec5bf8c79f91f6dcc1e92540893ce40a1371ca08b6f7afd26
+SOURCE READY M0 graphs=10
+GRAPH READY M1 graphs=10 sha256=e43dcca69db8ea27f889c3b6df0145d9d5a400be140b5c0cea01f5aaf1c6e566
+SOURCE READY M1 graphs=10
+GRAPH READY M2 graphs=10 sha256=a60b7f032f49273df853b982fbf9b478f4d5097b1eb8e86ad13d34a894903cd6
+SOURCE READY M2 graphs=10
+GRAPH READY M3 graphs=10 sha256=f965200783d335129dd770dbd087d12f168dd336e576926460fa798a15de52b5
+SOURCE READY M3 graphs=10
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER A1 M1 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A1 M1 pid=2194691 visible=cpu
+LANDLOCK WORKER A1 M3 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A1 M0 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A1 M3 pid=2194693 visible=cpu
+SOURCE DEVICE A1 M0 pid=2194690 visible=cpu
+LANDLOCK WORKER A1 M2 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A1 M2 pid=2194692 visible=cpu
+CV FIRST FIT A1 M1 seconds=0.81
+CV FIRST FIT A1 M0 seconds=0.79
+CV ESTIMATE A1 M1 first_fold_seconds=0.91 projected_pass_seconds=4.57
+CV ESTIMATE A1 M0 first_fold_seconds=0.90 projected_pass_seconds=4.51
+CV FIRST FIT A1 M3 seconds=0.92
+CV FIRST FIT A1 M2 seconds=0.98
+CV ESTIMATE A1 M3 first_fold_seconds=1.03 projected_pass_seconds=5.17
+CV ESTIMATE A1 M2 first_fold_seconds=1.09 projected_pass_seconds=5.46
+CV SOURCE A1 M1 seed=0 cumulative_fits=90
+CV SOURCE A1 M0 seed=0 cumulative_fits=90
+CV SOURCE A1 M3 seed=0 cumulative_fits=90
+CV SOURCE A1 M2 seed=0 cumulative_fits=90
+CV A1 SELECTED {"epochs":1,"gamma_R":10,"lambda":0.5,"wd_psi":0.0001}
+LANDLOCK WORKER A2 M1 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M3 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M0 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M2 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A2 M1 pid=2194695 visible=cpu
+SOURCE DEVICE A2 M3 pid=2194697 visible=cpu
+SOURCE DEVICE A2 M0 pid=2194694 visible=cpu
+SOURCE DEVICE A2 M2 pid=2194696 visible=cpu
+CV FIRST FIT A2 M1 seconds=0.85
+CV FIRST FIT A2 M3 seconds=0.85
+CV ESTIMATE A2 M1 first_fold_seconds=0.87 projected_pass_seconds=4.35
+CV ESTIMATE A2 M3 first_fold_seconds=0.87 projected_pass_seconds=4.34
+CV FIRST FIT A2 M0 seconds=0.88
+CV ESTIMATE A2 M0 first_fold_seconds=0.89 projected_pass_seconds=4.47
+CV FIRST FIT A2 M2 seconds=0.92
+CV ESTIMATE A2 M2 first_fold_seconds=0.94 projected_pass_seconds=4.69
+CV SOURCE A2 M3 seed=0 cumulative_fits=35
+CV SOURCE A2 M1 seed=0 cumulative_fits=35
+CV SOURCE A2 M0 seed=0 cumulative_fits=35
+CV SOURCE A2 M2 seed=0 cumulative_fits=35
+CV LOCK stage1a 1eaf8c17ca573dd3064ac4ad97f4fd0035004487cc951a8b1327bb7c54f7a4ea
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage1b M1 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage1b M1 pid=2195210 visible=cpu
+LANDLOCK WORKER stage1b M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage1b M0 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage1b M2 pid=2195211 visible=cpu
+SOURCE DEVICE stage1b M0 pid=2195209 visible=cpu
+LANDLOCK WORKER stage1b M3 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage1b M3 pid=2195212 visible=cpu
+BLIND SOURCE stage1b M2 seed=0 units=3
+BLIND SOURCE stage1b M1 seed=0 units=3
+BLIND SOURCE stage1b M3 seed=0 units=3
+BLIND SOURCE stage1b M0 seed=0 units=3
+BLIND FREEZE stage1b 31fad83a98545c63b3f6c76eaab4d1229a82f007d493371b64ae669ee73894a3
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage2 M3 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage2 M3 pid=2195474 visible=cpu
+LANDLOCK WORKER stage2 M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage2 M0 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage2 M1 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage2 M0 pid=2195471 visible=cpu
+SOURCE DEVICE stage2 M2 pid=2195473 visible=cpu
+SOURCE DEVICE stage2 M1 pid=2195472 visible=cpu
+SOURCE CHECKPOINT stage2 M3 seed=0 sha256=399f055dbd21666862adcc8f8c9e73d5e5877f27947478c4a5a490e6ac44d7b8
+SOURCE CHECKPOINT stage2 M0 seed=0 sha256=f58063929143f4df4763cfddb23989b94048de1417e8f8edf7c37d1681fbaff9
+SOURCE CHECKPOINT stage2 M2 seed=0 sha256=ac7083e03afc3c3feebb75cbeaa87eb93321433f04207491cb90c787a0f43b91
+SOURCE CHECKPOINT stage2 M1 seed=0 sha256=cca88924b547a0fee281df84efa2fb7cf2e17d7727540ebac00d5a178e9389a7
+BLIND SOURCE stage2 M3 seed=0 units=3
+BLIND SOURCE stage2 M0 seed=0 units=3
+BLIND SOURCE stage2 M2 seed=0 units=3
+BLIND SOURCE stage2 M1 seed=0 units=3
+BLIND FREEZE stage2 9cf273d3f251899550efc688cd1356d0cc3df6db402eaede04f6baa76b9dbd72
+GraphCPF-scale-tune stage3: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/reports/stage1a/cv_lock.json
+GraphCPF-scale-tune stage3: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage3 M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage3 M1 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage3 M3 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage3 M2 pid=2195747 visible=cpu
+SOURCE DEVICE stage3 M1 pid=2195746 visible=cpu
+SOURCE DEVICE stage3 M3 pid=2195748 visible=cpu
+LANDLOCK WORKER stage3 M0 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage3 M0 pid=2195745 visible=cpu
+BLIND SOURCE stage3 M1 seed=0 units=3
+BLIND SOURCE stage3 M2 seed=0 units=3
+BLIND SOURCE stage3 M0 seed=0 units=3
+BLIND SOURCE stage3 M3 seed=0 units=3
+BLIND FREEZE stage3 6baab2ad6d9b2c7bad3c998ca595d91a4b8efd1892342afffa11b883a4c71593
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/reports/stage1b/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/results/stage1b/unit-seed0-M0-M1.json
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M0-M1.json
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/reports/stage3/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta0/repo/experiments/GraphCPF-v2-scale-tune/results/stage3/unit-seed0-M0-M1.json
+SCORED stage1b 31fad83a98545c63b3f6c76eaab4d1229a82f007d493371b64ae669ee73894a3
+INDEPENDENT VERIFY stage1b 31fad83a98545c63b3f6c76eaab4d1229a82f007d493371b64ae669ee73894a3 rescored=True
+SCORED stage2 9cf273d3f251899550efc688cd1356d0cc3df6db402eaede04f6baa76b9dbd72
+INDEPENDENT VERIFY stage2 9cf273d3f251899550efc688cd1356d0cc3df6db402eaede04f6baa76b9dbd72 rescored=True
+SCORED stage3 6baab2ad6d9b2c7bad3c998ca595d91a4b8efd1892342afffa11b883a4c71593
+INDEPENDENT VERIFY stage3 6baab2ad6d9b2c7bad3c998ca595d91a4b8efd1892342afffa11b883a4c71593 rescored=True
+PASSED
+tests/test_graphcpf_v2_scale_tune.py::test_isolated_pipeline_all_stages[cuda] Thu Dec 10 18:40:51 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:18:00.0 Off |                  N/A |
+| 30%   40C    P8              13W / 350W |     12MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        On  | 00000000:3B:00.0 Off |                  N/A |
+| 30%   38C    P8              24W / 350W |     12MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA GeForce RTX 3090        On  | 00000000:86:00.0 Off |                  N/A |
+| 30%   36C    P8              18W / 350W |     12MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA GeForce RTX 3090        On  | 00000000:AF:00.0 Off |                  N/A |
+| 30%   32C    P8              21W / 350W |     12MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    2   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    3   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
++---------------------------------------------------------------------------------------+
+HISTORICAL PREFLIGHT assets=8 anchored_archive_files=66 rosters=[10, 10, 10, 10]
+GRAPH READY M0 graphs=10 sha256=9dd34a8d8fab4f4ec5bf8c79f91f6dcc1e92540893ce40a1371ca08b6f7afd26
+SOURCE READY M0 graphs=10
+GRAPH READY M1 graphs=10 sha256=e43dcca69db8ea27f889c3b6df0145d9d5a400be140b5c0cea01f5aaf1c6e566
+SOURCE READY M1 graphs=10
+GRAPH READY M2 graphs=10 sha256=a60b7f032f49273df853b982fbf9b478f4d5097b1eb8e86ad13d34a894903cd6
+SOURCE READY M2 graphs=10
+GRAPH READY M3 graphs=10 sha256=f965200783d335129dd770dbd087d12f168dd336e576926460fa798a15de52b5
+SOURCE READY M3 graphs=10
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER A1 M1 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A1 M2 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A1 M3 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A1 M0 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A1 M1 pid=2196221 visible=1
+SOURCE DEVICE A1 M3 pid=2196223 visible=3
+SOURCE DEVICE A1 M2 pid=2196222 visible=2
+SOURCE DEVICE A1 M0 pid=2196220 visible=0
+CV FIRST FIT A1 M1 seconds=1.93
+CV FIRST FIT A1 M3 seconds=1.88
+CV FIRST FIT A1 M2 seconds=1.92
+CV FIRST FIT A1 M0 seconds=1.88
+CV ESTIMATE A1 M1 first_fold_seconds=1.35 projected_pass_seconds=6.76
+CV ESTIMATE A1 M3 first_fold_seconds=1.36 projected_pass_seconds=6.79
+CV ESTIMATE A1 M0 first_fold_seconds=1.42 projected_pass_seconds=7.11
+CV ESTIMATE A1 M2 first_fold_seconds=1.44 projected_pass_seconds=7.19
+CV SOURCE A1 M1 seed=0 cumulative_fits=90
+CV SOURCE A1 M3 seed=0 cumulative_fits=90
+CV SOURCE A1 M0 seed=0 cumulative_fits=90
+CV SOURCE A1 M2 seed=0 cumulative_fits=90
+CV A1 SELECTED {"epochs":1,"gamma_R":10,"lambda":0.5,"wd_psi":0.0001}
+LANDLOCK WORKER A2 M3 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M2 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M1 labels=private shared_raw=denied target_graphs=denied
+LANDLOCK WORKER A2 M0 labels=private shared_raw=denied target_graphs=denied
+SOURCE DEVICE A2 M3 pid=2196227 visible=3
+SOURCE DEVICE A2 M1 pid=2196225 visible=1
+SOURCE DEVICE A2 M2 pid=2196226 visible=2
+SOURCE DEVICE A2 M0 pid=2196224 visible=0
+CV FIRST FIT A2 M3 seconds=1.65
+CV ESTIMATE A2 M3 first_fold_seconds=1.02 projected_pass_seconds=5.10
+CV FIRST FIT A2 M1 seconds=1.79
+CV ESTIMATE A2 M1 first_fold_seconds=1.04 projected_pass_seconds=5.18
+CV FIRST FIT A2 M2 seconds=1.92
+CV FIRST FIT A2 M0 seconds=1.88
+CV ESTIMATE A2 M2 first_fold_seconds=1.19 projected_pass_seconds=5.95
+CV ESTIMATE A2 M0 first_fold_seconds=1.14 projected_pass_seconds=5.69
+CV SOURCE A2 M3 seed=0 cumulative_fits=35
+CV SOURCE A2 M1 seed=0 cumulative_fits=35
+CV SOURCE A2 M0 seed=0 cumulative_fits=35
+CV SOURCE A2 M2 seed=0 cumulative_fits=35
+CV LOCK stage1a 717572e24d6cf0c8d81a31eb9bc3c3c314876e935a4f6347820926398718aee3
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage1b M3 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage1b M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage1b M0 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage1b M1 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage1b M3 pid=2196780 visible=3
+SOURCE DEVICE stage1b M2 pid=2196779 visible=2
+SOURCE DEVICE stage1b M0 pid=2196777 visible=0
+SOURCE DEVICE stage1b M1 pid=2196778 visible=1
+BLIND SOURCE stage1b M1 seed=0 units=3
+BLIND SOURCE stage1b M3 seed=0 units=3
+BLIND SOURCE stage1b M2 seed=0 units=3
+BLIND SOURCE stage1b M0 seed=0 units=3
+BLIND FREEZE stage1b 6b1330da4be3eb7aa39b017c2a37d3a2011e5c42f243cce0e8b3794de29b6ce0
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage2 M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage2 M3 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage2 M0 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage2 M1 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage2 M2 pid=2197062 visible=2
+SOURCE DEVICE stage2 M3 pid=2197063 visible=3
+SOURCE DEVICE stage2 M1 pid=2197061 visible=1
+SOURCE DEVICE stage2 M0 pid=2197060 visible=0
+SOURCE CHECKPOINT stage2 M3 seed=0 sha256=7aef8a4a10d49e00ae174778649c5bc4d42e42168ad35b53060c87f33b0b92ca
+SOURCE CHECKPOINT stage2 M0 seed=0 sha256=9d1d3565a991b0d3bd1b9deb9079ebdf521e2550bb915b8d2a62b667b36a7585
+SOURCE CHECKPOINT stage2 M2 seed=0 sha256=e7a2917633fa77ca3461ed73b6fa2d1e026d73bc70950443749e75be71731be6
+SOURCE CHECKPOINT stage2 M1 seed=0 sha256=5afdb3091f1af7661399652282809c3c3b5324c65b23899e176303a96ba471bd
+BLIND SOURCE stage2 M3 seed=0 units=3
+BLIND SOURCE stage2 M0 seed=0 units=3
+BLIND SOURCE stage2 M2 seed=0 units=3
+BLIND SOURCE stage2 M1 seed=0 units=3
+BLIND FREEZE stage2 672c9912c9b18709ef0b09c9f6359b120f93089d90e732eb46116e24f85bd90e
+GraphCPF-scale-tune stage3: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/reports/stage1a/cv_lock.json
+GraphCPF-scale-tune stage3: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 12, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=read_only
+LANDLOCK WORKER stage3 M2 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage3 M0 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage3 M1 labels=private shared_raw=denied target_graphs=read_only
+LANDLOCK WORKER stage3 M3 labels=private shared_raw=denied target_graphs=read_only
+SOURCE DEVICE stage3 M2 pid=2197353 visible=2
+SOURCE DEVICE stage3 M0 pid=2197351 visible=0
+SOURCE DEVICE stage3 M1 pid=2197352 visible=1
+SOURCE DEVICE stage3 M3 pid=2197354 visible=3
+BLIND SOURCE stage3 M1 seed=0 units=3
+BLIND SOURCE stage3 M2 seed=0 units=3
+BLIND SOURCE stage3 M0 seed=0 units=3
+BLIND SOURCE stage3 M3 seed=0 units=3
+BLIND FREEZE stage3 1f6b3e26b6e0b15c59109fff733bc8b05dbad22a46d6c9bb1d913538dacb0ee2
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/reports/stage1b/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/results/stage1b/unit-seed0-M0-M1.json
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M0-M1.json
+GraphCPF-scale-tune score: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/reports/stage3/blind_manifest.json
+GraphCPF-scale-tune verify: SHA-256 mismatch for /tmp/graphcpf-variance-bridge.sS95xhQx/pytest/test_isolated_pipeline_all_sta1/repo/experiments/GraphCPF-v2-scale-tune/results/stage3/unit-seed0-M0-M1.json
+SCORED stage1b 6b1330da4be3eb7aa39b017c2a37d3a2011e5c42f243cce0e8b3794de29b6ce0
+INDEPENDENT VERIFY stage1b 6b1330da4be3eb7aa39b017c2a37d3a2011e5c42f243cce0e8b3794de29b6ce0 rescored=True
+SCORED stage2 672c9912c9b18709ef0b09c9f6359b120f93089d90e732eb46116e24f85bd90e
+INDEPENDENT VERIFY stage2 672c9912c9b18709ef0b09c9f6359b120f93089d90e732eb46116e24f85bd90e rescored=True
+SCORED stage3 1f6b3e26b6e0b15c59109fff733bc8b05dbad22a46d6c9bb1d913538dacb0ee2
+INDEPENDENT VERIFY stage3 1f6b3e26b6e0b15c59109fff733bc8b05dbad22a46d6c9bb1d913538dacb0ee2 rescored=True
+SOURCE CHECKPOINT stage2 M0 seed=0 sha256=9d1d3565a991b0d3bd1b9deb9079ebdf521e2550bb915b8d2a62b667b36a7585
+BLIND SOURCE stage2 M0 seed=0 units=3
+SOURCE CHECKPOINT stage2 M1 seed=0 sha256=5afdb3091f1af7661399652282809c3c3b5324c65b23899e176303a96ba471bd
+BLIND SOURCE stage2 M1 seed=0 units=3
+SOURCE CHECKPOINT stage2 M2 seed=0 sha256=e7a2917633fa77ca3461ed73b6fa2d1e026d73bc70950443749e75be71731be6
+BLIND SOURCE stage2 M2 seed=0 units=3
+SOURCE CHECKPOINT stage2 M3 seed=0 sha256=7aef8a4a10d49e00ae174778649c5bc4d42e42168ad35b53060c87f33b0b92ca
+BLIND SOURCE stage2 M3 seed=0 units=3
+CUDA PARITY GPU0 serial vs GPUs 0–3 parallel units=12 logits=exact weights=exact
+PASSED
+
+======================== 13 passed in 173.65s (0:02:53) ========================
