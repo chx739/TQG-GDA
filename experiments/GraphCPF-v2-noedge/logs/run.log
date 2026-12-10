@@ -1,0 +1,53 @@
+[Environment]
+Timestamp 2026-12-10T13:20:21+08:00
+Git commit b8abf8d876c78b2c623fc784f757fa987d543191
+GPU 0, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+CUDA_VISIBLE_DEVICES=0
+Python 3.12.4 | PyTorch 2.5.1 | CUDA 12.1 | PyG 2.6.1
+Linux 6.2.0-33-generic
+
+[preflight]
+HISTORICAL PREFLIGHT v2_diagnostic_sha256=426134de193c88a10d2894acbcf73b5cdc10fdc012a898508979b16df177595e ci95_lower_pp=0.06667738912412013
+preflight exit=0 wall_seconds=0
+
+[prepare-source M0]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=2
+
+[prepare-source M1]
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=2
+
+[prepare-source M2]
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=2
+
+[prepare-source M3]
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=1
+
+[blind]
+BLIND SOURCE M0 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M0 seed=1 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M0 seed=2 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M1 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M1 seed=1 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M1 seed=2 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M2 seed=0 units=3 edge_max_error=0 pilot_max_error=None
+BLIND SOURCE M2 seed=1 units=3 edge_max_error=0 pilot_max_error=None
+BLIND SOURCE M2 seed=2 units=3 edge_max_error=0 pilot_max_error=None
+BLIND SOURCE M3 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M3 seed=1 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M3 seed=2 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND FREEZE d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55
+blind exit=0 wall_seconds=1434
+EXTERNAL BLIND SHA-256 /tmp/graphcpf-v2-noedge-formal.5bhuPydI/blind.sha256
+
+[score]
+SCORED d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55 units=36
+score exit=0 wall_seconds=6
+
+[verify]
+INDEPENDENT VERIFY d2fe08d98c5df2f07344cae80ffe7b90819e1a8518931032afdd666efca4ae55 units=36 rescored=True
+verify exit=0 wall_seconds=6
+FORMAL EXIT status=0 wall_seconds=1457

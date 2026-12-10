@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "decision": "trigger",
+  "source": "GraphCPF-v2/reports/results_aggregate.json",
+  "blind_sha256": "a6dc7bed62daa86df2adc1c950880ad7e23e89d3e518cc9fcfb21cce7536eebb",
+  "contrast": "C_2 - B_2",
+  "metric": "macro_ACC_pp",
+  "ci95_lower_pp": 0.0667,
+  "threshold_pp": 0,
+  "scope": {
+    "directions": 12,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "units": 36,
+    "reason": "Use all registered ordered directions to avoid selection from the four pilot directions."
+  },
+  "source_sha256": "70ccd550e95cbb5f017ae684189c41af877a46c3874f336551e065098b2552c2",
+  "source_json_path": "strata.macro.delta.Delta_target.ACC",
+  "ci95_pp_exact": [
+    0.06667738912412013,
+    0.2793366081702288
+  ],
+  "mean_pp": 0.16915739433891966,
+  "direction_wins_ties_losses": [
+    4,
+    0,
+    8
+  ]
+}

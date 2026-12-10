@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v2-noedge
+collecting ... collected 13 items
+
+tests/test_graphcpf_v2_noedge.py::test_zero_initialization_and_center_leakage PASSED
+tests/test_graphcpf_v2_noedge.py::test_pair_parameters_and_batch_schedule_match_v2_bitwise PASSED
+tests/test_graphcpf_v2_noedge.py::test_projection_zero_and_near_zero_variance_and_addition PASSED
+tests/test_graphcpf_v2_noedge.py::test_energy_fractions_regularize_tiny_relationship_energy PASSED
+tests/test_graphcpf_v2_noedge.py::test_swap_effects_and_degenerate_identities[weight] PASSED
+tests/test_graphcpf_v2_noedge.py::test_swap_effects_and_degenerate_identities[representation] PASSED
+tests/test_graphcpf_v2_noedge.py::test_swap_effects_and_degenerate_identities[neither] PASSED
+tests/test_graphcpf_v2_noedge.py::test_bootstrap_keeps_all_targets_of_one_source_checkpoint PASSED
+tests/test_graphcpf_v2_noedge.py::test_formal_digest_path_rejects_repository_paths_through_symlink PASSED
+tests/test_graphcpf_v2_noedge.py::test_checkpoint_identity_is_validated_even_for_pinned_bytes PASSED
+tests/test_graphcpf_v2_noedge.py::test_landlock_closed_loop_and_tamper_before_labels[cpu] Synthetic cpu Landlock:
+BLIND SOURCE M0 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M1 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M2 seed=0 units=3 edge_max_error=0 pilot_max_error=None
+BLIND SOURCE M3 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND FREEZE b5ba25748f3b5fd6d91775dbf7e0448c9ab7e60876b4d45d79856153b0f304ed
+PASSED
+tests/test_graphcpf_v2_noedge.py::test_landlock_closed_loop_and_tamper_before_labels[cuda] Synthetic cuda Landlock:
+BLIND SOURCE M0 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M1 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND SOURCE M2 seed=0 units=3 edge_max_error=0 pilot_max_error=None
+BLIND SOURCE M3 seed=0 units=3 edge_max_error=0 pilot_max_error=0.0
+BLIND FREEZE 1e063a5a10118d289ed0644b902b8b6dccc837b6e1f75934f4c62a8dc9c2eb12
+PASSED
+tests/test_historical_replay.py::test_all_archived_edge_logits_on_original_device Historical CUDA archive replay units=36 pilot_units=12 max_abs_errors={'A_mu': 0, 'B_2': 0, 'C_2': 0, 'archived_pilot_B_forward': 0}
+PASSED
+
+============================== slowest durations ===============================
+79.65s call     tests/test_graphcpf_v2_noedge.py::test_landlock_closed_loop_and_tamper_before_labels[cpu]
+57.38s call     tests/test_graphcpf_v2_noedge.py::test_landlock_closed_loop_and_tamper_before_labels[cuda]
+46.14s call     tests/test_historical_replay.py::test_all_archived_edge_logits_on_original_device
+1.12s call     tests/test_graphcpf_v2_noedge.py::test_checkpoint_identity_is_validated_even_for_pinned_bytes
+0.04s call     tests/test_graphcpf_v2_noedge.py::test_formal_digest_path_rejects_repository_paths_through_symlink
+0.03s call     tests/test_graphcpf_v2_noedge.py::test_projection_zero_and_near_zero_variance_and_addition
+0.02s call     tests/test_graphcpf_v2_noedge.py::test_zero_initialization_and_center_leakage
+0.01s call     tests/test_graphcpf_v2_noedge.py::test_pair_parameters_and_batch_schedule_match_v2_bitwise
+0.01s setup    tests/test_graphcpf_v2_noedge.py::test_formal_digest_path_rejects_repository_paths_through_symlink
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================== 13 passed in 185.79s (0:03:05) ========================
