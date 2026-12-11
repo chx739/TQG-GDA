@@ -1,0 +1,129 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v3
+plugins: hydra-core-1.3.2, anyio-4.2.0
+collecting ... collected 8 items
+
+tests/test_graphcpf_v3.py::test_difference_covariance_and_zero_initialization PASSED
+tests/test_graphcpf_v3.py::test_high_scale_endpoint_difference_diagnostic HIGH-SCALE DIFFERENCE legacy_fp32=0.00103392452 actual_delta_vs_fp64=8.45722639e-08
+PASSED
+tests/test_graphcpf_v3.py::test_stop_gradient_and_frozen_source_roles PASSED
+tests/test_graphcpf_v3.py::test_three_ablations_and_paired_source_schedule PASSED
+tests/test_graphcpf_v3.py::test_frozen_cavity_matches_exact_center_mask PASSED
+tests/test_graphcpf_v3.py::test_all_36_historical_mean_replays_label_free CUDA idle precheck
+0, NVIDIA GeForce RTX 3090
+1, NVIDIA GeForce RTX 3090
+2, NVIDIA GeForce RTX 3090
+3, NVIDIA GeForce RTX 3090
+HISTORICAL REPLAY units=36 error=0.0 archive_objects=309
+HISTORICAL DIFFERENCE units=36 pools=72 legacy_fp32=2.22921371e-05 actual_delta_vs_fp64=1.75367313e-06
+PASSED
+tests/test_graphcpf_v3.py::test_landlock_close_tamper_and_four_gpu_parity[cpu] LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER S M0 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M0 pid=2352702 visible=cpu
+LANDLOCK WORKER S M3 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M3 pid=2352705 visible=cpu
+LANDLOCK WORKER S M1 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+LANDLOCK WORKER S M2 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M1 pid=2352703 visible=cpu
+SOURCE DEVICE S M2 pid=2352704 visible=cpu
+SOURCE REFERENCE M0 seed=0 sha256=75f1dfd25522157f34731b75fd64e2780a212eb32e676dbc3957399b1f404c02
+SOURCE REFERENCE M3 seed=0 sha256=2e30481dd42a631dadee8224bfc733a2efabe1c419c242f862edde2a591a301b
+SOURCE REFERENCE M0 seed=1 sha256=2b14e5c0632140b4048ae81c35bd4bc5618bf1c76f32c4fb231cfa47b6d7d154
+SOURCE REFERENCE M3 seed=1 sha256=ee8c69a748738f48fbaf9f4dd53d1dd2dd2a597d578001052155e7e504c02112
+SOURCE REFERENCE M0 seed=2 sha256=3409cdab7cf90578e4f15383a1894ee74d223c004ee0fbdc4890c469ad4d30cf
+SOURCE REFERENCE M3 seed=2 sha256=7ddf6f173457824140bbaa093157a1f65ef225de4d76e463feaefd67fb766169
+SOURCE REFERENCE M2 seed=0 sha256=cda47a5d1eae647e81974d163caf3a34dda83b4de512026944cbd99877a0589f
+SOURCE REFERENCE M2 seed=1 sha256=6e6cb0051786dfb7602334678a94aa37fe6322d41dbc1203805a52a60b895a94
+SOURCE REFERENCE M1 seed=0 sha256=25a84976d79af6ce8d0842f12d5638fa7d83a06b13c3f1d4bb80d16ab5c1b488
+SOURCE REFERENCE M2 seed=2 sha256=cd35fcf9d3bbb9a1ba39d7661718e600f0a3ac39557972bd970c455d5c3b455b
+SOURCE REFERENCE M1 seed=1 sha256=9e1048d8c9456630e236ab2f3dc34db9d12ec0dc601168a5fda6ce4e5552261c
+SOURCE REFERENCE M1 seed=2 sha256=63a4263a9bea5f4a2f5e56085157f0c779e26a052f4e0075a235043f0f4965f1
+STAGE S COMPLETE workers=4 wall_seconds=3.088
+LANDLOCK WORKER A M1 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M1 pid=2352708 visible=cpu
+LANDLOCK WORKER A M2 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+LANDLOCK WORKER A M0 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M2 pid=2352709 visible=cpu
+SOURCE DEVICE A M0 pid=2352707 visible=cpu
+LANDLOCK WORKER A M3 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M3 pid=2352710 visible=cpu
+BLIND SOURCE A M0 seed=0 units=3
+BLIND SOURCE A M2 seed=0 units=3
+BLIND SOURCE A M1 seed=0 units=3
+BLIND SOURCE A M3 seed=0 units=3
+BLIND SOURCE A M2 seed=1 units=3
+BLIND SOURCE A M0 seed=1 units=3
+BLIND SOURCE A M1 seed=1 units=3
+BLIND SOURCE A M3 seed=1 units=3
+BLIND SOURCE A M2 seed=2 units=3
+BLIND SOURCE A M0 seed=2 units=3
+BLIND SOURCE A M1 seed=2 units=3
+BLIND SOURCE A M3 seed=2 units=3
+STAGE A COMPLETE workers=4 wall_seconds=4.845
+BLIND FREEZE 12fc67e866f67ebcc778f75de61d53b07d672b5d7ca0368f190a3e864916fc6f
+
+SCORED 12fc67e866f67ebcc778f75de61d53b07d672b5d7ca0368f190a3e864916fc6f units=36
+INDEPENDENT VERIFY 12fc67e866f67ebcc778f75de61d53b07d672b5d7ca0368f190a3e864916fc6f units=36 rescored=True
+PASSED
+tests/test_graphcpf_v3.py::test_landlock_close_tamper_and_four_gpu_parity[cuda] CUDA idle precheck
+0, NVIDIA GeForce RTX 3090
+1, NVIDIA GeForce RTX 3090
+2, NVIDIA GeForce RTX 3090
+3, NVIDIA GeForce RTX 3090
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12
+1, NVIDIA GeForce RTX 3090, 0, 12
+2, NVIDIA GeForce RTX 3090, 0, 12
+3, NVIDIA GeForce RTX 3090, 0, 12
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER S M2 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+LANDLOCK WORKER S M0 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M2 pid=2353592 visible=2
+LANDLOCK WORKER S M3 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+LANDLOCK WORKER S M1 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M1 pid=2353591 visible=1
+SOURCE DEVICE S M3 pid=2353593 visible=3
+SOURCE DEVICE S M0 pid=2353590 visible=0
+SOURCE REFERENCE M2 seed=0 sha256=a9b81854b492366651f9d1d5204e3ba8f6a34630efc9496857b5e8d9a166eec5
+SOURCE REFERENCE M2 seed=1 sha256=28584bfae3277f6481d7f53cc4ec5239b36ff5ebff332e2052166fa3fe0988c9
+SOURCE REFERENCE M2 seed=2 sha256=8457dec51386976d059a8d3181b8426b5733c7b5d84f13518e2226105d6745bb
+SOURCE REFERENCE M0 seed=0 sha256=d99d92137f8bc2370d4f287d329c42a1c1a735821f8e3aa390c88fee1e922099
+SOURCE REFERENCE M1 seed=0 sha256=68859aa614344c7ff5c754e7f02e39c2fa1c8c8cac440a7eb6b0419897f7cce4
+SOURCE REFERENCE M0 seed=1 sha256=508cd7c47dd02dca4325d8fd333b9356dafa42dae3f691b77f8cb7376a98b5e1
+SOURCE REFERENCE M3 seed=0 sha256=5ef33eaffcd06d58fd9eed7e96389ac50e358b9930cd015af5e52c822d638031
+SOURCE REFERENCE M1 seed=1 sha256=8cedb7ef9bfaf9bc096df9359d4d6ebb99d35f7b4748effefa7ee495ea79de57
+SOURCE REFERENCE M0 seed=2 sha256=7292852f0afc78105a5c28b17f150c14dba2e9b2a043a8a4177cc25d5d5b0961
+SOURCE REFERENCE M3 seed=1 sha256=d5b274caf9656cae9274039644d15e13634812047b5435ddc4ce644729072f4d
+SOURCE REFERENCE M1 seed=2 sha256=05d28852ccf549ab56ecb9e322929e55787ad6d00edc6ea69e4617496be493f6
+SOURCE REFERENCE M3 seed=2 sha256=6f145c2aa747fdf71db841be1de357a1e659ceb8958a19468d65425f95b0a739
+STAGE S COMPLETE workers=4 wall_seconds=4.170
+LANDLOCK WORKER A M0 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+LANDLOCK WORKER A M2 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+LANDLOCK WORKER A M3 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M0 pid=2353594 visible=0
+SOURCE DEVICE A M2 pid=2353596 visible=2
+LANDLOCK WORKER A M1 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M3 pid=2353597 visible=3
+SOURCE DEVICE A M1 pid=2353595 visible=1
+BLIND SOURCE A M0 seed=0 units=3
+BLIND SOURCE A M2 seed=0 units=3
+BLIND SOURCE A M1 seed=0 units=3
+BLIND SOURCE A M3 seed=0 units=3
+BLIND SOURCE A M0 seed=1 units=3
+BLIND SOURCE A M1 seed=1 units=3
+BLIND SOURCE A M2 seed=1 units=3
+BLIND SOURCE A M3 seed=1 units=3
+BLIND SOURCE A M0 seed=2 units=3
+BLIND SOURCE A M1 seed=2 units=3
+BLIND SOURCE A M2 seed=2 units=3
+BLIND SOURCE A M3 seed=2 units=3
+STAGE A COMPLETE workers=4 wall_seconds=10.319
+BLIND FREEZE 7c63cda7094bf8b527689b411fc3ffc45d8bd0cb8639bdce95ab3d22e4d96e4f
+
+SCORED 7c63cda7094bf8b527689b411fc3ffc45d8bd0cb8639bdce95ab3d22e4d96e4f units=36
+INDEPENDENT VERIFY 7c63cda7094bf8b527689b411fc3ffc45d8bd0cb8639bdce95ab3d22e4d96e4f units=36 rescored=True
+CUDA PARITY references=12 units=36 Stage-A models=8 all logits and weights bitwise equal
+PASSED
+
+======================== 8 passed in 191.32s (0:03:11) =========================

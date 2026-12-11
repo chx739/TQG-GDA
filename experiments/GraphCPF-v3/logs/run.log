@@ -1,0 +1,108 @@
+[Environment]
+Timestamp 2026-12-11T10:43:26+08:00
+Git commit 0e5fb77752679ccaca6034c92aa12846faf04307
+Linux 6.2.0-33-generic
+Python 3.12.4 | PyTorch 2.5.1 | CUDA 12.1 | PyG 2.6.1
+index, name, utilization.gpu [%], memory.used [MiB], driver_version
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+
+[preflight]
+HISTORICAL PREFLIGHT assets=8 archive_objects=309 rosters=[1084, 1084, 1084, 1085]
+preflight exit=0 wall_seconds=5
+
+[prepare-graphs M0]
+GRAPH READY M0 graphs=1084 sha256=0f95592b1ddffb3e87d8db588be99467e0a8f2caf14b9dc9be7eb233edfc3f19
+prepare-graphs M0 exit=0 wall_seconds=2
+
+[prepare-source M0]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=2
+
+[prepare-graphs M1]
+GRAPH READY M1 graphs=1084 sha256=b9fe92c9b451753f49b93391668dfd4c47d1896fcbe482c79adfa55c33de3ddf
+prepare-graphs M1 exit=0 wall_seconds=3
+
+[prepare-source M1]
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=1
+
+[prepare-graphs M2]
+GRAPH READY M2 graphs=1084 sha256=dd7a71a1c15e433d1279d41347cf76964eee392c242ec14b6e7ca425f49c8893
+prepare-graphs M2 exit=0 wall_seconds=2
+
+[prepare-source M2]
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=2
+
+[prepare-graphs M3]
+GRAPH READY M3 graphs=1085 sha256=743f22cf7f4fb21eb54bbcac8e9144666cf4373e64619b2e4397d6ef72b0ff29
+prepare-graphs M3 exit=0 wall_seconds=3
+
+[prepare-source M3]
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=1
+
+[blind]
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 10
+1, NVIDIA GeForce RTX 3090, 0, 10
+2, NVIDIA GeForce RTX 3090, 0, 10
+3, NVIDIA GeForce RTX 3090, 0, 10
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER S M0 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+LANDLOCK WORKER S M3 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M0 pid=2362327 visible=0
+LANDLOCK WORKER S M2 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M3 pid=2362330 visible=3
+SOURCE DEVICE S M2 pid=2362329 visible=2
+LANDLOCK WORKER S M1 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE S M1 pid=2362328 visible=1
+SOURCE REFERENCE M2 seed=0 sha256=5dc80b8eb3fd826ddcb9744cf9d711a483a4f0dd50336744c0324efd2b6a70b4
+SOURCE REFERENCE M1 seed=0 sha256=613020f3272aa6d716d290d8add39e1df0fa39e6dcaba7abedee3d197a14b102
+SOURCE REFERENCE M0 seed=0 sha256=3ac4293455e3ece870cb6b63ae1c1ef90f175fc5ea5f62d26b3cb334129b51b7
+SOURCE REFERENCE M3 seed=0 sha256=91b7b74a06eef81236ed0581b3757581a16f922061d96d74fd3c2c23b68e774e
+SOURCE REFERENCE M0 seed=1 sha256=bf27947957dda7903fdf8d743d626aa9b206c9c8aebc3d42f0158cf83e150e2e
+SOURCE REFERENCE M1 seed=1 sha256=e133ee37220246e52d3d0accc75ad3d6d76b69a61ffd3ce8d45ae19b41eaacaa
+SOURCE REFERENCE M2 seed=1 sha256=713b4ac91f0bf21490f8f2609e68d160481074bcab3095ab99d8880167c86737
+SOURCE REFERENCE M3 seed=1 sha256=565324646bc9b17d229e884cc027d3cf77fd5389efcaf64bc68f08117ce7e2aa
+SOURCE REFERENCE M0 seed=2 sha256=9e09ea8f24323669a29b96b4cfa4de7e4cc3acfbfac58fdee0faf9ceb4aec607
+SOURCE REFERENCE M1 seed=2 sha256=f65390006424df1203ca1b2183bf2452b5c88a16080dfb3c27b8a79c2992d35a
+SOURCE REFERENCE M2 seed=2 sha256=6d00723599b1e8ecb4290b38e4dd4d3101dfc442d3e852d7b1f60ee0cba3aa8a
+SOURCE REFERENCE M3 seed=2 sha256=c50576c1efbe3d94b327020c7d0a71337f5f86a03aaad46d69eac9728566fd1a
+STAGE S COMPLETE workers=4 wall_seconds=46.032
+LANDLOCK WORKER A M2 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+LANDLOCK WORKER A M3 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+LANDLOCK WORKER A M1 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M2 pid=2362333 visible=2
+LANDLOCK WORKER A M0 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE A M3 pid=2362334 visible=3
+SOURCE DEVICE A M1 pid=2362332 visible=1
+SOURCE DEVICE A M0 pid=2362331 visible=0
+BLIND SOURCE A M1 seed=0 units=3
+BLIND SOURCE A M3 seed=0 units=3
+BLIND SOURCE A M2 seed=0 units=3
+BLIND SOURCE A M0 seed=0 units=3
+BLIND SOURCE A M1 seed=1 units=3
+BLIND SOURCE A M3 seed=1 units=3
+BLIND SOURCE A M2 seed=1 units=3
+BLIND SOURCE A M0 seed=1 units=3
+BLIND SOURCE A M1 seed=2 units=3
+BLIND SOURCE A M3 seed=2 units=3
+BLIND SOURCE A M2 seed=2 units=3
+BLIND SOURCE A M0 seed=2 units=3
+STAGE A COMPLETE workers=4 wall_seconds=1114.633
+BLIND FREEZE 52c65d30c8d275d14a925bc3bd54bb1c19f87f3bdfea6ad98a7bb5e4fc86827f
+EXTERNAL SHA-256 /home/hxchen/graphcpf-v3-formal-restart.zEVQsPhc/receipt/blind.sha256
+blind exit=0 wall_seconds=1171
+
+[score]
+SCORED 52c65d30c8d275d14a925bc3bd54bb1c19f87f3bdfea6ad98a7bb5e4fc86827f units=36
+score exit=0 wall_seconds=8
+
+[verify]
+INDEPENDENT VERIFY 52c65d30c8d275d14a925bc3bd54bb1c19f87f3bdfea6ad98a7bb5e4fc86827f units=36 rescored=True
+verify exit=0 wall_seconds=9
+FORMAL EXIT status=0 wall_seconds=1212
