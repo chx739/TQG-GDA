@@ -1,0 +1,281 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout
+collecting ... collected 24 items
+
+tests/test_graphcpf_pool_readout.py::test_pool_forward_and_backward[U0] PASSED
+tests/test_graphcpf_pool_readout.py::test_pool_forward_and_backward[U1] PASSED
+tests/test_graphcpf_pool_readout.py::test_pool_forward_and_backward[U2] PASSED
+tests/test_graphcpf_pool_readout.py::test_pool_forward_and_backward[U3] PASSED
+tests/test_graphcpf_pool_readout.py::test_u1_amax_ties PASSED
+tests/test_graphcpf_pool_readout.py::test_initialization_and_batch_order[0] PASSED
+tests/test_graphcpf_pool_readout.py::test_initialization_and_batch_order[1] PASSED
+tests/test_graphcpf_pool_readout.py::test_initialization_and_batch_order[2] PASSED
+tests/test_graphcpf_pool_readout.py::test_source_coordinates_and_readout_scales PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_gradient_and_configuration PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_hard_abort[override0] PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_hard_abort[override1] PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_hard_abort[override2] PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_hard_abort[override3] PASSED
+tests/test_graphcpf_pool_readout.py::test_logistic_hard_abort[override4] PASSED
+tests/test_graphcpf_pool_readout.py::test_one_step_tie_and_boundary PASSED
+tests/test_graphcpf_pool_readout.py::test_temperature_optimum_endpoints_and_ranking PASSED
+tests/test_graphcpf_pool_readout.py::test_v4_erf_cholesky_fp64_and_reference_identity PASSED
+tests/test_graphcpf_pool_readout.py::test_v4_hard_condition_refinement PASSED
+tests/test_graphcpf_pool_readout.py::test_score_bucket_ties_single_class_and_shared_near_set PASSED
+tests/test_graphcpf_pool_readout.py::test_first_half_rejects_prepared_shard_substitution SOURCE READY M0 graphs=12
+SOURCE READY M1 graphs=12
+SOURCE READY M2 graphs=12
+SOURCE READY M3 graphs=12
+PREPARED SOURCES 59ea7a75f3dbcee22c423baf32136133e4385f4190535f9ec1a8c866807e7c23
+ISOLATED half M1 device=cpu denials=42
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 178, in main
+    flow.worker(ROOT, plan, args, json.load(sys.stdin))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 305, in worker
+    labels = load_labels(own_label, source, rosters[source], label_sha256)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 144, in load_labels
+    data = anchored(path, digest)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_first_half_rejects_prepar0/run-first-fit/source_labels/M1.json
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 178, in main
+    flow.worker(ROOT, plan, args, json.load(sys.stdin))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 261, in worker
+    raise ValueError(f"source label binding differs from preparation receipt: M{source}")
+ValueError: source label binding differs from preparation receipt: M1
+PASSED
+tests/test_graphcpf_pool_readout.py::test_account6_matches_partial_direction_coverage PASSED
+tests/test_graphcpf_pool_readout.py::test_cpu_landlock_closed_loop_and_tamper SOURCE READY M0 graphs=12
+SOURCE READY M1 graphs=12
+SOURCE READY M2 graphs=12
+SOURCE READY M3 graphs=12
+PREPARED SOURCES 928d3e5d8ee997d7a99e617ce4e975d42e67a8d761c86db08754ae0736555331
+COORDINATOR ISOLATED denials=47
+ISOLATED half M1 device=cpu denials=42
+ISOLATED half M2 device=cpu denials=42
+ISOLATED half M3 device=cpu denials=42
+ISOLATED half M0 device=cpu denials=42
+STAGE half wall_seconds=3.531
+ISOLATED temperature M0 device=cpu denials=45
+ISOLATED temperature M3 device=cpu denials=45
+ISOLATED temperature M2 device=cpu denials=45
+ISOLATED temperature M1 device=cpu denials=45
+STAGE temperature wall_seconds=3.697
+STAGE1A LOCK fafbed845e072718971c5172405e19ac263d4213c19755e69c488dc6260ac817
+ISOLATED checkpoints M3 device=cpu denials=45
+ISOLATED checkpoints M1 device=cpu denials=45
+ISOLATED checkpoints M0 device=cpu denials=45
+ISOLATED checkpoints M2 device=cpu denials=45
+STAGE checkpoints wall_seconds=3.462
+TARGET GRAPHS READY domains=4 source_checkpoints=48
+ISOLATED blind M0 device=cpu denials=43
+ISOLATED blind M2 device=cpu denials=43
+ISOLATED blind M1 device=cpu denials=43
+ISOLATED blind M3 device=cpu denials=43
+STAGE blind wall_seconds=11.531
+ISOLATED moments M1 device=cpu denials=44
+ISOLATED moments M2 device=cpu denials=44
+ISOLATED moments M0 device=cpu denials=44
+ISOLATED moments M3 device=cpu denials=44
+STAGE moments wall_seconds=5.846
+BLIND FREEZE 573e2fbd59fd0a55b006666930240c823e791a61ca428f6d5e0d7ddc1dd02768
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 594, in score_or_verify
+    anchored(labels_path(work, source), expected_label)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/source_labels/M1.json
+SCORED stage1b 573e2fbd59fd0a55b006666930240c823e791a61ca428f6d5e0d7ddc1dd02768 units=36
+INDEPENDENT VERIFY stage1b 573e2fbd59fd0a55b006666930240c823e791a61ca428f6d5e0d7ddc1dd02768 units=36 rescored=True
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 594, in score_or_verify
+    anchored(labels_path(work, source), expected_label)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/source_labels/M1.json
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 647, in score_or_verify
+    check_score_outputs(folder, args.command, blind_digest, lock_digest, len(units))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 550, in check_score_outputs
+    raise FileExistsError(f"score output already published: {path}")
+FileExistsError: score output already published: /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/reports/stage1b/REPORT.md
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 647, in score_or_verify
+    check_score_outputs(folder, args.command, blind_digest, lock_digest, len(units))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 557, in check_score_outputs
+    raise ValueError("scored diagnostic manifest binding mismatch")
+ValueError: scored diagnostic manifest binding mismatch
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 647, in score_or_verify
+    check_score_outputs(folder, args.command, blind_digest, lock_digest, len(units))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 559, in check_score_outputs
+    anchored(folder / name, digest)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/reports/stage1b/REPORT.md
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 663, in score_or_verify
+    raise ValueError(f"published score does not match independent rescore: {name}")
+ValueError: published score does not match independent rescore: REPORT.md
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 623, in score_or_verify
+    row = json.loads(anchored(payload(work, s) / name, manifest["units"][name]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/payload/M0/unit-seed2-M0-M3.json
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 170, in main
+    trusted_score_import(args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 82, in trusted_score_import
+    lock = json.loads(anchored(folder / "stage1a/cv_lock.json", args.stage1a_sha256))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/reports/stage1a/cv_lock.json
+ISOLATED half M0 device=cpu denials=49
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 184, in main
+    flow.prepare_targets(ROOT, plan, args, json.load(sys.stdin))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 183, in prepare_targets
+    regular_file(path)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 29, in regular_file
+    raise ValueError(f"expected a regular non-symlink file at {path}")
+ValueError: expected a regular non-symlink file at /tmp/graphcpf-remediation.692JQqtv/tests/test_cpu_landlock_closed_loop_0/run-cpu/private/M2/full-U2-seed0.pt
+PASSED
+tests/test_graphcpf_pool_readout.py::test_cuda_four_gpu_serial_bitwise_and_landlock SOURCE READY M0 graphs=12
+SOURCE READY M1 graphs=12
+SOURCE READY M2 graphs=12
+SOURCE READY M3 graphs=12
+PREPARED SOURCES c07b75a69f8ed7cc12ed0644eaa5d13524f2afff65986e549ed45c0338061d03
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12
+1, NVIDIA GeForce RTX 3090, 0, 12
+2, NVIDIA GeForce RTX 3090, 0, 12
+3, NVIDIA GeForce RTX 3090, 0, 12
+COORDINATOR ISOLATED denials=47
+ISOLATED half M2 device=2 denials=42
+ISOLATED half M3 device=3 denials=42
+ISOLATED half M0 device=0 denials=42
+ISOLATED half M1 device=1 denials=42
+STAGE half wall_seconds=5.080
+ISOLATED temperature M3 device=3 denials=45
+ISOLATED temperature M1 device=1 denials=45
+ISOLATED temperature M0 device=0 denials=45
+ISOLATED temperature M2 device=2 denials=45
+STAGE temperature wall_seconds=6.208
+STAGE1A LOCK f211ab88dde95c442186df1949b8b9eaa43b5fae9b7849e451da74113092a4ef
+ISOLATED checkpoints M2 device=2 denials=45
+ISOLATED checkpoints M3 device=3 denials=45
+ISOLATED checkpoints M1 device=1 denials=45
+ISOLATED checkpoints M0 device=0 denials=45
+STAGE checkpoints wall_seconds=4.879
+TARGET GRAPHS READY domains=4 source_checkpoints=48
+ISOLATED blind M1 device=1 denials=43
+ISOLATED blind M2 device=2 denials=43
+ISOLATED blind M0 device=0 denials=43
+ISOLATED blind M3 device=3 denials=43
+STAGE blind wall_seconds=16.884
+ISOLATED moments M0 device=0 denials=44
+ISOLATED moments M3 device=3 denials=44
+ISOLATED moments M1 device=1 denials=44
+ISOLATED moments M2 device=2 denials=44
+STAGE moments wall_seconds=7.139
+BLIND FREEZE e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5
+SOURCE READY M0 graphs=12
+SOURCE READY M1 graphs=12
+SOURCE READY M2 graphs=12
+SOURCE READY M3 graphs=12
+PREPARED SOURCES c07b75a69f8ed7cc12ed0644eaa5d13524f2afff65986e549ed45c0338061d03
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 12
+1, NVIDIA GeForce RTX 3090, 0, 12
+2, NVIDIA GeForce RTX 3090, 0, 12
+3, NVIDIA GeForce RTX 3090, 0, 12
+COORDINATOR ISOLATED denials=47
+ISOLATED half M0 device=0 denials=42
+ISOLATED half M1 device=0 denials=43
+ISOLATED half M2 device=0 denials=44
+ISOLATED half M3 device=0 denials=45
+STAGE half wall_seconds=17.848
+ISOLATED temperature M0 device=0 denials=45
+ISOLATED temperature M1 device=0 denials=45
+ISOLATED temperature M2 device=0 denials=45
+ISOLATED temperature M3 device=0 denials=45
+STAGE temperature wall_seconds=22.098
+STAGE1A LOCK f211ab88dde95c442186df1949b8b9eaa43b5fae9b7849e451da74113092a4ef
+ISOLATED checkpoints M0 device=0 denials=45
+ISOLATED checkpoints M1 device=0 denials=45
+ISOLATED checkpoints M2 device=0 denials=45
+ISOLATED checkpoints M3 device=0 denials=45
+STAGE checkpoints wall_seconds=16.464
+TARGET GRAPHS READY domains=4 source_checkpoints=48
+ISOLATED blind M0 device=0 denials=43
+ISOLATED blind M1 device=0 denials=43
+ISOLATED blind M2 device=0 denials=43
+ISOLATED blind M3 device=0 denials=43
+STAGE blind wall_seconds=64.100
+ISOLATED moments M0 device=0 denials=44
+ISOLATED moments M1 device=0 denials=44
+ISOLATED moments M2 device=0 denials=44
+ISOLATED moments M3 device=0 denials=44
+STAGE moments wall_seconds=25.982
+BLIND FREEZE e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5
+SCORED stage1b e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5 units=36
+INDEPENDENT VERIFY stage1b e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5 units=36 rescored=True
+SCORED stage1b e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5 units=36
+INDEPENDENT VERIFY stage1b e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5 units=36 rescored=True
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 191, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 186, in main
+    execute[args.command](ROOT, plan, args)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/pool_flow.py", line 623, in score_or_verify
+    row = json.loads(anchored(payload(work, s) / name, manifest["units"][name]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/src/graphcpf_entry.py", line 53, in anchored
+    raise ValueError(f"SHA-256 mismatch for {path}")
+ValueError: SHA-256 mismatch for /tmp/graphcpf-remediation.692JQqtv/tests/test_cuda_four_gpu_serial_bitw0/run-parallel/payload/M2/unit-seed0-M2-M0.json
+PASSED
+
+======================== 24 passed in 394.61s (0:06:34) ========================

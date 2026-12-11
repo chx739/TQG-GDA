@@ -1,0 +1,74 @@
+GraphCPF-pool-readout approved Stage 4 started=2026-12-12T02:08:51+08:00 head=6e1efe994736f9e6bdee4cb59a241e9e7cb5f3b6 run=/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/results/formal-3BsvyvQ0 receipts=/tmp/graphcpf-stage4.3BsvyvQ0/receipts
+ENV Linux-6.2.0-33-generic-x86_64-with-glibc2.35 workdir=/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout launcher_python=/home/hxchen/anaconda3/envs/bfn4jet/bin/python
+ENV Python 3.12.4 PyTorch 2.5.1 CUDA 12.1 PyG 2.6.1 SciPy 1.15.2 Landlock ABI 3
+ENV PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0,1,2,3 CUBLAS_WORKSPACE_CONFIG=:4096:8 TMPDIR=/tmp/graphcpf-stage4.3BsvyvQ0/tmp PYTHONPATH=unset DDP=off
+CHECK audit before audited_files=41 protected_index_entries=326 history_dirs=8 historical_report_pins=12 unlabeled_pins=8
+CHECK protected before entries=1355 sha256=124063a19eb6d835c93c392e193bb4c432d7861160ef0215e4bff4914df165d9
+GPU INVENTORY before-prepare idle=True 0, 00000000:18:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 1, 00000000:3B:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 2, 00000000:86:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 3, 00000000:AF:00.0, NVIDIA GeForce RTX 3090, 0, 10
+COMMAND 2026-12-12T02:08:56+08:00 scripts/run.sh prepare --approved --device cuda --work /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/results/formal-3BsvyvQ0 --receipt-dir /tmp/graphcpf-stage4.3BsvyvQ0/receipts
+SOURCE READY M0 graphs=1084
+SOURCE READY M1 graphs=1084
+SOURCE READY M2 graphs=1084
+SOURCE READY M3 graphs=1085
+PREPARED SOURCES 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+EXIT prepare status=0 wall_seconds=16.532 at=2026-12-12T02:09:13+08:00
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+GPU INVENTORY before-blind idle=True 0, 00000000:18:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 1, 00000000:3B:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 2, 00000000:86:00.0, NVIDIA GeForce RTX 3090, 0, 10 | 3, 00000000:AF:00.0, NVIDIA GeForce RTX 3090, 0, 10
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+COMMAND 2026-12-12T02:09:13+08:00 scripts/run.sh blind --approved --device cuda --work /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/results/formal-3BsvyvQ0 --receipt-dir /tmp/graphcpf-stage4.3BsvyvQ0/receipts
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 10
+1, NVIDIA GeForce RTX 3090, 0, 10
+2, NVIDIA GeForce RTX 3090, 0, 10
+3, NVIDIA GeForce RTX 3090, 0, 10
+COORDINATOR ISOLATED denials=816
+ISOLATED half M1 device=1 denials=42
+ISOLATED half M3 device=3 denials=42
+ISOLATED half M2 device=2 denials=42
+ISOLATED half M0 device=0 denials=42
+STAGE half wall_seconds=562.067
+ISOLATED temperature M3 device=3 denials=45
+ISOLATED temperature M1 device=1 denials=45
+ISOLATED temperature M2 device=2 denials=45
+ISOLATED temperature M0 device=0 denials=45
+STAGE temperature wall_seconds=899.644
+STAGE1A LOCK cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+CHECK external stage1a cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101
+ISOLATED checkpoints M2 device=2 denials=45
+ISOLATED checkpoints M1 device=1 denials=45
+ISOLATED checkpoints M3 device=3 denials=45
+ISOLATED checkpoints M0 device=0 denials=45
+STAGE checkpoints wall_seconds=179.511
+TARGET GRAPHS READY domains=4 source_checkpoints=36
+ISOLATED blind M1 device=1 denials=43
+ISOLATED blind M2 device=2 denials=43
+ISOLATED blind M3 device=3 denials=43
+ISOLATED blind M0 device=0 denials=43
+STAGE blind wall_seconds=3900.067
+ISOLATED moments M3 device=3 denials=44
+ISOLATED moments M1 device=1 denials=44
+ISOLATED moments M0 device=0 denials=44
+ISOLATED moments M2 device=2 denials=44
+STAGE moments wall_seconds=37.250
+BLIND FREEZE 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+EXIT blind status=0 wall_seconds=5586.672 at=2026-12-12T03:42:20+08:00
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+CHECK external stage1a cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101
+CHECK external blind 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+COMMAND 2026-12-12T03:42:20+08:00 scripts/run.sh score --approved --device cuda --work /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/results/formal-3BsvyvQ0 --receipt-dir /tmp/graphcpf-stage4.3BsvyvQ0/receipts --stage1a-sha256 cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101 --blind-sha256 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+SCORED stage1b 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4 units=36
+EXIT score status=0 wall_seconds=20.371 at=2026-12-12T03:42:40+08:00
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+CHECK external stage1a cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101
+CHECK external blind 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+COMMAND 2026-12-12T03:42:40+08:00 scripts/run.sh verify --approved --device cuda --work /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-pool-readout/results/formal-3BsvyvQ0 --receipt-dir /tmp/graphcpf-stage4.3BsvyvQ0/receipts --stage1a-sha256 cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101 --blind-sha256 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+INDEPENDENT VERIFY stage1b 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4 units=36 rescored=True
+EXIT verify status=0 wall_seconds=21.162 at=2026-12-12T03:43:01+08:00
+CHECK external prepared 1d264e2104bd237ab21c1503430ab85cef512f3dfb922c4bc04d308d0643fee7
+CHECK external stage1a cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101
+CHECK external blind 5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4
+CHECK formal reports complete
+CHECK audit after audited_files=41 protected_index_entries=326 history_dirs=8 historical_report_pins=12 unlabeled_pins=8
+CHECK protected after entries=1355 sha256=124063a19eb6d835c93c392e193bb4c432d7861160ef0215e4bff4914df165d9
+TOTAL wall_seconds=5652.232 finished=2026-12-12T03:43:03+08:00

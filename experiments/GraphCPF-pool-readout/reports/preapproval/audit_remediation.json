@@ -1,0 +1,55 @@
+{
+  "gpu_parity": {
+    "external_receipts": {
+      "blind": "e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5",
+      "prepared": "c07b75a69f8ed7cc12ed0644eaa5d13524f2afff65986e549ed45c0338061d03",
+      "stage1a": "f211ab88dde95c442186df1949b8b9eaa43b5fae9b7849e451da74113092a4ef"
+    },
+    "moment_records": 216,
+    "public_graph_count": 4,
+    "report_sha256": {
+      "stage1a/cv_lock.json": "f211ab88dde95c442186df1949b8b9eaa43b5fae9b7849e451da74113092a4ef",
+      "stage1b/REPORT.md": "886f848104c1e59447d6aa8d53f4eec8bd844b4efbc134e7ad1dbd5962ac98e3",
+      "stage1b/blind_manifest.json": "e15b065cc11a0282388f5f8a373bc3115b4a5f8c8c02060d85c4a3405d9fecc5",
+      "stage1b/diagnostic_manifest.json": "b23ed423ff3b3bdf942fcddf72971d8ebd3ca9efebe74f41c518b0914156d3c3",
+      "stage1b/diagnostic_summary.json": "907b82fae8d1d8a71881d97231453740f177d7efdd28ba26b8cdb0350269539a",
+      "stage1b/results_aggregate.json": "8328a554866dbbb80dfb60b89a69d9cc41bed60270b9dfb0021d462ef7477197"
+    },
+    "source_artifacts": 336,
+    "units": 36
+  },
+  "independent_rescores": {
+    "cpu": 36,
+    "cuda_parallel": 36,
+    "cuda_serial": 36
+  },
+  "phase_seconds": {
+    "CPU 并行": {
+      "blind": 11.531,
+      "checkpoints": 3.462,
+      "half": 3.531,
+      "moments": 5.846,
+      "temperature": 3.697
+    },
+    "CUDA 单卡串行": {
+      "blind": 64.1,
+      "checkpoints": 16.464,
+      "half": 17.848,
+      "moments": 25.982,
+      "temperature": 22.098
+    },
+    "CUDA 四卡": {
+      "blind": 16.884,
+      "checkpoints": 4.879,
+      "half": 5.08,
+      "moments": 7.139,
+      "temperature": 6.208
+    }
+  },
+  "pytest": {
+    "log_sha256": "3e0b061678652972236cea7e7200783fec70c485f7e6f722535b11347a10876e",
+    "passed": 24,
+    "seconds": 394.61
+  },
+  "synthetic_only": true
+}
