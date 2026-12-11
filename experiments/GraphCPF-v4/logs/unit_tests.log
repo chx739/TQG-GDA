@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v4
+plugins: hydra-core-1.3.2, anyio-4.2.0
+collecting ... collected 14 items
+
+tests/test_graphcpf_v4.py::test_cholesky_normal_equations_and_independent_identity PASSED
+tests/test_graphcpf_v4.py::test_exact_erf_gelu_and_float32_reference_path PASSED
+tests/test_graphcpf_v4.py::test_exact_degeneracies_and_frozen_readout PASSED
+tests/test_graphcpf_v4.py::test_summed_bce_gradient_and_unique_optimum PASSED
+tests/test_graphcpf_v4.py::test_solver_aborts_on_bad_outcomes[failure0] PASSED
+tests/test_graphcpf_v4.py::test_solver_aborts_on_bad_outcomes[failure1] PASSED
+tests/test_graphcpf_v4.py::test_solver_aborts_on_bad_outcomes[failure2] PASSED
+tests/test_graphcpf_v4.py::test_solver_aborts_on_bad_outcomes[failure3] PASSED
+tests/test_graphcpf_v4.py::test_solver_aborts_on_bad_outcomes[failure4] PASSED
+tests/test_graphcpf_v4.py::test_registered_models_strata_and_unsigned_zero PASSED
+tests/test_graphcpf_v4.py::test_four_registered_idle_rtx_3090 PASSED
+tests/test_graphcpf_v4.py::test_real_36_replays_and_108_landlock_moments MOMENT CALIBRATION 32d66d47c9f7658535b62433dc80da10dfdc2c2bd1fae974f30e7ba501cfb8cd units=36 cases=108 extrema={"cond_A_S": {"max": {"tau": "1e-3", "unit": "unit-seed0-M1-M3.json", "value": 10137.41221513486}, "min": {"tau": "1e-1", "unit": "unit-seed1-M0-M1.json", "value": 2910.664935548052}}, "cond_A_ST": {"max": {"tau": "1e-3", "unit": "unit-seed0-M1-M2.json", "value": 8778.767247840686}, "min": {"tau": "1e-1", "unit": "unit-seed1-M0-M3.json", "value": 2076.561576991107}}, "cond_A_ST_ridge": {"max": {"tau": "1e-3", "unit": "unit-seed0-M1-M2.json", "value": 7224.211699001642}, "min": {"tau": "1e-1", "unit": "unit-seed1-M0-M3.json", "value": 195.41258673466533}}, "cond_A_S_ridge": {"max": {"tau": "1e-3", "unit": "unit-seed0-M1-M3.json", "value": 8200.359557366834}, "min": {"tau": "1e-1", "unit": "unit-seed1-M0-M1.json", "value": 225.45614215885578}}, "e_id": {"max": {"tau": "1e-3", "unit": "unit-seed2-M1-M3.json", "value": 8.529288386682765e-14}, "min": {"tau": "1e-1", "unit": "unit-seed1-M0-M2.json", "value": 1.5604921868583865e-15}}, "e_res": {"max": {"tau": "1e-1", "unit": "unit-seed0-M1-M0.json", "value": 3.596552944788304e-17}, "min": {"tau": "1e-3", "unit": "unit-seed1-M2-M0.json", "value": 2.833306585695813e-17}}}
+HISTORICAL REPLAY units=36 maxima={'A_mu': 0.0, 'M_ref': 0.0}
+PASSED
+tests/test_graphcpf_v4.py::test_landlock_end_to_end_byte_replay_and_tamper_before_label[cpu] PASSED
+tests/test_graphcpf_v4.py::test_landlock_end_to_end_byte_replay_and_tamper_before_label[cuda] PASSED
+
+======================== 14 passed in 178.64s (0:02:58) ========================

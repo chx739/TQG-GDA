@@ -1,0 +1,61 @@
+Fri Dec 11 12:56:07 UTC 2026
+Linux 6.2.0-33-generic
+index, name, driver_version, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 535.161.08, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 535.161.08, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 535.161.08, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 535.161.08, 0 %, 10 MiB
+3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]
+1.26.4 1.15.2 2.5.1 12.1
+HISTORICAL PREFLIGHT data=8 reports=10 archive_objects=478 source_sets=12 rosters=[1084, 1084, 1084, 1085]
+STAGE preflight COMPLETE wall_seconds=8
+GRAPH READY M0 graphs=1084 sha256=0f95592b1ddffb3e87d8db588be99467e0a8f2caf14b9dc9be7eb233edfc3f19
+STAGE prepare-graphs M0 COMPLETE wall_seconds=3
+GRAPH READY M1 graphs=1084 sha256=b9fe92c9b451753f49b93391668dfd4c47d1896fcbe482c79adfa55c33de3ddf
+STAGE prepare-graphs M1 COMPLETE wall_seconds=2
+GRAPH READY M2 graphs=1084 sha256=dd7a71a1c15e433d1279d41347cf76964eee392c242ec14b6e7ca425f49c8893
+STAGE prepare-graphs M2 COMPLETE wall_seconds=3
+GRAPH READY M3 graphs=1085 sha256=743f22cf7f4fb21eb54bbcac8e9144666cf4373e64619b2e4397d6ef72b0ff29
+STAGE prepare-graphs M3 COMPLETE wall_seconds=2
+SOURCE READY M0 graphs=1084
+STAGE prepare-source M0 COMPLETE wall_seconds=2
+SOURCE READY M1 graphs=1084
+STAGE prepare-source M1 COMPLETE wall_seconds=1
+SOURCE READY M2 graphs=1084
+STAGE prepare-source M2 COMPLETE wall_seconds=2
+SOURCE READY M3 graphs=1085
+STAGE prepare-source M3 COMPLETE wall_seconds=2
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 10
+1, NVIDIA GeForce RTX 3090, 0, 10
+2, NVIDIA GeForce RTX 3090, 0, 10
+3, NVIDIA GeForce RTX 3090, 0, 10
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER blind M2 labels=private peer_writes=denied
+LANDLOCK WORKER blind M3 labels=private peer_writes=denied
+LANDLOCK WORKER blind M1 labels=private peer_writes=denied
+LANDLOCK WORKER blind M0 labels=private peer_writes=denied
+SOURCE DEVICE blind M3 pid=2529494 visible=3
+SOURCE DEVICE blind M2 pid=2529493 visible=2
+SOURCE DEVICE blind M1 pid=2529492 visible=1
+SOURCE DEVICE blind M0 pid=2529491 visible=0
+V4 BLIND M3 seed=0 units=3
+V4 BLIND M2 seed=0 units=3
+V4 BLIND M1 seed=0 units=3
+V4 BLIND M0 seed=0 units=3
+V4 BLIND M3 seed=1 units=3
+V4 BLIND M2 seed=1 units=3
+V4 BLIND M1 seed=1 units=3
+V4 BLIND M0 seed=1 units=3
+V4 BLIND M3 seed=2 units=3
+V4 BLIND M2 seed=2 units=3
+V4 BLIND M1 seed=2 units=3
+V4 BLIND M0 seed=2 units=3
+STAGE blind COMPLETE workers=4 wall_seconds=26.066
+BLIND FREEZE c068fe6a0e86a8496c9c46f20ecf76ed378eb99a84ff9045b5128d30c5c94053
+STAGE blind COMPLETE wall_seconds=40
+SCORED c068fe6a0e86a8496c9c46f20ecf76ed378eb99a84ff9045b5128d30c5c94053 units=36
+STAGE score COMPLETE wall_seconds=15
+INDEPENDENT VERIFY c068fe6a0e86a8496c9c46f20ecf76ed378eb99a84ff9045b5128d30c5c94053 units=36 rescored=True
+STAGE verify COMPLETE wall_seconds=14
+Fri Dec 11 12:57:42 UTC 2026
