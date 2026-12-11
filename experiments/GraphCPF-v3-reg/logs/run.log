@@ -1,0 +1,173 @@
+[Environment]
+Timestamp 2026-12-11T12:03:40+08:00
+Git commit 11b69807fe34c88c9275196c3d5c0af0512fd432
+Linux 6.2.0-33-generic
+Python 3.12.4 | PyTorch 2.5.1 | CUDA 12.1 | PyG 2.6.1
+index, name, utilization.gpu [%], memory.used [MiB], driver_version
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB, 535.161.08
+
+[preflight]
+HISTORICAL PREFLIGHT data_pins=8 report_pins=7 archive_objects=176 missing_references=0 rosters=[1084, 1084, 1084, 1085]
+preflight exit=0 wall_seconds=4
+
+[prepare-graphs M0]
+GRAPH READY M0 graphs=1084 sha256=0f95592b1ddffb3e87d8db588be99467e0a8f2caf14b9dc9be7eb233edfc3f19
+prepare-graphs M0 exit=0 wall_seconds=2
+
+[prepare-source M0]
+SOURCE READY M0 graphs=1084
+prepare-source M0 exit=0 wall_seconds=2
+
+[prepare-graphs M1]
+GRAPH READY M1 graphs=1084 sha256=b9fe92c9b451753f49b93391668dfd4c47d1896fcbe482c79adfa55c33de3ddf
+prepare-graphs M1 exit=0 wall_seconds=3
+
+[prepare-source M1]
+SOURCE READY M1 graphs=1084
+prepare-source M1 exit=0 wall_seconds=1
+
+[prepare-graphs M2]
+GRAPH READY M2 graphs=1084 sha256=dd7a71a1c15e433d1279d41347cf76964eee392c242ec14b6e7ca425f49c8893
+prepare-graphs M2 exit=0 wall_seconds=3
+
+[prepare-source M2]
+SOURCE READY M2 graphs=1084
+prepare-source M2 exit=0 wall_seconds=2
+
+[prepare-graphs M3]
+GRAPH READY M3 graphs=1085 sha256=743f22cf7f4fb21eb54bbcac8e9144666cf4373e64619b2e4397d6ef72b0ff29
+prepare-graphs M3 exit=0 wall_seconds=2
+
+[prepare-source M3]
+SOURCE READY M3 graphs=1085
+prepare-source M3 exit=0 wall_seconds=2
+
+[stage1a-cv]
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+2, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER A1 M0 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A1 M0 pid=2399347 visible=0
+LANDLOCK WORKER A1 M2 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A1 M2 pid=2399349 visible=2
+LANDLOCK WORKER A1 M1 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A1 M1 pid=2399348 visible=1
+LANDLOCK WORKER A1 M3 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A1 M3 pid=2399350 visible=3
+CV FIRST FIT A1 M1 seconds=23.34
+CV FIRST FIT A1 M2 seconds=23.65
+CV FIRST FIT A1 M3 seconds=23.79
+CV FIRST FIT A1 M0 seconds=24.03
+CV ESTIMATE A1 M3 first_fold_seconds=85.72 projected_pass_seconds=1285.85
+CV ESTIMATE A1 M1 first_fold_seconds=86.41 projected_pass_seconds=1296.21
+CV ESTIMATE A1 M2 first_fold_seconds=88.38 projected_pass_seconds=1325.69
+CV ESTIMATE A1 M0 first_fold_seconds=89.54 projected_pass_seconds=1343.03
+CV SOURCE A1 M3 seed=0 cumulative_fits=35
+CV SOURCE A1 M1 seed=0 cumulative_fits=35
+CV SOURCE A1 M2 seed=0 cumulative_fits=35
+CV SOURCE A1 M0 seed=0 cumulative_fits=35
+CV SOURCE A1 M1 seed=1 cumulative_fits=70
+CV SOURCE A1 M3 seed=1 cumulative_fits=70
+CV SOURCE A1 M2 seed=1 cumulative_fits=70
+CV SOURCE A1 M0 seed=1 cumulative_fits=70
+CV SOURCE A1 M1 seed=2 cumulative_fits=105
+CV SOURCE A1 M3 seed=2 cumulative_fits=105
+CV SOURCE A1 M2 seed=2 cumulative_fits=105
+CV SOURCE A1 M0 seed=2 cumulative_fits=105
+STAGE A1 COMPLETE workers=4 wall_seconds=1339.034
+CV A1 SELECTED {"gamma_u":0.5,"lr_A":0.001}
+LANDLOCK WORKER A2 M3 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A2 M3 pid=2399354 visible=3
+LANDLOCK WORKER A2 M2 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A2 M2 pid=2399353 visible=2
+LANDLOCK WORKER A2 M1 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A2 M1 pid=2399352 visible=1
+LANDLOCK WORKER A2 M0 labels=private shared_raw=denied target_graphs=denied peer_writes=denied
+SOURCE DEVICE A2 M0 pid=2399351 visible=0
+CV FIRST FIT A2 M3 seconds=23.54
+CV FIRST FIT A2 M2 seconds=23.52
+CV FIRST FIT A2 M1 seconds=23.68
+CV FIRST FIT A2 M0 seconds=23.91
+CV ESTIMATE A2 M3 first_fold_seconds=33.99 projected_pass_seconds=509.92
+CV ESTIMATE A2 M2 first_fold_seconds=34.00 projected_pass_seconds=509.96
+CV ESTIMATE A2 M0 first_fold_seconds=34.62 projected_pass_seconds=519.23
+CV ESTIMATE A2 M1 first_fold_seconds=34.82 projected_pass_seconds=522.30
+CV SOURCE A2 M2 seed=0 cumulative_fits=10
+CV SOURCE A2 M3 seed=0 cumulative_fits=10
+CV SOURCE A2 M0 seed=0 cumulative_fits=10
+CV SOURCE A2 M1 seed=0 cumulative_fits=10
+CV SOURCE A2 M2 seed=1 cumulative_fits=20
+CV SOURCE A2 M3 seed=1 cumulative_fits=20
+CV SOURCE A2 M0 seed=1 cumulative_fits=20
+CV SOURCE A2 M1 seed=1 cumulative_fits=20
+CV SOURCE A2 M2 seed=2 cumulative_fits=30
+CV SOURCE A2 M3 seed=2 cumulative_fits=30
+CV SOURCE A2 M0 seed=2 cumulative_fits=30
+CV SOURCE A2 M1 seed=2 cumulative_fits=30
+STAGE A2 COMPLETE workers=4 wall_seconds=501.379
+CV LOCK stage1a fa478b4f557db8d6cf77c8b2643ba52d3229fbe478b0f72fca95d46adcc16e0f
+EXTERNAL SHA-256 stage1a /tmp/graphcpf-v3-reg-formal-20261211-1204-ctx_5f66d822ea25/stage1a.sha256
+stage1a-cv exit=0 wall_seconds=1846
+
+[stage1b]
+GPU PREFLIGHT
+0, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+1, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+2, NVIDIA GeForce RTX 3090, 1, 10, 535.161.08
+3, NVIDIA GeForce RTX 3090, 0, 10, 535.161.08
+LANDLOCK COORDINATOR labels=denied source_graphs=denied archives=denied
+LANDLOCK WORKER stage1b M0 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE stage1b M0 pid=2405373 visible=0
+LANDLOCK WORKER stage1b M3 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE stage1b M3 pid=2405376 visible=3
+LANDLOCK WORKER stage1b M1 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE stage1b M1 pid=2405374 visible=1
+LANDLOCK WORKER stage1b M2 labels=private shared_raw=denied target_graphs=read_only peer_writes=denied
+SOURCE DEVICE stage1b M2 pid=2405375 visible=2
+SOURCE REFERENCE M3 seed=0 sha256=91b7b74a06eef81236ed0581b3757581a16f922061d96d74fd3c2c23b68e774e provenance=archived
+SOURCE REFERENCE M2 seed=0 sha256=5dc80b8eb3fd826ddcb9744cf9d711a483a4f0dd50336744c0324efd2b6a70b4 provenance=archived
+SOURCE REFERENCE M1 seed=0 sha256=613020f3272aa6d716d290d8add39e1df0fa39e6dcaba7abedee3d197a14b102 provenance=archived
+SOURCE REFERENCE M0 seed=0 sha256=3ac4293455e3ece870cb6b63ae1c1ef90f175fc5ea5f62d26b3cb334129b51b7 provenance=archived
+BLIND FIRST FIT M2 seconds=16.64
+BLIND FIRST FIT M1 seconds=16.92
+BLIND FIRST FIT M0 seconds=17.25
+BLIND FIRST FIT M3 seconds=17.36
+BLIND SOURCE stage1b M3 seed=0 units=3
+SOURCE REFERENCE M3 seed=1 sha256=565324646bc9b17d229e884cc027d3cf77fd5389efcaf64bc68f08117ce7e2aa provenance=archived
+BLIND SOURCE stage1b M2 seed=0 units=3
+SOURCE REFERENCE M2 seed=1 sha256=713b4ac91f0bf21490f8f2609e68d160481074bcab3095ab99d8880167c86737 provenance=archived
+BLIND SOURCE stage1b M1 seed=0 units=3
+SOURCE REFERENCE M1 seed=1 sha256=e133ee37220246e52d3d0accc75ad3d6d76b69a61ffd3ce8d45ae19b41eaacaa provenance=archived
+BLIND SOURCE stage1b M0 seed=0 units=3
+SOURCE REFERENCE M0 seed=1 sha256=bf27947957dda7903fdf8d743d626aa9b206c9c8aebc3d42f0158cf83e150e2e provenance=archived
+BLIND SOURCE stage1b M3 seed=1 units=3
+SOURCE REFERENCE M3 seed=2 sha256=c50576c1efbe3d94b327020c7d0a71337f5f86a03aaad46d69eac9728566fd1a provenance=archived
+BLIND SOURCE stage1b M2 seed=1 units=3
+SOURCE REFERENCE M2 seed=2 sha256=6d00723599b1e8ecb4290b38e4dd4d3101dfc442d3e852d7b1f60ee0cba3aa8a provenance=archived
+BLIND SOURCE stage1b M1 seed=1 units=3
+SOURCE REFERENCE M1 seed=2 sha256=f65390006424df1203ca1b2183bf2452b5c88a16080dfb3c27b8a79c2992d35a provenance=archived
+BLIND SOURCE stage1b M0 seed=1 units=3
+SOURCE REFERENCE M0 seed=2 sha256=9e09ea8f24323669a29b96b4cfa4de7e4cc3acfbfac58fdee0faf9ceb4aec607 provenance=archived
+BLIND SOURCE stage1b M3 seed=2 units=3
+BLIND SOURCE stage1b M2 seed=2 units=3
+BLIND SOURCE stage1b M1 seed=2 units=3
+BLIND SOURCE stage1b M0 seed=2 units=3
+STAGE stage1b COMPLETE workers=4 wall_seconds=2698.864
+BLIND FREEZE stage1b 41d282e45b30f162e16fd069b11c57f4c19af1e3f7ffcac9d77000f3135ff848
+EXTERNAL SHA-256 stage1b /tmp/graphcpf-v3-reg-formal-20261211-1204-ctx_5f66d822ea25/stage1b.sha256
+stage1b exit=0 wall_seconds=2710
+
+[score stage1b]
+SCORED stage1b 41d282e45b30f162e16fd069b11c57f4c19af1e3f7ffcac9d77000f3135ff848 units=36
+score stage1b exit=0 wall_seconds=11
+
+[verify stage1b]
+INDEPENDENT VERIFY stage1b 41d282e45b30f162e16fd069b11c57f4c19af1e3f7ffcac9d77000f3135ff848 units=36 rescored=True
+verify stage1b exit=0 wall_seconds=12
+FORMAL EXIT status=0 wall_seconds=4603
