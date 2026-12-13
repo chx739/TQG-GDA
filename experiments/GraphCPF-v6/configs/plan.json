@@ -1,0 +1,1027 @@
+{
+  "raw": "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw",
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "graph_count": 4337,
+  "node_categories": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "edge_categories": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "source_train": {
+    "epochs": 200,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "new_fit": {
+    "solver": "L-BFGS-B",
+    "C": 1.0,
+    "maxiter": 1000,
+    "ftol": 1e-12,
+    "gtol": 1e-06
+  },
+  "disrfm_table22": {
+    "source": "arXiv:2602.00656v2, Table 22 and Appendix I.1",
+    "url": "https://arxiv.org/html/2602.00656v2",
+    "metric": "accuracy_percent",
+    "runs": 5,
+    "macro_mean_pct": {
+      "DisRFM-E": 72.9167,
+      "DisRFM-S": 74.6833,
+      "DisRFM-H": 74.3167
+    },
+    "directions": {
+      "M0->M1": {
+        "DisRFM-E": {
+          "mean_pct": 77.6,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 78.3,
+          "std_pct": 0.7
+        }
+      },
+      "M1->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 0.5
+        },
+        "DisRFM-S": {
+          "mean_pct": 76.6,
+          "std_pct": 0.9
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.3,
+          "std_pct": 1.4
+        }
+      },
+      "M0->M2": {
+        "DisRFM-E": {
+          "mean_pct": 70.2,
+          "std_pct": 1.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 71,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 71.3,
+          "std_pct": 0.4
+        }
+      },
+      "M2->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 1
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.8,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.1,
+          "std_pct": 1.3
+        }
+      },
+      "M0->M3": {
+        "DisRFM-E": {
+          "mean_pct": 66.1,
+          "std_pct": 0.3
+        },
+        "DisRFM-S": {
+          "mean_pct": 68.2,
+          "std_pct": 1
+        },
+        "DisRFM-H": {
+          "mean_pct": 67.7,
+          "std_pct": 0.9
+        }
+      },
+      "M3->M0": {
+        "DisRFM-E": {
+          "mean_pct": 66.8,
+          "std_pct": 4.7
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.5,
+          "std_pct": 1.1
+        },
+        "DisRFM-H": {
+          "mean_pct": 69.2,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M2": {
+        "DisRFM-E": {
+          "mean_pct": 77.9,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78.7,
+          "std_pct": 0.3
+        },
+        "DisRFM-H": {
+          "mean_pct": 79,
+          "std_pct": 1.4
+        }
+      },
+      "M2->M1": {
+        "DisRFM-E": {
+          "mean_pct": 82.3,
+          "std_pct": 0.1
+        },
+        "DisRFM-S": {
+          "mean_pct": 83.1,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 83.3,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M3": {
+        "DisRFM-E": {
+          "mean_pct": 67,
+          "std_pct": 0.8
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.8,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 68.3,
+          "std_pct": 1.9
+        }
+      },
+      "M3->M1": {
+        "DisRFM-E": {
+          "mean_pct": 69.9,
+          "std_pct": 3.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 72.8,
+          "std_pct": 3.7
+        },
+        "DisRFM-H": {
+          "mean_pct": 73,
+          "std_pct": 1.3
+        }
+      },
+      "M2->M3": {
+        "DisRFM-E": {
+          "mean_pct": 71.8,
+          "std_pct": 0.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 73.1,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 73.3,
+          "std_pct": 1.4
+        }
+      },
+      "M3->M2": {
+        "DisRFM-E": {
+          "mean_pct": 74.4,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.6,
+          "std_pct": 0.8
+        },
+        "DisRFM-H": {
+          "mean_pct": 76,
+          "std_pct": 1.6
+        }
+      }
+    }
+  },
+  "gpu_by_source": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "schema": 6,
+  "baseline": "1d988d938c2fb62b0941616b959f3c95ca69533b",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "historical_pins": {
+    "GraphCPF-v1/reports/blind_manifest.json": "94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84",
+    "GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json": "7228712787c82114800657807a254468e629404997e9941346b03da2cc3c829c",
+    "GraphCPF-pool-readout/reports/stage1a/cv_lock.json": "cc6294a5a15033525865c9178c55e8a1c97d7ad7832fa5ce08f097cf51b2e101",
+    "GraphCPF-pool-readout/reports/stage1b/blind_manifest.json": "5d2c6c8c0407a5c7d77eae676f03d653587ffdc5e429b228fb2e70a6695a35e4",
+    "GraphCPF-prior/reports/snapshot.txt": "91ad590e26c62b1ef250b5afe3bf189662992487358d9ab35e95b04e240cf1f5",
+    "GraphCPF-prior/reports/results_aggregate.json": "5dfd1158294bd6c2c474da1c4e1a79ed7b8064f9b643c2c21c9acb1e65864735",
+    "GraphCPF-v6/docs/GraphCPF_v6_Target_Context_Design_CN.md": "c53c707df041da60051520eb88d8418d8ab457b2b1d9f00b572f14dbf4f779c6"
+  },
+  "checkpoint": {
+    "0-M0": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed0-M0.pt",
+        "ece36cd4c053d7a1c57a1f17fce6c2fedfa9282dba920104d7c57dd0bdce7613"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M0.pt",
+        "9984c9f5c9487dc392aaeff41516766c0ed457535da081289d8d3579a35b57dc"
+      ]
+    },
+    "0-M1": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed0-M1.pt",
+        "894e53ed32e1675cd36eacc515ed97ec4ae8cce365aec1bfeeb3f13aacebb818"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M1.pt",
+        "5d14dcec3fa658dc5c0ce4df3c1f45611f0a34d5e1e6ccf25710c80a4ab40791"
+      ]
+    },
+    "0-M2": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed0-M2.pt",
+        "3558bc75437e5ee48e7de4bd23b50bdb6c8e349e9eaead8d541d129bb4e048c7"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M2.pt",
+        "1555b89e7b652c831398ccfc4fa318c64326ab1a8541c1f51947dd8378da783a"
+      ]
+    },
+    "0-M3": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed0-M3.pt",
+        "b3dfb8b7c41900a8aac5a7818fe72c2d16a47a4b77c4c9ecc7ece413f7d1cddd"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M3.pt",
+        "61de6c58c660e3b8a37faad59628163e7c815f16a9e8372565297bdb81e79d6f"
+      ]
+    },
+    "1-M0": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed1-M0.pt",
+        "44c94fba044bcc5684dfa1ac4bcbc1ad01584970f72d8fd8130a9c4c4951ef6b"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M0.pt",
+        "26ed8fe661b6a979541c3d4fc5e834379b24d868c21cca33edc073a6f9ba551b"
+      ]
+    },
+    "1-M1": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed1-M1.pt",
+        "ad3d66ef38b15e197bb61486d5a958f72a505957d3df8cc91c0c0d8ee1cb0593"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M1.pt",
+        "3daeefa6dc8184eb60be40e884750bc34db258ff854472559cbcac0feb8e9389"
+      ]
+    },
+    "1-M2": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed1-M2.pt",
+        "01076aa66e9f3ef77686d62ff2da6d2bf8fde67aad60d327a0d4551d0e6539f4"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M2.pt",
+        "078e105e8023caf66b01b2c2c910a38ca61d29825b2ad155f679586b450c5d1c"
+      ]
+    },
+    "1-M3": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed1-M3.pt",
+        "3d3757ef73b4b64c97659106c54a68cc1105e8d911834f29ef1d62ea5d181ba4"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M3.pt",
+        "d40fe8b79e55993744ea213b7548477a10fb86eb4ed995ede37f042972d63510"
+      ]
+    },
+    "2-M0": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed2-M0.pt",
+        "5af7c4c34622eca8e44fb5a9ec12cac88610f7bb7294d80383803235db348c9c"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M0.pt",
+        "dab2b41ca49ae3dcd998cf0f41475eb5df013a5a3bc02031f94f78d626c4c482"
+      ]
+    },
+    "2-M1": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed2-M1.pt",
+        "c101af3db3d85e688940f0d23cacd28b02126e0310ebda857bf80e439e148398"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M1.pt",
+        "c4e5b3649897db2a8f7f275b146f6d03c09cee6701478080b7555e1ccce4808d"
+      ]
+    },
+    "2-M2": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed2-M2.pt",
+        "6b798995f860a9bb2dc9b353f7e7aa0327c5d29efe3b1144cd390cd68ddd34f1"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M2.pt",
+        "8075282cc8d352af9876453ba57091a8d67836b375589ddf5a925a7acc464276"
+      ]
+    },
+    "2-M3": {
+      "64": [
+        "GraphCPF-v1/results/blind/checkpoint-seed2-M3.pt",
+        "56ec2919d9d1862161b77416fc71ec8292b5efbebe53ffba49c2d3d6629e35f5"
+      ],
+      "128": [
+        "GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M3.pt",
+        "a1f3cc2138f144d7381c4f6c8b25b44dedbd199cee0931fb49a3d1b5e11a5a18"
+      ]
+    }
+  },
+  "pooled_root": "GraphCPF-pool-readout/results/formal-3BsvyvQ0",
+  "pooled_ref": {
+    "0-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/ref-U0-R1-seed0.pt",
+      "e46cd033233b134061c82f04bed57b32f65819f009dfbbc92c2a6a9a51aa09f2"
+    ],
+    "0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/ref-U0-R1-seed0.pt",
+      "4ed1f0b057844e08c8a1a0b9e01c8edd79e275f96c1d284730116858d30cc05b"
+    ],
+    "0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/ref-U0-R1-seed0.pt",
+      "195f1c51fc3cc7a4b1cb83c4db9ace175be99410a74f831f75ce2e82dfd6d133"
+    ],
+    "0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/ref-U0-R1-seed0.pt",
+      "6829a6f996d7837f176b993773269c208d718e05fd7ac8b6d7ec60e52d039273"
+    ],
+    "1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/ref-U0-R1-seed1.pt",
+      "c581100b480dcb880442fcf58ad352393370f118c4812d409f6c09906a403a93"
+    ],
+    "1-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/ref-U0-R1-seed1.pt",
+      "e236f002d232f449609303c0ac18501fb5a43e421ef940eacabaa5dabdd17724"
+    ],
+    "1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/ref-U0-R1-seed1.pt",
+      "bd32f63955cd43c1899c0c99976391e27ad05816368670aa4fa2d96974e5b7c9"
+    ],
+    "1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/ref-U0-R1-seed1.pt",
+      "a6d6a294a0950e044dacf24c9a8e2533492c41779561bf911bf1c2b91efad533"
+    ],
+    "2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/ref-U0-R1-seed2.pt",
+      "cbc2efbb264b490d0a31c10bec97371c7fb39e5df79301aabec80d7517b37307"
+    ],
+    "2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/ref-U0-R1-seed2.pt",
+      "823b2fac758d4708ec0c8d525cb922889cb784b2a01781e499bf7067c9fa23c1"
+    ],
+    "2-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/ref-U0-R1-seed2.pt",
+      "19d46ca6ee2e3bb1fb5bdebd8d250ff043e781b255493da37a6aa640b0d01fa7"
+    ],
+    "2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/ref-U0-R1-seed2.pt",
+      "02de8a764df642d45cc5fdaa87e0fb86377d9cb5fa235977c9e5ff292050bce4"
+    ]
+  },
+  "pooled_adapt": {
+    "0-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed0-M1.pt",
+      "1b780fb57d7d792b6923af492db9b4b21fd185d4acd3565e2709d15ffeee4fe3"
+    ],
+    "0-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed0-M2.pt",
+      "db46cca7be21dfd61e46bca821d3725d33b2dcc967cfac33136a6546fcac474b"
+    ],
+    "0-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed0-M3.pt",
+      "3e31dc8fad0031e79031c25f0a1f8e50260ebcc827449707af41863d6293e062"
+    ],
+    "0-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed0-M0.pt",
+      "7262fc859f2195d61d07d5f861da28544d80b7932a14b1c2b987d42df3bf68f8"
+    ],
+    "0-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed0-M2.pt",
+      "7274d7c49c4239ffd708c9b608fcf72abfa29d3bfdf6d30d158868c588622e4d"
+    ],
+    "0-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed0-M3.pt",
+      "92b64854966dc77da729d71285dbd26b2512905d13c7a00ba41ac6d105c58b40"
+    ],
+    "0-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed0-M0.pt",
+      "c3153ab347e6da833b615a0cb75f8a73d0a59f95bbbbb08142d228c0da940ff5"
+    ],
+    "0-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed0-M1.pt",
+      "861286d2b3af8eca1db682af1499c7d25ae22769bb597809a6974398fc24b852"
+    ],
+    "0-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed0-M3.pt",
+      "994e16722cee6e7d185bf59e2b593ac3c93d0102367cbe2c667dd659146e31a3"
+    ],
+    "0-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed0-M0.pt",
+      "9e58983dcea5dec993380ad04c1fadaadde161c4c0986e87de4d8b3fdcb2fc5f"
+    ],
+    "0-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed0-M1.pt",
+      "674bbc343c1fe3999c000895b0756f076e151492a3b1a53a374a4a273a80bd7b"
+    ],
+    "0-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed0-M2.pt",
+      "17b26cfe5f715deee57c59a8a4f55ce3ec43044c0f1e8457e24cd136cc3ce89b"
+    ],
+    "1-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed1-M1.pt",
+      "313b818af773d978307147a60da59f180a831022a94a0e2011214c20aa67bf15"
+    ],
+    "1-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed1-M2.pt",
+      "0e5c7274414c5010847f0b20ec20a342dccca8bd2dfd92d1c75c353e19505d8e"
+    ],
+    "1-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed1-M3.pt",
+      "fce51e2b259f4eb0c8e1766b3437d2ff793dea33fed0e10368a4bceeebd38f7c"
+    ],
+    "1-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed1-M0.pt",
+      "f61ccee2277bf7db6181d68b8c171d35e5845a48148d097fc98369d4a3e0ea8b"
+    ],
+    "1-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed1-M2.pt",
+      "395cbcbeefa0c5f28656adfaf2f98afedc7db66c9e8e4eee0ff07ce0f8530d89"
+    ],
+    "1-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed1-M3.pt",
+      "225f25f0b8d38caf13f2c032e35c567076046a7aaeb3f70a3015e5716f2f3f5f"
+    ],
+    "1-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed1-M0.pt",
+      "b2d5e5da6278f1836b9c7b4a6d5bd4fc8e3147184da890a25b1b50e9ba9ab3ce"
+    ],
+    "1-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed1-M1.pt",
+      "b9800ade740e88165e1a71e08869af4b63bb38a662815c4728103f292c617a52"
+    ],
+    "1-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed1-M3.pt",
+      "982dec7dc6998018176bffa5bc9d020a8101ed0a5071519b00918b1d0f950b11"
+    ],
+    "1-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed1-M0.pt",
+      "ce667dafa7a267f052fddad6a1ca41cee073ca7fa0bd8c971941012a392a4850"
+    ],
+    "1-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed1-M1.pt",
+      "a08eff830a3a74449eb6f2d434e68aa0839e94298e642259df023efe7d14e121"
+    ],
+    "1-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed1-M2.pt",
+      "f12fc82c25fffa648c56cf39f9f8a43f15d51efbd4b4fa38b39efcef117c14e2"
+    ],
+    "2-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed2-M1.pt",
+      "2a80a29974e3ee0c1be95cba3f42117d99ea45de53a64503585b006bb06f681d"
+    ],
+    "2-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed2-M2.pt",
+      "de3654bd0ab7f828de4646f8c86a663a1e31c1f6e7dc682290035e53e759ffb9"
+    ],
+    "2-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M0/adapt-U0-R1-seed2-M3.pt",
+      "2cd0059759326ebb20524ae3c07af615314d18dd16dbc60a10b136dc38d6c45b"
+    ],
+    "2-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed2-M0.pt",
+      "075af3a1f91900d19a439db6176ae9c617fb845fae16cc68c0f26f87c51aa060"
+    ],
+    "2-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed2-M2.pt",
+      "f58d1c6aeed00290ac59c086d6d4cd70d8e9d4b7ea846d958199f1ab908c169e"
+    ],
+    "2-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M1/adapt-U0-R1-seed2-M3.pt",
+      "e476ecdfd97eefbba5827f89f85a7590dcb73d9ede639406aa024818425e2897"
+    ],
+    "2-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed2-M0.pt",
+      "454b3140ad4455d2a36635230382d503443b92865afa833b7652caba9d5e1688"
+    ],
+    "2-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed2-M1.pt",
+      "4531cb8358337aca2521873d7fe25f74500bef507ef87d17f275ca933e97cfbf"
+    ],
+    "2-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M2/adapt-U0-R1-seed2-M3.pt",
+      "1781af325fd1db1ed02fd32aed5b83c801701f524734465b0d7d898b03462ed6"
+    ],
+    "2-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed2-M0.pt",
+      "12f72cbcab69fb43ac704edd052e3ff6bd1a9f05131ff7b946363f52c4de7c40"
+    ],
+    "2-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed2-M1.pt",
+      "bdb65f3cd659cbeef97e838dd76ee3f328a7711b45296b610f633054700acfd2"
+    ],
+    "2-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/private/M3/adapt-U0-R1-seed2-M2.pt",
+      "c8d31bcc81a95e2cc0a08afcee32365627a0f84ecffedbe7886ac1c6cb03eb46"
+    ]
+  },
+  "pooled_payload": {
+    "0-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed0-M0-M1.json",
+      "baae66da9a043950abd33df327057a7382d54500f414195a5ecdc712d7c333a6"
+    ],
+    "0-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed0-M0-M2.json",
+      "e90356f88decdbf00ef1ba8eaa0809f01f120f8977b62a8d79a9595d6700ba22"
+    ],
+    "0-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed0-M0-M3.json",
+      "c8bfd026439e562dd66957247e3dc961844224554882214973f486a5d4686446"
+    ],
+    "0-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed0-M1-M0.json",
+      "c6d7168862db51a2fc7282c85294aefdd3b310fe78ae9968f582373053e97281"
+    ],
+    "0-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed0-M1-M2.json",
+      "cefa401b126e965c48a64bb14e29eecaa458340c218054078e019d104c1d3119"
+    ],
+    "0-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed0-M1-M3.json",
+      "0291543d8accaa60374a6e56fb7b1426a3613a12405fcd69d3dbc528b99e9f53"
+    ],
+    "0-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed0-M2-M0.json",
+      "d4d1d574cf81a881f0b6c80dd1363d38297e9cd14bd8133a36a724a4befdeb9e"
+    ],
+    "0-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed0-M2-M1.json",
+      "4bbf2b274ae45c363230626a0a830ab681f2598feccd47ea958d5998c3ae1814"
+    ],
+    "0-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed0-M2-M3.json",
+      "8a60d281ca31294ff4406857464875f534376993b3624ea6e30e744ef296a6e5"
+    ],
+    "0-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed0-M3-M0.json",
+      "df175fc622e850fbbee52fee8138ce0f54b585d4c656cb324fb30109352cd3f7"
+    ],
+    "0-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed0-M3-M1.json",
+      "b2574c13568829d7703a27ec5753d92204136f40cfe45b7dabcf63095a03cbed"
+    ],
+    "0-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed0-M3-M2.json",
+      "07d9763b8c410507481215010647453b7482655395557725a436014f51d2f9aa"
+    ],
+    "1-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed1-M0-M1.json",
+      "75ca0d0e583c005c56ef70ec457f99c0a155459db820e693b0ce69adbac05e43"
+    ],
+    "1-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed1-M0-M2.json",
+      "ccec933e5a3e9241fcf6c2b0b2c67168c46fcf2568a74409647a86940ab1bce4"
+    ],
+    "1-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed1-M0-M3.json",
+      "f4e4d8c4c123100f77e6d149062451728ddaf4bde254060479dc8132de6a2a2a"
+    ],
+    "1-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed1-M1-M0.json",
+      "b6e44704cccf4152afb9397994e2a9f29153aeaa9d8f42475cd5ef1e9f05e4b9"
+    ],
+    "1-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed1-M1-M2.json",
+      "b7633c5b520682af8918f472ae82721b4ef94b9654c92e9be97837e059c368a1"
+    ],
+    "1-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed1-M1-M3.json",
+      "5b1561edefb12452e94c6b46426004c3613208ad587175f9f8af154e2cfde37e"
+    ],
+    "1-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed1-M2-M0.json",
+      "c986e8adb3c3ac52f460edad3e6a81c74a18ca3603303654508061ccbe485595"
+    ],
+    "1-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed1-M2-M1.json",
+      "ca6ff3149b7c0e92597cde6d5bac9cddbe812b9a1aa040d720afac0b8217cbb6"
+    ],
+    "1-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed1-M2-M3.json",
+      "69b4f3acc9af3817b45afc1e9e1f1e991c5ba35554d2e8c2842f14755749ec98"
+    ],
+    "1-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed1-M3-M0.json",
+      "ea4665e6b67f985130ae7c82333cee2fc1b063b4178db024135ee310039b1a9e"
+    ],
+    "1-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed1-M3-M1.json",
+      "2cfc8732f4defac9f5c9eb0a22ecd6f73b3fb668e55e35e41f50ad8b879ecf9f"
+    ],
+    "1-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed1-M3-M2.json",
+      "e9358c50191f7e46ef0522f268851be9d1e06a7dc22c07bde926c06b425d8bc1"
+    ],
+    "2-M0-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed2-M0-M1.json",
+      "b6114fdd497fe3ee61030d50f24dd7f81d1219804b28c08a19d940ce290b0b4e"
+    ],
+    "2-M0-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed2-M0-M2.json",
+      "88afa836878dad018d5e6e19a5632ee7090ace5ae1e4b6d91ada909bcf8c8990"
+    ],
+    "2-M0-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M0/unit-seed2-M0-M3.json",
+      "6063ffb325f761b8120efaee2f34b45d2f1970e48408adb1bd7b5053f15c119b"
+    ],
+    "2-M1-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed2-M1-M0.json",
+      "7d33633bb7791ac11e31595d9f31088d3524ccb2a8ce883f70540afadbd4e625"
+    ],
+    "2-M1-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed2-M1-M2.json",
+      "5c4be5f4d101d5185f210fd8525132c7c59cb9fc75cf23d9a9502254bb65277f"
+    ],
+    "2-M1-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M1/unit-seed2-M1-M3.json",
+      "43f697b864a1ea75280b7a71752f103afb10721c7e7e1e88f95bb68c76722b0d"
+    ],
+    "2-M2-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed2-M2-M0.json",
+      "eec0eef9d176c284a26714b3d29a3fc55707232d220acfeaefce4be3cbda0be0"
+    ],
+    "2-M2-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed2-M2-M1.json",
+      "36c9106bef76907b6ef4f1e5016605c14ef6d2f94a0955ede0b6f0c4abe6cf46"
+    ],
+    "2-M2-M3": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M2/unit-seed2-M2-M3.json",
+      "b0c342ff7464e88ae0c92711a4b3b53b97612c14227281a9e1f7c86d56b2151a"
+    ],
+    "2-M3-M0": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed2-M3-M0.json",
+      "427e434230e05fe74fa2f7a5f4686ba022d7c671ae1f528ce1ec448c9dd0e120"
+    ],
+    "2-M3-M1": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed2-M3-M1.json",
+      "9e4be65d51e14a70e9306f363c925641fa5ffe41556505bf9ac7c5d213446321"
+    ],
+    "2-M3-M2": [
+      "GraphCPF-pool-readout/results/formal-3BsvyvQ0/payload/M3/unit-seed2-M3-M2.json",
+      "3f332af8e3f88fecfd67415b3fe2fde23b66954af42fc8d890215c8056822483"
+    ]
+  },
+  "old_width_payload": {
+    "0-M0-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M0-M1.json",
+      "49a894ea602c79e1b769055c404b4b9975d7ccaf3c31e8baad60c9a7b6fd9d8f"
+    ],
+    "0-M0-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M0-M2.json",
+      "1bdbd968e05a75b41b9040e6113c1ecc83ffc33bf4c7c65e7fc6b1347b983e15"
+    ],
+    "0-M0-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M0-M3.json",
+      "c63595c88eaa3323ac59df583d93881f2b2e4134359738799b9c9b1b50a2a777"
+    ],
+    "0-M1-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M1-M0.json",
+      "a602a7b98c8df39c437e0858a48bd16c754a078004642e7fd681da5f7e324ee2"
+    ],
+    "0-M1-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M1-M2.json",
+      "2dfa18d89b823567e651493a1e2a43a1423024512715ad029e411661950496b2"
+    ],
+    "0-M1-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M1-M3.json",
+      "c4aec22a3d7142b7c22b589b9f5fe2bd2bfa78af22471c2dd34c9380d0695df9"
+    ],
+    "0-M2-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M2-M0.json",
+      "6c1766d01f4ce11a27f5adba417a94d4fd3496b63eb898db98da9a8024c0f3a0"
+    ],
+    "0-M2-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M2-M1.json",
+      "1cb37679769f64375a462d5c6bfe2fab4b79954e3af125fefb303c713f022bec"
+    ],
+    "0-M2-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M2-M3.json",
+      "e62d0f26337f21c6b6e2b20063bf03a8492d48783c8071d28ca1063b1ab29d23"
+    ],
+    "0-M3-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M3-M0.json",
+      "09dad259bb5d15503560b619ced8747e939fe2bb04010ff1824f04d18b516ac9"
+    ],
+    "0-M3-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M3-M1.json",
+      "6d3f06fe8e1ef3778b9f9667f58687ae4ede1886e03eeeddb85cedf2d3930074"
+    ],
+    "0-M3-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed0-M3-M2.json",
+      "ea94fbd16bda80837081690536e72b1f628d245d3f83a4b6326a6de048d05157"
+    ],
+    "1-M0-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M0-M1.json",
+      "81fc6024e08ed10ab127010b926160ecad13577d0c22ee7b35514179a94cf8f9"
+    ],
+    "1-M0-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M0-M2.json",
+      "c65ec6402f83ce1d243b92e00337730a09fc0d5d2c4bc153736da39d31c83705"
+    ],
+    "1-M0-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M0-M3.json",
+      "af5093f8b268194e52b20b52339c88d487b4dc161ee7d3cae6ceaf82b2a82dde"
+    ],
+    "1-M1-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M1-M0.json",
+      "d6be900d894a208913a7ddeb59a25695da038d31cfba1fe7aa69fe4cf7da650a"
+    ],
+    "1-M1-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M1-M2.json",
+      "f9008c2a45437fe7d409e1365308b030b1056710a3a44881aae7dba5381c775f"
+    ],
+    "1-M1-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M1-M3.json",
+      "4afaf4d98285ea8db3def38001625394b2e16f12714885ef6a05a8d6ef493f23"
+    ],
+    "1-M2-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M2-M0.json",
+      "cee35e9c67da78be65fe445e66f5600be42aa648353c5842861f048342b500aa"
+    ],
+    "1-M2-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M2-M1.json",
+      "ce2cc3ac133f65578967b59e0197ab6f50ed034f203a97589c21e381a8aae065"
+    ],
+    "1-M2-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M2-M3.json",
+      "ecb6b426efeb64c88d55de8e585c40af003b0a219f45feb9124842e6780f1fe1"
+    ],
+    "1-M3-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M3-M0.json",
+      "abc0793afe872de28cdea31bab74744d3c120b118a860b3b28155efb746d3fd3"
+    ],
+    "1-M3-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M3-M1.json",
+      "e79d3b4328ede4d8761e07e5664a3a2432e2381abeae575793614d8a27c064c9"
+    ],
+    "1-M3-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed1-M3-M2.json",
+      "0e44a5477163a5b4d9307e8a6b6582e6511da00883e77a7570350c1088932d14"
+    ],
+    "2-M0-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M0-M1.json",
+      "142fff358ca5b6f1972da7b6604221a8420038324f24b269f316eb0c501bf589"
+    ],
+    "2-M0-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M0-M2.json",
+      "af15ce81989872f1a3242a7579ff48777039033f47f78165714b88f5a7b1eaf8"
+    ],
+    "2-M0-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M0-M3.json",
+      "136c90a889d9181b8c5d4aaad16d8e6cfbc54e5e2ffafd7dfdec0cc8801c0bc8"
+    ],
+    "2-M1-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M1-M0.json",
+      "784ef1e76e31960e93aafd4af0be377c8ff1701978072af0af51731a5e7706d2"
+    ],
+    "2-M1-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M1-M2.json",
+      "00e1b3605456252d57664411df7c1ac9514953826e9ed269e46f49192782b321"
+    ],
+    "2-M1-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M1-M3.json",
+      "76cedb9c2034c5eb7e3f095e22926c4e37dc84a9302f6fae811a078a79ffd62b"
+    ],
+    "2-M2-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M2-M0.json",
+      "9a263f29bc99abef976ce03fe63f8f446cd6df8a79d5f3ee686af109566f5e3e"
+    ],
+    "2-M2-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M2-M1.json",
+      "2eededfd79335cd9849ec4385acc885357a5a6db28bf8d5d6555625f912fbccb"
+    ],
+    "2-M2-M3": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M2-M3.json",
+      "3d221a2df316df488397514f3be0ac5266f9b03ac0a0857608e1d54bf628e835"
+    ],
+    "2-M3-M0": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M3-M0.json",
+      "97805fcd21b89067d9c853b014df1f8125dd4828f7682e7fd1a6ba38bd458c19"
+    ],
+    "2-M3-M1": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M3-M1.json",
+      "0033f6a5ed7ae2f16bfaaf0f3ec6577a429b087552fa4e8a5079c265418f2ae0"
+    ],
+    "2-M3-M2": [
+      "GraphCPF-v2-scale-tune/results/stage2/unit-seed2-M3-M2.json",
+      "bc58864664448aa348c8c760d6e3eab3b99bc19b88135a1b99c47382b0a9c88a"
+    ]
+  },
+  "widths": {
+    "64": 112,
+    "128": 224
+  },
+  "settings": {
+    "epochs": 100,
+    "batch_size": 64,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "wd_psi": 0.0001,
+    "lambda_cond": 0.1,
+    "rho": 0,
+    "bootstrap_replicates": 2000
+  },
+  "source_definition": {
+    "layers": 2,
+    "epsilon": 0,
+    "dropout": 0,
+    "activation": "ReLU",
+    "normalization": "LayerNorm",
+    "pool": "Mean+Max"
+  },
+  "graph_features": {
+    "width": 16,
+    "blocks": [
+      16,
+      16,
+      136,
+      136
+    ],
+    "tanh_saturation": 0.99,
+    "relation_seed": 81011
+  },
+  "propagation": {
+    "alpha": 0.9,
+    "null": 1,
+    "beta": 1,
+    "damp": 0.5,
+    "k": 16,
+    "fp_iterations": 500,
+    "fp_residual": 1e-10,
+    "linear_error": 1e-08,
+    "probability_tolerance": 1e-09,
+    "weak_h_g": 1e-12
+  },
+  "transport": {
+    "solver": "scipy.optimize.linprog highs-ds",
+    "scipy": "1.15.2",
+    "threads": 1,
+    "samples": 4096,
+    "seed": 0,
+    "scale_min": 1e-08,
+    "constraint_tolerance": 1e-08,
+    "duality_tolerance": 1e-08,
+    "bounds_tolerance": 1e-10,
+    "node_types": [
+      0
+    ],
+    "bond_types": [
+      0
+    ]
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "gamma": 0.01
+  },
+  "prior": {
+    "gap": 0.05,
+    "clip": 0.0001,
+    "odds_bound": 3,
+    "damp": 0.5
+  },
+  "numerics": {
+    "init_error": 1e-06,
+    "difference_error": 1e-05,
+    "replay_error": 1e-06,
+    "nll_clip": 1e-12,
+    "wtl_tolerance": 1e-12
+  },
+  "statistics": {
+    "bootstrap_seed": 81011,
+    "replicates": 2000,
+    "interval": [
+      0.025,
+      0.975
+    ],
+    "ece_bins": 10,
+    "h_bins": [
+      0,
+      0.1,
+      0.3,
+      0.5,
+      0.9
+    ],
+    "margin_near": 0.5,
+    "high_confidence": 0.9
+  },
+  "hardware": {
+    "landlock_min": 3,
+    "gpu_pci": [
+      "00000000:18:00.0",
+      "00000000:3B:00.0",
+      "00000000:86:00.0",
+      "00000000:AF:00.0"
+    ],
+    "lp_workers_per_source": 8
+  },
+  "benchmark": {
+    "seed": 0,
+    "max_target": 64,
+    "runtime_planning_warning_seconds": 50400,
+    "maximum_pairs": 3747168
+  },
+  "main_models": [
+    "A0",
+    "A_mu",
+    "M_ref",
+    "B_can",
+    "B_pair",
+    "C",
+    "Relation",
+    "Node",
+    "Edge",
+    "Mean",
+    "Max",
+    "G-direct",
+    "G-context",
+    "OT-direct",
+    "V6",
+    "Damp",
+    "H-match",
+    "NoMax",
+    "OneHop",
+    "Q-only"
+  ],
+  "calibrated_models": [
+    "C_T",
+    "Prior-D",
+    "Prior-N",
+    "V6-T",
+    "V6-Prior-D"
+  ],
+  "cross_models": [
+    "Cross-B64-N128",
+    "Cross-B128-N64"
+  ]
+}

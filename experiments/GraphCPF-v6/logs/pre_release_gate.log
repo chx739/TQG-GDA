@@ -1,0 +1,243 @@
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+PREFLIGHT pinned archives and inputs verified
+PREFLIGHT REPLAY M1 width_units=18 seconds=5.680
+PREFLIGHT REPLAY M2 width_units=18 seconds=5.812
+PREFLIGHT REPLAY M3 width_units=18 seconds=5.764
+PREFLIGHT REPLAY M0 width_units=18 seconds=6.407
+PREFLIGHT PASS width_units=72 wall_seconds=11.890
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.3.5, pluggy-1.7.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository
+plugins: hydra-core-1.3.2
+collecting ... collected 23 items
+
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_historical_width_and_all_pinned_replay PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_gpu_idle_gate_checks_actual_work_and_process_identity index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/tmp/unexpected-graphics-app', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/tmp/unexpected-graphics-app', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/tmp/unexpected-graphics-app', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/tmp/unexpected-graphics-app', '4 MiB')]
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'C+G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'C+G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'C+G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'C+G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['0', '1', '2', '3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['0', '1', '2', '3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['0', '1', '2', '3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 1 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['0', '1', '2', '3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu, memory.used
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_cavity_and_matched_schedule[64] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_cavity_and_matched_schedule[128] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_relation_features_invariance_and_empty[64-2385] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_relation_features_invariance_and_empty[128-4433] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_transport_exact_compatibility_and_ties PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_absorption_three_routes_and_fallback PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_support_diagnostics_use_fp64_and_undefined_nulls PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_worker_interpreters_exclude_pytest_dependency_paths PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_spawn_lp_is_bitwise_serial_and_rejects_label PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_spawn_lp_can_start_inside_inherited_landlock PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_multicolumn_discrete_and_continuous_cavity[64] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_multicolumn_discrete_and_continuous_cavity[128] PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_label_boundary_rejects_forbidden_source_and_score_paths PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_pre_release_admission_fails_closed_for_incomplete_evidence PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_legacy_margin_nll_and_ipc_deadline PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_runtime_projection_and_deadline_margins PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_prepare_source_creates_private_atomic_shards PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_isolated_end_to_end_cpu_cuda_and_tampering SOURCE M0 items=6
+SOURCE M1 items=6
+SOURCE M2 items=6
+SOURCE M3 items=6
+SOURCE wall_seconds=17.357
+SOURCE READY 26e80a7e3673742cb6a04b737b4d8b33f378f430072fde06571101ef12a7e7d9 checkpoints=24
+BLIND M0 items=18
+BLIND M1 items=18
+BLIND M2 items=18
+BLIND M3 items=18
+BLIND wall_seconds=23.045
+BLIND FREEZE dc1c57b9cf52754eb8b343cd77256bfede238171bac645a203e6e8a04e183d08
+SCORED dc1c57b9cf52754eb8b343cd77256bfede238171bac645a203e6e8a04e183d08 units=36 widths=2
+INDEPENDENT VERIFY dc1c57b9cf52754eb8b343cd77256bfede238171bac645a203e6e8a04e183d08 units=36 widths=2 rescored=True
+TOTAL wall_seconds=82.383
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+SOURCE M1 items=6
+SOURCE M3 items=6
+SOURCE M0 items=6
+SOURCE M2 items=6
+SOURCE wall_seconds=6.277
+SOURCE READY 2a7795a9262995e1ec6bd39a6d1ec46c4bc58ebd622862fc1d9101fde777912b checkpoints=24
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BLIND M2 items=18
+BLIND M3 items=18
+BLIND M1 items=18
+BLIND M0 items=18
+BLIND wall_seconds=9.617
+BLIND FREEZE efc39f1c9bff3b0bc534b8722446acf8923ebf44125793d252fe23b95542cb3c
+SCORED efc39f1c9bff3b0bc534b8722446acf8923ebf44125793d252fe23b95542cb3c units=36 widths=2
+INDEPENDENT VERIFY efc39f1c9bff3b0bc534b8722446acf8923ebf44125793d252fe23b95542cb3c units=36 widths=2 rescored=True
+TOTAL wall_seconds=59.574
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+SOURCE M0 items=6
+SOURCE M1 items=6
+SOURCE M2 items=6
+SOURCE M3 items=6
+SOURCE wall_seconds=22.658
+SOURCE READY c6151ba905c9ecf5af855a107d4a7072b8da9f54de848fc97b6834e521066c15 checkpoints=24
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 12 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BLIND M0 items=18
+BLIND M1 items=18
+BLIND M2 items=18
+BLIND M3 items=18
+BLIND wall_seconds=30.658
+BLIND FREEZE 7c22aabf49f2bac76982befca02773752276f79a03db2af83b62a72581684294
+SCORED 7c22aabf49f2bac76982befca02773752276f79a03db2af83b62a72581684294 units=36 widths=2
+INDEPENDENT VERIFY 7c22aabf49f2bac76982befca02773752276f79a03db2af83b62a72581684294 units=36 widths=2 rescored=True
+TOTAL wall_seconds=97.117
+SOURCE M0 items=6
+SOURCE M1 items=6
+SOURCE M2 items=6
+SOURCE M3 items=6
+SOURCE wall_seconds=17.218
+SOURCE READY 9badfe9e77e3f379c6fd9d4561cc832036d629614d5c836fbd527b246d52fe2f checkpoints=24
+BLIND M0 items=18
+BLIND M1 items=18
+BLIND M2 items=18
+BLIND M3 items=18
+BLIND wall_seconds=22.307
+BLIND FREEZE 1c1a10416546c335d88736bd78a53addb5c2f2de180281f1fde0fb93735250d2
+SCORED 1c1a10416546c335d88736bd78a53addb5c2f2de180281f1fde0fb93735250d2 units=36 widths=2
+INDEPENDENT VERIFY 1c1a10416546c335d88736bd78a53addb5c2f2de180281f1fde0fb93735250d2 units=36 widths=2 rescored=True
+TOTAL wall_seconds=80.373
+PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_source_training_denials_and_freeze_tampering PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_tampered_pinned_historical_pair_fails_before_forward PASSED
+experiments/GraphCPF-v6/tests/test_graphcpf_v6.py::test_landlock_cross_directory_rename_is_denied PASSED
+
+======================== 23 passed in 337.28s (0:05:37) ========================
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BENCHMARK SYNTHETIC SOURCE M1 seconds=70.915
+BENCHMARK SYNTHETIC SOURCE M2 seconds=71.634
+BENCHMARK SYNTHETIC SOURCE M0 seconds=73.648
+BENCHMARK SYNTHETIC SOURCE M3 seconds=74.150
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 7 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BENCHMARK UNLABELED BLIND M2 seconds=158.189
+BENCHMARK UNLABELED BLIND M3 seconds=160.290
+BENCHMARK UNLABELED BLIND M0 seconds=175.448
+BENCHMARK UNLABELED BLIND M1 seconds=180.871
+BLIND FREEZE 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb
+SCORED 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb units=36 widths=2
+INDEPENDENT VERIFY 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb units=36 widths=2 rescored=True
+BENCHMARK PLANNING WARNING conservative_seconds=57682.312 warning_seconds=50400
+BENCHMARK LP DEADLINES worst_unit=D64/M1->M0 seconds=9492.454 timeout=14400 worst_batch=D64/M1->M0 seconds=30.774 timeout=120
+BENCHMARK PASS conservative_seconds=57682.312 worst_source=M1
+PRE-RELEASE EVIDENCE 6f8f600627698524a54ed314fddb86580cabca92c0fcadf6c3ce4a8cd594f7f0

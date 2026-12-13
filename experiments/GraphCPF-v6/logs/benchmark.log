@@ -1,0 +1,33 @@
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BENCHMARK SYNTHETIC SOURCE M1 seconds=70.915
+BENCHMARK SYNTHETIC SOURCE M2 seconds=71.634
+BENCHMARK SYNTHETIC SOURCE M0 seconds=73.648
+BENCHMARK SYNTHETIC SOURCE M3 seconds=74.150
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 7 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+GPU utilization on cards ['3'] without a compute process. Retrying idle check.
+index, name, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+1, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+2, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+3, NVIDIA GeForce RTX 3090, 0 %, 10 MiB
+GPU PROCESS INVENTORY [('00000000:18:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:3B:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:86:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB'), ('00000000:AF:00.0', '9677', 'G', '/usr/lib/xorg/Xorg', '4 MiB')]
+BENCHMARK UNLABELED BLIND M2 seconds=158.189
+BENCHMARK UNLABELED BLIND M3 seconds=160.290
+BENCHMARK UNLABELED BLIND M0 seconds=175.448
+BENCHMARK UNLABELED BLIND M1 seconds=180.871
+BLIND FREEZE 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb
+SCORED 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb units=36 widths=2
+INDEPENDENT VERIFY 28dbf75f8c31dd8eae6b68a1b03f06ee64cfe509eb2781794e45fc116fe2a1bb units=36 widths=2 rescored=True
+BENCHMARK PLANNING WARNING conservative_seconds=57682.312 warning_seconds=50400
+BENCHMARK LP DEADLINES worst_unit=D64/M1->M0 seconds=9492.454 timeout=14400 worst_batch=D64/M1->M0 seconds=30.774 timeout=120
+BENCHMARK PASS conservative_seconds=57682.312 worst_source=M1
