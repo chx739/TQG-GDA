@@ -1,6 +1,8 @@
 # GraphCPF 实验台账
 
-新建实验请先复制标准模板目录（`cp -r experiments/_template experiments/<EXP_NAME>`），遵循 `README.md` / `docs/` / `src/` / `scripts/` / `configs/` / `tests/` / `logs/` / `reports/` / `results/` 标准布局，`results/` 由 Git 忽略。[实验模板](_template/README.md)
+一个方法版本一个目录，单数据集和多数据集共用[实验模板](_template/README.md)。新方法从模板复制，同方法外测在原目录登记 `datasets/<ID>/plan.json`，逐数据集独立封存、评分与复算。方法级汇总按数据集分行，不合并宏值。旧档原地保留，未公开的本地探索不计入下表。
+
+[实验 SOP v2](../docs/experiment_sop.md) · [会话分工](../docs/agent_workflow.md) · [数据集登记和运行](_template/datasets/README.md)
 
 首个实验 GraphCPF-v1 的研究问题与方法见 [GraphCPF v1 设计](../docs/GraphCPF_v1_Design_CN_Condensed.md)。
 
@@ -18,4 +20,4 @@
 | GraphCPF prior | [GraphCPF-prior](GraphCPF-prior/README.md) | Mutagenicity Edge Shift，U0+R1 无标签先验校准，12 方向 × 3 种子 | **探索性归档，36 单元回放匹配**。C_T 从 73.7617% 提升至近邻 Soft BBSE 的 74.0947%。全源半阻尼为 74.0717%，NLL 0.67824。[分析与方向表](GraphCPF-prior/reports/ANALYSIS.md) |
 | GraphCPF v6 | [GraphCPF-v6](GraphCPF-v6/README.md) | Mutagenicity Edge Shift，任务关系对应与目标上下文推断，12 方向 × 3 种子 | **双宽独立复算通过，主比较未过**。D64 V6 73.35173% ACC，较 C −0.40998 pp，95% CI [−0.88154, +0.10780]。D128 V6 72.49876%。[独立分析](GraphCPF-v6/reports/ANALYSIS.md) |
 | GraphCPF v7 | [GraphCPF-v7](GraphCPF-v7/README.md) | Mutagenicity Edge Shift，D64 源监督的目标参照结构比较，5 臂，12 方向 × 3 种子 | **独立复算通过，主比较退化**。Full 宏 ACC 72.56755%，较 C −1.19416 pp，95% CI [−1.67072, −0.76368]。相对 Source32 +0.00769 pp，区间跨零。[独立分析](GraphCPF-v7/reports/ANALYSIS.md) · [评分报告](GraphCPF-v7/reports/REPORT.md) |
-| GraphCPF v8 | [GraphCPF-v8](GraphCPF-v8/README.md) | Mutagenicity Edge Shift，D64 目标上下文条件化的源标签关系迁移，12 方向 × 3 种子 | **已完成独立复算，Q1 未过**。Full 宏 ACC 73.86927%，较 C +0.10756 pp [0.02558, 0.18698]，较 Damp −0.07691 pp [−0.20245, 0.04096]。按预注册止损，后续比较仅作描述。[独立分析](GraphCPF-v8/reports/ANALYSIS.md) · [实验设计](GraphCPF-v8/docs/EXPERIMENT_DESIGN.md) · [方法原稿](GraphCPF-v8/docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) |
+| GraphCPF v8 | [GraphCPF-v8](GraphCPF-v8/README.md) · [分数据集汇总](GraphCPF-v8/reports/SUMMARY.md) | Mutagenicity Edge Shift，D64 目标上下文条件化的源标签关系迁移，12 方向 × 3 种子 | **已完成独立复算，Q1 未过**。Full 宏 ACC 73.86927%，较 C +0.10756 pp [0.02558, 0.18698]，较 Damp −0.07691 pp [−0.20245, 0.04096]。按预注册止损，后续比较仅作描述。[独立分析](GraphCPF-v8/reports/ANALYSIS.md) · [实验设计](GraphCPF-v8/docs/EXPERIMENT_DESIGN.md) · [方法原稿](GraphCPF-v8/docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) |

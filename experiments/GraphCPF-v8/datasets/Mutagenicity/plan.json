@@ -1,0 +1,39 @@
+{
+  "dataset": "Mutagenicity",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "units": 36,
+  "outputs_per_unit": 15,
+  "reference": "DisRFM Table 22",
+  "primary": "Full",
+  "joint_comparators": [
+    "C",
+    "Damp"
+  ],
+  "width": 64,
+  "fit_count": 96,
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "experiments/GraphCPF-v8/configs/design.json": "1876556ef478f5b18d91842e39c0d4a5568581766b7fe52001b0b6a126850a33",
+    "experiments/GraphCPF-v8/docs/EXPERIMENT_DESIGN.md": "0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00",
+    "experiments/GraphCPF-v8/src/model.py": "7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268"
+  },
+  "status": "sealed",
+  "runner": "scripts/run.sh"
+}

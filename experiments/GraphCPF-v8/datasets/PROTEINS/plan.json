@@ -1,0 +1,38 @@
+{
+  "dataset": "PROTEINS",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    278,
+    278,
+    278,
+    279
+  ],
+  "units": 36,
+  "outputs_per_unit": 15,
+  "reference": "DisRFM Table 18",
+  "primary": "Full",
+  "joint_comparators": [
+    "C",
+    "Damp"
+  ],
+  "width": 64,
+  "fit_count": 96,
+  "pins": {
+    "data/idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "data/idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "data/idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+    "experiments/GraphCPF-v8/configs/design.json": "1876556ef478f5b18d91842e39c0d4a5568581766b7fe52001b0b6a126850a33",
+    "experiments/GraphCPF-v8/docs/EXPERIMENT_DESIGN.md": "0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00",
+    "experiments/GraphCPF-v8/src/model.py": "7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268"
+  },
+  "status": "planned"
+}

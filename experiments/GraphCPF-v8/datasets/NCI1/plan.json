@@ -1,0 +1,38 @@
+{
+  "dataset": "NCI1",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1027,
+    1027,
+    1027,
+    1029
+  ],
+  "units": 36,
+  "outputs_per_unit": 15,
+  "reference": "DisRFM Table 20",
+  "primary": "Full",
+  "joint_comparators": [
+    "C",
+    "Damp"
+  ],
+  "width": 64,
+  "fit_count": 96,
+  "pins": {
+    "data/idx_NCI1_0.npy": "b4213925bcbdbc8ff8d97e73491361cea837892385a01b4eb55ad3d446eed2b8",
+    "data/idx_NCI1_1.npy": "6f78c32b047d77340659c9d0a1cd960c4f9eac6555383d368d8d412c46f0271f",
+    "data/idx_NCI1_2.npy": "4a154448c13d839cab7a4c628fc04b912ae51adc307d75d65b3b0eb1405370fa",
+    "data/idx_NCI1_3.npy": "adc00d80aceefe02334ccf635fbc553ff973d47d43527767a18555618fdcd5da",
+    "experiments/GraphCPF-v8/configs/design.json": "1876556ef478f5b18d91842e39c0d4a5568581766b7fe52001b0b6a126850a33",
+    "experiments/GraphCPF-v8/docs/EXPERIMENT_DESIGN.md": "0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00",
+    "experiments/GraphCPF-v8/src/model.py": "7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268"
+  },
+  "status": "planned"
+}

@@ -1,8 +1,27 @@
 # GraphCPF-v8 · 目标上下文条件化的源标签关系迁移
 
-**已完成正式运行和独立复算，Q1 未过。** [实验设计](docs/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) · [固定配置与资产锚点](configs/design.json) · [实验台账](../README.md)
+**Mutagenicity 已完成独立复算，Q1 未过。** [实验设计](docs/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) · [固定配置与资产锚点](configs/design.json) · [实验台账](../README.md)
 
-## 正式结果
+## 数据集与执行入口
+
+[分数据集汇总](reports/SUMMARY.md) · [公共 SOP](../../docs/experiment_sop.md) · [统一入口](../_template/datasets/README.md)
+
+| Edge Shift | 状态 | 数据集登记 | 公开参照 |
+|---|---|---|---|
+| Mutagenicity | 已封存，36 单元全部复算 | [计划](datasets/Mutagenicity/plan.json) · [归档](reports/Mutagenicity/archive.json) | Table 22 |
+| NCI1 | 待实现与复核 | [计划](datasets/NCI1/plan.json) | Table 20 |
+| PROTEINS | 待实现与复核 | [计划](datasets/PROTEINS/plan.json) | Table 18 |
+
+三个数据集按同一公共协议登记。新增外测保持 D64 Full、15 个输出和四门顺序，独立核验输入、模型和适配，分别发布到 logs、reports、results 的数据集子目录。原始开发集记录按归档索引原地读取。计划状态不代表已完成外测。
+
+从仓库根目录执行以下只读核对。check 检查公开材料和归档摘要，不重新评分。
+
+```bash
+python3 -B scripts/experiment.py GraphCPF-v8 list
+python3 -B scripts/experiment.py GraphCPF-v8 check --all
+```
+
+## Mutagenicity 正式结果
 
 [独立分析](reports/ANALYSIS.md) · [评分报告](reports/REPORT.md) · [分层结果](reports/results_aggregate.json) · [运行日志](logs/run.log)
 
@@ -34,7 +53,7 @@ GPU 0、3 用时 55 分 36 秒。12 份源状态、96 次拟合、36 单元共 5
 
 各门按顺序解释，要求全部对应宏 ACC 差的 95% 配对区间下界严格大于零。先验组合仅作附账，不能改变主判定。历史分数不代表 V8 收益。
 
-## 设计核对
+## Mutagenicity 设计核对
 
 在本目录运行，使用 Python 3 标准库，无 GPU、训练或图类别读取。
 
@@ -46,18 +65,19 @@ bash scripts/run.sh check-design --local-assets
 
 默认检查设计摘要、历史报告与配置、预测矩阵、比较与门槛。本机检查按 V6 清单核验 8 项无类别输入和 84 份 D64 载荷的原始字节。
 
-## 实现与验收
+## Mutagenicity 实现与验收
 
-所有命令均从本目录执行。本机使用 bfn4jet 的 Python 3.12.4。版本、设备 UUID、PCI 顺序、历史导入清单与数值容差见 [执行配置](configs/plan.json)。预检只读无类别输入、冻结资产和历史盲输出，历史评分表只作摘要比对。它记录每个单元的首跳支持、可翻转数、缓存一致性及读写探针。预检只采样一次。每批 GPU 作业开始前重新查询设备信息和计算进程。只有设备 UUID、PCI、机型及查询结果均有效，且全部选卡无计算进程、各自显存低于 512 MiB，仅利用率尚未降至 0% 时，才每隔 1 秒重查两项，最多追加 10 次。最后一次仍须全部选卡同时满足 0% 和其余门槛。期间如出现新计算进程、显存越界、设备身份变化或查询失败，立即终止。
+以下原始命令均从本方法目录执行。本机使用 bfn4jet 的 Python 3.12.4。版本、设备 UUID、PCI 顺序、历史导入清单与数值容差见 [执行配置](configs/plan.json)。预检只读无类别输入、冻结资产和历史盲输出，历史评分表只作摘要比对。它记录每个单元的首跳支持、可翻转数、缓存一致性及读写探针。预检只采样一次。每批 GPU 作业开始前重新查询设备信息和计算进程。只有设备 UUID、PCI、机型及查询结果均有效，且全部选卡无计算进程、各自显存低于 512 MiB，仅利用率尚未降至 0% 时，才每隔 1 秒重查两项，最多追加 10 次。最后一次仍须全部选卡同时满足 0% 和其余门槛。期间如出现新计算进程、显存越界、设备身份变化或查询失败，立即终止。
 
 本次[无标签预检](logs/preflight.log)覆盖 39,033 图次，10 图次无直接支持，首跳支持的单元等权均值为 0.398307。几何可翻转 3,469 图次，RawBound、OneHop、Damp 分别翻转 741、2,281、1,438 图次，复现设计 §1.3。预检仅用缓存 OneHop 概率减去 (1−h)C 恢复首跳正类质量。该检查不涉及纠错收益。先验平移最大误差为 1.78×10⁻¹⁵。
 
 ```bash
 set -eo pipefail
-V8_GPUS=0 bash scripts/run.sh preflight | tee logs/preflight.log
+CHECK_DIR=$(mktemp -d)
+V8_GPUS=0 bash scripts/run.sh preflight | tee "$CHECK_DIR/preflight.log"
 # 确认 GPU 0 无计算进程、利用率为零且显存低于 512 MiB 后从头运行
 nvidia-smi
-V8_GPUS=0 bash scripts/test.sh 2>&1 | tee logs/unit_tests.log
+V8_GPUS=0 bash scripts/test.sh 2>&1 | tee "$CHECK_DIR/unit_tests.log"
 # 如需保留全部逐单元无标签回放记录，单独运行同一路径
 V8_GPUS=0 V8_LP=1 bash scripts/run.sh geometry
 ```
@@ -77,9 +97,9 @@ V8_GPUS=0 V8_LP=1 bash scripts/run.sh geometry
 
 流程在内存中保留已发布收据的摘要，拒绝接收重写的链末端。自动入口从子进程输出的 `PUBLISHED freeze` 和 `PUBLISHED score` 分别取得收据摘要，经 `--previous-sha256` 传给独立评分和首次复算。两个进程均按单元和源、目标角色校验名单，读取授权类别后重建该域分片的规范字节并与盲封存摘要比较，无需取得分片读取权限。已完成的运行可以使用原重验命令核对既有复算收据，也可附加从外部保存的评分收据摘要。
 
-## 正式执行与重验
+## Mutagenicity 原始执行记录与重验
 
-本轮已通过独立复核的执行快照为 `d5fc0675a8e60671364f9e366685de878722871b92bd409e7559ceb9527ef793`。须先完成全项测试和独立复核。外部记录预检末行的 SNAPSHOT 摘要，绑定 docs、configs、scripts、src 和 tests 的执行文件。README、日志、Git 状态和结果不参与计算。传入复核锁定的摘要，禁止临运行时自动取当前值替换。收据使用仓库外尚不存在的绝对路径，父目录须已存在。示例中的 REVIEWED、NEW_RECEIPTS 和 BLIND 分别取自复核记录、运行分配和外部盲摘要。
+下列正式命令仅作已封存运行的复现记录。当前目录禁止重新发布，重验可用公共入口的 verify 动作和仓库外原收据。原始执行快照为 `d5fc0675a8e60671364f9e366685de878722871b92bd409e7559ceb9527ef793`。须先完成全项测试和独立复核。外部记录预检末行的 SNAPSHOT 摘要，绑定 docs、configs、scripts、src 和 tests 的执行文件。README、日志、Git 状态和结果不参与计算。传入复核锁定的摘要，禁止临运行时自动取当前值替换。收据使用仓库外尚不存在的绝对路径，父目录须已存在。示例中的 REVIEWED、NEW_RECEIPTS 和 BLIND 分别取自复核记录、运行分配和外部盲摘要。
 
 ```bash
 nvidia-smi
