@@ -1,0 +1,467 @@
+{
+  "status": "preregistered",
+  "base": "a92d734fd9d012acce130d547ba82d8f5f9e1525",
+  "design_sha256": "0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00",
+  "anchors_under_experiments": {
+    "GraphCPF-v8/docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md": "5541327d8ecc1f4781229a435997450403a863aaf5d6ffb7885c605799fb7a17",
+    "GraphCPF-v6/configs/plan.json": "6a7d370197e1567bcb438c5dd6786adf8cceaa1bb9ee21da4b54e56a58f20bbd",
+    "GraphCPF-v6/reports/blind_manifest.json": "5e8ef2ce3d51137a0123b5d69f48b2d333d72d451b8cdb1458a439fd1dff9c14",
+    "GraphCPF-v6/reports/diagnostic_manifest.json": "9810ad1efa9eee48ae365ca6c05fcb67f3b507934cc23b1a213bc81cec455019",
+    "GraphCPF-v6/reports/results_units.json": "75108eadcac971a44c38bc17537317e9829369c33f6db716ab12f1913dd59ac1",
+    "GraphCPF-v6/reports/results_aggregate.json": "6cac6753dccf1ff6c065a673a247d4c2c83e94b43df84e73badd19246ab3c407"
+  },
+  "raw": "/home/hxchen/research/GDA/TQG/data/Mutagenicity_official_20261026/Mutagenicity/raw",
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "v6": {
+    "root": "GraphCPF-v6/results/formal.Qk7wfUUR",
+    "source_assets": "source/M{s}/D64-seed{i}.pt",
+    "files": [
+      "blind/M{s}/D64-{i}-M{s}-M{t}.json",
+      "blind/M{s}/D64-{i}-M{s}-M{t}.net"
+    ]
+  },
+  "dataset": "Mutagenicity Edge Shift",
+  "K": 0,
+  "domain_counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "width": 64,
+  "units": 36,
+  "predictions": 540,
+  "primary": "Full",
+  "fit_per_source": [
+    "SourceContext",
+    "NoContext"
+  ],
+  "fit_per_unit": [
+    "Full",
+    "NoContent"
+  ],
+  "no_fit": [
+    "C",
+    "OneHop",
+    "Damp",
+    "Prior-D",
+    "RawBound",
+    "Shared-only",
+    "Interaction-only",
+    "Label-swap",
+    "C-shift",
+    "Full+Prior-Last",
+    "Damp+Prior-Last"
+  ],
+  "model": {
+    "k_s": 16,
+    "k_b": 16,
+    "k_t": 16,
+    "cache_k": 18,
+    "alpha": 0.9,
+    "null_mass": 1,
+    "clip": 1,
+    "signature_dim": 16,
+    "feature_dim": 69,
+    "scale_floor": 1e-08,
+    "solver": "L-BFGS-B",
+    "maxiter": 500,
+    "maxls": 50,
+    "ftol": 0,
+    "gtol": 1e-08,
+    "l2": 0.01,
+    "penalize_intercept": true,
+    "prior": "0.5 * diagnostics.training.prior.whole"
+  },
+  "transport": {
+    "solver": "scipy.optimize.linprog highs-ds",
+    "scipy": "1.15.2",
+    "threads": 1,
+    "samples": 4096,
+    "seed": 0,
+    "scale_min": 1e-08,
+    "constraint_tolerance": 1e-08,
+    "duality_tolerance": 1e-08,
+    "bounds_tolerance": 1e-10,
+    "node_types": [
+      0
+    ],
+    "bond_types": [
+      0
+    ]
+  },
+  "statistics": {
+    "primary_metric": "macro_acc_pct",
+    "bootstrap_seed": 81011,
+    "draw_shape": [
+      4,
+      2000,
+      3
+    ],
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "tie_tolerance": 1e-12,
+    "metrics": [
+      "acc",
+      "auc",
+      "nll",
+      "brier",
+      "ece"
+    ],
+    "strata": 19
+  },
+  "gates_in_order": [
+    [
+      "C",
+      "Damp"
+    ],
+    [
+      "RawBound",
+      "Shared-only"
+    ],
+    [
+      "SourceContext",
+      "NoContext"
+    ],
+    [
+      "NoContent"
+    ]
+  ],
+  "accounts_left_minus_right": {
+    "1": [
+      [
+        "Full",
+        "C"
+      ],
+      [
+        "Full",
+        "Damp"
+      ],
+      [
+        "Full",
+        "OneHop"
+      ],
+      [
+        "OneHop",
+        "C"
+      ],
+      [
+        "Damp",
+        "C"
+      ],
+      [
+        "RawBound",
+        "C"
+      ],
+      [
+        "RawBound",
+        "OneHop"
+      ]
+    ],
+    "2": [
+      [
+        "Full",
+        "RawBound"
+      ],
+      [
+        "Full",
+        "Shared-only"
+      ],
+      [
+        "Full",
+        "Interaction-only"
+      ],
+      [
+        "Full",
+        "Label-swap"
+      ],
+      [
+        "Shared-only",
+        "C"
+      ],
+      [
+        "Interaction-only",
+        "C"
+      ],
+      [
+        "Label-swap",
+        "C"
+      ]
+    ],
+    "3": [
+      [
+        "Full",
+        "SourceContext"
+      ],
+      [
+        "Full",
+        "NoContext"
+      ],
+      [
+        "SourceContext",
+        "NoContext"
+      ]
+    ],
+    "4": [
+      [
+        "Full",
+        "NoContent"
+      ],
+      [
+        "NoContent",
+        "RawBound"
+      ],
+      [
+        "NoContent",
+        "C"
+      ]
+    ],
+    "5": [
+      [
+        "C-shift",
+        "C"
+      ],
+      [
+        "Full+Prior-Last",
+        "Full"
+      ],
+      [
+        "Full+Prior-Last",
+        "C-shift"
+      ],
+      [
+        "Damp+Prior-Last",
+        "Damp"
+      ],
+      [
+        "Full+Prior-Last",
+        "Damp+Prior-Last"
+      ]
+    ],
+    "6": [
+      [
+        "Full",
+        "Prior-D"
+      ],
+      [
+        "Full",
+        "Damp+Prior-Last"
+      ],
+      [
+        "Full+Prior-Last",
+        "Prior-D"
+      ]
+    ]
+  },
+  "interaction": {
+    "Full+Prior-Last": 1,
+    "Full": -1,
+    "C-shift": -1,
+    "C": 1
+  },
+  "external_models": [
+    "Full",
+    "Full+Prior-Last",
+    "C",
+    "Damp",
+    "Damp+Prior-Last",
+    "Prior-D"
+  ],
+  "disrfm_table22": {
+    "source": "arXiv:2602.00656v2, Table 22 and Appendix I.1",
+    "url": "https://arxiv.org/html/2602.00656v2",
+    "metric": "accuracy_percent",
+    "runs": 5,
+    "macro_mean_pct": {
+      "DisRFM-E": 72.9167,
+      "DisRFM-S": 74.6833,
+      "DisRFM-H": 74.3167
+    },
+    "directions": {
+      "M0->M1": {
+        "DisRFM-E": {
+          "mean_pct": 77.6,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 78.3,
+          "std_pct": 0.7
+        }
+      },
+      "M1->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 0.5
+        },
+        "DisRFM-S": {
+          "mean_pct": 76.6,
+          "std_pct": 0.9
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.3,
+          "std_pct": 1.4
+        }
+      },
+      "M0->M2": {
+        "DisRFM-E": {
+          "mean_pct": 70.2,
+          "std_pct": 1.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 71,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 71.3,
+          "std_pct": 0.4
+        }
+      },
+      "M2->M0": {
+        "DisRFM-E": {
+          "mean_pct": 75.5,
+          "std_pct": 1
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.8,
+          "std_pct": 0.6
+        },
+        "DisRFM-H": {
+          "mean_pct": 76.1,
+          "std_pct": 1.3
+        }
+      },
+      "M0->M3": {
+        "DisRFM-E": {
+          "mean_pct": 66.1,
+          "std_pct": 0.3
+        },
+        "DisRFM-S": {
+          "mean_pct": 68.2,
+          "std_pct": 1
+        },
+        "DisRFM-H": {
+          "mean_pct": 67.7,
+          "std_pct": 0.9
+        }
+      },
+      "M3->M0": {
+        "DisRFM-E": {
+          "mean_pct": 66.8,
+          "std_pct": 4.7
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.5,
+          "std_pct": 1.1
+        },
+        "DisRFM-H": {
+          "mean_pct": 69.2,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M2": {
+        "DisRFM-E": {
+          "mean_pct": 77.9,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 78.7,
+          "std_pct": 0.3
+        },
+        "DisRFM-H": {
+          "mean_pct": 79,
+          "std_pct": 1.4
+        }
+      },
+      "M2->M1": {
+        "DisRFM-E": {
+          "mean_pct": 82.3,
+          "std_pct": 0.1
+        },
+        "DisRFM-S": {
+          "mean_pct": 83.1,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 83.3,
+          "std_pct": 1.5
+        }
+      },
+      "M1->M3": {
+        "DisRFM-E": {
+          "mean_pct": 67,
+          "std_pct": 0.8
+        },
+        "DisRFM-S": {
+          "mean_pct": 71.8,
+          "std_pct": 0.4
+        },
+        "DisRFM-H": {
+          "mean_pct": 68.3,
+          "std_pct": 1.9
+        }
+      },
+      "M3->M1": {
+        "DisRFM-E": {
+          "mean_pct": 69.9,
+          "std_pct": 3.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 72.8,
+          "std_pct": 3.7
+        },
+        "DisRFM-H": {
+          "mean_pct": 73,
+          "std_pct": 1.3
+        }
+      },
+      "M2->M3": {
+        "DisRFM-E": {
+          "mean_pct": 71.8,
+          "std_pct": 0.2
+        },
+        "DisRFM-S": {
+          "mean_pct": 73.1,
+          "std_pct": 0.5
+        },
+        "DisRFM-H": {
+          "mean_pct": 73.3,
+          "std_pct": 1.4
+        }
+      },
+      "M3->M2": {
+        "DisRFM-E": {
+          "mean_pct": 74.4,
+          "std_pct": 0.4
+        },
+        "DisRFM-S": {
+          "mean_pct": 75.6,
+          "std_pct": 0.8
+        },
+        "DisRFM-H": {
+          "mean_pct": 76,
+          "std_pct": 1.6
+        }
+      }
+    }
+  }
+}
