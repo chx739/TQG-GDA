@@ -1,0 +1,369 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.4.2, pluggy-1.7.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v7
+collecting ... collected 9 items
+
+tests/test_graphcpf_v7.py::test_01_pins_identity_frozen ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute ''
+OK preflight seconds 2.162 RSS_KiB 287428 VRAM 0
+PREFLIGHT {'free': 2033646456832, 'historical_payloads': 36, 'inputs': 8, 'outer': 6, 'pins': 'af12ee47d75249ef4d54a3dd5b3f406f69cf0f4bc9093bd4b82a1a2d483019d7', 'probes': {'allowed': 90, 'denied': 1, 'writes_denied': 90}, 'sizes': [[57230, 38, 46, 112], [35285, 28, 32, 38], [25651, 19, 24, 28], [15281, 3, 15, 19]], 'snapshot': '8af4782ddeb7f64410ac6fda802dea0411ec244198bfe0bf9d685d4446958550', 'sources': 12}
+EXIT 0 seconds 2.3141693440265954
+
+frozen ['3491b8115a94ebbe1607edc95488f4fe50052471a53e7e1de53a24821a800e5d', '8fcd428597ad4043beea338e2c18382883ac0840b188a0b4c9a8262b33354eee', '925fc56dfe44a316ef8082c0ea61ffd5f93398270e4da1f164349b412214f5b9']
+PASSED
+tests/test_graphcpf_v7.py::test_02_cavity_relation_retrieval ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+OK M3 seconds 4.631 RSS_KiB 871804 VRAM 54216192
+OK M2 seconds 5.245 RSS_KiB 912096 VRAM 65867776
+OK M1 seconds 5.587 RSS_KiB 956096 VRAM 76585472
+OK M0 seconds 6.791 RSS_KiB 1045540 VRAM 112443904
+GEOMETRY [[{'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}], [{'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}], [{'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}], [{'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}, {'absolute': 0.0, 'normalized': 0.0}]]
+EXIT 0 seconds 6.987477084156126
+
+error {'absolute': 7.152557373046875e-07, 'normalized': 2.4058944413813843e-07} limit 1e-05
+error {'absolute': 7.152557373046875e-07, 'normalized': 2.7854597145925127e-07} limit 1e-05
+error {'absolute': 7.152557373046875e-07, 'normalized': 2.658322369968826e-07} limit 1e-05
+error {'absolute': 7.152557373046875e-07, 'normalized': 2.6309315997248047e-07} limit 1e-05
+error {'absolute': 1.9073486328125e-06, 'normalized': 2.9398245836069205e-07} limit 1e-05
+error {'absolute': 2.1457672119140625e-06, 'normalized': 3.566698732609272e-07} limit 1e-05
+error {'absolute': 3.337860107421875e-06, 'normalized': 4.560121851667444e-07} limit 1e-05
+error {'absolute': 1.9073486328125e-06, 'normalized': 2.6839154757183145e-07} limit 1e-05
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-06
+error {'absolute': 8.940696716308594e-08, 'normalized': 8.940696716308594e-08} limit 1e-06
+error {'absolute': 4.3327275101034957e-08, 'normalized': 4.3327275101034957e-08} limit 1e-06
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+PASSED
+tests/test_graphcpf_v7.py::test_03_invariance error {'absolute': 4.440892098500626e-16, 'normalized': 2.0259898043411135e-17} limit 1e-10
+error {'absolute': 4.440892098500626e-16, 'normalized': 2.0259898043411135e-17} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.384185791015625e-07, 'normalized': 8.715443810008555e-08} limit 1e-05
+error {'absolute': 1.121768566925141e-09, 'normalized': 1.121768566925141e-09} limit 1e-06
+PASSED
+tests/test_graphcpf_v7.py::test_04_moments_gradients moment audit {'clipped': 0, 'recomputed': 0, 'peak': 0.0, 'variance_abs': 3.552713678800501e-15, 'variance_rel': 1.256191717786355e-15, 'row_sum': 0.0}
+error {'absolute': 4.440892098500626e-16, 'normalized': 9.48535825034631e-17} limit 1e-10
+error {'absolute': 3.552713678800501e-15, 'normalized': 1.6207918434728905e-16} limit 1e-10
+error {'absolute': 2.220446049250313e-15, 'normalized': 7.851198236164719e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+recovery {'clipped': 1, 'recomputed': 1, 'peak': 11.063068093225677}
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.384185791015625e-07, 'normalized': 1.0784673426068584e-07} limit 1e-05
+error {'absolute': 7.152557373046875e-07, 'normalized': 1.1946759505200264e-07} limit 1e-05
+error {'absolute': 1.2422178563564756e-10, 'normalized': 1.2422178563564756e-10} limit 1e-06
+error {'absolute': 1.3874706938921122e-10, 'normalized': 1.3874706938921122e-10} limit 1e-06
+error {'absolute': 3.305845874823632e-11, 'normalized': 3.305845874823632e-11} limit 1e-06
+error {'absolute': 1.2797068960068714e-11, 'normalized': 1.2797068960068714e-11} limit 1e-06
+PASSED
+tests/test_graphcpf_v7.py::test_05_pairing_and_witness paired fits 10 witness 0.5898512601852417 0.4848279356956482
+PASSED
+tests/test_graphcpf_v7.py::test_06_controls_and_sign error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 1.0755285551056204e-16, 'normalized': 8.254914321839592e-17} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.220446049250313e-16, 'normalized': 8.726183490178609e-17} limit 1e-10
+error {'absolute': 1.4224732503009818e-16, 'normalized': 1.4224732503009818e-16} limit 1e-10
+error {'absolute': 1.0755285551056204e-16, 'normalized': 8.254914321839592e-17} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.220446049250313e-16, 'normalized': 8.726183490178609e-17} limit 1e-10
+error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 1.0755285551056204e-16, 'normalized': 1.0755285551056204e-16} limit 1e-10
+error {'absolute': 1.1102230246251565e-16, 'normalized': 1.1102230246251565e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.220446049250313e-16, 'normalized': 8.726183490178609e-17} limit 1e-10
+error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 1.0755285551056204e-16, 'normalized': 1.0755285551056204e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.220446049250313e-16, 'normalized': 8.726183490178609e-17} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 1.457167719820518e-16, 'normalized': 1.457167719820518e-16} limit 1e-10
+error {'absolute': 1.1102230246251565e-16, 'normalized': 8.726183490178609e-17} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 3.311369178859991e-09, 'normalized': 3.311369178859991e-09} limit 1e-06
+error {'absolute': 3.1044085913034536e-09, 'normalized': 3.1044085913034536e-09} limit 1e-06
+error {'absolute': 6.208817210362483e-10, 'normalized': 6.208817210362483e-10} limit 1e-06
+error {'absolute': 1.6556845894299954e-09, 'normalized': 1.6556845894299954e-09} limit 1e-06
+error {'absolute': 2.220446049250313e-16, 'normalized': 2.220446049250313e-16} limit 1e-10
+cosines {'d': {'norm_left': 11.313708498984761, 'norm_right': 11.313708498984761, 'cosine': -0.9999999999999998}, 'rho_d': {'norm_left': 0.0, 'norm_right': 0.0, 'cosine': None}, 'v': {'norm_left': 11.313708498984761, 'norm_right': 11.313708498984761, 'cosine': 0.9999999999999998}, 'mixed': {'norm_left': 11.313708498984761, 'norm_right': 22.627416997969522, 'cosine': -0.9999999999999998}, 'role_norms': {'SS': [11.313708498984761, 0.0, 11.313708498984761], 'ST': [11.313708498984761, 0.0, 11.313708498984761], 'TS': [11.313708498984761, 0.0, 11.313708498984761], 'TT': [33.94112549695428, 0.0, 11.313708498984761]}, 'coverage': {'SS': {'valid': 4, 'total': 4, 'support': {'n': 4, 'mean': 0.5277777777777777, 'std': 0.14433756729740643, 'median': 0.5555555555555556, 'p90': 0.6666666666666666, 'max': 0.6666666666666666}}, 'ST': {'valid': 4, 'total': 4, 'support': {'n': 4, 'mean': 0.6041666666666666, 'std': 0.10825317547305482, 'median': 0.5833333333333333, 'p90': 0.725, 'max': 0.75}}, 'TS': {'valid': 4, 'total': 4, 'support': {'n': 4, 'mean': 0.5833333333333333, 'std': 0.10206207261596575, 'median': 0.5416666666666666, 'p90': 0.7, 'max': 0.75}}, 'TT': {'valid': 4, 'total': 4, 'support': {'n': 4, 'mean': 0.5555555555555556, 'std': 0.13608276348795434, 'median': 0.611111111111111, 'p90': 0.6666666666666666, 'max': 0.6666666666666666}}}}
+PASSED
+tests/test_graphcpf_v7.py::test_07_metrics_and_inference error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+error {'absolute': 2.842170943040401e-14, 'normalized': 1.7078643623677922e-16} limit 1e-10
+error {'absolute': 0.0, 'normalized': 0.0} limit 1e-10
+strata 19 external 627 macro {'mean': 166.0, 'ci': [165.58124999999998, 166.41666666666669], 'n_units': 36, 'n_directions': 12, 'n_boot': 2000, 'seeds': [165.0, 166.0, 167.0], 'seed_range': 2.0, 'by_source': [21.0, 117.66666666666667, 214.33333333333334, 311.0], 'leave_one_source': [214.33333333333334, 182.11111111111111, 149.88888888888889, 117.66666666666667], 'direction_wtl': [12, 0, 0], 'unit_wtl': [36, 0, 0]}
+PASSED
+tests/test_graphcpf_v7.py::test_08_isolated_closures starting cpu
+START init
+END init exit=0 seconds 0.847
+START prepare-graphs
+END prepare-graphs exit=0 seconds 0.18
+START prepare-source
+END prepare-source exit=0 seconds 0.193
+START source
+END source exit=0 seconds 2.316
+START source-ready
+SOURCE READY 3d7f3c21f487d6974c6e7ea425ec32d0d9c06811c11b2f59f2d6b10feceb3c23
+END source-ready exit=0 seconds 0.216
+START target
+END target exit=0 seconds 0.191
+START blind
+END blind exit=0 seconds 8.163
+START r-ready
+R READY 24187fcf5bd5f1fe8b81f5473d808f2809dd55904feced109d93b36d033d82f5
+END r-ready exit=0 seconds 0.324
+START combine
+END combine exit=0 seconds 1.664
+START freeze
+BLIND FREEZE c5b69aeaa829a5c6af923a0c7889cf4d510ec55bf0d0c312d1b54e1f4d9a291d
+END freeze exit=0 seconds 1.074
+EXIT 0 seconds 15.174449055921286
+START score
+SCORED c5b69aeaa829a5c6af923a0c7889cf4d510ec55bf0d0c312d1b54e1f4d9a291d units=36 predictions=972
+END score exit=0 seconds 9.021
+EXIT 0 seconds 9.026459247805178
+START verify
+INDEPENDENT VERIFY c5b69aeaa829a5c6af923a0c7889cf4d510ec55bf0d0c312d1b54e1f4d9a291d units=36 predictions=972 rescored=True
+END verify exit=0 seconds 8.59
+EXIT 0 seconds 8.594803499057889
+EXIT 0 seconds 38.710533647798
+source probes 4 {'allowed': 3, 'denied': 102, 'writes_denied': 3}
+blind probes 12 {'allowed': 13, 'denied': 168, 'writes_denied': 13}
+combine probes 36 {'allowed': 3, 'denied': 430, 'writes_denied': 3}
+prepare-graphs probes 4 {'allowed': 1, 'denied': 96, 'writes_denied': 1}
+target probes 4 {'allowed': 1, 'denied': 176, 'writes_denied': 1}
+moment bank checks 288 {'clipped': 0, 'peak': 0.0, 'recomputed': 0, 'row_sum': 0.0, 'variance_abs': 5.551115123125783e-17, 'variance_rel': 5.551115123125783e-17}
+rescore files {'REPORT.md': 'b42d5d1d0b7befdf21ebb33701ac27944e397f0a20fcce839d6255c5ea4d7804', 'diagnostic_manifest.json': 'aaa959d0b14b4d151497ccd2ff88fc647a841f080b2b7e95a6cc541219b98f04', 'results_aggregate.json': 'e893e02feb3c18890c62681c933b735dbed497fccd23062b23d9625cc11218a0', 'results_units.json': '385db19db3725874c5a43fa56247be959e2d2c682b79fa2dce864b192372cf6d'}
+reconstruction checks 36 absolute 2.336440804717732e-07
+metric identities 180 max_abs 1.1102230246251565e-16
+reconstruction 2.336440804717732e-07 fallback 0
+starting serial
+START init
+END init exit=0 seconds 0.819
+START prepare-graphs
+END prepare-graphs exit=0 seconds 0.194
+START prepare-source
+END prepare-source exit=0 seconds 0.175
+START source
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 7
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 3
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 3
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+END source exit=0 seconds 12.162
+START source-ready
+SOURCE READY 9806e250a6b291b9477b90c384a979479bd32439a961dab376c0e0629ae0f6ae
+END source-ready exit=0 seconds 0.208
+START target
+END target exit=0 seconds 0.196
+START blind
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 3
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 2
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 2
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 2
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 3
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 1
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+END blind exit=0 seconds 42.783
+START r-ready
+R READY 213297fb8674c8b52f78227834547eb1fb38049a474cbfac98c32810b5e193c7
+END r-ready exit=0 seconds 0.311
+START combine
+END combine exit=0 seconds 1.669
+START freeze
+BLIND FREEZE 1c7c31ff341f02829acdeee14daee8c5600c5d65166c6e27b11cfcb8fa066020
+END freeze exit=0 seconds 1.143
+EXIT 0 seconds 59.666960216127336
+START score
+SCORED 1c7c31ff341f02829acdeee14daee8c5600c5d65166c6e27b11cfcb8fa066020 units=36 predictions=972
+END score exit=0 seconds 9.137
+EXIT 0 seconds 9.141830815002322
+START verify
+INDEPENDENT VERIFY 1c7c31ff341f02829acdeee14daee8c5600c5d65166c6e27b11cfcb8fa066020 units=36 predictions=972 rescored=True
+END verify exit=0 seconds 8.924
+EXIT 0 seconds 8.929120990913361
+EXIT 0 seconds 83.66227056784555
+source probes 4 {'allowed': 3, 'denied': 102, 'writes_denied': 3}
+blind probes 12 {'allowed': 13, 'denied': 168, 'writes_denied': 13}
+combine probes 36 {'allowed': 3, 'denied': 430, 'writes_denied': 3}
+prepare-graphs probes 4 {'allowed': 1, 'denied': 96, 'writes_denied': 1}
+target probes 4 {'allowed': 1, 'denied': 176, 'writes_denied': 1}
+moment bank checks 288 {'clipped': 0, 'peak': 0.0, 'recomputed': 0, 'row_sum': 0.0, 'variance_abs': 5.551115123125783e-17, 'variance_rel': 5.551115123125783e-17}
+rescore files {'REPORT.md': '879a6023e80a4033318c3d1ce78a70a4f3878bd37d2edf410f19307ca47e3ebf', 'diagnostic_manifest.json': 'ec63643f01a91675742859559b01ddefdf387a866b8e2ac0a95d7b9b41c382c7', 'results_aggregate.json': 'e96dcaf1a3b7af59b00156146d6d203ac5b78ab8facda4dbb7db48a3c51c8f81', 'results_units.json': '8f075143f87b71e8daee356fff12abc360cf363e6ff998fbc3456c31eb349d31'}
+reconstruction checks 36 absolute 1.54780619515682e-07
+metric identities 180 max_abs 1.1102230246251565e-16
+reconstruction 1.54780619515682e-07 fallback 0
+starting parallel
+START init
+END init exit=0 seconds 0.849
+START prepare-graphs
+END prepare-graphs exit=0 seconds 0.165
+START prepare-source
+END prepare-source exit=0 seconds 0.186
+START source
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+END source exit=0 seconds 3.736
+START source-ready
+SOURCE READY dc5149c22973103ee4c05ede8c997d0d6b50195953ecbe5d5d45b652ba536f07
+END source-ready exit=0 seconds 0.215
+START target
+END target exit=0 seconds 0.196
+START blind
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 6
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 2
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 6
+ compute ''
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 2
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 6
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 6
+ compute ''
+END blind exit=0 seconds 12.818
+START r-ready
+R READY 518aedc1dbc8c8c4451687e301b0e2a3ee18c018638b03a490c4658f8dec59c7
+END r-ready exit=0 seconds 0.368
+START combine
+END combine exit=0 seconds 1.689
+START freeze
+BLIND FREEZE b2ac72d582aec30290a0748ccd8c373dfcdfba76297098b9d8d3a91af2b190f5
+END freeze exit=0 seconds 1.262
+EXIT 0 seconds 21.490619216114283
+START score
+SCORED b2ac72d582aec30290a0748ccd8c373dfcdfba76297098b9d8d3a91af2b190f5 units=36 predictions=972
+END score exit=0 seconds 9.042
+EXIT 0 seconds 9.047449600882828
+START verify
+INDEPENDENT VERIFY b2ac72d582aec30290a0748ccd8c373dfcdfba76297098b9d8d3a91af2b190f5 units=36 predictions=972 rescored=True
+END verify exit=0 seconds 8.8
+EXIT 0 seconds 8.805815128609538
+EXIT 0 seconds 45.23450951138511
+source probes 4 {'allowed': 3, 'denied': 102, 'writes_denied': 3}
+blind probes 12 {'allowed': 13, 'denied': 168, 'writes_denied': 13}
+combine probes 36 {'allowed': 3, 'denied': 430, 'writes_denied': 3}
+prepare-graphs probes 4 {'allowed': 1, 'denied': 96, 'writes_denied': 1}
+target probes 4 {'allowed': 1, 'denied': 176, 'writes_denied': 1}
+moment bank checks 288 {'clipped': 0, 'peak': 0.0, 'recomputed': 0, 'row_sum': 0.0, 'variance_abs': 5.551115123125783e-17, 'variance_rel': 5.551115123125783e-17}
+rescore files {'REPORT.md': '879a6023e80a4033318c3d1ce78a70a4f3878bd37d2edf410f19307ca47e3ebf', 'diagnostic_manifest.json': 'bc94b1e059dbd28629d91cd9e06aae06c2867d39874cf7f093031664c7ffec94', 'results_aggregate.json': 'e96dcaf1a3b7af59b00156146d6d203ac5b78ab8facda4dbb7db48a3c51c8f81', 'results_units.json': '8f075143f87b71e8daee356fff12abc360cf363e6ff998fbc3456c31eb349d31'}
+reconstruction checks 36 absolute 1.54780619515682e-07
+metric identities 180 max_abs 1.1102230246251565e-16
+reconstruction 1.54780619515682e-07 fallback 0
+CUDA bitwise 108 states and 972 predictions
+PASSED
+tests/test_graphcpf_v7.py::test_09_tamper_and_short_circuit permuted domain 0 unaffected units 27
+rejected before scoring ValueError: blind digest
+rejected before scoring ValueError: shard0/labels
+rejected before scoring ValueError: source-ready
+rejected before scoring ValueError: r-ready
+rejected before scoring ValueError: /tmp/v7-accept-ubwfgzve/cpu/work/fixtures/0-M0-M1
+rejected before scoring ValueError: blind0-1/0-M0-M1.R
+rejected before scoring ValueError: source1/0-M1-Query.pt
+rejected before scoring ValueError: combine0-M0-M1/pred
+rejected before scoring ValueError: blind digest
+rejected before scoring ValueError: manifest mismatch
+rejected before scoring ValueError: /tmp/v7-accept-ubwfgzve/cpu/reports/results_units.json
+rejected before scoring ValueError: /tmp/v7-accept-ubwfgzve/cpu/reports/results_aggregate.json
+rejected before scoring ValueError: /tmp/v7-accept-ubwfgzve/cpu/reports/REPORT.md
+rejected before scoring ValueError: /tmp/v7-accept-ubwfgzve/cpu/reports/diagnostic_manifest.json
+rejected before scoring ValueError: score
+short circuit freeze ['pipeline']
+short circuit digest ['pipeline']
+short circuit score ['pipeline', 'score']
+PASSED
+
+======================== 9 passed in 238.73s (0:03:58) =========================

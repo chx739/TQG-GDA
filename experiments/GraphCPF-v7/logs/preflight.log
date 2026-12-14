@@ -1,0 +1,9 @@
+ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute ''
+OK preflight seconds 1.975 RSS_KiB 288248 VRAM 0
+PREFLIGHT {'free': 2033646489600, 'historical_payloads': 36, 'inputs': 8, 'outer': 6, 'pins': 'af12ee47d75249ef4d54a3dd5b3f406f69cf0f4bc9093bd4b82a1a2d483019d7', 'probes': {'allowed': 90, 'denied': 1, 'writes_denied': 90}, 'sizes': [[57230, 38, 46, 112], [35285, 28, 32, 38], [25651, 19, 24, 28], [15281, 3, 15, 19]], 'snapshot': '8af4782ddeb7f64410ac6fda802dea0411ec244198bfe0bf9d685d4446958550', 'sources': 12}
+EXIT 0 seconds 2.0993426269851625
