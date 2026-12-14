@@ -1,0 +1,221 @@
+{
+  "version": "1.0",
+  "base": "d9c8a6c09641e807ab87e44402d9dc8e42df0348",
+  "original_sha256": "c80ad4fa1ab437c56c137d5125fb355239feee84b4ab05fb024a1069c249c144",
+  "design_sha256": "c738e39606d7b41b777a884663bf56e2131a9e74ea206098653423be99b614c1",
+  "datasets": [
+    "Mutagenicity",
+    "NCI1"
+  ],
+  "K": 0,
+  "primary": "Full",
+  "paired_control": "SourceOnly",
+  "outputs": [
+    "Full",
+    "SourceOnly",
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R5",
+    "R10",
+    "R16",
+    "C",
+    "Damp",
+    "V8_Full"
+  ],
+  "counts_per_dataset": {
+    "source_only": 12,
+    "full": 36,
+    "linear_heads": 72,
+    "units": 36,
+    "predictions": 432
+  },
+  "frozen": {
+    "encoder": "U0",
+    "layers": 2,
+    "d": 64,
+    "conditioner_hidden": 112,
+    "conditioner": "psi_S",
+    "cavity": "single_center"
+  },
+  "projection": {
+    "r": 16,
+    "bias": false,
+    "key_scale": 0.25,
+    "initializer": "numpy_cpu_qr_sign_fixed",
+    "entropy": [
+      81011,
+      9,
+      "dataset_code",
+      "seed",
+      "s"
+    ],
+    "same_initial_separate_weights": true
+  },
+  "moments": {
+    "weighting": "valid_graph_equal",
+    "leave_out": "whole_graph_raw_moments",
+    "ridge_trace_factor": 0.1,
+    "ridge_floor": 1e-06,
+    "solve": "cholesky",
+    "dtype": "float64",
+    "relative_residual_limit": 1e-10
+  },
+  "classifier": {
+    "blocks": [
+      "mean_h",
+      "c0",
+      "mean_a",
+      "cF"
+    ],
+    "dimensions": [
+      64,
+      64,
+      16,
+      16
+    ],
+    "trainable_params": 2209,
+    "initial_head": "zeros",
+    "standardize": "source_queries_both_contexts",
+    "variance_epsilon": 1e-06,
+    "contexts": [
+      0.5,
+      0.5
+    ],
+    "threshold_margin": 0
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "explicit_l2": 0.0001,
+    "penalized": [
+      "W_K",
+      "W_V",
+      "w"
+    ],
+    "updates": 800,
+    "schedule": "endpoint_inclusive_cosine",
+    "lr_start": 0.001,
+    "lr_end": 0.0001,
+    "precision": [
+      "float32_frozen_and_projection",
+      "float64_after_projection"
+    ],
+    "checkpoint": "last"
+  },
+  "static_lr": {
+    "blocks": {
+      "R1": [
+        "mean"
+      ],
+      "R2": [
+        "max"
+      ],
+      "R3": [
+        "mean",
+        "max"
+      ],
+      "R5": [
+        "H"
+      ],
+      "R10": [
+        "mean",
+        "c0"
+      ],
+      "R16": [
+        "H",
+        "std_ddof0"
+      ]
+    },
+    "H": "sqrt(n)*mean",
+    "scale": "source_block_rms_to_mean",
+    "rms_floor": 1e-06,
+    "C": 1.0,
+    "loss": "sum_bce",
+    "intercept": "unpenalized",
+    "solver": "L-BFGS-B",
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxiter": 1000
+  },
+  "history": {
+    "C": "prob.C",
+    "Damp": "prob.Damp",
+    "V8_Full": "prob.Full"
+  },
+  "statistics": {
+    "metrics": [
+      "ACC",
+      "ROC-AUC",
+      "NLL",
+      "Brier",
+      "ECE10"
+    ],
+    "primary": "macro_ACC_pct",
+    "strata": 19,
+    "bootstrap": "paired_seed_within_source",
+    "seed": 81011,
+    "draw_shape": [
+      4,
+      2000,
+      3
+    ],
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "tie": 1e-12
+  },
+  "gates": {
+    "strict_lower_bound_pp": 0,
+    "Q1": {
+      "against": [
+        "SourceOnly"
+      ],
+      "min_pp": 0.5,
+      "min_positive_seeds": 2,
+      "min_winning_directions": 7
+    },
+    "Q2": {
+      "against": [
+        "C",
+        "Damp",
+        "V8_Full"
+      ],
+      "min_pp": 0.2
+    },
+    "Q3": {
+      "against": [
+        "R5",
+        "R10"
+      ]
+    },
+    "Q4_conditional": {
+      "against": [
+        "StopBankGrad",
+        "ShuffleTargetPairs"
+      ]
+    }
+  },
+  "followup": {
+    "mechanism": "both_datasets_pass_Q1_Q2_Q3",
+    "r5": "per_dataset_Q1_and_not_all_performance_gates_and_Full_below_R5",
+    "external": "both_datasets_pass_Q4",
+    "shuffle_entropy": [
+      81011,
+      9,
+      "dataset_code",
+      "seed",
+      "s",
+      "t",
+      "graph_id",
+      1
+    ]
+  }
+}

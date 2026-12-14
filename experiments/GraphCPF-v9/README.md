@@ -1,0 +1,25 @@
+# GraphCPF-v9 · 任务训练的目标条件函数层
+
+**设计已登记，尚未实施或正式运行。** 在冻结的两层 D64 GINE 上学习局部 key/value 投影，让源图分类损失通过可微 ridge 求解训练目标条件函数。检验等容量、等预算下使用无标签目标图能否改善分类。
+
+[预注册设计](docs/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v9_Task_Trained_Conditional_Functions_Design_CN.md) · [共享配置](configs/plan.json) · [数据集登记](datasets/README.md) · [结果索引](reports/SUMMARY.md)
+
+## 首轮验证
+
+| Edge Shift | 单元 | 唯一主比较 | 主指标 | DisRFM-H 公开点值 | 状态 |
+|---|---:|---|---|---:|---|
+| [Mutagenicity](datasets/Mutagenicity/plan.json) | 36 | Full − SourceOnly | 宏 ACC | 74.3167% | planned |
+| [NCI1](datasets/NCI1/plan.json) | 36 | Full − SourceOnly | 宏 ACC | 69.7000% | planned |
+
+每集 12 个纯源模型与 36 个传导模型，训练 800 步。每单元另有 7 个静态读出和 3 个历史概率参照。两集独立封存和复算。详细判据见设计 §1.1，后续机制验证与 R5 分支见 §7。公开点值只作跨协议定位。
+
+## 当前可用命令
+
+在此目录执行登记检查，无需读取真实图类别。
+
+~~~bash
+bash scripts/run.sh list
+bash scripts/run.sh check --all
+~~~
+
+当前脚本是公共调度入口。模型、数据流水线和测试待实现。登记检查不等于本机资产预检、独立复核或正式放行。仓库只保存设计和公开证据，复现实验还需要受保护的原始数据和已封存的私有模型与预测。见[实验 SOP](../../docs/experiment_sop.md)和[会话分工](../../docs/agent_workflow.md)。
