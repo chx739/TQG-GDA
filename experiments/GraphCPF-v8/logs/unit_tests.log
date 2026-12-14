@@ -1,0 +1,243 @@
+Synthetic workspace /tmp/graphcpf8.OlUJGBOf
+Collecting pytest==8.4.2
+  Using cached pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+Collecting iniconfig==2.3.1
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy==1.7.0
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments==2.21.0
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-8.4.2-py3-none-any.whl (365 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Installing collected packages: pytest, pygments, pluggy, iniconfig
+Successfully installed iniconfig-2.3.1 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.4.2, pluggy-1.7.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v8
+collecting ... collected 26 items
+
+tests/test_graphcpf_v8.py::test_assets_preflight {'Damp': 1438, 'OneHop': 2281, 'empty': 10, 'h': 0.39830698149094645, 'n': 39033, 'possible': 3469, 'raw': 741}
+d5fc0675a8e60671364f9e366685de878722871b92bd409e7559ceb9527ef793 {'allowed': 126, 'denied': 1, 'writes_denied': 126}
+PASSED
+tests/test_graphcpf_v8.py::test_wrong_key_missing_drift_and_atomic PASSED
+tests/test_graphcpf_v8.py::test_all_sources_reject_substituted_graphs_before_label_read START init
+OK fixtures seconds 0.794 RSS_KiB 266368 VRAM 0
+RUN /tmp/graphcpf8.OlUJGBOf/test/test_all_sources_reject_substi0/work external /tmp/graphcpf8.OlUJGBOf/test/test_all_sources_reject_substi0/receipt
+END init exit=0 seconds 0.868
+START prepare-graphs
+OK prepare-graphs0 seconds 0.109 RSS_KiB 266132 VRAM 0
+OK prepare-graphs1 seconds 0.099 RSS_KiB 266132 VRAM 0
+OK prepare-graphs3 seconds 0.095 RSS_KiB 265620 VRAM 0
+OK prepare-graphs2 seconds 0.083 RSS_KiB 266132 VRAM 0
+END prepare-graphs exit=0 seconds 0.191
+OK domain indices seconds 0.048 RSS_KiB 265108 VRAM 0
+OK domain indices seconds 0.047 RSS_KiB 265108 VRAM 0
+OK reject M0 domain seconds 0.045 RSS_KiB 266244 VRAM 0
+OK reject M0 order seconds 0.044 RSS_KiB 266244 VRAM 0
+OK reject M1 domain seconds 0.045 RSS_KiB 266244 VRAM 0
+OK reject M1 order seconds 0.045 RSS_KiB 266244 VRAM 0
+OK reject M2 domain seconds 0.045 RSS_KiB 266244 VRAM 0
+OK reject M2 order seconds 0.045 RSS_KiB 266244 VRAM 0
+OK reject M3 domain seconds 0.045 RSS_KiB 265732 VRAM 0
+OK reject M3 order seconds 0.045 RSS_KiB 266244 VRAM 0
+PASSED
+tests/test_graphcpf_v8.py::test_gpu_selection PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[idle-0] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[preflight-0] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[settles-2] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[last-10] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[timeout-10] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[new_process-1] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-91b7cede-7553-1dbe-a515-dc768498db98, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[memory-1] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 512, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[identity-1] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, changed, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[query_failure-1] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[malformed-1] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 123, python'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'invalid'
+PASSED
+tests/test_graphcpf_v8.py::test_inventory_resamples_both_queries[busy_other_selected-0] GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0 compute 'GPU-91b7cede-7553-1dbe-a515-dc768498db98, 123, python'
+PASSED
+tests/test_graphcpf_v8.py::test_svec_and_edges PASSED
+tests/test_graphcpf_v8.py::test_block_capacity_reverse_zero PASSED
+tests/test_graphcpf_v8.py::test_centering_and_shared_scale PASSED
+tests/test_graphcpf_v8.py::test_endpoints_ties_indegree_hub_empty PASSED
+tests/test_graphcpf_v8.py::test_balancing_gradient_and_regularization PASSED
+tests/test_graphcpf_v8.py::test_ablations_missing_and_failure PASSED
+tests/test_graphcpf_v8.py::test_evidence_bound_prior PASSED
+tests/test_graphcpf_v8.py::test_cluster_bootstrap_and_ties PASSED
+tests/test_graphcpf_v8.py::test_full_cycle_serial_parallel_and_isolation[cpu] SOURCE READY a96b76c0c03e83e0b64bbb19730337db2dfd73c02e34a4a3c5a281981a1f8678
+BLIND FREEZE d8e7a09edd017773ddd62a3cf05a23160c2365a92908f15dafa0e9014d0670c8
+SCORED d8e7a09edd017773ddd62a3cf05a23160c2365a92908f15dafa0e9014d0670c8 units=36 predictions=540
+INDEPENDENT VERIFY d8e7a09edd017773ddd62a3cf05a23160c2365a92908f15dafa0e9014d0670c8 units=36 predictions=540 rescored=True
+SOURCE READY 0d7fff85b1c3fbe0e3677e5dc201d6c0d37a7753299cc173f43f0206321767ff
+BLIND FREEZE 8cac17db1b5042b6bbf2c6a1b5ec1ac49be2fee65abbc098e8636f39f4ddb5c5
+SCORED 8cac17db1b5042b6bbf2c6a1b5ec1ac49be2fee65abbc098e8636f39f4ddb5c5 units=36 predictions=540
+INDEPENDENT VERIFY 8cac17db1b5042b6bbf2c6a1b5ec1ac49be2fee65abbc098e8636f39f4ddb5c5 units=36 predictions=540 rescored=True
+SOURCE READY aa725a67af35c8dba992c8decd2d2ac336c0d495074b5ae51ac50bc3bdcd0fa1
+BLIND FREEZE 248d9ac8e0a0e6ced34627791d13a7b26d5027e5d8399f0166730514eba75a71
+SCORED 248d9ac8e0a0e6ced34627791d13a7b26d5027e5d8399f0166730514eba75a71 units=36 predictions=540
+INDEPENDENT VERIFY 248d9ac8e0a0e6ced34627791d13a7b26d5027e5d8399f0166730514eba75a71 units=36 predictions=540 rescored=True
+PASSED
+tests/test_graphcpf_v8.py::test_full_cycle_serial_parallel_and_isolation[cuda] SOURCE READY a35d4da236a2d12754271ce51a8ace9364156effabe28a17055907989a4e2440
+BLIND FREEZE 2b0f3f044e8dd8d687a4a98c6cb5e6fca30097a982f054c4b4040560e9ec819c
+SCORED 2b0f3f044e8dd8d687a4a98c6cb5e6fca30097a982f054c4b4040560e9ec819c units=36 predictions=540
+INDEPENDENT VERIFY 2b0f3f044e8dd8d687a4a98c6cb5e6fca30097a982f054c4b4040560e9ec819c units=36 predictions=540 rescored=True
+SOURCE READY 79f50df311d18b5b705808ddec679d5658df9eef716059c1e2f8a298bdea6a02
+BLIND FREEZE b92489cdc4cc4f95e1507d4c955db4a4268ab69ad20eca48f90cbfd293d6a953
+SCORED b92489cdc4cc4f95e1507d4c955db4a4268ab69ad20eca48f90cbfd293d6a953 units=36 predictions=540
+INDEPENDENT VERIFY b92489cdc4cc4f95e1507d4c955db4a4268ab69ad20eca48f90cbfd293d6a953 units=36 predictions=540 rescored=True
+SOURCE READY aa91fa089830253f48156f6b900695bed77b5f481b282d15636747394302dd7f
+BLIND FREEZE 37bbac1e1ab0bd8d9c46c9425b6618717dc2df81a65ce5d08b3f25d082760a76
+SCORED 37bbac1e1ab0bd8d9c46c9425b6618717dc2df81a65ce5d08b3f25d082760a76 units=36 predictions=540
+INDEPENDENT VERIFY 37bbac1e1ab0bd8d9c46c9425b6618717dc2df81a65ce5d08b3f25d082760a76 units=36 predictions=540 rescored=True
+PASSED
+tests/test_graphcpf_v8.py::test_cuda_unlabeled_geometry Relation 0.0 Q 0.0
+PASSED
+
+======================== 26 passed in 924.36s (0:15:24) ========================
