@@ -1,0 +1,219 @@
+ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]} LP 10 cards [0, 3] SNAPSHOT 4a2a73db2c664ae2d2c9a92cc4b2382b91b999fca67fbc1b1a942da49042029a
+ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]} LP 10 cards [0, 3] SNAPSHOT 4a2a73db2c664ae2d2c9a92cc4b2382b91b999fca67fbc1b1a942da49042029a
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 42
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 20
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK inputs seconds 1.108 RSS_KiB 266952 VRAM 0
+OK history0 seconds 2.304 RSS_KiB 290268 VRAM 0
+OK history1 seconds 2.568 RSS_KiB 291300 VRAM 0
+OK history2 seconds 2.430 RSS_KiB 291004 VRAM 0
+OK history3 seconds 2.527 RSS_KiB 290884 VRAM 0
+PREFLIGHT {"dataset":"NCI1","domains":[{"edges":53660,"empty":0,"graphs":1027,"isolated":125,"largest":119,"largest_nodes":111,"nodes":49158},{"edges":34051,"empty":0,"graphs":1027,"isolated":116,"largest":38,"largest_nodes":41,"nodes":31403},{"edges":26483,"empty":0,"graphs":1027,"isolated":114,"largest":29,"largest_nodes":34,"nodes":24517},{"edges":18559,"empty":0,"graphs":1029,"isolated":73,"largest":23,"largest_nodes":26,"nodes":17669}],"files":{"configs/design.json":"1876556ef478f5b18d91842e39c0d4a5568581766b7fe52001b0b6a126850a33","configs/plan.json":"c67330a1be6991076e8fc0fff5c56236c4f8e751211250edb7ebc6d37346322a","datasets/EXPERIMENT_DESIGN.md":"c963acb1d9ec73e2eadf73c45efc6e31f0b8ffb7a79275a953eebeb52ef07c7e","datasets/NCI1/plan.json":"f7b4dd926e5e69f3d712d959122d55d43fa421f294001644ef4a80248cb1c7fb","datasets/NCI1/runtime.json":"cc160ab1d4418746b45daa32e1975c2d1bd69bed4a86656fc558f5639e166518","datasets/PROTEINS/plan.json":"d4253239991f8daffb81c2df9c17a0e7da8ab30b797dbd2ffdc2560774056e1e","datasets/accounts.py":"37a50d584cff1691eec31fd67abd583d0b1a347ee8ab42fc4d8421fb0ea2e1ff","datasets/base.py":"b545665e920626ac2d52980db33747dae3a87e3680ced23eb2b89a4e42d59dc5","datasets/checks.py":"01d102f1efcdfadace9c36b6200ace2d93c9fa686535e70bee191c0d3ddf5a58","datasets/compute.py":"3962e6734747e05b50c3e301895b162f67ec057b26dd369a5f61f7b2a5d2c210","datasets/entry.py":"78845ce3561792270df384cc0b57b660c6ac7964df66c7b3931f6877c030755b","datasets/exact.py":"e94c282b835ff7b28dbcc080b396753883cc82a365990bd7ebd4e9faade1502b","datasets/inputs.py":"4ffcca6731360b353bf62164a90e270e032d2f083e41a063acd7b52a09b841c5","datasets/registry.py":"0adc399cd1db239b3eb0111939f16bda292f44d012643e9772e21ee95511b8eb","datasets/run.sh":"8a7f9fb656f9e450b86886f8e04d6adbc514c8a86b4b9a034d40e55ab4b8591b","datasets/stages.py":"69bb2fab34bad55f8e17e396739ee217f87a52205ba0e65c20b9583862295b7b","datasets/support.py":"b4fa199776fac797fcf7eb588a0a0d63bc73daacd51ae0ac722aeba29a32f59c","datasets/test.sh":"0fb29383c1a93c4c46347db6b7fb0b19da709a748fab53a9cfa8eb46a598b4cc","datasets/test_external.py":"5d0ee79ba51f96ccf4ad5defe2f4222a0d985205160588cc0c94cd72987789c6","docs/EXPERIMENT_DESIGN.md":"0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00","docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md":"5541327d8ecc1f4781229a435997450403a863aaf5d6ffb7885c605799fb7a17","scripts/formal.sh":"587e1f2ea7b14262e8f52bef47cac68579aaeca9e1778729b52c56d0d59068b5","scripts/run.sh":"408b26b06643712172029db5eb205f981148297505f3dfbb90e20ffe72904754","scripts/test.sh":"8bb6c52cd23c63c7bec96982839087ad2cdc9e4d1637ee943ce60b775cee1df7","src/check_design.py":"4895c3eea220b530ea3df2b14b52a7af649b25f5fc7c31f5ca2d545ced6e1095","src/common.py":"8dc5d49aac608cd773fa8d24c838fcc09b01c3f3d9a17ac96fe93913eabcb3a0","src/engine.py":"bb1908fa7b9d4dcc3721280306c93d1a9c7b4a55f5468ac8bea8bedae034b31a","src/entry.py":"883e167b60bd56e748a1afad2ca7e0b404a04eabfe88fd853e2bd14e398d375b","src/geometry.py":"464fecdc092811040374938d50c511637f3eae5938b7dbc7e59b66d1c6f5f0b6","src/isolation.py":"f3d8b4e1fdca4aa1929ab7bf00ca43adf0764e9f48425ae7544587896a97067f","src/ledger.py":"7293b9a4a6112452a63dcc576fcf018a8bc02d6180e22606db2a96ac89b91d32","src/model.py":"7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268","src/pool.py":"3145cfa9b088c7ce93235a98d3f8095772b84f6f0fd0b45e467a2f41b537ad31","src/transfer.py":"d47545d56d28bc624eafd7c74501bb80baa64a0c2be7ce4d359335e3dc93c62d","src/workflow.py":"bbbdd28a8e13cba5ba8ae0558f8de6b9b4663d4f956230d4c7ebfdad5bf34e85","tests/roster_case.py":"487ab093a712123b14534dd92e01b144bd0c6a04b8effe528cc3500cf9ac612f","tests/test_graphcpf_v8.py":"07843245a7b79afa5d915bc97553bcd6b4b8e6d398f6d5925c8e30995b8468d7"},"free_GiB":1878,"history_probes":[{"allowed":31,"denied":91,"writes_denied":31},{"allowed":31,"denied":91,"writes_denied":31},{"allowed":31,"denied":91,"writes_denied":31},{"allowed":31,"denied":91,"writes_denied":31}],"inputs":7,"networks":36,"probes":{"allowed":9,"denied":1,"writes_denied":9},"snapshot":"4a2a73db2c664ae2d2c9a92cc4b2382b91b999fca67fbc1b1a942da49042029a","sources":12}
+START init
+RUN /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v8/results/NCI1/formal.mwx5p6lh external /tmp/v8-dual-final-n6rvf33q/NCI1
+END init exit=0 seconds 0.047
+START prepare-graphs
+OK graphs2 seconds 0.696 RSS_KiB 260456 VRAM 0
+OK graphs3 seconds 0.714 RSS_KiB 261552 VRAM 0
+OK graphs1 seconds 0.791 RSS_KiB 260452 VRAM 0
+OK graphs0 seconds 0.968 RSS_KiB 261592 VRAM 0
+END prepare-graphs exit=0 seconds 1.049
+START prepare-source
+OK domain indices seconds 0.057 RSS_KiB 244576 VRAM 0
+OK prepare-source0 seconds 0.346 RSS_KiB 253792 VRAM 0
+OK prepare-source2 seconds 0.385 RSS_KiB 253280 VRAM 0
+OK prepare-source3 seconds 0.450 RSS_KiB 252768 VRAM 0
+OK prepare-source1 seconds 0.488 RSS_KiB 252932 VRAM 0
+END prepare-source exit=0 seconds 0.683
+START source
+OK domain indices seconds 0.067 RSS_KiB 245088 VRAM 0
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 24
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 19
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK source1.0 seconds 47.844 RSS_KiB 965804 VRAM 74971136
+OK source0.0 seconds 72.653 RSS_KiB 1013012 VRAM 102908416
+OK source1.1 seconds 34.269 RSS_KiB 967876 VRAM 74971136
+OK source0.1 seconds 57.046 RSS_KiB 1012424 VRAM 102908416
+OK source1.2 seconds 35.020 RSS_KiB 963952 VRAM 74971136
+OK source0.2 seconds 60.923 RSS_KiB 1013660 VRAM 102908416
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 36
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 36
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK source3.0 seconds 26.929 RSS_KiB 955072 VRAM 56974848
+OK source2.0 seconds 30.773 RSS_KiB 950468 VRAM 65164800
+OK source3.1 seconds 26.732 RSS_KiB 955808 VRAM 56974848
+OK source2.1 seconds 28.559 RSS_KiB 949132 VRAM 65164800
+OK source3.2 seconds 27.186 RSS_KiB 952140 VRAM 56974848
+OK source2.2 seconds 29.309 RSS_KiB 948676 VRAM 65164800
+END source exit=0 seconds 280.272
+START source-ready
+OK domain indices seconds 0.055 RSS_KiB 245088 VRAM 0
+OK audit0-None seconds 1.948 RSS_KiB 523988 VRAM 0
+OK audit1-None seconds 1.557 RSS_KiB 480708 VRAM 0
+OK audit2-None seconds 1.678 RSS_KiB 468620 VRAM 0
+OK audit3-None seconds 1.587 RSS_KiB 453304 VRAM 0
+SOURCE READY 3ada00f361ce0254d545cc49aec3a326c14018e142382d4a374a44fe69003d0d
+END source-ready exit=0 seconds 7.006
+START target
+OK domain indices seconds 0.060 RSS_KiB 245088 VRAM 0
+OK target2 seconds 0.504 RSS_KiB 260452 VRAM 0
+OK target3 seconds 0.511 RSS_KiB 261104 VRAM 0
+OK target1 seconds 0.527 RSS_KiB 260984 VRAM 0
+OK target0 seconds 0.626 RSS_KiB 263012 VRAM 0
+END target exit=0 seconds 0.789
+START blind
+OK domain indices seconds 0.057 RSS_KiB 244576 VRAM 0
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 25
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 31
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind1-2.0 seconds 25.315 RSS_KiB 1072180 VRAM 83277312
+OK blind0-1.0 seconds 33.847 RSS_KiB 1098188 VRAM 110842880
+OK blind1-2.1 seconds 24.012 RSS_KiB 1071192 VRAM 83277312
+OK blind0-1.1 seconds 34.455 RSS_KiB 1088288 VRAM 110842880
+OK blind1-2.2 seconds 25.562 RSS_KiB 1069440 VRAM 83277312
+OK blind0-1.2 seconds 34.623 RSS_KiB 1097252 VRAM 110842880
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 34
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind2-3.0 seconds 22.110 RSS_KiB 1060620 VRAM 70553088
+OK blind3-0.0 seconds 27.332 RSS_KiB 1093316 VRAM 102908416
+OK blind2-3.1 seconds 20.873 RSS_KiB 1051816 VRAM 70553088
+OK blind3-0.1 seconds 26.530 RSS_KiB 1094248 VRAM 102908416
+OK blind2-3.2 seconds 20.693 RSS_KiB 1055964 VRAM 70553088
+OK blind3-0.2 seconds 26.570 RSS_KiB 1100668 VRAM 102908416
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 22
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind1-3.0 seconds 22.151 RSS_KiB 1070152 VRAM 77641216
+OK blind0-2.0 seconds 29.248 RSS_KiB 1098488 VRAM 105906688
+OK blind1-3.1 seconds 22.790 RSS_KiB 1068532 VRAM 77641216
+OK blind0-2.1 seconds 30.145 RSS_KiB 1094344 VRAM 105906688
+OK blind1-3.2 seconds 22.836 RSS_KiB 1062012 VRAM 77641216
+OK blind0-2.2 seconds 29.945 RSS_KiB 1093176 VRAM 105906688
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 25
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 21
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind3-1.0 seconds 23.195 RSS_KiB 1068576 VRAM 79345664
+OK blind2-0.0 seconds 31.109 RSS_KiB 1105444 VRAM 105220608
+OK blind3-1.1 seconds 23.837 RSS_KiB 1070240 VRAM 79345664
+OK blind2-0.1 seconds 31.925 RSS_KiB 1102812 VRAM 105220608
+OK blind3-1.2 seconds 22.209 RSS_KiB 1066436 VRAM 79345664
+OK blind2-0.2 seconds 30.702 RSS_KiB 1108936 VRAM 105220608
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 17
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 36
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 26
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 39
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 34
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind0-3.0 seconds 24.836 RSS_KiB 1094676 VRAM 99131904
+OK blind1-0.0 seconds 35.442 RSS_KiB 1103924 VRAM 110842880
+OK blind0-3.1 seconds 24.383 RSS_KiB 1087912 VRAM 99131904
+OK blind1-0.1 seconds 35.504 RSS_KiB 1100956 VRAM 110842880
+OK blind0-3.2 seconds 25.852 RSS_KiB 1106344 VRAM 99131904
+OK blind1-0.2 seconds 34.183 RSS_KiB 1096300 VRAM 110842880
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 29
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1095, 24576, 30
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085, 3554738, python\nGPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, 3554739, python\n'
+OK blind3-2.0 seconds 20.485 RSS_KiB 1055388 VRAM 72294912
+OK blind2-1.0 seconds 24.412 RSS_KiB 1075716 VRAM 84574208
+OK blind3-2.1 seconds 20.159 RSS_KiB 1054272 VRAM 72294912
+OK blind2-1.1 seconds 25.020 RSS_KiB 1082448 VRAM 84574208
+OK blind3-2.2 seconds 21.794 RSS_KiB 1054760 VRAM 72294912
+OK blind2-1.2 seconds 25.496 RSS_KiB 1077152 VRAM 84574208
+END blind exit=0 seconds 550.426
+START freeze
+OK domain indices seconds 0.060 RSS_KiB 245088 VRAM 0
+OK input hashes seconds 0.500 RSS_KiB 243040 VRAM 0
+OK audit0-None seconds 1.986 RSS_KiB 524616 VRAM 0
+OK audit1-None seconds 1.634 RSS_KiB 481204 VRAM 0
+OK audit2-None seconds 1.645 RSS_KiB 468948 VRAM 0
+OK audit3-None seconds 1.597 RSS_KiB 452884 VRAM 0
+OK audit0-1 seconds 0.326 RSS_KiB 250340 VRAM 0
+OK audit0-2 seconds 0.315 RSS_KiB 250340 VRAM 0
+OK audit0-3 seconds 0.278 RSS_KiB 250324 VRAM 0
+OK audit1-0 seconds 0.281 RSS_KiB 249404 VRAM 0
+OK audit1-2 seconds 0.322 RSS_KiB 250168 VRAM 0
+OK audit1-3 seconds 0.270 RSS_KiB 250352 VRAM 0
+OK audit2-0 seconds 0.271 RSS_KiB 250176 VRAM 0
+OK audit2-1 seconds 0.322 RSS_KiB 250748 VRAM 0
+OK audit2-3 seconds 0.272 RSS_KiB 250144 VRAM 0
+OK audit3-0 seconds 0.275 RSS_KiB 250632 VRAM 0
+OK audit3-1 seconds 0.274 RSS_KiB 250384 VRAM 0
+OK audit3-2 seconds 0.270 RSS_KiB 249944 VRAM 0
+OK freeze seconds 1.464 RSS_KiB 313880 VRAM 0
+PUBLISHED freeze aa8185cf93b2eee6ae886f4f314c8a583e50d17c88c0d1b7cadb305f68f0ecfa
+BLIND FREEZE 2eb804df62ceb886ffe752962bb3138483747100cd1cee77a162a9070efacb58
+END freeze exit=0 seconds 12.906
+OK domain indices seconds 0.072 RSS_KiB 245228 VRAM 0
+ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]} LP 10 cards [0, 3] SNAPSHOT 4a2a73db2c664ae2d2c9a92cc4b2382b91b999fca67fbc1b1a942da49042029a
+START score
+OK domain indices seconds 0.066 RSS_KiB 244636 VRAM 0
+OK input hashes seconds 0.584 RSS_KiB 242588 VRAM 0
+OK audit0-None seconds 2.059 RSS_KiB 524904 VRAM 0
+OK audit1-None seconds 1.647 RSS_KiB 480448 VRAM 0
+OK audit2-None seconds 1.646 RSS_KiB 468116 VRAM 0
+OK audit3-None seconds 1.560 RSS_KiB 452896 VRAM 0
+OK audit0-1 seconds 0.329 RSS_KiB 250360 VRAM 0
+OK audit0-2 seconds 0.330 RSS_KiB 250044 VRAM 0
+OK audit0-3 seconds 0.316 RSS_KiB 250112 VRAM 0
+OK audit1-0 seconds 0.392 RSS_KiB 250112 VRAM 0
+OK audit1-2 seconds 0.335 RSS_KiB 250552 VRAM 0
+OK audit1-3 seconds 0.280 RSS_KiB 250556 VRAM 0
+OK audit2-0 seconds 0.391 RSS_KiB 250044 VRAM 0
+OK audit2-1 seconds 0.333 RSS_KiB 250040 VRAM 0
+OK audit2-3 seconds 0.306 RSS_KiB 250360 VRAM 0
+OK audit3-0 seconds 0.271 RSS_KiB 250040 VRAM 0
+OK audit3-1 seconds 0.331 RSS_KiB 250040 VRAM 0
+OK audit3-2 seconds 0.285 RSS_KiB 249528 VRAM 0
+LABEL GATE PASSED
+OK score seconds 10.144 RSS_KiB 369124 VRAM 0
+OK publish seconds 0.368 RSS_KiB 244124 VRAM 0
+PUBLISHED score e5250a18f9bf2825d57c8d33d3b81060b5c85a9b2de21fa71e357f0632ebde29
+SCORED 2eb804df62ceb886ffe752962bb3138483747100cd1cee77a162a9070efacb58 units=36 predictions=540
+END score exit=0 seconds 22.58
+OK domain indices seconds 0.068 RSS_KiB 245228 VRAM 0
+ENV {'python': '3.12.4', 'executable': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python', 'torch': '2.5.1', 'cuda': '12.1', 'pyg': '2.6.1', 'numpy': '1.26.4', 'scipy': '1.15.2', 'kernel': '6.2.0-33-generic', 'abi': 3, 'settings': {'PYTHONDONTWRITEBYTECODE': '1', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID'}, 'devices': [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090']]} LP 10 cards [0, 3] SNAPSHOT 4a2a73db2c664ae2d2c9a92cc4b2382b91b999fca67fbc1b1a942da49042029a
+START verify
+OK domain indices seconds 0.068 RSS_KiB 245292 VRAM 0
+OK input hashes seconds 0.489 RSS_KiB 243244 VRAM 0
+OK audit0-None seconds 1.994 RSS_KiB 523368 VRAM 0
+OK audit1-None seconds 1.619 RSS_KiB 480328 VRAM 0
+OK audit2-None seconds 1.652 RSS_KiB 467700 VRAM 0
+OK audit3-None seconds 1.525 RSS_KiB 453492 VRAM 0
+OK audit0-1 seconds 0.279 RSS_KiB 250384 VRAM 0
+OK audit0-2 seconds 0.266 RSS_KiB 250388 VRAM 0
+OK audit0-3 seconds 0.270 RSS_KiB 250136 VRAM 0
+OK audit1-0 seconds 0.273 RSS_KiB 250600 VRAM 0
+OK audit1-2 seconds 0.272 RSS_KiB 250332 VRAM 0
+OK audit1-3 seconds 0.267 RSS_KiB 251116 VRAM 0
+OK audit2-0 seconds 0.269 RSS_KiB 250604 VRAM 0
+OK audit2-1 seconds 0.321 RSS_KiB 250084 VRAM 0
+OK audit2-3 seconds 0.310 RSS_KiB 250136 VRAM 0
+OK audit3-0 seconds 0.338 RSS_KiB 250132 VRAM 0
+OK audit3-1 seconds 0.270 RSS_KiB 250132 VRAM 0
+OK audit3-2 seconds 0.318 RSS_KiB 250084 VRAM 0
+LABEL GATE PASSED
+OK verify seconds 9.314 RSS_KiB 369632 VRAM 0
+INDEPENDENT VERIFY 2eb804df62ceb886ffe752962bb3138483747100cd1cee77a162a9070efacb58 units=36 predictions=540 rescored=True
+END verify exit=0 seconds 20.614
+exit=0

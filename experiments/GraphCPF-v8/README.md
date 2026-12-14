@@ -1,6 +1,6 @@
 # GraphCPF-v8 · 目标上下文条件化的源标签关系迁移
 
-**Mutagenicity 已完成独立复算，Q1 未过。** [实验设计](docs/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) · [固定配置与资产锚点](configs/design.json) · [实验台账](../README.md)
+**Mutagenicity 和 NCI1 均已完成独立复算，两集 Q1 均未通过。** [实验设计](docs/EXPERIMENT_DESIGN.md) · [跨数据集设计](datasets/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v8_Source_Supervised_Relation_Transfer_Design_CN.md) · [固定配置与资产锚点](configs/design.json) · [实验台账](../README.md)
 
 ## 数据集与执行入口
 
@@ -9,8 +9,8 @@
 | Edge Shift | 状态 | 数据集登记 | 公开参照 |
 |---|---|---|---|
 | Mutagenicity | 已封存，36 单元全部复算 | [计划](datasets/Mutagenicity/plan.json) · [归档](reports/Mutagenicity/archive.json) | Table 22 |
-| NCI1 | 待实现与复核 | [计划](datasets/NCI1/plan.json) | Table 20 |
-| PROTEINS | 待实现与复核 | [计划](datasets/PROTEINS/plan.json) | Table 18 |
+| NCI1 | 已封存，36 单元全部复算 | [计划](datasets/NCI1/plan.json) · [归档](reports/NCI1/archive.json) | Table 20 |
+| PROTEINS | 首次运行在盲阶段中断，未封存、未评分 | [计划](datasets/PROTEINS/plan.json) | Table 18 |
 
 三个数据集按同一公共协议登记。新增外测保持 D64 Full、15 个输出和四门顺序，独立核验输入、模型和适配，分别发布到 logs、reports、results 的数据集子目录。原始开发集记录按归档索引原地读取。计划状态不代表已完成外测。
 
@@ -20,6 +20,22 @@
 python3 -B scripts/experiment.py GraphCPF-v8 list
 python3 -B scripts/experiment.py GraphCPF-v8 check --all
 ```
+
+## NCI1 正式结果
+
+[独立分析](reports/NCI1/ANALYSIS.md) · [评分报告及 12 方向对照](reports/NCI1/REPORT.md) · [分层结果](reports/NCI1/results_aggregate.json) · [运行日志](logs/NCI1/run.log)
+
+| D64 模型 | 宏 ACC % | 宏 AUC % | NLL nat |
+|---|---:|---:|---:|
+| Full（唯一主模型） | 62.48197 | 70.08449 | 0.95317 |
+| C | 61.91720 | 69.80166 | 0.95950 |
+| Damp | 62.40110 | 71.09245 | 0.80403 |
+| Full+Prior-Last（附账） | 62.59215 | 70.08449 | 0.97940 |
+| Damp+Prior-Last（附账） | 62.73839 | 71.09245 | 0.82747 |
+
+Full 相对 C 在 12 个方向上均提高 ACC，宏差 +0.56478 pp，95% 配对区间 [0.44842, 0.67835]。相对 Damp 的宏差为 +0.08087 pp，区间 [−0.05444, 0.20802] 跨零，未观察到统计确定增益。Q1 未通过，Q2 至 Q4 仅作描述。相对 [DisRFM-H Table 20](../../docs/disrfm_baseline.md) 的 69.70000%，Full 低 7.21803 pp，逐方向 1 胜 11 负，仅作跨协议点值对照。
+
+本集已有同划分探索。本次按[登记的哈希](datasets/NCI1/plan.json)复用同源底座和盲载荷，重新完成 96 次 V8 拟合，独立评分并逐字节复算 36 单元 × 15 键。GPU 0、3 本轮用时约 15 分 18 秒，不含历史底座训练。[盲清单](reports/NCI1/blind_manifest.json) SHA-256 为 `2eb804df62ceb886ffe752962bb3138483747100cd1cee77a162a9070efacb58`。公开文件支持核验报告与统计，逐图重验另需原始输入、本机载荷和外部收据。
 
 ## Mutagenicity 正式结果
 

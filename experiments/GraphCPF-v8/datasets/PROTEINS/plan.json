@@ -32,7 +32,75 @@
     "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
     "experiments/GraphCPF-v8/configs/design.json": "1876556ef478f5b18d91842e39c0d4a5568581766b7fe52001b0b6a126850a33",
     "experiments/GraphCPF-v8/docs/EXPERIMENT_DESIGN.md": "0eccf123f1d0cfe85d5a8d94b1513654d001722d278d6124262ce034b895de00",
-    "experiments/GraphCPF-v8/src/model.py": "7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268"
+    "experiments/GraphCPF-v8/src/model.py": "7970d52b81bbe6f5317bc601237bbf2954e84857bdfd9b3927d666d7f4051268",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v8/datasets/EXPERIMENT_DESIGN.md": "c963acb1d9ec73e2eadf73c45efc6e31f0b8ffb7a79275a953eebeb52ef07c7e",
+    "experiments/GraphCPF-v8/configs/plan.json": "c67330a1be6991076e8fc0fff5c56236c4f8e751211250edb7ebc6d37346322a",
+    "experiments/GraphCPF-v8/datasets/run.sh": "8a7f9fb656f9e450b86886f8e04d6adbc514c8a86b4b9a034d40e55ab4b8591b",
+    "experiments/GraphCPF-v8/datasets/NCI1/runtime.json": "cc160ab1d4418746b45daa32e1975c2d1bd69bed4a86656fc558f5639e166518",
+    "experiments/GraphCPF-v8/datasets/PROTEINS/runtime.json": "9cbf5d783305945bced0432a2c9b5b5afa4e77070b19d783616107010986f2d2"
   },
-  "status": "planned"
+  "status": "ready",
+  "runner": "datasets/run.sh",
+  "raw": "/home/hxchen/research/GDA/TQG/data/PROTEINS_official_20261023/PROTEINS/raw",
+  "raw_sha256": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07"
+  },
+  "graph_classes": [
+    1,
+    2
+  ],
+  "node_categories": [
+    0,
+    1,
+    2
+  ],
+  "edge_categories": [],
+  "continuous": "one scalar, source population z-score, floor 1e-6",
+  "transport": {
+    "node_types": [
+      0
+    ],
+    "bond_types": []
+  },
+  "widths": {
+    "64": 112
+  },
+  "settings": {
+    "epochs": 100,
+    "batch_size": 64,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "wd_psi": 0.0001,
+    "lambda_cond": 0.1,
+    "rho": 0,
+    "bootstrap_replicates": 2000
+  },
+  "new_fit": {
+    "solver": "L-BFGS-B",
+    "C": 1.0,
+    "maxiter": 1000,
+    "ftol": 1e-12,
+    "gtol": 1e-06
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "gamma": 0.01
+  },
+  "numerics": {
+    "init_error": 1e-06,
+    "difference_error": 1e-05,
+    "replay_error": 1e-06,
+    "nll_clip": 1e-12,
+    "wtl_tolerance": 1e-12
+  }
 }
