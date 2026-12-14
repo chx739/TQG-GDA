@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- <python>
+rootdir: <workdir>
+collecting ... collected 13 items
+
+test_probe.py::test_lr PASSED                                            [  7%]
+test_probe.py::test_readout_blocks PASSED                                [ 15%]
+test_probe.py::test_e2e PASSED                                           [ 23%]
+test_stats0.py::test_extremes_ties_and_direction PASSED                  [ 30%]
+test_stats0.py::test_single_class_auc_and_serialization PASSED           [ 38%]
+test_stats0.py::test_paired_macro_and_source_seed_bootstrap PASSED       [ 46%]
+test_stats0.py::test_reject_invalid[missing] PASSED                      [ 53%]
+test_stats0.py::test_reject_invalid[duplicate] PASSED                    [ 61%]
+test_stats0.py::test_reject_invalid[diagonal] PASSED                     [ 69%]
+test_stats0.py::test_reject_invalid[seed] PASSED                         [ 76%]
+test_stats0.py::test_reject_invalid[nonfinite] PASSED                    [ 84%]
+test_stats0.py::test_reject_invalid[label] PASSED                        [ 92%]
+test_stats0.py::test_reject_invalid[shape] PASSED                        [100%]
+
+============================== 13 passed in 3.91s ==============================

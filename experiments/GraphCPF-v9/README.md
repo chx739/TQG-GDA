@@ -4,6 +4,12 @@
 
 [预注册设计](docs/EXPERIMENT_DESIGN.md) · [方法原稿](docs/GraphCPF_v9_Task_Trained_Conditional_Functions_Design_CN.md) · [共享配置](configs/plan.json) · [数据集登记](datasets/README.md) · [结果索引](reports/SUMMARY.md)
 
+## 前置探索 · 冻结读出
+
+[三集 R0–R19 总表](frozen-readout/README.md) · [Stage 0](frozen-readout/stage0/REPORT.md) · [Stage 0.5](frozen-readout/stage05/REPORT.md) · [完整 Excel](frozen-readout/reports/R0-R19.xlsx)
+
+两轮探索已完成，共 2,160 组评分，六次独立复算通过。固定主干时，Mutagenicity、NCI1、PROTEINS 观察到的最高宏 ACC 分别来自 R10（73.07258%）、R16（67.96318%）、R2（63.60636%）。这些结果用于解释静态对照的选择。下表只登记 V9 条件函数实验。
+
 ## 首轮验证
 
 | Edge Shift | 单元 | 唯一主比较 | 主指标 | DisRFM-H 公开点值 | 状态 |

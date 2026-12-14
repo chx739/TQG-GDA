@@ -6,3 +6,7 @@
 |---|---|---|---|---|---|---|
 | Mutagenicity | Edge Shift | ACC % | — | — | — | 未运行 |
 | NCI1 | Edge Shift | ACC % | — | — | — | 未运行 |
+
+## 已归档的前置探索
+
+[冻结主干的池化与线性读出对照](../frozen-readout/README.md)覆盖 Mutagenicity、NCI1 和 PROTEINS。六份收据、原始评分、复查脚本和[逐单元工作簿](../frozen-readout/reports/R0-R19.xlsx)单独保存。R0–R19 分数不计入上表的 V9 主比较。
