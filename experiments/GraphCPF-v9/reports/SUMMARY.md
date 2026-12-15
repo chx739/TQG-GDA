@@ -4,8 +4,10 @@
 
 | 数据集 | 任务 | 主指标 | Full | SourceOnly | 配对差及 95% CI | 复算状态 |
 |---|---|---|---|---|---|---|
-| Mutagenicity | Edge Shift | ACC % | — | — | — | 未运行 |
-| NCI1 | Edge Shift | ACC % | — | — | — | 未运行 |
+| [Mutagenicity](Mutagenicity/REPORT.md) · [分析](Mutagenicity/ANALYSIS.md) | Edge Shift | ACC % | 71.0819 | 71.7277 | −0.6458 [−1.1506, −0.0358] | [36 单元复算通过](Mutagenicity/archive.json) |
+| [NCI1](NCI1/REPORT.md) · [分析](NCI1/ANALYSIS.md) | Edge Shift | ACC % | 61.9495 | 62.1686 | −0.2191 [−0.7352, +0.2729] | [36 单元复算通过](NCI1/archive.json) |
+
+每集 432 组预测，历史评分回放最大误差均为 0。两集在 GPU 0 和 3 顺序执行，分别耗时 525.067 秒和 493.990 秒。Q1 在 Mutagenicity 上退化，在 NCI1 上区间跨零。按设计 §7 停止，两集均不追加分支。
 
 ## 已归档的前置探索
 

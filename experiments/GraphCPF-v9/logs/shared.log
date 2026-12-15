@@ -1,0 +1,30 @@
+workspace /tmp/v9.Pvf7LrdA
+GRAPHCPF_DATASET=Mutagenicity bash scripts/test.sh tests/test_math.py tests/test_statistics.py
++ trap 'echo exit=$?' EXIT
++ python -B -c 'import sys; sys.path.insert(0,"src"); sys.path.append("/home/hxchen/anaconda3/lib/python3.12/site-packages"); import pytest; sys.path.pop(); assert pytest.__version__=="7.4.4"; sys.exit(pytest.main())' -v -s -p no:cacheprovider --basetemp /tmp/v9.Pvf7LrdA/tests tests/test_math.py tests/test_statistics.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v9
+collecting ... collected 17 items
+
+tests/test_math.py::test_single_center[False-pairs0] PASSED
+tests/test_math.py::test_single_center[False-pairs1] PASSED
+tests/test_math.py::test_single_center[False-pairs2] PASSED
+tests/test_math.py::test_single_center[False-pairs3] PASSED
+tests/test_math.py::test_single_center[False-pairs4] PASSED
+tests/test_math.py::test_single_center[True-pairs0] PASSED
+tests/test_math.py::test_single_center[True-pairs1] PASSED
+tests/test_math.py::test_single_center[True-pairs2] PASSED
+tests/test_math.py::test_single_center[True-pairs3] PASSED
+tests/test_math.py::test_single_center[True-pairs4] PASSED
+tests/test_math.py::test_equal_weight_empty_permutation_duplicate_chunk_loo PASSED
+tests/test_math.py::test_target_trace_standardization_loo_gradients PASSED
+tests/test_math.py::test_pairing_and_final_standardization PASSED
+tests/test_math.py::test_six_linear_heads PASSED
+tests/test_statistics.py::test_metrics_flips_ties_buckets PASSED
+tests/test_statistics.py::test_36_paired_draw_and_external PASSED
+tests/test_statistics.py::test_thresholds PASSED
+
+============================== 17 passed in 2.87s ==============================
++ echo exit=0
+exit=0

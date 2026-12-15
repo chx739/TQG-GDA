@@ -1,0 +1,23 @@
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot c67048559280afbcf6dd2ff582faf1af6c66f2e74276bae5a34575714f14e0ab
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 25
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK bench1 seconds 4.541 RSS_KiB 1195936 VRAM 1020918784
+OK bench0 seconds 4.716 RSS_KiB 1181028 VRAM 919550976
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 30
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 24
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 22
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 21
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 28
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 21
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK bench3 seconds 4.336 RSS_KiB 1193832 VRAM 906777600
+OK bench2 seconds 4.385 RSS_KiB 1194956 VRAM 962080768
+[{'peak': 919550976, 'seconds': {'Full': 0.025875670346431436, 'SourceOnly': 0.021266097645275296}, 'source': 0, 'target': 1}, {'peak': 1020918784, 'seconds': {'Full': 0.025626938114874064, 'SourceOnly': 0.012458656239323318}, 'source': 1, 'target': 0}, {'peak': 962080768, 'seconds': {'Full': 0.025385267799720168, 'SourceOnly': 0.016015747049823403}, 'source': 2, 'target': 0}, {'peak': 906777600, 'seconds': {'Full': 0.026123348553664983, 'SourceOnly': 0.014068215992301703}, 'source': 3, 'target': 0}]
+exit=0

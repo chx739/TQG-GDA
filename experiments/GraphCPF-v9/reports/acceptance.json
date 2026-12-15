@@ -1,0 +1,113 @@
+{
+  "snapshot": {
+    "scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "scripts/pipeline.sh": "af5c2db9fd7b465216068d832a8cbaa14a680eb6c083d6f7ed4fd81b6b6f9856",
+    "scripts/test.sh": "182b53c3d46d498dceae08e09c8d6a6ffaf8cfa2b14c02453e60ea72909bfa8d",
+    "src/core.py": "b33c978db06e15b0d797b1df404940427f3c4d5268e61d9f9b790490210a4989",
+    "src/flow.py": "ba2c752ea12c12b7e33beca80795b08a35f2f749fb208f954af43f972aa3fba3",
+    "src/main.py": "5a99ef0454cfde01f837b4152ebe4cbc7eb52451b4f5bf5ea5cb370b34470fc2",
+    "src/runtime9.py": "31539614c6c829feeed801fe041db7ab8b84a376166405d843b69b7bac890996",
+    "src/bench.py": "07492ef0e7ab2f71e63876d49f798335a89d787acc11d708966c14b652f05c24",
+    "src/ledger9.py": "9946f2e908aa0c2c84feb9fe91997516a46604a8ac3d0f3db44806762e8543f9",
+    "src/assets9.py": "566de66cb9758f60c49efc17f478d8f8a760e9ba20c522bf5d4cd79b7e9fc195",
+    "tests/test_isolation.py": "5553ed1ada0d42b3060735bbb0239311c8137ffe558d7878afd191391587af52",
+    "tests/test_inputs.py": "e88ab47f6f6e66566a02789d938582a17806f2685d45ba9f34f84fe2e556e6e8",
+    "tests/test_statistics.py": "b63774bde364cdc074487ab3cc0389f1320d88f464fab0da5b6929d85966b4a2",
+    "tests/test_math.py": "073799a5af9e725116b0f78d10b1e4ad1201cd0862ea07619a79904245fcde6a",
+    "tests/test_closure.py": "702ae433becff6b281ae6e0088ab3ce0733f64dce369cb1d70b0833b852e7971",
+    "configs/plan.json": "7acd48e8371af28ed26373b5ade37db2ea1bdc8eeb6b1c1158cf09eb5c214be9",
+    "configs/runtime.json": "4c381354ebe94b9fb4c64b0dabfc0c88ad748e486a813d043858206ca4199654",
+    "docs/GraphCPF_v9_Task_Trained_Conditional_Functions_Design_CN.md": "c80ad4fa1ab437c56c137d5125fb355239feee84b4ab05fb024a1069c249c144",
+    "docs/EXPERIMENT_DESIGN.md": "c738e39606d7b41b777a884663bf56e2131a9e74ea206098653423be99b614c1",
+    "datasets/README.md": "ade53f6467020a302136959bf13cb82338cfd7d0ad914302943c7b371088685e",
+    "datasets/Mutagenicity/plan.json": "59118ec3040542751cd6509ae4860cdc9f11106648c017c261c1a1cf1cba11fa",
+    "datasets/NCI1/plan.json": "eed25f4ee311fdd0b1fb6b14b5fd736ec8227fcf26e1dd9789975dc9864a187d"
+  },
+  "snapshot_sha256": "c67048559280afbcf6dd2ff582faf1af6c66f2e74276bae5a34575714f14e0ab",
+  "datasets": {
+    "Mutagenicity": {
+      "snapshot_sha256": "c67048559280afbcf6dd2ff582faf1af6c66f2e74276bae5a34575714f14e0ab",
+      "mode": "full",
+      "synthetic": {
+        "cpu": {
+          "blind_sha256": "40bc04813902ea7dc445218c512f9fe86b749cd31a761b2ca4720375a8f3224a",
+          "diagnostic_sha256": "a769d5ca3127fa8dab14f605ea27448a480d473691f4c1ad2c2c9c204e1186c2",
+          "peak_residual": 9.02729215905549e-17,
+          "rescored": true,
+          "units": 36,
+          "predictions": 432
+        },
+        "cuda": {
+          "blind_sha256": "04d154150f489d35f6ea32a95a8719624dbb8c86b50a500193726ad1361e0267",
+          "diagnostic_sha256": "1a8707e705c067f6462fa99665af01f92f21da56c8eae220488e2a147dc2d316",
+          "peak_residual": 1.164892161555897e-16,
+          "rescored": true,
+          "units": 36,
+          "predictions": 432
+        }
+      },
+      "passed": 8,
+      "skipped": 0,
+      "slowest_seconds": {
+        "SourceOnly": 0.02129989480599761,
+        "Full": 0.025917610386386514
+      },
+      "two_gpu_core_minutes": 7.924218077212572,
+      "synthetic_scoring_seconds": [
+        "3.361",
+        "3.325",
+        "3.404",
+        "3.244"
+      ]
+    },
+    "NCI1": {
+      "snapshot_sha256": "c67048559280afbcf6dd2ff582faf1af6c66f2e74276bae5a34575714f14e0ab",
+      "mode": "full",
+      "synthetic": {
+        "cpu": {
+          "blind_sha256": "cb1b07060cb2bf19654137e0a6bde2a2ae12ee457a0a924a6cdf20b66325d117",
+          "diagnostic_sha256": "fce74fc20e9e01ac71b5572c9c6116b2bd8e67f504687a82040a761c8915a06a",
+          "peak_residual": 7.586832083037632e-17,
+          "rescored": true,
+          "units": 36,
+          "predictions": 432
+        },
+        "cuda": {
+          "blind_sha256": "db492fdf24b779a6f3b061dc35b2a9428cb0c0dbf6274c76f9725615ff185784",
+          "diagnostic_sha256": "6d240070936cea80c0bec4be42bd4765f07b6f75cbf573610f07932fb18999cc",
+          "peak_residual": 7.607774200613846e-17,
+          "rescored": true,
+          "units": 36,
+          "predictions": 432
+        }
+      },
+      "passed": 8,
+      "skipped": 0,
+      "slowest_seconds": {
+        "SourceOnly": 0.021266097645275296,
+        "Full": 0.026123348553664983
+      },
+      "two_gpu_core_minutes": 7.970891464501619,
+      "synthetic_scoring_seconds": [
+        "3.335",
+        "3.235",
+        "3.402",
+        "3.285"
+      ]
+    }
+  },
+  "evidence": {
+    "logs/Mutagenicity/bench.log": "afd8079b92071fa7404833b589a6919218b0dc9f8f82645952fc9f2d020a510c",
+    "logs/Mutagenicity/preflight.log": "5e3d874d9e45b276fef2da05057752becc3e4f60f24991a5c660e949ddde990b",
+    "logs/Mutagenicity/reload.log": "707a8f23979926d673b2b8736f91d4c82ccf2dbf970872630839b2999fbc58e7",
+    "logs/Mutagenicity/unit_tests.log": "dc1cd000b44aced2f9334f1a9b4146efa83f5cc5b82defb61cfda531422dd5cb",
+    "logs/NCI1/bench.log": "a6e7c723a1424794170665c6aa1ae4cf44c8cfa1ba089da7c613c33e14bc6522",
+    "logs/NCI1/preflight.log": "273d21a7b7a0e65adea146039ce708218a1a0a9ae8de77f2adbfe5485a21029a",
+    "logs/NCI1/reload.log": "612b045f95a2cecb562d439290faf6e1c69eb56e6658c6e29d8071a957ae0c3e",
+    "logs/NCI1/unit_tests.log": "d315a3d9bdff9ac636dc388a89c3c01425de8eac233ffbe2dda906bb48fbe654",
+    "logs/shared.log": "24578a6dedc646799c1d4e31520e0417e825daffbcdc22cd8bb938ecfdc470bc"
+  },
+  "shared_passed": 17,
+  "skipped": 0
+}

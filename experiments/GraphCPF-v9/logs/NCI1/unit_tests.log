@@ -1,0 +1,280 @@
+workspace /tmp/v9.3LJoUvsE
+GRAPHCPF_DATASET=NCI1 bash scripts/test.sh tests/test_inputs.py tests/test_isolation.py tests/test_closure.py
++ trap 'echo exit=$?' EXIT
++ python -B -c 'import sys; sys.path.insert(0,"src"); sys.path.append("/home/hxchen/anaconda3/lib/python3.12/site-packages"); import pytest; sys.path.pop(); assert pytest.__version__=="7.4.4"; sys.exit(pytest.main())' -v -s -p no:cacheprovider --basetemp /tmp/v9.3LJoUvsE/tests tests/test_inputs.py tests/test_isolation.py tests/test_closure.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v9
+collecting ... collected 8 items
+
+tests/test_inputs.py::test_real_replay OK raw seconds 2.137 RSS_KiB 279204 VRAM 0
+OK frozen seconds 0.553 RSS_KiB 295288 VRAM 0
+OK frozen seconds 0.332 RSS_KiB 289396 VRAM 0
+OK frozen seconds 0.316 RSS_KiB 288104 VRAM 0
+OK frozen seconds 0.306 RSS_KiB 287816 VRAM 0
+PASSED
+tests/test_inputs.py::test_index_identity_order_wrong_domain_duplicates_missing PASSED
+tests/test_inputs.py::test_old_wrong_identity_and_raw_fixed_width PASSED
+tests/test_isolation.py::test_landlock_reads_and_writes OK landlock seconds 0.008 RSS_KiB 240672 VRAM 0
+PASSED
+tests/test_isolation.py::test_wrong_review_and_card PASSED
+tests/test_isolation.py::test_source_guard OK prepare seconds 0.027 RSS_KiB 241704 VRAM 0
+OK prepare seconds 0.027 RSS_KiB 241704 VRAM 0
+OK prepare seconds 0.029 RSS_KiB 241704 VRAM 0
+OK prepare seconds 0.023 RSS_KiB 241704 VRAM 0
+OK source seconds 0.007 RSS_KiB 240680 VRAM 0
+PASSED
+tests/test_closure.py::test_closure[cpu] OK weights0 seconds 0.127 RSS_KiB 257576 VRAM 0
+OK weights1 seconds 0.129 RSS_KiB 257064 VRAM 0
+OK weights3 seconds 0.128 RSS_KiB 257576 VRAM 0
+OK weights2 seconds 0.132 RSS_KiB 257064 VRAM 0
+OK prepare0 seconds 0.033 RSS_KiB 241704 VRAM 0
+OK prepare1 seconds 0.034 RSS_KiB 241704 VRAM 0
+OK prepare2 seconds 0.037 RSS_KiB 241704 VRAM 0
+OK prepare3 seconds 0.032 RSS_KiB 241704 VRAM 0
+receipt prepare e8188827ef7bf67d6c564e4d24adf99bf7c907f1591c598f8c2e07d57c2dec22
+OK source(0, None) seconds 1.230 RSS_KiB 387644 VRAM 0
+OK source(1, None) seconds 1.239 RSS_KiB 386824 VRAM 0
+OK source(2, None) seconds 1.220 RSS_KiB 386896 VRAM 0
+OK source(3, None) seconds 1.229 RSS_KiB 387136 VRAM 0
+OK audit0 seconds 0.011 RSS_KiB 241708 VRAM 0
+OK audit1 seconds 0.015 RSS_KiB 241708 VRAM 0
+OK audit2 seconds 0.011 RSS_KiB 241708 VRAM 0
+OK audit3 seconds 0.013 RSS_KiB 241708 VRAM 0
+receipt source 8f2ebb8dfeebc25e6b70077b47122c37ff940daa89d74aea16562d168735ad32
+SOURCE READY 8f2ebb8dfeebc25e6b70077b47122c37ff940daa89d74aea16562d168735ad32
+OK blind(0, 1) seconds 1.283 RSS_KiB 387744 VRAM 0
+OK blind(1, 2) seconds 1.307 RSS_KiB 388272 VRAM 0
+OK blind(3, 0) seconds 1.301 RSS_KiB 386188 VRAM 0
+OK blind(2, 3) seconds 1.314 RSS_KiB 386720 VRAM 0
+OK blind(1, 3) seconds 1.310 RSS_KiB 387740 VRAM 0
+OK blind(0, 2) seconds 1.323 RSS_KiB 387804 VRAM 0
+OK blind(3, 1) seconds 1.322 RSS_KiB 385716 VRAM 0
+OK blind(2, 0) seconds 1.360 RSS_KiB 385188 VRAM 0
+OK blind(1, 0) seconds 1.362 RSS_KiB 385704 VRAM 0
+OK blind(0, 3) seconds 1.376 RSS_KiB 386216 VRAM 0
+OK blind(2, 1) seconds 1.326 RSS_KiB 385708 VRAM 0
+OK blind(3, 2) seconds 1.344 RSS_KiB 385772 VRAM 0
+OK audit0 seconds 0.021 RSS_KiB 241708 VRAM 0
+OK audit1 seconds 0.019 RSS_KiB 241708 VRAM 0
+OK audit2 seconds 0.018 RSS_KiB 241708 VRAM 0
+OK audit3 seconds 0.020 RSS_KiB 241708 VRAM 0
+OK import seconds 0.642 RSS_KiB 244268 VRAM 0
+receipt units ef13dffe9de99913c068ebca0649f5409701b6434ed5bc0e8c213ba371faafe3
+OK freeze seconds 0.175 RSS_KiB 247340 VRAM 0
+receipt freeze 9b7fb17d7fa05510e9bca2cc50d9260ad5e5fa3b14fdbf47d1d8328883857fa3
+BLIND FREEZE cb1b07060cb2bf19654137e0a6bde2a2ae12ee457a0a924a6cdf20b66325d117
+validated before evaluation
+OK score seconds 3.335 RSS_KiB 263188 VRAM 0
+receipt score 4bcfdd6ffbd3e9b816ecd495ea3c52642fa55b96b0634159d992414620745754
+SCORED cb1b07060cb2bf19654137e0a6bde2a2ae12ee457a0a924a6cdf20b66325d117 units=36 predictions=432
+validated before evaluation
+OK verify seconds 3.235 RSS_KiB 264188 VRAM 0
+INDEPENDENT VERIFY cb1b07060cb2bf19654137e0a6bde2a2ae12ee457a0a924a6cdf20b66325d117 units=36 predictions=432 rescored=True
+OK extract seconds 0.095 RSS_KiB 257368 VRAM 0
+OK prep seconds 0.029 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.026 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.028 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.027 RSS_KiB 242008 VRAM 0
+OK serial seconds 1.226 RSS_KiB 387752 VRAM 0
+OK serial seconds 1.232 RSS_KiB 387784 VRAM 0
+OK serial seconds 1.232 RSS_KiB 388128 VRAM 0
+OK extract seconds 0.087 RSS_KiB 257368 VRAM 0
+OK prep seconds 0.031 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.024 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.028 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.032 RSS_KiB 242008 VRAM 0
+OK serial seconds 1.142 RSS_KiB 388684 VRAM 0
+OK serial seconds 1.247 RSS_KiB 388308 VRAM 0
+OK serial seconds 1.220 RSS_KiB 388284 VRAM 0
+OK extract seconds 0.095 RSS_KiB 257368 VRAM 0
+OK prep seconds 0.029 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.026 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.029 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.027 RSS_KiB 242008 VRAM 0
+OK serial seconds 1.163 RSS_KiB 388172 VRAM 0
+OK serial seconds 1.239 RSS_KiB 387744 VRAM 0
+OK serial seconds 1.205 RSS_KiB 387616 VRAM 0
+OK extract seconds 0.087 RSS_KiB 257368 VRAM 0
+OK prep seconds 0.029 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.026 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.024 RSS_KiB 242008 VRAM 0
+OK prep seconds 0.025 RSS_KiB 242008 VRAM 0
+OK serial seconds 1.131 RSS_KiB 388708 VRAM 0
+OK serial seconds 1.215 RSS_KiB 387968 VRAM 0
+OK serial seconds 1.199 RSS_KiB 387784 VRAM 0
+OK refusal seconds 0.131 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.130 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.118 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.120 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.124 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.147 RSS_KiB 245080 VRAM 0
+OK refusal seconds 0.149 RSS_KiB 248664 VRAM 0
+PASSED
+tests/test_closure.py::test_closure[cuda] OK weights0 seconds 0.124 RSS_KiB 257368 VRAM 0
+OK weights1 seconds 0.129 RSS_KiB 257368 VRAM 0
+OK weights2 seconds 0.131 RSS_KiB 256856 VRAM 0
+OK weights3 seconds 0.134 RSS_KiB 256856 VRAM 0
+OK prepare0 seconds 0.036 RSS_KiB 242008 VRAM 0
+OK prepare1 seconds 0.037 RSS_KiB 242008 VRAM 0
+OK prepare2 seconds 0.040 RSS_KiB 242008 VRAM 0
+OK prepare3 seconds 0.037 RSS_KiB 242008 VRAM 0
+receipt prepare e8188827ef7bf67d6c564e4d24adf99bf7c907f1591c598f8c2e07d57c2dec22
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 23
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK source(0, None) seconds 2.377 RSS_KiB 1068532 VRAM 67685376
+OK source(1, None) seconds 2.404 RSS_KiB 1068168 VRAM 67711488
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 7
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 23
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 26
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 3
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 25
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK source(3, None) seconds 2.439 RSS_KiB 1065228 VRAM 67685376
+OK source(2, None) seconds 2.462 RSS_KiB 1064796 VRAM 67740672
+OK audit0 seconds 0.011 RSS_KiB 242008 VRAM 0
+OK audit1 seconds 0.012 RSS_KiB 242008 VRAM 0
+OK audit2 seconds 0.014 RSS_KiB 242008 VRAM 0
+OK audit3 seconds 0.012 RSS_KiB 242008 VRAM 0
+receipt source e755ba68d7db35d126f1fd0ccbafa257aaf634870e78369c5d39b62e640f2389
+SOURCE READY e755ba68d7db35d126f1fd0ccbafa257aaf634870e78369c5d39b62e640f2389
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 7
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 23
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 23
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 7
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 27
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(0, 1) seconds 2.735 RSS_KiB 1117296 VRAM 68159488
+OK blind(1, 2) seconds 2.736 RSS_KiB 1117580 VRAM 68202496
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 4
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 28
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 7
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 23
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(2, 3) seconds 2.653 RSS_KiB 1117596 VRAM 68166656
+OK blind(3, 0) seconds 2.678 RSS_KiB 1117156 VRAM 68133376
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 4
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 7
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 24
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 23
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(1, 3) seconds 2.683 RSS_KiB 1116456 VRAM 68147200
+OK blind(0, 2) seconds 2.699 RSS_KiB 1116528 VRAM 68188672
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 4
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 23
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 6
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 22
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 26
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(2, 0) seconds 2.666 RSS_KiB 1117504 VRAM 68166656
+OK blind(3, 1) seconds 2.658 RSS_KiB 1118036 VRAM 68159488
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 29
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 27
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 7
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 28
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 12
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(0, 3) seconds 2.654 RSS_KiB 1117512 VRAM 68133376
+OK blind(1, 0) seconds 2.655 RSS_KiB 1118472 VRAM 68147200
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 11
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 27
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 5
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 32
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK blind(2, 1) seconds 2.614 RSS_KiB 1112896 VRAM 68192768
+OK blind(3, 2) seconds 2.632 RSS_KiB 1112400 VRAM 68188672
+OK audit0 seconds 0.016 RSS_KiB 242008 VRAM 0
+OK audit1 seconds 0.019 RSS_KiB 242008 VRAM 0
+OK audit2 seconds 0.019 RSS_KiB 242008 VRAM 0
+OK audit3 seconds 0.016 RSS_KiB 242008 VRAM 0
+OK import seconds 0.661 RSS_KiB 244056 VRAM 0
+receipt units cb85c4003eebc6cd5169890bebc3256439abf5f39aaa77cc335623a1cba099f7
+OK freeze seconds 0.188 RSS_KiB 247128 VRAM 0
+receipt freeze 67987e5ef3e020fd345e23555c306199bfebadac260cf4da135dc31d2e853fc6
+BLIND FREEZE db492fdf24b779a6f3b061dc35b2a9428cb0c0dbf6274c76f9725615ff185784
+validated before evaluation
+OK score seconds 3.402 RSS_KiB 261948 VRAM 0
+receipt score 9764095ff091e8423c7ea01427b94d561b0c6b31880b3cb0b47aac67d73104f4
+SCORED db492fdf24b779a6f3b061dc35b2a9428cb0c0dbf6274c76f9725615ff185784 units=36 predictions=432
+validated before evaluation
+OK verify seconds 3.285 RSS_KiB 264184 VRAM 0
+INDEPENDENT VERIFY db492fdf24b779a6f3b061dc35b2a9428cb0c0dbf6274c76f9725615ff185784 units=36 predictions=432 rescored=True
+OK extract seconds 0.089 RSS_KiB 259016 VRAM 0
+OK prep seconds 0.029 RSS_KiB 243656 VRAM 0
+OK prep seconds 0.026 RSS_KiB 243656 VRAM 0
+OK prep seconds 0.026 RSS_KiB 243656 VRAM 0
+OK prep seconds 0.029 RSS_KiB 243656 VRAM 0
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 20
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK serial seconds 2.238 RSS_KiB 1070552 VRAM 67685376
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 3
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 24
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 22
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 24
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK serial seconds 2.459 RSS_KiB 1118548 VRAM 68159488
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 31
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 24
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 18
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK serial seconds 2.477 RSS_KiB 1119208 VRAM 68188672
+OK refusal seconds 0.039 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.035 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.036 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.044 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.044 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.055 RSS_KiB 243656 VRAM 0
+OK refusal seconds 0.076 RSS_KiB 245704 VRAM 0
+PASSED
+
+========================= 8 passed in 92.58s (0:01:32) =========================
++ echo exit=0
+exit=0
