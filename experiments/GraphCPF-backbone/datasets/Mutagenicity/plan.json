@@ -1,0 +1,212 @@
+{
+  "dataset": "Mutagenicity",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "units": 36,
+  "reference": "DisRFM Table 22",
+  "raw_sha256": {
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "node_categories": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "graph_classes": [
+    0,
+    1
+  ],
+  "edge_categories": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "continuous": "none",
+  "raw_root_env": "GRAPHCPF_MUTAGENICITY_RAW",
+  "shuffle_seed": "seed",
+  "arms": [
+    "D2W64",
+    "D3W64",
+    "D2W128",
+    "D3W128"
+  ],
+  "keys": [
+    "D2W64.R0",
+    "D2W64.R1",
+    "D2W64.R2",
+    "D2W64.R3",
+    "D2W64.R5",
+    "D2W64.R16",
+    "D3W64.R0",
+    "D3W64.R1",
+    "D3W64.R2",
+    "D3W64.R3",
+    "D3W64.R5",
+    "D3W64.R16",
+    "D2W128.R0",
+    "D2W128.R1",
+    "D2W128.R2",
+    "D2W128.R3",
+    "D2W128.R5",
+    "D2W128.R16",
+    "D2W128.R5_energy",
+    "D3W128.R0",
+    "D3W128.R1",
+    "D3W128.R2",
+    "D3W128.R3",
+    "D3W128.R5",
+    "D3W128.R16",
+    "D3W128.R5_energy"
+  ],
+  "outputs_per_unit": 26,
+  "predictions": 936,
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new backbone study"
+    ],
+    "reuse": [
+      "pinned frozen source parameters only"
+    ],
+    "shared_tests": [
+      "EXPERIMENT_DESIGN §5.3"
+    ],
+    "dataset_tests": [
+      "EXPERIMENT_DESIGN §5.3–5.4"
+    ],
+    "review_tests": [
+      "full"
+    ]
+  },
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "M0->M1": 77.6,
+      "M1->M0": 75.5,
+      "M0->M2": 70.2,
+      "M2->M0": 75.5,
+      "M0->M3": 66.1,
+      "M3->M0": 66.8,
+      "M1->M2": 77.9,
+      "M2->M1": 82.3,
+      "M1->M3": 67.0,
+      "M3->M1": 69.9,
+      "M2->M3": 71.8,
+      "M3->M2": 74.4
+    },
+    "DisRFM-S": {
+      "M0->M1": 78.0,
+      "M1->M0": 76.6,
+      "M0->M2": 71.0,
+      "M2->M0": 75.8,
+      "M0->M3": 68.2,
+      "M3->M0": 71.5,
+      "M1->M2": 78.7,
+      "M2->M1": 83.1,
+      "M1->M3": 71.8,
+      "M3->M1": 72.8,
+      "M2->M3": 73.1,
+      "M3->M2": 75.6
+    },
+    "DisRFM-H": {
+      "M0->M1": 78.3,
+      "M1->M0": 76.3,
+      "M0->M2": 71.3,
+      "M2->M0": 76.1,
+      "M0->M3": 67.7,
+      "M3->M0": 69.2,
+      "M1->M2": 79.0,
+      "M2->M1": 83.3,
+      "M1->M3": 68.3,
+      "M3->M1": 73.0,
+      "M2->M3": 73.3,
+      "M3->M2": 76.0
+    }
+  },
+  "pins": {
+    "experiments/GraphCPF-pool-readout/src/graphcpf_protection.py": "ae768e6c1714142e742ec72fa30c30f382f077926296e4a692d4ea0941957f76",
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "experiments/GraphCPF-backbone/docs/EXPERIMENT_DESIGN.md": "58a4baf0cd38448b884760bbcf32262e7852e05c8152d626ee260d27655cf1ce",
+    "experiments/GraphCPF-backbone/configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "experiments/GraphCPF-v9/frozen-readout/stage0/linear.py": "7456b3486b7743f9df6b349cfdba65ce69a8b2761f1182e1a42e9349ea7dcf19",
+    "experiments/GraphCPF-v9/frozen-readout/stage05/linear.py": "a6437d73a7b6910d19b198551f0959f22339f31997793fab1a4facf5ac235932",
+    "experiments/GraphCPF-pool-readout/src/graphcpf_model.py": "192e7167eb6ed5a12a97a456d2265ca81bcbfbac562ace872219755af65f3d64",
+    "experiments/GraphCPF-v9/datasets/Mutagenicity/plan.json": "59118ec3040542751cd6509ae4860cdc9f11106648c017c261c1a1cf1cba11fa",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage0/scores.json": "0b850b3d17602587e6f78f0702e5ee0f826e85f070b59215c67879547ddfca0b",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage0/blind_manifest.json": "a96a8fcc2fe34b9c7223efb2ba71ed1396bd42aca765012d46e5ec22b0731907",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage0/receipt.json": "18f9f1eccc28d198e62840918955d339d438943d0cbfc1bf1db8b84e7020e257",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage05/scores.json": "e2eda37aa9ed43eb545ea86ff5e228f8851425b782198bd9b957b88f67ac32b8",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage05/blind_manifest.json": "e6c7ed6f611fb4ae7985dc5142952cd700d36378564a43626e78dcf137538ee3",
+    "experiments/GraphCPF-v9/frozen-readout/reports/Mutagenicity/stage05/receipt.json": "84b371ebe6f12bedd019a4a7d51f931361b5698dc4f289b9933b63aa4e9e449b",
+    "experiments/GraphCPF-v2-scale-tune/reports/stage2/blind_manifest.json": "7228712787c82114800657807a254468e629404997e9941346b03da2cc3c829c",
+    "experiments/GraphCPF-v1/reports/blind_manifest.json": "94488ff199d01c40eb52797c756665c9bed2128baa5119cb30204590bf8a2b84"
+  },
+  "private_sha256": {
+    "D2W64": {
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed0-M0.pt": "ece36cd4c053d7a1c57a1f17fce6c2fedfa9282dba920104d7c57dd0bdce7613",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed0-M1.pt": "894e53ed32e1675cd36eacc515ed97ec4ae8cce365aec1bfeeb3f13aacebb818",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed0-M2.pt": "3558bc75437e5ee48e7de4bd23b50bdb6c8e349e9eaead8d541d129bb4e048c7",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed0-M3.pt": "b3dfb8b7c41900a8aac5a7818fe72c2d16a47a4b77c4c9ecc7ece413f7d1cddd",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed1-M0.pt": "44c94fba044bcc5684dfa1ac4bcbc1ad01584970f72d8fd8130a9c4c4951ef6b",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed1-M1.pt": "ad3d66ef38b15e197bb61486d5a958f72a505957d3df8cc91c0c0d8ee1cb0593",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed1-M2.pt": "01076aa66e9f3ef77686d62ff2da6d2bf8fde67aad60d327a0d4551d0e6539f4",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed1-M3.pt": "3d3757ef73b4b64c97659106c54a68cc1105e8d911834f29ef1d62ea5d181ba4",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed2-M0.pt": "5af7c4c34622eca8e44fb5a9ec12cac88610f7bb7294d80383803235db348c9c",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed2-M1.pt": "c101af3db3d85e688940f0d23cacd28b02126e0310ebda857bf80e439e148398",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed2-M2.pt": "6b798995f860a9bb2dc9b353f7e7aa0327c5d29efe3b1144cd390cd68ddd34f1",
+      "experiments/GraphCPF-v1/results/blind/checkpoint-seed2-M3.pt": "56ec2919d9d1862161b77416fc71ec8292b5efbebe53ffba49c2d3d6629e35f5"
+    },
+    "D2W128": {
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M0.pt": "9984c9f5c9487dc392aaeff41516766c0ed457535da081289d8d3579a35b57dc",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M1.pt": "5d14dcec3fa658dc5c0ce4df3c1f45611f0a34d5e1e6ccf25710c80a4ab40791",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M2.pt": "1555b89e7b652c831398ccfc4fa318c64326ab1a8541c1f51947dd8378da783a",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed0-M3.pt": "61de6c58c660e3b8a37faad59628163e7c815f16a9e8372565297bdb81e79d6f",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M0.pt": "26ed8fe661b6a979541c3d4fc5e834379b24d868c21cca33edc073a6f9ba551b",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M1.pt": "3daeefa6dc8184eb60be40e884750bc34db258ff854472559cbcac0feb8e9389",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M2.pt": "078e105e8023caf66b01b2c2c910a38ca61d29825b2ad155f679586b450c5d1c",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed1-M3.pt": "d40fe8b79e55993744ea213b7548477a10fb86eb4ed995ede37f042972d63510",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M0.pt": "dab2b41ca49ae3dcd998cf0f41475eb5df013a5a3bc02031f94f78d626c4c482",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M1.pt": "c4e5b3649897db2a8f7f275b146f6d03c09cee6701478080b7555e1ccce4808d",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M2.pt": "8075282cc8d352af9876453ba57091a8d67836b375589ddf5a925a7acc464276",
+      "experiments/GraphCPF-v2-scale-tune/results/stage2/checkpoint-seed2-M3.pt": "a1f3cc2138f144d7381c4f6c8b25b44dedbd199cee0931fb49a3d1b5e11a5a18"
+    }
+  },
+  "new_fits": 24,
+  "lr_fits": 264
+}

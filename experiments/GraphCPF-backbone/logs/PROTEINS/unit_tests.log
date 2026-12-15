@@ -1,0 +1,280 @@
+workspace /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone/results/test.dtyJzdap
+GRAPHCPF_DATASET=PROTEINS bash scripts/test.sh tests/test_math.py
++ trap 'echo exit=$?' EXIT
++ python -B -c 'import sys; sys.path.insert(0,"src"); sys.path.append("/home/hxchen/anaconda3/lib/python3.12/site-packages"); import pytest; sys.path.pop(); assert pytest.__version__=="7.4.4"; sys.exit(pytest.main())' -v -s -p no:cacheprovider --basetemp /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone/results/test.dtyJzdap/tests tests/test_math.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone
+collecting ... collected 7 items
+
+tests/test_math.py::test_init_schedule_depth PASSED
+tests/test_math.py::test_messages_gradient_parallel_isolate_and_ties PASSED
+tests/test_math.py::test_inputs_and_source_fit PASSED
+tests/test_math.py::test_scaling_gradient_failure PASSED
+tests/test_math.py::test_scoring_interaction_and_shared_seed PASSED
+tests/test_math.py::test_pread_identity PASSED
+tests/test_math.py::test_synthetic_stage0_stage05_cpu_reference PASSED
+
+============================== 7 passed in 2.59s ===============================
++ echo exit=0
+exit=0
+Tue Dec 15 01:14:04 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:18:00.0 Off |                  N/A |
+| 30%   43C    P8              20W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        On  | 00000000:3B:00.0 Off |                  N/A |
+| 53%   56C    P2             132W / 350W |   1015MiB / 24576MiB |     25%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA GeForce RTX 3090        On  | 00000000:86:00.0 Off |                  N/A |
+| 52%   55C    P2             129W / 350W |   1125MiB / 24576MiB |     23%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA GeForce RTX 3090        On  | 00000000:AF:00.0 Off |                  N/A |
+| 30%   35C    P8              25W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A   3554738      C   python                                     1000MiB |
+|    2   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    2   N/A  N/A   3554739      C   python                                     1110MiB |
+|    3   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
++---------------------------------------------------------------------------------------+
+workspace /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone/results/test.vEjdDhTl
+GRAPHCPF_DATASET=PROTEINS bash scripts/test.sh tests/test_isolation.py tests/test_closure.py
++ trap 'echo exit=$?' EXIT
++ python -B -c 'import sys; sys.path.insert(0,"src"); sys.path.append("/home/hxchen/anaconda3/lib/python3.12/site-packages"); import pytest; sys.path.pop(); assert pytest.__version__=="7.4.4"; sys.exit(pytest.main())' -v -s -p no:cacheprovider --basetemp /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone/results/test.vEjdDhTl/tests tests/test_isolation.py tests/test_closure.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-backbone
+collecting ... collected 5 items
+
+tests/test_isolation.py::test_landlock_reads_and_writes OK landlock seconds 0.009 RSS_KiB 288056 VRAM 0
+PASSED
+tests/test_isolation.py::test_wrong_review_and_card PASSED
+tests/test_isolation.py::test_source_guard OK prepare-graphs seconds 0.212 RSS_KiB 303420 VRAM 0
+OK prepare seconds 0.064 RSS_KiB 289084 VRAM 0
+OK prepare seconds 0.060 RSS_KiB 289084 VRAM 0
+OK prepare seconds 0.061 RSS_KiB 289084 VRAM 0
+OK prepare seconds 0.067 RSS_KiB 289084 VRAM 0
+OK source seconds 0.012 RSS_KiB 288060 VRAM 0
+OK wrong-order seconds 0.011 RSS_KiB 288060 VRAM 0
+PASSED
+tests/test_closure.py::test_closure[cpu] {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 0.189 RSS_KiB 303420 VRAM 0
+OK weights1 seconds 0.519 RSS_KiB 307516 VRAM 0
+OK weights2 seconds 0.529 RSS_KiB 308028 VRAM 0
+OK weights0 seconds 0.541 RSS_KiB 308028 VRAM 0
+OK weights3 seconds 0.522 RSS_KiB 308028 VRAM 0
+OK prepare0 seconds 0.107 RSS_KiB 289084 VRAM 0
+OK prepare3 seconds 0.104 RSS_KiB 289084 VRAM 0
+OK prepare1 seconds 0.117 RSS_KiB 289084 VRAM 0
+OK prepare2 seconds 0.110 RSS_KiB 289084 VRAM 0
+receipt prepare a32bd04b41b24856bb3c4a62fbda2471595bdacc9e70f255dadadbff4c1f4b51
+Landlock prepare, source and blind probes enforced
+OK source(1, None) seconds 1.015 RSS_KiB 335680 VRAM 0
+OK source(0, None) seconds 1.057 RSS_KiB 334656 VRAM 0
+OK source(2, None) seconds 1.031 RSS_KiB 335680 VRAM 0
+OK source(3, None) seconds 1.040 RSS_KiB 334656 VRAM 0
+source Landlock {'allowed': 6, 'denied': 29}
+source Landlock {'allowed': 6, 'denied': 29}
+source Landlock {'allowed': 6, 'denied': 31}
+source Landlock {'allowed': 6, 'denied': 31}
+OK audit0 seconds 0.020 RSS_KiB 289600 VRAM 0
+OK audit1 seconds 0.020 RSS_KiB 289088 VRAM 0
+OK audit2 seconds 0.025 RSS_KiB 289600 VRAM 0
+OK audit3 seconds 0.024 RSS_KiB 289600 VRAM 0
+receipt source 6954df64955e004ced860634023a0c44cd45a95693a937241b0b9c7a7d1009b9
+SOURCE READY 6954df64955e004ced860634023a0c44cd45a95693a937241b0b9c7a7d1009b9
+OK blind(0, 1) seconds 0.645 RSS_KiB 322372 VRAM 0
+OK blind(1, 2) seconds 0.695 RSS_KiB 321860 VRAM 0
+OK blind(2, 3) seconds 0.689 RSS_KiB 321348 VRAM 0
+OK blind(3, 0) seconds 0.699 RSS_KiB 321348 VRAM 0
+OK blind(0, 2) seconds 0.735 RSS_KiB 321860 VRAM 0
+OK blind(1, 3) seconds 0.765 RSS_KiB 321348 VRAM 0
+OK blind(2, 0) seconds 0.724 RSS_KiB 321348 VRAM 0
+OK blind(3, 1) seconds 0.735 RSS_KiB 321860 VRAM 0
+OK blind(0, 3) seconds 0.703 RSS_KiB 321348 VRAM 0
+OK blind(1, 0) seconds 0.713 RSS_KiB 321348 VRAM 0
+OK blind(2, 1) seconds 0.726 RSS_KiB 321860 VRAM 0
+OK blind(3, 2) seconds 0.737 RSS_KiB 321860 VRAM 0
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+OK audit0 seconds 0.029 RSS_KiB 289604 VRAM 0
+OK audit1 seconds 0.031 RSS_KiB 289604 VRAM 0
+OK audit2 seconds 0.027 RSS_KiB 289604 VRAM 0
+OK audit3 seconds 0.028 RSS_KiB 289604 VRAM 0
+receipt units ca4cf2a37808f022c39ea3f98bfa832bd8b04dfeae4d7ed5daed9673cdb57d87
+blind coordinator Landlock {'allowed': 85, 'denied': 36}
+OK freeze seconds 0.162 RSS_KiB 291140 VRAM 0
+receipt freeze 59344712c54b10fba96eccdb58bc098e1cedc9ba17b9c2daa232c17e6e1f0818
+BLIND FREEZE 07503f8ee271f5c1d3495eb5ece9707408f857f6aab0a546e6490549d01d9c5f
+validated before evaluation
+OK score seconds 0.790 RSS_KiB 295748 VRAM 0
+receipt score 8d1b815143ff4b84dfaa5dce5c94a3a19e0b90fbd9c73d6aaebff9a3e271203e
+SCORED 07503f8ee271f5c1d3495eb5ece9707408f857f6aab0a546e6490549d01d9c5f units=36 predictions=1152
+validated before evaluation
+OK verify seconds 0.548 RSS_KiB 295236 VRAM 0
+INDEPENDENT VERIFY 07503f8ee271f5c1d3495eb5ece9707408f857f6aab0a546e6490549d01d9c5f units=36 predictions=1152 rescored=True
+OK prepare-graphs seconds 0.195 RSS_KiB 303912 VRAM 0
+OK extract seconds 0.238 RSS_KiB 308520 VRAM 0
+OK prep seconds 0.065 RSS_KiB 289576 VRAM 0
+OK prep seconds 0.065 RSS_KiB 289576 VRAM 0
+OK prep seconds 0.069 RSS_KiB 289576 VRAM 0
+OK prep seconds 0.083 RSS_KiB 289576 VRAM 0
+OK serial(1, None) seconds 0.844 RSS_KiB 336168 VRAM 0
+OK flip seconds 0.447 RSS_KiB 321832 VRAM 0
+serial and target flip bitwise equal PROTEINS 1152
+OK refusal seconds 0.042 RSS_KiB 289576 VRAM 0
+OK refusal seconds 0.037 RSS_KiB 289576 VRAM 0
+OK refusal seconds 0.037 RSS_KiB 289464 VRAM 0
+OK refusal seconds 0.049 RSS_KiB 291496 VRAM 0
+OK refusal seconds 0.083 RSS_KiB 291496 VRAM 0
+OK refusal seconds 0.103 RSS_KiB 293032 VRAM 0
+OK refusal seconds 0.042 RSS_KiB 291496 VRAM 0
+OK refusal seconds 0.043 RSS_KiB 291496 VRAM 0
+OK refusal seconds 0.041 RSS_KiB 291496 VRAM 0
+OK refusal seconds 0.042 RSS_KiB 291496 VRAM 0
+validated before evaluation
+OK verify seconds 0.561 RSS_KiB 296104 VRAM 0
+INDEPENDENT VERIFY 07503f8ee271f5c1d3495eb5ece9707408f857f6aab0a546e6490549d01d9c5f units=36 predictions=1152 rescored=True
+PASSED
+tests/test_closure.py::test_closure[cuda] {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 0.245 RSS_KiB 305832 VRAM 0
+OK weights0 seconds 0.271 RSS_KiB 309928 VRAM 0
+OK weights1 seconds 0.299 RSS_KiB 309928 VRAM 0
+OK weights3 seconds 0.286 RSS_KiB 309928 VRAM 0
+OK weights2 seconds 0.293 RSS_KiB 310440 VRAM 0
+OK prepare0 seconds 0.113 RSS_KiB 291496 VRAM 0
+OK prepare3 seconds 0.114 RSS_KiB 291496 VRAM 0
+OK prepare2 seconds 0.119 RSS_KiB 291496 VRAM 0
+OK prepare1 seconds 0.124 RSS_KiB 291496 VRAM 0
+receipt prepare a32bd04b41b24856bb3c4a62fbda2471595bdacc9e70f255dadadbff4c1f4b51
+Landlock prepare, source and blind probes enforced
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 32
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 17
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK source(1, None) seconds 2.419 RSS_KiB 915432 VRAM 68492288
+OK source(0, None) seconds 2.445 RSS_KiB 915080 VRAM 68484096
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 2
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 24
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 27
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 6
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 27
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 25
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK source(2, None) seconds 2.321 RSS_KiB 915560 VRAM 68490240
+OK source(3, None) seconds 2.330 RSS_KiB 914460 VRAM 68488192
+source Landlock {'allowed': 6, 'denied': 29}
+source Landlock {'allowed': 6, 'denied': 29}
+source Landlock {'allowed': 6, 'denied': 31}
+source Landlock {'allowed': 6, 'denied': 31}
+OK audit0 seconds 0.023 RSS_KiB 291496 VRAM 0
+OK audit1 seconds 0.025 RSS_KiB 291496 VRAM 0
+OK audit2 seconds 0.023 RSS_KiB 291496 VRAM 0
+OK audit3 seconds 0.022 RSS_KiB 291496 VRAM 0
+receipt source 839d06238e939bc9f269350fcce3f7a77897355b8438bbdf2a97c18fd7ce8b94
+SOURCE READY 839d06238e939bc9f269350fcce3f7a77897355b8438bbdf2a97c18fd7ce8b94
+OK blind(1, 2) seconds 0.683 RSS_KiB 321704 VRAM 0
+OK blind(0, 1) seconds 0.707 RSS_KiB 321704 VRAM 0
+OK blind(2, 3) seconds 0.702 RSS_KiB 321704 VRAM 0
+OK blind(3, 0) seconds 0.713 RSS_KiB 321704 VRAM 0
+OK blind(0, 2) seconds 0.621 RSS_KiB 321192 VRAM 0
+OK blind(1, 3) seconds 0.653 RSS_KiB 322216 VRAM 0
+OK blind(2, 0) seconds 0.661 RSS_KiB 321704 VRAM 0
+OK blind(3, 1) seconds 0.672 RSS_KiB 322216 VRAM 0
+OK blind(0, 3) seconds 0.630 RSS_KiB 322216 VRAM 0
+OK blind(1, 0) seconds 0.664 RSS_KiB 321704 VRAM 0
+OK blind(2, 1) seconds 0.710 RSS_KiB 321704 VRAM 0
+OK blind(3, 2) seconds 0.721 RSS_KiB 321192 VRAM 0
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+blind Landlock {'allowed': 5, 'denied': 34}
+OK audit0 seconds 0.027 RSS_KiB 291496 VRAM 0
+OK audit1 seconds 0.031 RSS_KiB 291496 VRAM 0
+OK audit2 seconds 0.029 RSS_KiB 291496 VRAM 0
+OK audit3 seconds 0.029 RSS_KiB 291496 VRAM 0
+receipt units 3377511a18720fcf21584fab6506c7b2b547acaef6e5eb732b0a0403ffa08f17
+blind coordinator Landlock {'allowed': 85, 'denied': 36}
+OK freeze seconds 0.153 RSS_KiB 293032 VRAM 0
+receipt freeze eee0313f7772220c8db9ccc3f893d51e906c763003502952027c31fb5b0cb2a1
+BLIND FREEZE 3f115126fa6034fe2ef342274e938031dd5be45bc0857c634d87488a151d45ee
+validated before evaluation
+OK score seconds 0.897 RSS_KiB 296104 VRAM 0
+receipt score 4c4788deacdace8c3ed059bd9899a5b73f2f62c28f1bb61deddde66093eeee31
+SCORED 3f115126fa6034fe2ef342274e938031dd5be45bc0857c634d87488a151d45ee units=36 predictions=1152
+validated before evaluation
+OK verify seconds 0.524 RSS_KiB 296104 VRAM 0
+INDEPENDENT VERIFY 3f115126fa6034fe2ef342274e938031dd5be45bc0857c634d87488a151d45ee units=36 predictions=1152 rescored=True
+OK prepare-graphs seconds 0.213 RSS_KiB 305848 VRAM 0
+OK extract seconds 0.162 RSS_KiB 310456 VRAM 0
+OK prep seconds 0.055 RSS_KiB 291512 VRAM 0
+OK prep seconds 0.066 RSS_KiB 291512 VRAM 0
+OK prep seconds 0.058 RSS_KiB 291512 VRAM 0
+OK prep seconds 0.052 RSS_KiB 291512 VRAM 0
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 24
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK serial(1, None) seconds 2.181 RSS_KiB 914064 VRAM 68492288
+OK flip seconds 0.458 RSS_KiB 321720 VRAM 0
+serial and target flip bitwise equal PROTEINS 1152
+OK refusal seconds 0.040 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.036 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.039 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.048 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.085 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.105 RSS_KiB 292536 VRAM 0
+OK refusal seconds 0.042 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.041 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.042 RSS_KiB 291512 VRAM 0
+OK refusal seconds 0.042 RSS_KiB 291512 VRAM 0
+validated before evaluation
+OK verify seconds 0.533 RSS_KiB 296120 VRAM 0
+INDEPENDENT VERIFY 3f115126fa6034fe2ef342274e938031dd5be45bc0857c634d87488a151d45ee units=36 predictions=1152 rescored=True
+PASSED
+
+============================== 5 passed in 36.14s ==============================
++ echo exit=0
+exit=0
+exit=0

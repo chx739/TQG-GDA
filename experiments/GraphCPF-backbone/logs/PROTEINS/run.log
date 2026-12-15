@@ -1,0 +1,125 @@
+automatic PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 08d1b8fe734822fe1092e43c86063d22dfdc68a7d64b2e1cc4ec5b6d56ddce6c
+Tue Dec 15 02:46:51 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:18:00.0 Off |                  N/A |
+| 60%   52C    P8              25W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        On  | 00000000:3B:00.0 Off |                  N/A |
+| 30%   37C    P8              30W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA GeForce RTX 3090        On  | 00000000:86:00.0 Off |                  N/A |
+| 30%   35C    P8              26W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA GeForce RTX 3090        On  | 00000000:AF:00.0 Off |                  N/A |
+| 30%   36C    P8              26W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    2   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    3   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
++---------------------------------------------------------------------------------------+
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK prepare-graphs seconds 0.479 RSS_KiB 299676 VRAM 0
+preflight PROTEINS 22 4 12 {'0': '8f2e9fa245f4ec3c30eb54ad0f195d83400a2715a38b60d825a5267e1c501aa7', '1': '5b26ac86368726ca97820277973dde62fda9fdf4cc94c28d4c17ff95978c8134', '2': '140e922e1d741055d5e819e5782eff52e4cac8c66dfe94d54928039eeaba6e10', '3': 'c2bfa74d59785dc4c15fce3ed204715da4a1952a83edbd47e81e7b4e54df9260'}
+OK replay3 seconds 0.210 RSS_KiB 319312 VRAM 0
+OK replay2 seconds 0.279 RSS_KiB 327824 VRAM 0
+OK replay1 seconds 0.357 RSS_KiB 343992 VRAM 0
+OK replay0 seconds 0.756 RSS_KiB 438096 VRAM 0
+[{'checks': {'D2W64.0': 'e7ca42d90888d0a2c49b847f9bdcc45b60a01ca38571f86877ddbde4308a4c61', 'D2W64.1': 'f81913a4f02df165df4c85e8f5a430401d8f311f666bdab0150bb543357d9fdf', 'D2W64.2': '6753ceabce44262c72ec7d8c0eb710473b9ded0c2d2baacc7716ec32a127038c'}, 'edges': 47176, 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 25306, 'source': 0}, {'checks': {'D2W64.0': 'e67f7d1891395f318f150fbd2dca67ade4945c8f031867a52e85c6b83be57907', 'D2W64.1': '3490769dc175ff23c52014d035614af3ec43e37928b50c241fecd73447d3586e', 'D2W64.2': '340e47c3d67e49b74bb339daf69cc2324ab8f364d5d095a983915e7b1df73bdd'}, 'edges': 18208, 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 9581, 'source': 1}, {'checks': {'D2W64.0': 'a11f7e526a04dd607c205f7dc9820644ca5cb3a0efa29cf6b9b86531859f494a', 'D2W64.1': '1655036e2a61cf70b86727613c4d7e5dd8da9167d093e0dff25cc4654a2cf9d1', 'D2W64.2': '2b0c051bc8da98026bced9b3cc1c80158eef4986327256d847ecd7cab3afe8e6'}, 'edges': 10674, 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 5793, 'source': 2}, {'checks': {'D2W64.0': '0b819cdd30f79e1ee4b808ba245aaca2488d5100a30d60058eb4b15fc9a6d998', 'D2W64.1': 'abf09c54c01287a9b021efa450693c93530da7f07bb85bbc650676665ca8520b', 'D2W64.2': '53c5c68c5198d6a5e05093b9fc5381a1b57f85896567faec4bd4fb8669fbf28b'}, 'edges': 4986, 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 2791, 'source': 3}]
+PREFLIGHT PASS PROTEINS
+OK prepare-graphs seconds 0.472 RSS_KiB 299640 VRAM 0
+OK weights0 seconds 0.573 RSS_KiB 295652 VRAM 0
+OK weights1 seconds 0.582 RSS_KiB 296164 VRAM 0OK weights3 seconds 0.571 RSS_KiB 295652 VRAM 0
+
+OK weights2 seconds 0.576 RSS_KiB 295652 VRAM 0
+OK prepare0 seconds 0.104 RSS_KiB 283364 VRAM 0
+OK prepare3 seconds 0.103 RSS_KiB 283364 VRAM 0OK prepare2 seconds 0.108 RSS_KiB 283364 VRAM 0
+OK prepare1 seconds 0.113 RSS_KiB 283876 VRAM 0
+
+receipt prepare 11480f42e64b42b862a5838f266dc1bcdb39529c47eda153f7218ed34269990f
+Landlock prepare, source and blind probes enforced
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK source(1, None) seconds 229.102 RSS_KiB 962624 VRAM 78478848
+OK source(0, None) seconds 259.383 RSS_KiB 1143844 VRAM 102275072
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK source(3, None) seconds 213.464 RSS_KiB 925952 VRAM 71288832
+OK source(2, None) seconds 215.197 RSS_KiB 940344 VRAM 74128896
+source Landlock {'allowed': 6, 'denied': 28}
+source Landlock {'allowed': 6, 'denied': 28}
+source Landlock {'allowed': 6, 'denied': 30}
+source Landlock {'allowed': 6, 'denied': 30}
+OK audit0 seconds 0.031 RSS_KiB 282340 VRAM 0
+OK audit1 seconds 0.026 RSS_KiB 281828 VRAM 0
+OK audit2 seconds 0.025 RSS_KiB 282340 VRAM 0
+OK audit3 seconds 0.024 RSS_KiB 282172 VRAM 0
+receipt source 59abafa4c496a44d11ca50dd1e443f8267e7b46fd5c2b2aa15f2844c013a6692
+SOURCE READY 59abafa4c496a44d11ca50dd1e443f8267e7b46fd5c2b2aa15f2844c013a6692
+OK blind(1, 2) seconds 1.409 RSS_KiB 347348 VRAM 0
+OK blind(0, 1) seconds 1.933 RSS_KiB 368328 VRAM 0
+OK blind(2, 3) seconds 1.088 RSS_KiB 336584 VRAM 0
+OK blind(3, 0) seconds 4.639 RSS_KiB 556740 VRAM 0
+OK blind(1, 3) seconds 1.087 RSS_KiB 335380 VRAM 0
+OK blind(0, 2) seconds 1.519 RSS_KiB 344808 VRAM 0
+OK blind(3, 1) seconds 2.032 RSS_KiB 368964 VRAM 0
+OK blind(2, 0) seconds 4.840 RSS_KiB 556760 VRAM 0
+OK blind(0, 3) seconds 1.074 RSS_KiB 335236 VRAM 0
+OK blind(1, 0) seconds 4.726 RSS_KiB 556496 VRAM 0
+OK blind(3, 2) seconds 1.495 RSS_KiB 345356 VRAM 0
+OK blind(2, 1) seconds 1.944 RSS_KiB 366844 VRAM 0
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+blind Landlock {'allowed': 5, 'denied': 33}
+OK audit0 seconds 0.033 RSS_KiB 282340 VRAM 0
+OK audit1 seconds 0.033 RSS_KiB 281828 VRAM 0
+OK audit2 seconds 0.034 RSS_KiB 282340 VRAM 0
+OK audit3 seconds 0.034 RSS_KiB 282176 VRAM 0
+receipt units 713ae9142dfe38c8850ca6bf5309808d0b451d3675de6dd38a681cc8cdade6e7
+blind coordinator Landlock {'allowed': 85, 'denied': 35}
+OK freeze seconds 0.330 RSS_KiB 295140 VRAM 0
+receipt freeze 4d2c1ff8a870c1a9d500bab9f98c93fcfb8899a5624f076d99fc28c274479e56
+BLIND FREEZE b8a83c3b4bb2dee867988d25dff0a08d0bfd429af273c2b872715e3dc76ac94b
+validated before evaluation
+OK score seconds 1.088 RSS_KiB 301472 VRAM 0
+receipt score abae9980bc80034fbf350cb64dfae36daae589439f5d213f05e813e9a428a5b5
+SCORED b8a83c3b4bb2dee867988d25dff0a08d0bfd429af273c2b872715e3dc76ac94b units=36 predictions=1152
+validated before evaluation
+OK verify seconds 0.756 RSS_KiB 301500 VRAM 0
+INDEPENDENT VERIFY b8a83c3b4bb2dee867988d25dff0a08d0bfd429af273c2b872715e3dc76ac94b units=36 predictions=1152 rescored=True
+elapsed 500.59436472225934 exit=0

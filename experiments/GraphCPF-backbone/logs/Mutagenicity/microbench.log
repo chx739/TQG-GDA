@@ -1,0 +1,59 @@
++ trap 'echo exit=$?' EXIT
++ nvidia-smi
+Tue Dec 15 01:12:07 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  | 00000000:18:00.0 Off |                  N/A |
+| 30%   39C    P8              14W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        On  | 00000000:3B:00.0 Off |                  N/A |
+| 53%   56C    P2             134W / 350W |   1015MiB / 24576MiB |     29%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA GeForce RTX 3090        On  | 00000000:86:00.0 Off |                  N/A |
+| 52%   55C    P2             131W / 350W |   1125MiB / 24576MiB |     22%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA GeForce RTX 3090        On  | 00000000:AF:00.0 Off |                  N/A |
+| 30%   34C    P8              26W / 350W |     10MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    1   N/A  N/A   3554738      C   python                                     1000MiB |
+|    2   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
+|    2   N/A  N/A   3554739      C   python                                     1110MiB |
+|    3   N/A  N/A      9677      G   /usr/lib/xorg/Xorg                            4MiB |
++---------------------------------------------------------------------------------------+
++ bash scripts/pipeline.sh bench
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 1.086 RSS_KiB 319488 VRAM 0
+preflight Mutagenicity 21 4 24 {'0': 'fbbd11cec218c10398f7fde35ac0a9def0955d9829262945709cf91cb9bf0b4c', '1': 'd322e1d6aef23866a3fbafc404ff4f05cd5304c3781059fd4a43697112d2bb6a', '2': 'e357e04e9d4290df40fa5a328353dd5f28c073c58252e602aa5ca835127d9939', '3': '0d4c0035dfc41ecb749087cb4ac395fa118cb17346ca6ff32c6a38caf0194969'}
+OK replay3 seconds 1.313 RSS_KiB 335668 VRAM 0
+OK replay2 seconds 1.831 RSS_KiB 345916 VRAM 0
+OK replay1 seconds 2.320 RSS_KiB 358352 VRAM 0
+OK replay0 seconds 3.287 RSS_KiB 407652 VRAM 0
+[{'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 57230, 'ids': '8462b496ca376ff3bc516419664275fb253c642479df6b3b16f186a7e506b11c', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 56982, 'source': 0}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 35285, 'ids': '32d84781e145fbc017e45f7029b8806ccb6e6974c61046495889f3f52ad5afc7', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 33671, 'source': 1}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 25651, 'ids': 'a9c0ae686ab35a10d13b4a767140b17251c928dd7dbb605c85378983d7d47f9d', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 25158, 'source': 2}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 15281, 'ids': 'bc184ba1c51a4d7c244c76e7c4ed43d6345f521b186b5fe1a2f7e1def0603f7b', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 15677, 'source': 3}]
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1015, 24576, 28
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1125, 24576, 20
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID [['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '3554738'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '3554739']]
+OK bench seconds 3.415 RSS_KiB 900712 VRAM 110907904
+M0/N0/P0 synthetic labels [{'D3W128': {'last_ce': 0.6948560476303101, 'mean_step': 0.022205169709837613, 'peak_bytes': 110907904, 'seconds': 1.1224519368261099, 'slowest_step': 0.027125321328639984, 'steps': 51}, 'D3W64': {'last_ce': 0.6928134560585022, 'mean_step': 0.021881093366948122, 'peak_bytes': 88697344, 'seconds': 1.8019384392537177, 'slowest_step': 0.02630686294287443, 'steps': 51}}]
+PREFLIGHT PASS Mutagenicity
+++ echo exit=0
+exit=0

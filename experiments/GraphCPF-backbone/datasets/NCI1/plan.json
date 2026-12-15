@@ -1,0 +1,219 @@
+{
+  "dataset": "NCI1",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1027,
+    1027,
+    1027,
+    1029
+  ],
+  "units": 36,
+  "reference": "DisRFM Table 20",
+  "raw_sha256": {
+    "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+    "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+    "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+  },
+  "node_categories": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "graph_classes": [
+    0,
+    1
+  ],
+  "edge_categories": [],
+  "continuous": "none",
+  "raw_root_env": "GRAPHCPF_NCI1_RAW",
+  "shuffle_seed": "seed",
+  "arms": [
+    "D2W64",
+    "D3W64",
+    "D2W128",
+    "D3W128",
+    "GIN2W64"
+  ],
+  "keys": [
+    "D2W64.R0",
+    "D2W64.R1",
+    "D2W64.R2",
+    "D2W64.R3",
+    "D2W64.R5",
+    "D2W64.R16",
+    "D3W64.R0",
+    "D3W64.R1",
+    "D3W64.R2",
+    "D3W64.R3",
+    "D3W64.R5",
+    "D3W64.R16",
+    "D2W128.R0",
+    "D2W128.R1",
+    "D2W128.R2",
+    "D2W128.R3",
+    "D2W128.R5",
+    "D2W128.R16",
+    "D2W128.R5_energy",
+    "D3W128.R0",
+    "D3W128.R1",
+    "D3W128.R2",
+    "D3W128.R3",
+    "D3W128.R5",
+    "D3W128.R16",
+    "D3W128.R5_energy",
+    "GIN2W64.R0",
+    "GIN2W64.R1",
+    "GIN2W64.R2",
+    "GIN2W64.R3",
+    "GIN2W64.R5",
+    "GIN2W64.R16"
+  ],
+  "outputs_per_unit": 32,
+  "predictions": 1152,
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new backbone study"
+    ],
+    "reuse": [
+      "pinned frozen source parameters only"
+    ],
+    "shared_tests": [
+      "EXPERIMENT_DESIGN §5.3"
+    ],
+    "dataset_tests": [
+      "EXPERIMENT_DESIGN §5.3–5.4"
+    ],
+    "review_tests": [
+      "full"
+    ]
+  },
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "N0->N1": 69.5,
+      "N1->N0": 80.3,
+      "N0->N2": 63.2,
+      "N2->N0": 73.4,
+      "N0->N3": 63.2,
+      "N3->N0": 70.6,
+      "N1->N2": 69.7,
+      "N2->N1": 70.5,
+      "N1->N3": 64.9,
+      "N3->N1": 57.3,
+      "N2->N3": 73.4,
+      "N3->N2": 64.4
+    },
+    "DisRFM-S": {
+      "N0->N1": 70.8,
+      "N1->N0": 80.4,
+      "N0->N2": 63.3,
+      "N2->N0": 74.8,
+      "N0->N3": 63.9,
+      "N3->N0": 71.1,
+      "N1->N2": 70.4,
+      "N2->N1": 71.0,
+      "N1->N3": 65.7,
+      "N3->N1": 58.1,
+      "N2->N3": 73.6,
+      "N3->N2": 64.8
+    },
+    "DisRFM-H": {
+      "N0->N1": 70.2,
+      "N1->N0": 80.6,
+      "N0->N2": 63.9,
+      "N2->N0": 75.7,
+      "N0->N3": 64.6,
+      "N3->N0": 72.6,
+      "N1->N2": 70.7,
+      "N2->N1": 71.9,
+      "N1->N3": 68.0,
+      "N3->N1": 58.2,
+      "N2->N3": 74.4,
+      "N3->N2": 65.6
+    }
+  },
+  "pins": {
+    "experiments/GraphCPF-pool-readout/src/graphcpf_protection.py": "ae768e6c1714142e742ec72fa30c30f382f077926296e4a692d4ea0941957f76",
+    "data/idx_NCI1_0.npy": "b4213925bcbdbc8ff8d97e73491361cea837892385a01b4eb55ad3d446eed2b8",
+    "data/idx_NCI1_1.npy": "6f78c32b047d77340659c9d0a1cd960c4f9eac6555383d368d8d412c46f0271f",
+    "data/idx_NCI1_2.npy": "4a154448c13d839cab7a4c628fc04b912ae51adc307d75d65b3b0eb1405370fa",
+    "data/idx_NCI1_3.npy": "adc00d80aceefe02334ccf635fbc553ff973d47d43527767a18555618fdcd5da",
+    "experiments/GraphCPF-backbone/docs/EXPERIMENT_DESIGN.md": "58a4baf0cd38448b884760bbcf32262e7852e05c8152d626ee260d27655cf1ce",
+    "experiments/GraphCPF-backbone/configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "experiments/GraphCPF-v9/frozen-readout/stage0/linear.py": "7456b3486b7743f9df6b349cfdba65ce69a8b2761f1182e1a42e9349ea7dcf19",
+    "experiments/GraphCPF-v9/frozen-readout/stage05/linear.py": "a6437d73a7b6910d19b198551f0959f22339f31997793fab1a4facf5ac235932",
+    "experiments/GraphCPF-pool-readout/src/graphcpf_model.py": "192e7167eb6ed5a12a97a456d2265ca81bcbfbac562ace872219755af65f3d64",
+    "experiments/GraphCPF-v9/datasets/NCI1/plan.json": "eed25f4ee311fdd0b1fb6b14b5fd736ec8227fcf26e1dd9789975dc9864a187d",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage0/scores.json": "4d0d9d9273dc3915945a2392aa6ca6d8cd8b38ab28abdadfee9793dfd1b66c9a",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage0/blind_manifest.json": "0496ddc4572a47e8a5cc22d50522e38a5e7e66f2f38dc12ab2f271ebb4a0309f",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage0/receipt.json": "27e7379a40c8d598e39a1b9287d9a2744b5ecb0f9f7aa958a1932b910b55d6f0",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage05/scores.json": "8f3d33e6d1af8d15f036f2f215701cbccfb938920c40ba6bb76caaa12c21f74d",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage05/blind_manifest.json": "6f97c8f97362ae97d83789c0226e7624b8cd780595b0cc4c705d1b19fcae5f09",
+    "experiments/GraphCPF-v9/frozen-readout/reports/NCI1/stage05/receipt.json": "992c60f28949612adb23793c3c68e691de871a5100ba93ffb26d9b531528d562"
+  },
+  "private_sha256": {
+    "D2W64": {
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N0/seed0.pt": "73a2144d4124b33ff48e8f1d71651a69c0d61ec3e273b29256022db242feff1b",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N0/seed1.pt": "204a8b8e6411c026900783157b73c906eb241502b0bdc3962cd779685e04f366",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N0/seed2.pt": "4df3e6a01750478afb832cd3e697f09abe19638c6d3f9d7a7ba9483d8f383cc3",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N1/seed0.pt": "12d0d5fba7f167b5b83852126dbb9bf4dd12ca2eaa50223ff797c6bc47f5f9fa",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N1/seed1.pt": "b3156ed9d174155db11b1bfa45b0a6eaf10fd8fb8498955d1a01d25870eafec3",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N1/seed2.pt": "4228211b525a53cf26cb0e61a86449bfb1f4a44e09cba91e7bcbbf7692ff3b4b",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N2/seed0.pt": "8d61e099e92ae6dae04f389d728da407b14ec3914a6f83c71ec713244cef8978",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N2/seed1.pt": "aad1fb23908d8f60f3ada530f955990be1522387641407c32e32e39b5df12a40",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N2/seed2.pt": "cad3effbedbcdb5a92edd48d3ecbc9112df0f3a24a6c1af7b322b0d3941d766f",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N3/seed0.pt": "6c5871f6685458af16e658c82efab5203be8b917f3eb3c1bdfedb537a54064a3",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N3/seed1.pt": "54be6010b2ecc721ad05d30f217af7eb902acbde002872d4fbbbac495dbbcfcc",
+      "experiments/GraphCPF-NCI1/results/formal.8s2d2dg3/source/N3/seed2.pt": "5fe48dd073e81e85f5d956424f4087a22d04ff58584b3615bd79cdf4c40f7b4c"
+    }
+  },
+  "new_fits": 48,
+  "lr_fits": 324
+}

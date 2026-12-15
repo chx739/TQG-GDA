@@ -1,0 +1,15 @@
++ trap 'echo exit=$?' EXIT
++ bash scripts/run.sh preflight --dataset Mutagenicity
+Mutagenicity Edge Shift ready
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 1.074 RSS_KiB 319120 VRAM 0
+preflight Mutagenicity 21 4 24 {'0': 'fbbd11cec218c10398f7fde35ac0a9def0955d9829262945709cf91cb9bf0b4c', '1': 'd322e1d6aef23866a3fbafc404ff4f05cd5304c3781059fd4a43697112d2bb6a', '2': 'e357e04e9d4290df40fa5a328353dd5f28c073c58252e602aa5ca835127d9939', '3': '0d4c0035dfc41ecb749087cb4ac395fa118cb17346ca6ff32c6a38caf0194969'}
+OK replay3 seconds 1.467 RSS_KiB 335904 VRAM 0
+OK replay2 seconds 1.693 RSS_KiB 346856 VRAM 0
+OK replay1 seconds 2.204 RSS_KiB 358372 VRAM 0
+OK replay0 seconds 3.263 RSS_KiB 397300 VRAM 0
+[{'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 57230, 'ids': '8462b496ca376ff3bc516419664275fb253c642479df6b3b16f186a7e506b11c', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 56982, 'source': 0}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 35285, 'ids': '32d84781e145fbc017e45f7029b8806ccb6e6974c61046495889f3f52ad5afc7', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 33671, 'source': 1}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 25651, 'ids': 'a9c0ae686ab35a10d13b4a767140b17251c928dd7dbb605c85378983d7d47f9d', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 25158, 'source': 2}, {'checks': {'D2W128.0': 0.0, 'D2W128.1': 0.0, 'D2W128.2': 0.0, 'D2W64.0': 0.0, 'D2W64.1': 0.0, 'D2W64.2': 0.0}, 'edges': 15281, 'ids': 'bc184ba1c51a4d7c244c76e7c4ed43d6345f521b186b5fe1a2f7e1def0603f7b', 'landlock': {'allowed': 9, 'denied': 28}, 'nodes': 15677, 'source': 3}]
+PREFLIGHT PASS Mutagenicity
+++ echo exit=0
+exit=0

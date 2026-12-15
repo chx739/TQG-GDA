@@ -1,0 +1,163 @@
+{
+  "command": "bash scripts/accept.sh /tmp/backbone-fix.5lW6fcB1/full",
+  "datasets": {
+    "Mutagenicity": {
+      "benchmark": {
+        "D3W128": {
+          "last_ce": 0.6948571801185608,
+          "mean_step": 0.022477168891140643,
+          "peak_bytes": 110907904,
+          "seconds": 1.1207972699776292,
+          "slowest_step": 0.024723923299461603,
+          "steps": 51
+        },
+        "D3W64": {
+          "last_ce": 0.6928137540817261,
+          "mean_step": 0.022002411828212002,
+          "peak_bytes": 88697344,
+          "seconds": 1.8661138820461929,
+          "slowest_step": 0.02716036280617118,
+          "steps": 51
+        }
+      },
+      "logs": {
+        "cross.log": "a391f435d2ece1da90cfff4897dfc6a7308680f45b41a4d6233e491b526b56eb",
+        "microbench.log": "bd48b3f83e8c49028139cf6d1df840ced66a25d17628a69ac20128e1c6b894a0",
+        "preflight.log": "16a4d8987ae3266e20c4453c7b94e8b4148211ddcd6b96c611f6fee2bfcb578f",
+        "unit_tests.log": "4452050b9ad7001a694c54ba5665a4a2094e34b041ae8ff76a063960ef2edda2"
+      },
+      "passed": 14,
+      "sealed_R0_exact": 36,
+      "skipped": 0,
+      "static_exact_including_sources": 48,
+      "synthetic_predictions_per_device": 936,
+      "tu_margin_mismatches": 19319
+    },
+    "NCI1": {
+      "benchmark": {
+        "D2W128": {
+          "last_ce": 0.6959309577941895,
+          "mean_step": 0.016415302586906096,
+          "peak_bytes": 94412288,
+          "seconds": 0.7842617710120976,
+          "slowest_step": 0.022694909945130348,
+          "steps": 51
+        },
+        "D3W128": {
+          "last_ce": 0.7011522054672241,
+          "mean_step": 0.018591344822198153,
+          "peak_bytes": 105565696,
+          "seconds": 0.9469733317382634,
+          "slowest_step": 0.02483211923390627,
+          "steps": 51
+        },
+        "D3W64": {
+          "last_ce": 0.699118971824646,
+          "mean_step": 0.02012901903842302,
+          "peak_bytes": 86177792,
+          "seconds": 1.7135567599907517,
+          "slowest_step": 0.025657222140580416,
+          "steps": 51
+        },
+        "GIN2W64": {
+          "last_ce": 0.6981894373893738,
+          "mean_step": 0.01621645305524854,
+          "peak_bytes": 80092672,
+          "seconds": 0.8858538381755352,
+          "slowest_step": 0.02399900509044528,
+          "steps": 51
+        }
+      },
+      "logs": {
+        "cross.log": "cfb5451cdd1a939774dcd565926154585594cd83146ac324c65ceeaa694d3987",
+        "microbench.log": "08b640d0d25143d06f1517eb47152e8b4bee8c77295e90ffb7e839a5da8c5fc4",
+        "preflight.log": "1f595eb1ca1eb47b7370d4bc9ddaf1ce3f66c3a15f5f5dca4b5ee03cf89772cd",
+        "unit_tests.log": "abb9143fbcfdcded115a09be19f10218c96ec875b03a8d2400deb33031a86b73"
+      },
+      "passed": 14,
+      "sealed_R0_exact": 36,
+      "skipped": 0,
+      "static_exact_including_sources": 48,
+      "synthetic_predictions_per_device": 1152,
+      "tu_margin_mismatches": 0
+    },
+    "PROTEINS": {
+      "benchmark": {
+        "D2W128": {
+          "last_ce": 0.7047392725944519,
+          "mean_step": 0.016744183329865336,
+          "peak_bytes": 141056512,
+          "seconds": 0.26858601393178105,
+          "slowest_step": 0.022719066124409437,
+          "steps": 15
+        },
+        "D3W128": {
+          "last_ce": 0.6978632807731628,
+          "mean_step": 0.018127388227730988,
+          "peak_bytes": 167890432,
+          "seconds": 0.27498913789168,
+          "slowest_step": 0.020587023347616196,
+          "steps": 15
+        },
+        "D3W64": {
+          "last_ce": 0.7246421575546265,
+          "mean_step": 0.021297162957489492,
+          "peak_bytes": 118395392,
+          "seconds": 1.0189747889526188,
+          "slowest_step": 0.023694071918725967,
+          "steps": 15
+        },
+        "GIN2W64": {
+          "last_ce": 0.7049244046211243,
+          "mean_step": 0.015092558320611715,
+          "peak_bytes": 98473984,
+          "seconds": 0.22560626780614257,
+          "slowest_step": 0.024497651029378176,
+          "steps": 15
+        }
+      },
+      "logs": {
+        "cross.log": "2b60241458cb317c252fc10360109604e9595ef36cee0e1179a3335e1c147eac",
+        "microbench.log": "086523e835340be8cd9502d10ede3256f4c112438c670c886c2f59571361aac0",
+        "preflight.log": "83b24adb0087065f7eee59408f81ce820a9019e1777d9df46fa231b0dfdc8204",
+        "unit_tests.log": "cc5e9f35e2d4d934b3a3ae48f2af502389a3540ca254752325771e1f73cea7df"
+      },
+      "passed": 14,
+      "sealed_R0_exact": 36,
+      "skipped": 0,
+      "static_exact_including_sources": 48,
+      "synthetic_predictions_per_device": 1152,
+      "tu_margin_mismatches": 0
+    }
+  },
+  "estimated_two_gpu_training_minutes": 46.50890735909343,
+  "exit": 0,
+  "files": {
+    "../../scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "configs/runtime.json": "4c381354ebe94b9fb4c64b0dabfc0c88ad748e486a813d043858206ca4199654",
+    "datasets/Mutagenicity/plan.json": "1043f1ded563c56715bc0aef878ca3b3263dca7f92535eb5cd8f73fe35a0828a",
+    "datasets/NCI1/plan.json": "3fb7eefe354c4d0865b95b636a33d0444c36cf00c004735bfd8a79dec55a700f",
+    "datasets/PROTEINS/plan.json": "c61a7876f27e40fb8e5bd60318fafef767904b3b3f7b6940154f89de2ed2ebb4",
+    "datasets/README.md": "7498a98aa60e6a2799d0706b4ac76e95bdcdc232df9dfee9cf5c4184f760e160",
+    "docs/EXPERIMENT_DESIGN.md": "58a4baf0cd38448b884760bbcf32262e7852e05c8152d626ee260d27655cf1ce",
+    "scripts/accept.sh": "1935174611d0b492960d905dac6d6ce896ee51e5d86d1f70b509e459aa556358",
+    "scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "scripts/pipeline.sh": "d2469cd7c407b4cd7fd6dd2fd0e1235beb55f26f7c64fda52d3a1996a4cf96a3",
+    "scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "scripts/test.sh": "94de7d93bd9276500420dc3a22f218882b16cd6d1a7c22bcebc26ca516c973a9",
+    "src/assets.py": "fdf1f1f750f0573af2f052323fc3d40ce44e2b4eecec6d1f92e26599664bfd9b",
+    "src/checks.py": "fc5d93178905335afb31d54fd93fb7d7a26cbe4dfd8b23368dda5e885dd14d39",
+    "src/flow.py": "75a0335f60028882cdd334434101f10bb0783df9b2cc1e7de4c843de9888f90a",
+    "src/ledger.py": "06a0f5dfd40e207dac2ff35b780b0c6c2c7809eb995bd7f09f17a93364cf4ff1",
+    "src/main.py": "1379b8c23c6a688c095f0a495f801ab3e23b8c92e8b8bca78050d7c764ce5b99",
+    "src/model.py": "776beafac6ebd07edabba52ba0a56585a331d2f09bdee9e1852cb5f53b04cd9d",
+    "src/runtime.py": "996d64b5ea501e99934dd6f04707647344b14771c5d780d0980f11c1e2cd609a",
+    "tests/test_closure.py": "ce7a3bd7cc8602f2b29f8bf5f0166e8d59cbad0f5d49a53c769da8c1fee88051",
+    "tests/test_cross_replay.py": "f51cdf804054e67b32154b5c863f98f32cc1eb081c3a0b51c8479e818111572a",
+    "tests/test_isolation.py": "4c21e826bcc5b252be2b79ab73cdef67edf703aba7b74126aa9b1848ef8f3cb5",
+    "tests/test_math.py": "b086dbd3fba9bd4316ef53b163913d7a439856252e1f1c33167c7afff9cf27a8"
+  },
+  "mode": "full",
+  "snapshot": "bb9824af44562503957a6f2d8c24d89610d8297068e946a531ede9b3940aef28"
+}

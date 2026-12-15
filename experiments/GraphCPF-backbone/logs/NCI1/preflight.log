@@ -1,0 +1,15 @@
++ trap 'echo exit=$?' EXIT
++ bash scripts/run.sh preflight --dataset NCI1
+NCI1 Edge Shift ready
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 0.698 RSS_KiB 308376 VRAM 0
+preflight NCI1 19 3 12 {'0': '88570e07ed35726658af72b44adba442613f57c10420f543a06395a7b796d768', '1': 'd808c52f45698bdc431a548055418a4b11b90216f24d75e5ef047be32c5ca9a2', '2': 'b35e3c832770c232096c4d4f971b84e679ff8e812fe397b72c9275f84b60ff5b', '3': '6054b33ab249a6bd77ab6cdabe300e8d4f7779b8feb0f09440b4417b6d4b70f2'}
+OK replay3 seconds 0.554 RSS_KiB 327440 VRAM 0
+OK replay1 seconds 0.743 RSS_KiB 338088 VRAM 0
+OK replay2 seconds 0.876 RSS_KiB 332648 VRAM 0
+OK replay0 seconds 0.982 RSS_KiB 360900 VRAM 0
+[{'checks': {'D2W64.0': '33ec4aa2e8bdd55b1f42bd10e0eb4f1edc71186bf195936ee4c6b8bb402ad5a7', 'D2W64.1': 'bc297c4a52eb8216b2eee6d58db5da2696265d8ca19d0fb3e2845c57081196e2', 'D2W64.2': 'c2c4309136d15045fb1a2d617af39d704d86a35cc815935e60231b6b004f937b'}, 'edges': 53660, 'ids': 'af08e25ce78b444c1f62dc7912f174c64bfa08fa7d137a178510e5bfbd85faad', 'landlock': {'allowed': 6, 'denied': 18}, 'nodes': 49158, 'source': 0}, {'checks': {'D2W64.0': '875c83263fc0ece34673c9291158ed5f96c7318bd80f478deb01f85013967f9e', 'D2W64.1': '529c2abbdfaf45de4b63705501c178046d2e08943b6fe52f06b7fc7a0500eaec', 'D2W64.2': '844550b6920cbecb11bf30cf94afae148c13db26418e675d2d88c5c99c21c205'}, 'edges': 34051, 'ids': '4172691708f778654caa6c32c1b25494e58fbea8d48b9daa68a792109fa75d03', 'landlock': {'allowed': 6, 'denied': 18}, 'nodes': 31403, 'source': 1}, {'checks': {'D2W64.0': 'c1346ada89e337c49633c9326f9e852b493fb3ab8c2a58387b1266fd77eda601', 'D2W64.1': '9f4e73a912fa54379e5841225315825b6e9c141fea46cb63040c96adbdfc7914', 'D2W64.2': 'b055bafa3045bb1149da3eadaa3b1a94656132ab284d6bb7a73053f12cfed99d'}, 'edges': 26483, 'ids': '00075503c1bbd81aaf63ebeacad5c58d4c0398a4886336fa66984525be1fd055', 'landlock': {'allowed': 6, 'denied': 18}, 'nodes': 24517, 'source': 2}, {'checks': {'D2W64.0': '80eca5c491e3bede0aedcbea687631feea7fd445d786ac3df83107bf91d841c4', 'D2W64.1': 'ab01760bca3f40ddbf0b63d5a9198f50de61d08bb78e10a9a607bdc1d7e96072', 'D2W64.2': '2ed58eb7b405ca80150935c75fd3c9d79f4b11bd3c809b0e07f654b496fff45c'}, 'edges': 18559, 'ids': 'c0bc11295e8bb9936b7e5a36925ccb9264cfda1884ddf529d49a84b906487b69', 'landlock': {'allowed': 6, 'denied': 18}, 'nodes': 17669, 'source': 3}]
+PREFLIGHT PASS NCI1
+++ echo exit=0
+exit=0

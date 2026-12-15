@@ -1,0 +1,100 @@
+{
+  "status": "planned",
+  "base": "fc83f7557a39bdd7acb1858f4781b057d82e9b9d",
+  "design_sha256": "58a4baf0cd38448b884760bbcf32262e7852e05c8152d626ee260d27655cf1ce",
+  "datasets": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "primary": {
+    "treatment": "D3W64.R5",
+    "control": "D2W64.R5",
+    "metric": "macro_acc_pp",
+    "minimum": 0.5,
+    "lower95_strictly_above": 0,
+    "minimum_seed_wins": 2,
+    "minimum_direction_wins": 7
+  },
+  "variants": {
+    "D2W64": {
+      "layers": 2,
+      "width": 64,
+      "message": "GINE"
+    },
+    "D3W64": {
+      "layers": 3,
+      "width": 64,
+      "message": "GINE"
+    },
+    "D2W128": {
+      "layers": 2,
+      "width": 128,
+      "message": "GINE"
+    },
+    "D3W128": {
+      "layers": 3,
+      "width": 128,
+      "message": "GINE"
+    },
+    "GIN2W64": {
+      "layers": 2,
+      "width": 64,
+      "message": "GIN"
+    }
+  },
+  "heads": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R5",
+    "R16"
+  ],
+  "width128_extra": [
+    "R5_energy"
+  ],
+  "source": {
+    "pooling": "MeanMax",
+    "eps": 0.0,
+    "normalization": "node_layernorm",
+    "loss": "CE",
+    "epochs": 200,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps_adam": 1e-08,
+    "dropout": 0,
+    "checkpoint": "last"
+  },
+  "linear": {
+    "precision": "float64",
+    "loss": "BCE_sum",
+    "C": 1,
+    "intercept_penalty": 0,
+    "solver": "L-BFGS-B",
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxiter": 1000,
+    "rms_floor": 1e-06
+  },
+  "scoring": {
+    "margin_gt": 0,
+    "bootstrap_seed": 81011,
+    "bootstrap_samples": 2000,
+    "wtl_tolerance": 1e-12,
+    "strata": 19
+  },
+  "budget": {
+    "reused": 48,
+    "new": 120,
+    "updates": 292800,
+    "lr_fits": 912,
+    "predictions": 3240
+  }
+}

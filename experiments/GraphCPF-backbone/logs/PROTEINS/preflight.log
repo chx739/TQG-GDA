@@ -1,0 +1,15 @@
++ trap 'echo exit=$?' EXIT
++ bash scripts/run.sh preflight --dataset PROTEINS
+PROTEINS Edge Shift ready
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27
+OK prepare-graphs seconds 0.456 RSS_KiB 298952 VRAM 0
+preflight PROTEINS 22 4 12 {'0': '8da7cdb07a8888736a2c9a5f19435ce67b2ad0d57022eb2313975b44d41b164b', '1': '664f66c350210e5e9cca573d6e3a6f389cd88fb7ab3d85c4b58b24efaf36dba5', '2': 'ebf86d880a70cc3e25d9e25016425ee2e0460e5f9babe4af952ba04ee9db3578', '3': '8c0f54e93bb6f174a4d8d5332af1c3377f8b51ea0afdb921df97d7294c9a936b'}
+OK replay3 seconds 0.211 RSS_KiB 319900 VRAM 0
+OK replay2 seconds 0.271 RSS_KiB 330008 VRAM 0
+OK replay1 seconds 0.404 RSS_KiB 344032 VRAM 0
+OK replay0 seconds 0.738 RSS_KiB 440740 VRAM 0
+[{'checks': {'D2W64.0': 'e7ca42d90888d0a2c49b847f9bdcc45b60a01ca38571f86877ddbde4308a4c61', 'D2W64.1': 'f81913a4f02df165df4c85e8f5a430401d8f311f666bdab0150bb543357d9fdf', 'D2W64.2': '6753ceabce44262c72ec7d8c0eb710473b9ded0c2d2baacc7716ec32a127038c'}, 'edges': 47176, 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 25306, 'source': 0}, {'checks': {'D2W64.0': 'e67f7d1891395f318f150fbd2dca67ade4945c8f031867a52e85c6b83be57907', 'D2W64.1': '3490769dc175ff23c52014d035614af3ec43e37928b50c241fecd73447d3586e', 'D2W64.2': '340e47c3d67e49b74bb339daf69cc2324ab8f364d5d095a983915e7b1df73bdd'}, 'edges': 18208, 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 9581, 'source': 1}, {'checks': {'D2W64.0': 'a11f7e526a04dd607c205f7dc9820644ca5cb3a0efa29cf6b9b86531859f494a', 'D2W64.1': '1655036e2a61cf70b86727613c4d7e5dd8da9167d093e0dff25cc4654a2cf9d1', 'D2W64.2': '2b0c051bc8da98026bced9b3cc1c80158eef4986327256d847ecd7cab3afe8e6'}, 'edges': 10674, 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 5793, 'source': 2}, {'checks': {'D2W64.0': '0b819cdd30f79e1ee4b808ba245aaca2488d5100a30d60058eb4b15fc9a6d998', 'D2W64.1': 'abf09c54c01287a9b021efa450693c93530da7f07bb85bbc650676665ca8520b', 'D2W64.2': '53c5c68c5198d6a5e05093b9fc5381a1b57f85896567faec4bd4fb8669fbf28b'}, 'edges': 4986, 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'landlock': {'allowed': 6, 'denied': 19}, 'nodes': 2791, 'source': 3}]
+PREFLIGHT PASS PROTEINS
+++ echo exit=0
+exit=0

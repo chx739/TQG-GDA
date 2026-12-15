@@ -1,0 +1,163 @@
+{
+  "datasets": {
+    "Mutagenicity": {
+      "benchmark": {
+        "D3W128": {
+          "last_ce": 0.6948560476303101,
+          "mean_step": 0.022205169709837613,
+          "peak_bytes": 110907904,
+          "seconds": 1.1224519368261099,
+          "slowest_step": 0.027125321328639984,
+          "steps": 51
+        },
+        "D3W64": {
+          "last_ce": 0.6928134560585022,
+          "mean_step": 0.021881093366948122,
+          "peak_bytes": 88697344,
+          "seconds": 1.8019384392537177,
+          "slowest_step": 0.02630686294287443,
+          "steps": 51
+        }
+      },
+      "exit": 0,
+      "logs": {
+        "logs/Mutagenicity/microbench.log": "8a66f06feaacee630cf14668a70a3f8d9e9e75f12aab3c41504aac36a99e32eb",
+        "logs/Mutagenicity/preflight.log": "7ba30cf399620dbc74d11e37c912c2958ce747cc16381fc71f11e18786da438f",
+        "logs/Mutagenicity/unit_tests.log": "ac767b25c8770d15221f42c371c2319b6893796b6cda72d33732fab7b2c2cdc6"
+      },
+      "passed": 12,
+      "predictions_per_closure": 936,
+      "skipped": 0,
+      "synthetic_blind": {
+        "cpu": "a9147970a3540a1c21efa441b7247be3d2f32591f2c0b17eff0d0d8d1b1cacf2",
+        "cuda": "df41f2ecba76da223ed0da98a085956c020a599d67c4582c2004182b4d36d6ab"
+      }
+    },
+    "NCI1": {
+      "benchmark": {
+        "D2W128": {
+          "last_ce": 0.6959559321403503,
+          "mean_step": 0.014054623692679931,
+          "peak_bytes": 94412288,
+          "seconds": 0.7105348068289459,
+          "slowest_step": 0.02027241000905633,
+          "steps": 51
+        },
+        "D3W128": {
+          "last_ce": 0.7013809680938721,
+          "mean_step": 0.01940434564398054,
+          "peak_bytes": 105565696,
+          "seconds": 1.0212215958163142,
+          "slowest_step": 0.02349979942664504,
+          "steps": 51
+        },
+        "D3W64": {
+          "last_ce": 0.699118971824646,
+          "mean_step": 0.021362011142842034,
+          "peak_bytes": 86177792,
+          "seconds": 1.829181028995663,
+          "slowest_step": 0.025345858186483383,
+          "steps": 51
+        },
+        "GIN2W64": {
+          "last_ce": 0.698189377784729,
+          "mean_step": 0.012880533481674158,
+          "peak_bytes": 80092672,
+          "seconds": 0.7077764859423041,
+          "slowest_step": 0.01667115418240428,
+          "steps": 51
+        }
+      },
+      "exit": 0,
+      "logs": {
+        "logs/NCI1/microbench.log": "447243da2c97e2704e63b80e6070dc7205e81d5b32c6d8f222dba7cd54c3cbee",
+        "logs/NCI1/preflight.log": "391ea8cc6f180deeebeae819f3048f2ab1bb3105aac630f79fb6a3d43de226cd",
+        "logs/NCI1/unit_tests.log": "2f5fb5778d54e773b1ff7b766d20a93ec0b72b32584c791cedd145887dfe61f7"
+      },
+      "passed": 12,
+      "predictions_per_closure": 1152,
+      "skipped": 0,
+      "synthetic_blind": {
+        "cpu": "2e503df74b3c8b3e49965ac11f3133f87455b494348375090ed568c1c8325f0e",
+        "cuda": "e9e60200747b634c6465ac84c6c250116734ad81aaef0e17cfef64ae0fedbbf9"
+      }
+    },
+    "PROTEINS": {
+      "benchmark": {
+        "D2W128": {
+          "last_ce": 0.7047392725944519,
+          "mean_step": 0.01921283546835184,
+          "peak_bytes": 141056512,
+          "seconds": 0.27437601890414953,
+          "slowest_step": 0.023279464337974787,
+          "steps": 15
+        },
+        "D3W128": {
+          "last_ce": 0.6978602409362793,
+          "mean_step": 0.019705705577507615,
+          "peak_bytes": 167890432,
+          "seconds": 0.3040058882907033,
+          "slowest_step": 0.02383100101724267,
+          "steps": 15
+        },
+        "D3W64": {
+          "last_ce": 0.7246487736701965,
+          "mean_step": 0.022195641975849868,
+          "peak_bytes": 118395392,
+          "seconds": 1.0446511809714139,
+          "slowest_step": 0.0265431790612638,
+          "steps": 15
+        },
+        "GIN2W64": {
+          "last_ce": 0.7049171924591064,
+          "mean_step": 0.017388999462127686,
+          "peak_bytes": 98473984,
+          "seconds": 0.25565419904887676,
+          "slowest_step": 0.02332568634301424,
+          "steps": 15
+        }
+      },
+      "exit": 0,
+      "logs": {
+        "logs/PROTEINS/microbench.log": "999ec37a25c3f5a50b1d17e3829107c8b48ef83e0a24b08ea98c260d7a1bfc67",
+        "logs/PROTEINS/preflight.log": "61f57893f0def6be668dd662c86d46f079eee8c50d5dc67293b6d2b2b4ff0574",
+        "logs/PROTEINS/unit_tests.log": "6f20b13963e96eaf93d26e1b4275a91f43ede50c71c3d516bf17bffd27d3ea78"
+      },
+      "passed": 12,
+      "predictions_per_closure": 1152,
+      "skipped": 0,
+      "synthetic_blind": {
+        "cpu": "07503f8ee271f5c1d3495eb5ece9707408f857f6aab0a546e6490549d01d9c5f",
+        "cuda": "3f115126fa6034fe2ef342274e938031dd5be45bc0857c634d87488a151d45ee"
+      }
+    }
+  },
+  "files": {
+    "../../scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "configs/runtime.json": "4c381354ebe94b9fb4c64b0dabfc0c88ad748e486a813d043858206ca4199654",
+    "datasets/Mutagenicity/plan.json": "1043f1ded563c56715bc0aef878ca3b3263dca7f92535eb5cd8f73fe35a0828a",
+    "datasets/NCI1/plan.json": "3fb7eefe354c4d0865b95b636a33d0444c36cf00c004735bfd8a79dec55a700f",
+    "datasets/PROTEINS/plan.json": "c61a7876f27e40fb8e5bd60318fafef767904b3b3f7b6940154f89de2ed2ebb4",
+    "datasets/README.md": "7498a98aa60e6a2799d0706b4ac76e95bdcdc232df9dfee9cf5c4184f760e160",
+    "docs/EXPERIMENT_DESIGN.md": "58a4baf0cd38448b884760bbcf32262e7852e05c8152d626ee260d27655cf1ce",
+    "scripts/accept.sh": "33f8a7711ed39e80d4fb2890849c8c9082d3b1031a70798acf880d22b49fd3d9",
+    "scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "scripts/pipeline.sh": "d2469cd7c407b4cd7fd6dd2fd0e1235beb55f26f7c64fda52d3a1996a4cf96a3",
+    "scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "scripts/test.sh": "94de7d93bd9276500420dc3a22f218882b16cd6d1a7c22bcebc26ca516c973a9",
+    "src/assets.py": "2b2fbdb4861991b61f65ee6472eda5f009c70ed29fb941bc8d688521140e8cf8",
+    "src/checks.py": "fc5d93178905335afb31d54fd93fb7d7a26cbe4dfd8b23368dda5e885dd14d39",
+    "src/flow.py": "75a0335f60028882cdd334434101f10bb0783df9b2cc1e7de4c843de9888f90a",
+    "src/ledger.py": "06a0f5dfd40e207dac2ff35b780b0c6c2c7809eb995bd7f09f17a93364cf4ff1",
+    "src/main.py": "1379b8c23c6a688c095f0a495f801ab3e23b8c92e8b8bca78050d7c764ce5b99",
+    "src/model.py": "776beafac6ebd07edabba52ba0a56585a331d2f09bdee9e1852cb5f53b04cd9d",
+    "src/runtime.py": "996d64b5ea501e99934dd6f04707647344b14771c5d780d0980f11c1e2cd609a",
+    "tests/test_closure.py": "ce7a3bd7cc8602f2b29f8bf5f0166e8d59cbad0f5d49a53c769da8c1fee88051",
+    "tests/test_isolation.py": "4c21e826bcc5b252be2b79ab73cdef67edf703aba7b74126aa9b1848ef8f3cb5",
+    "tests/test_math.py": "8d063e7b70d0fbde06d37976ea0c24558039933c07b0505d2f8739fe92a6b53f"
+  },
+  "formal": false,
+  "mode": "full",
+  "snapshot": "43f1144f1f3b398de790296b9b3df04999fbf4228f91d8bfa3dca20259020e27"
+}
