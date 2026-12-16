@@ -1,0 +1,9 @@
+2026-12-15T21:30:14+08:00
+GRAPHCPF_DATASET=PROTEINS V10_GPUS=0,1,2,3 V10_JOBS=3 bash scripts/run.sh preflight --dataset PROTEINS
+PROTEINS Edge Shift ready
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3
+OK prepare-graphs audit seconds 0.116 RSS_KiB 227496 VRAM 0
+PROTEINS {'domains': [{'count': 278, 'edges': [87, 1049], 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'nodes': [38, 620], 'steps': 5}, {'count': 278, 'edges': [49, 87], 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'nodes': [22, 64], 'steps': 5}, {'count': 278, 'edges': [28, 49], 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'nodes': [13, 29], 'steps': 5}, {'count': 279, 'edges': [5, 28], 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'nodes': [4, 23], 'steps': 5}], 'fields': ['PROTEINS_A.txt', 'PROTEINS_graph_indicator.txt', 'PROTEINS_node_labels.txt', 'PROTEINS_node_attributes.txt'], 'probes': {'allowed': 9, 'denied': 1}}
+2026-12-15T21:30:16+08:00
+exit=0

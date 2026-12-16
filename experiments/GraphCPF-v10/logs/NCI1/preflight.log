@@ -1,0 +1,9 @@
+2026-12-15T21:30:12+08:00
+GRAPHCPF_DATASET=NCI1 V10_GPUS=0,1,2,3 V10_JOBS=3 bash scripts/run.sh preflight --dataset NCI1
+NCI1 Edge Shift ready
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3
+OK prepare-graphs audit seconds 0.214 RSS_KiB 236696 VRAM 0
+NCI1 {'domains': [{'count': 1027, 'edges': [38, 119], 'ids': 'af08e25ce78b444c1f62dc7912f174c64bfa08fa7d137a178510e5bfbd85faad', 'nodes': [33, 111], 'steps': 17}, {'count': 1027, 'edges': [29, 38], 'ids': '4172691708f778654caa6c32c1b25494e58fbea8d48b9daa68a792109fa75d03', 'nodes': [24, 41], 'steps': 17}, {'count': 1027, 'edges': [23, 29], 'ids': '00075503c1bbd81aaf63ebeacad5c58d4c0398a4886336fa66984525be1fd055', 'nodes': [19, 34], 'steps': 17}, {'count': 1029, 'edges': [2, 23], 'ids': 'c0bc11295e8bb9936b7e5a36925ccb9264cfda1884ddf529d49a84b906487b69', 'nodes': [3, 26], 'steps': 17}], 'fields': ['NCI1_A.txt', 'NCI1_graph_indicator.txt', 'NCI1_node_labels.txt'], 'probes': {'allowed': 8, 'denied': 1}}
+2026-12-15T21:30:14+08:00
+exit=0

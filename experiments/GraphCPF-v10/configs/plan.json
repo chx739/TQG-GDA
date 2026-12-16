@@ -1,0 +1,565 @@
+{
+  "method": "GraphCPF-v10",
+  "design_version": "0.2",
+  "base_revision": "21a044f19cf550ebfbdcc0ab29ece23c924d807e",
+  "design": "docs/EXPERIMENT_DESIGN.md",
+  "dataset_order": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "task": "Edge Shift",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary": "Full",
+  "model": {
+    "encoder": "GIN",
+    "layers": 3,
+    "width": 128,
+    "edge_attributes": false,
+    "neighbor_reduce": "sum",
+    "readout": "last_layer_mean",
+    "eps_init": 0.0,
+    "eps_trainable": true,
+    "mlp": [
+      128,
+      128,
+      128
+    ],
+    "block": "linear_relu_linear_layernorm_relu",
+    "layer_norm_eps": 1e-05,
+    "dropout": 0.0,
+    "embedding_init": "xavier_uniform",
+    "linear_init": "xavier_uniform",
+    "bias_init": 0.0,
+    "classifier": [
+      128,
+      2
+    ],
+    "adapter": {
+      "rank": 16,
+      "activation": "gelu_exact",
+      "bias": false,
+      "edge_term": false,
+      "U_init": "zero",
+      "V_init": "xavier_uniform",
+      "parameters": 18432,
+      "with_classifier": 18690
+    }
+  },
+  "masking": {
+    "fraction": 0.3,
+    "count": "max(1,floor(0.3*n+0.5))",
+    "replace": false,
+    "mask_token": "learned_zero_init",
+    "all_fields": true,
+    "eval_masks_per_graph": 3,
+    "reduction": "field_node_graph_mean"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "lr_schedule": "constant",
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "batch_size": 64,
+    "drop_last": false,
+    "reset_each_phase": true
+  },
+  "epochs": {
+    "source": 200,
+    "continuation": 100,
+    "classification": 200,
+    "checkpoint": "last"
+  },
+  "alignment": {
+    "layers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "solver": "orthogonal_procrustes",
+    "domain_weights": [
+      0.5,
+      0.5
+    ],
+    "weighting": "domain_graph_node",
+    "center": false,
+    "solve_dtype": "float64",
+    "model_dtype": "float32",
+    "rank_relative": 1e-12,
+    "nullspace": "canonical_basis_two_pass_mgs",
+    "basis_tol": 1e-10,
+    "orth_tol": 1e-08,
+    "objective_tol": 1e-08
+  },
+  "classification": {
+    "labels": "current_source_only",
+    "dual_ce": [
+      0.5,
+      0.5
+    ],
+    "single_ce": 1.0,
+    "gradient_epochs": [
+      1,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "gradient_graphs": 64
+  },
+  "probe": {
+    "type": "linear_logistic",
+    "solver": "L-BFGS-B",
+    "dtype": "float64",
+    "sum_bce": true,
+    "C": 1,
+    "penalize_intercept": false,
+    "maxiter": 1000,
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "source_epochs": [
+      0,
+      25,
+      50,
+      100,
+      200
+    ],
+    "target_epochs": [
+      25,
+      50,
+      100
+    ],
+    "source_continuation_epochs": [
+      100
+    ]
+  },
+  "rng": {
+    "entropy": [
+      81011,
+      "dataset_code",
+      "seed",
+      "source",
+      "slot",
+      "stream"
+    ],
+    "source_slot": 4,
+    "streams": [
+      "base_init",
+      "source_order",
+      "source_mask",
+      "continue_order",
+      "continue_mask",
+      "adapter_init",
+      "classification_order",
+      "eval_masks",
+      "attribute_head_init",
+      "classification_head_init"
+    ]
+  },
+  "core": [
+    "Supervised",
+    "LinearS",
+    "LinearT",
+    "Finetune",
+    "SourceOnly",
+    "TargetOnly",
+    "DualSource",
+    "NoAlign",
+    "Full",
+    "PostTransfer"
+  ],
+  "diagnostic_outputs": [
+    "TargetNative",
+    "LinearInit",
+    "LinearS25",
+    "LinearS50",
+    "LinearS100",
+    "LinearT25",
+    "LinearT50",
+    "LinearSS"
+  ],
+  "contrasts": {
+    "P": [
+      [
+        "LinearS",
+        "LinearInit"
+      ],
+      [
+        "LinearT",
+        "LinearS"
+      ],
+      [
+        "LinearT",
+        "LinearSS"
+      ],
+      [
+        "SourceOnly",
+        "LinearS"
+      ],
+      [
+        "TargetNative",
+        "LinearT"
+      ],
+      [
+        "SourceOnly",
+        "Supervised"
+      ]
+    ],
+    "Q1": [
+      [
+        "Full",
+        "TargetOnly"
+      ]
+    ],
+    "Q2": [
+      [
+        "Full",
+        "DualSource"
+      ]
+    ],
+    "Q3": [
+      [
+        "Full",
+        "Finetune"
+      ],
+      [
+        "Full",
+        "TargetNative"
+      ],
+      [
+        "Full",
+        "PostTransfer"
+      ],
+      [
+        "Full",
+        "SourceOnly"
+      ]
+    ],
+    "Q4": [
+      [
+        "Full",
+        "NoAlign"
+      ],
+      [
+        "TargetOnly",
+        "TargetNative"
+      ]
+    ],
+    "Q5": [
+      [
+        "Full",
+        "Supervised"
+      ],
+      [
+        "Finetune",
+        "Supervised"
+      ]
+    ],
+    "H": [
+      [
+        "Full_w025",
+        "Full"
+      ],
+      [
+        "Full_w075",
+        "Full"
+      ],
+      [
+        "Full_r8",
+        "Full"
+      ],
+      [
+        "TargetOnly_r8",
+        "TargetOnly"
+      ],
+      [
+        "Full_r8",
+        "TargetOnly_r8"
+      ],
+      [
+        "Full_r32",
+        "Full"
+      ],
+      [
+        "TargetOnly_r32",
+        "TargetOnly"
+      ],
+      [
+        "Full_r32",
+        "TargetOnly_r32"
+      ],
+      [
+        "Full_t25",
+        "Full"
+      ],
+      [
+        "TargetOnly_t25",
+        "TargetOnly"
+      ],
+      [
+        "Full_t25",
+        "TargetOnly_t25"
+      ],
+      [
+        "Full_t50",
+        "Full"
+      ],
+      [
+        "TargetOnly_t50",
+        "TargetOnly"
+      ],
+      [
+        "Full_t50",
+        "TargetOnly_t50"
+      ],
+      [
+        "Full_t200",
+        "Full"
+      ],
+      [
+        "TargetOnly_t200",
+        "TargetOnly"
+      ],
+      [
+        "Full_t200",
+        "TargetOnly_t200"
+      ],
+      [
+        "Full_lr3e4",
+        "Full"
+      ],
+      [
+        "TargetOnly_lr3e4",
+        "TargetOnly"
+      ],
+      [
+        "Full_lr3e4",
+        "TargetOnly_lr3e4"
+      ],
+      [
+        "Full_lr3e3",
+        "Full"
+      ],
+      [
+        "TargetOnly_lr3e3",
+        "TargetOnly"
+      ],
+      [
+        "Full_lr3e3",
+        "TargetOnly_lr3e3"
+      ],
+      [
+        "Full_m15",
+        "Full"
+      ],
+      [
+        "TargetOnly_m15",
+        "TargetOnly"
+      ],
+      [
+        "Full_m15",
+        "TargetOnly_m15"
+      ],
+      [
+        "Full_m50",
+        "Full"
+      ],
+      [
+        "TargetOnly_m50",
+        "TargetOnly"
+      ],
+      [
+        "Full_m50",
+        "TargetOnly_m50"
+      ]
+    ]
+  },
+  "counts_per_dataset": {
+    "source_ssl": 36,
+    "source_extra_ssl": 12,
+    "target_ssl": 108,
+    "neural_classifiers": 936,
+    "linear_probes": 180,
+    "units": 36,
+    "outputs_per_unit": 38,
+    "predictions": 1368
+  },
+  "statistics": {
+    "primary_metric": "ACC",
+    "metrics": [
+      "ACC",
+      "AUC",
+      "NLL"
+    ],
+    "positive": "margin > 0",
+    "macro": "equal_direction",
+    "strata": 19,
+    "cluster": "seed_within_source",
+    "replicates": 2000,
+    "seed": 81011,
+    "shape": [
+      4,
+      2000,
+      3
+    ],
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "tie": 1e-12
+  },
+  "decision": {
+    "primary": "Q1",
+    "conditional": "Q2",
+    "min_delta_pp": 0.5,
+    "lower_strictly_above": 0,
+    "min_positive_directions": 7,
+    "min_positive_seeds": 2,
+    "min_datasets_passing_both": 2,
+    "require_all_verified": true,
+    "veto_if_other_upper_below": 0,
+    "hyperparameter_search": true
+  },
+  "resources": {
+    "gpus": [
+      1,
+      2,
+      4
+    ],
+    "per_gpu_process_candidates": [
+      1,
+      2,
+      3
+    ],
+    "headroom_fraction": 0.2,
+    "ddp": false,
+    "warmup_steps": 5,
+    "min_timed_steps": 50,
+    "hard_wall_seconds": null,
+    "planning_seconds": 36000,
+    "reserve_seconds": 3600
+  },
+  "search": {
+    "mode": "one_factor_at_a_time",
+    "exploratory_only": true,
+    "variants": {
+      "Full_w025": {
+        "base": "Full",
+        "parameter": "target_weight",
+        "value": 0.25
+      },
+      "Full_w075": {
+        "base": "Full",
+        "parameter": "target_weight",
+        "value": 0.75
+      },
+      "Full_r8": {
+        "base": "Full",
+        "parameter": "rank",
+        "value": 8
+      },
+      "TargetOnly_r8": {
+        "base": "TargetOnly",
+        "parameter": "rank",
+        "value": 8
+      },
+      "Full_r32": {
+        "base": "Full",
+        "parameter": "rank",
+        "value": 32
+      },
+      "TargetOnly_r32": {
+        "base": "TargetOnly",
+        "parameter": "rank",
+        "value": 32
+      },
+      "Full_t25": {
+        "base": "Full",
+        "parameter": "target_epochs",
+        "value": 25
+      },
+      "TargetOnly_t25": {
+        "base": "TargetOnly",
+        "parameter": "target_epochs",
+        "value": 25
+      },
+      "Full_t50": {
+        "base": "Full",
+        "parameter": "target_epochs",
+        "value": 50
+      },
+      "TargetOnly_t50": {
+        "base": "TargetOnly",
+        "parameter": "target_epochs",
+        "value": 50
+      },
+      "Full_t200": {
+        "base": "Full",
+        "parameter": "target_epochs",
+        "value": 200
+      },
+      "TargetOnly_t200": {
+        "base": "TargetOnly",
+        "parameter": "target_epochs",
+        "value": 200
+      },
+      "Full_lr3e4": {
+        "base": "Full",
+        "parameter": "classifier_lr",
+        "value": 0.0003
+      },
+      "TargetOnly_lr3e4": {
+        "base": "TargetOnly",
+        "parameter": "classifier_lr",
+        "value": 0.0003
+      },
+      "Full_lr3e3": {
+        "base": "Full",
+        "parameter": "classifier_lr",
+        "value": 0.003
+      },
+      "TargetOnly_lr3e3": {
+        "base": "TargetOnly",
+        "parameter": "classifier_lr",
+        "value": 0.003
+      },
+      "Full_m15": {
+        "base": "Full",
+        "parameter": "mask_fraction",
+        "value": 0.15
+      },
+      "TargetOnly_m15": {
+        "base": "TargetOnly",
+        "parameter": "mask_fraction",
+        "value": 0.15
+      },
+      "Full_m50": {
+        "base": "Full",
+        "parameter": "mask_fraction",
+        "value": 0.5
+      },
+      "TargetOnly_m50": {
+        "base": "TargetOnly",
+        "parameter": "mask_fraction",
+        "value": 0.5
+      }
+    }
+  }
+}

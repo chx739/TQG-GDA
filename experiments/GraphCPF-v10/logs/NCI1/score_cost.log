@@ -1,0 +1,28 @@
++ python -B -c 'import sys
+sys.path.insert(0, "src")
+from flow10 import *
+from stats10 import score_units, aggregate
+def cost():
+    guard([index(s) for s in D],FORBIDDEN)
+    ids=[roster(s) for s in D]
+    coverage(ids,sum(C["domain_counts"]))
+    rng=np.random.default_rng(81011)
+    labels={j:int(rng.integers(2)) for group in ids for j in group}
+    rows=[dict(s=s,t=t,seed=i,unit=unit(i,s,t),ids=ids[t],edges=ids[t],
+          margin={a:rng.standard_normal(len(ids[t])).tolist() for a in ARMS}) for i,s,t in KEYS]
+    for steps in [5,50]:
+        start=monotonic()
+        for _ in range(steps):
+            units,_,_=score_units(C,rows,labels,ARMS)
+            arms,pairs=aggregate(A,C,units,ARMS)
+            require(len(arms)==38 and len(pairs)==45)
+        elapsed=monotonic()-start
+    return dict(dataset=ID,steps=steps,seconds=elapsed,seconds_per_36=elapsed/steps)
+print("snapshot",sha(encode(snapshot())))
+print(one("synthetic-score-core",cost))
+'
+snapshot 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3
+OK synthetic-score-core seconds 45.401 RSS_KiB 380744 VRAM 0
+{'dataset': 'NCI1', 'seconds': 41.034012663178146, 'seconds_per_36': 0.8206802532635629, 'steps': 50}
++ echo exit=0
+exit=0

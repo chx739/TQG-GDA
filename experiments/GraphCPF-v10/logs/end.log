@@ -1,0 +1,9 @@
+2026-12-15T21:37:53+08:00
+GRAPHCPF_DATASET=PROTEINS V10_GPUS=0,1,2,3 V10_JOBS=3 bash scripts/run.sh preflight --dataset Mutagenicity
+Mutagenicity Edge Shift ready
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+snapshot 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3
+OK prepare-graphs audit seconds 0.212 RSS_KiB 238124 VRAM 0
+Mutagenicity {'domains': [{'count': 1084, 'edges': [38, 112], 'ids': '8462b496ca376ff3bc516419664275fb253c642479df6b3b16f186a7e506b11c', 'nodes': [33, 417], 'steps': 17}, {'count': 1084, 'edges': [28, 38], 'ids': '32d84781e145fbc017e45f7029b8806ccb6e6974c61046495889f3f52ad5afc7', 'nodes': [26, 40], 'steps': 17}, {'count': 1084, 'edges': [19, 28], 'ids': 'a9c0ae686ab35a10d13b4a767140b17251c928dd7dbb605c85378983d7d47f9d', 'nodes': [18, 29], 'steps': 17}, {'count': 1085, 'edges': [3, 19], 'ids': 'bc184ba1c51a4d7c244c76e7c4ed43d6345f521b186b5fe1a2f7e1def0603f7b', 'nodes': [4, 21], 'steps': 17}], 'fields': ['Mutagenicity_A.txt', 'Mutagenicity_graph_indicator.txt', 'Mutagenicity_node_labels.txt'], 'probes': {'allowed': 8, 'denied': 2}}
+2026-12-15T21:37:55+08:00
+exit=0

@@ -1,0 +1,267 @@
+2026-12-15T21:33:39+08:00
+GRAPHCPF_DATASET=NCI1 V10_GPUS=0,1,2,3 V10_JOBS=3 bash scripts/test.sh tests/test_inputs.py tests/test_isolation.py tests/test_closure.py
+workspace /tmp/v10.X3YngmG0
+GRAPHCPF_DATASET=NCI1 bash scripts/test.sh tests/test_inputs.py tests/test_isolation.py tests/test_closure.py
++ trap 'echo exit=$?' EXIT
++ python -B -c 'import sys; sys.path.insert(0,"src"); sys.path.append("/home/hxchen/anaconda3/lib/python3.12/site-packages"); import pytest; sys.path.pop(); assert pytest.__version__=="7.4.4"; sys.exit(pytest.main())' -v -s -p no:cacheprovider --basetemp /tmp/v10.X3YngmG0/tests tests/test_inputs.py tests/test_isolation.py tests/test_closure.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v10
+collecting ... collected 8 items
+
+tests/test_inputs.py::test_real_boundaries OK real seconds 0.187 RSS_KiB 243080 VRAM 0
+[{'count': 1027, 'edges': [38, 119], 'ids': 'af08e25ce78b444c1f62dc7912f174c64bfa08fa7d137a178510e5bfbd85faad', 'nodes': [33, 111], 'steps': 17}, {'count': 1027, 'edges': [29, 38], 'ids': '4172691708f778654caa6c32c1b25494e58fbea8d48b9daa68a792109fa75d03', 'nodes': [24, 41], 'steps': 17}, {'count': 1027, 'edges': [23, 29], 'ids': '00075503c1bbd81aaf63ebeacad5c58d4c0398a4886336fa66984525be1fd055', 'nodes': [19, 34], 'steps': 17}, {'count': 1029, 'edges': [2, 23], 'ids': 'c0bc11295e8bb9936b7e5a36925ccb9264cfda1884ddf529d49a84b906487b69', 'nodes': [3, 26], 'steps': 17}]
+OK min/max seconds 0.205 RSS_KiB 260156 VRAM 0
+PASSED
+tests/test_inputs.py::test_identity PASSED
+tests/test_inputs.py::test_tu_fields_no_bond_effect OK bond seconds 0.037 RSS_KiB 249848 VRAM 0
+PASSED
+tests/test_inputs.py::test_synthetic_records PASSED
+tests/test_isolation.py::test_isolated_roles OK prepare-graphs seconds 0.092 RSS_KiB 226812 VRAM 0
+OK prepare-source0 seconds 0.035 RSS_KiB 213500 VRAM 0
+OK prepare-source1 seconds 0.037 RSS_KiB 213500 VRAM 0
+OK prepare-source2 seconds 0.042 RSS_KiB 213500 VRAM 0
+OK prepare-source3 seconds 0.047 RSS_KiB 213500 VRAM 0
+receipt prepare 72e88742f1e6ab41bd9b73d11f8152e144d01804ab2942fcd107d4a7d8d3c80f
+OK isolated seconds 0.016 RSS_KiB 222204 VRAM 0
+OK coordinator seconds 0.010 RSS_KiB 212476 VRAM 0
+OK order seconds 0.012 RSS_KiB 212476 VRAM 0
+PASSED
+tests/test_isolation.py::test_snapshot_and_gpu_identity PASSED
+tests/test_closure.py::test_closure[cpu] NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3 concurrency 1
+OK prepare-graphs seconds 0.090 RSS_KiB 226812 VRAM 0
+OK prepare-source0 seconds 0.026 RSS_KiB 213500 VRAM 0
+OK prepare-source2 seconds 0.033 RSS_KiB 213500 VRAM 0
+OK prepare-source3 seconds 0.029 RSS_KiB 213500 VRAM 0
+OK prepare-source1 seconds 0.036 RSS_KiB 213500 VRAM 0
+receipt prepare 72e88742f1e6ab41bd9b73d11f8152e144d01804ab2942fcd107d4a7d8d3c80f
+OK src2-0 seconds 1.458 RSS_KiB 400384 VRAM 0
+OK src3-0 seconds 1.497 RSS_KiB 404356 VRAM 0
+OK src1-0 seconds 1.509 RSS_KiB 403804 VRAM 0
+OK src0-0 seconds 1.534 RSS_KiB 400748 VRAM 0
+OK src3-1 seconds 1.492 RSS_KiB 400752 VRAM 0
+OK src0-1 seconds 1.512 RSS_KiB 403808 VRAM 0
+OK src1-1 seconds 1.515 RSS_KiB 403320 VRAM 0
+OK src2-1 seconds 1.525 RSS_KiB 399744 VRAM 0
+OK src3-2 seconds 1.424 RSS_KiB 403824 VRAM 0
+OK src2-2 seconds 1.463 RSS_KiB 402956 VRAM 0
+OK src0-2 seconds 1.502 RSS_KiB 404052 VRAM 0
+OK src1-2 seconds 1.503 RSS_KiB 404244 VRAM 0
+OK audit0 seconds 0.048 RSS_KiB 218108 VRAM 0
+OK audit1 seconds 0.057 RSS_KiB 218108 VRAM 0
+OK audit2 seconds 0.053 RSS_KiB 218108 VRAM 0
+OK audit3 seconds 0.055 RSS_KiB 218108 VRAM 0
+receipt source 88407f95e91cdab7f0b43f00a7357151b920679f04546ba23fffe1ce40fb5ccf
+SOURCE READY 88407f95e91cdab7f0b43f00a7357151b920679f04546ba23fffe1ce40fb5ccf
+phase source 4.799814234022051
+OK pair01-0 seconds 2.531 RSS_KiB 414088 VRAM 0
+OK pair12-0 seconds 2.542 RSS_KiB 413440 VRAM 0
+OK pair30-0 seconds 2.560 RSS_KiB 417864 VRAM 0
+OK pair23-0 seconds 2.571 RSS_KiB 417832 VRAM 0
+OK pair01-1 seconds 2.490 RSS_KiB 415568 VRAM 0
+OK pair12-1 seconds 2.511 RSS_KiB 413652 VRAM 0
+OK pair30-1 seconds 2.630 RSS_KiB 416116 VRAM 0
+OK pair23-1 seconds 2.675 RSS_KiB 417360 VRAM 0
+OK pair12-2 seconds 2.557 RSS_KiB 414812 VRAM 0
+OK pair01-2 seconds 2.593 RSS_KiB 415488 VRAM 0
+OK pair30-2 seconds 2.589 RSS_KiB 417320 VRAM 0
+OK pair23-2 seconds 2.660 RSS_KiB 417916 VRAM 0
+OK pair31-0 seconds 2.406 RSS_KiB 417960 VRAM 0
+OK pair02-0 seconds 2.571 RSS_KiB 417200 VRAM 0
+OK pair13-0 seconds 2.581 RSS_KiB 417048 VRAM 0
+OK pair20-0 seconds 2.689 RSS_KiB 417080 VRAM 0
+OK pair13-1 seconds 2.308 RSS_KiB 418544 VRAM 0
+OK pair20-1 seconds 2.575 RSS_KiB 415908 VRAM 0
+OK pair02-1 seconds 2.591 RSS_KiB 416404 VRAM 0
+OK pair31-1 seconds 2.721 RSS_KiB 416224 VRAM 0
+OK pair31-2 seconds 2.457 RSS_KiB 416740 VRAM 0
+OK pair13-2 seconds 2.498 RSS_KiB 417320 VRAM 0
+OK pair20-2 seconds 2.561 RSS_KiB 418612 VRAM 0
+OK pair02-2 seconds 2.636 RSS_KiB 417460 VRAM 0
+OK pair32-0 seconds 2.520 RSS_KiB 417124 VRAM 0
+OK pair03-0 seconds 2.538 RSS_KiB 417876 VRAM 0
+OK pair10-0 seconds 2.540 RSS_KiB 417808 VRAM 0
+OK pair21-0 seconds 2.606 RSS_KiB 417468 VRAM 0
+OK pair32-1 seconds 2.493 RSS_KiB 416268 VRAM 0
+OK pair10-1 seconds 2.536 RSS_KiB 414940 VRAM 0
+OK pair03-1 seconds 2.592 RSS_KiB 418524 VRAM 0
+OK pair21-1 seconds 2.619 RSS_KiB 418164 VRAM 0
+OK pair32-2 seconds 2.361 RSS_KiB 417948 VRAM 0
+OK pair03-2 seconds 2.533 RSS_KiB 414400 VRAM 0
+OK pair21-2 seconds 2.531 RSS_KiB 415448 VRAM 0
+OK pair10-2 seconds 2.569 RSS_KiB 416004 VRAM 0
+OK audit0 seconds 0.140 RSS_KiB 222060 VRAM 0
+OK audit1 seconds 0.143 RSS_KiB 222060 VRAM 0
+OK audit3 seconds 0.142 RSS_KiB 222060 VRAM 0
+OK audit2 seconds 0.164 RSS_KiB 222060 VRAM 0
+receipt units 1353294755c23f2307ca7dc1dd3ed4ad08a6a32e742dffc5d13ca9685a66a12a
+phase blind 24.356828894931823
+OK freeze seconds 1.618 RSS_KiB 399020 VRAM 0
+receipt freeze c28fbe2c1c624fd3e0a06f577d82b53257cbbbc099d299f3debeb2744c99b50e
+BLIND FREEZE 66c8d10585d2ec8eba23c4d7661cea882711c2df67471bc59f8733e15834c5fd
+validated before evaluation
+OK score seconds 2.052 RSS_KiB 507892 VRAM 0
+receipt score c731b4f4bac276d0cd73922bd6d3931bce08a107dcdceb5664216705f6b47e22
+SCORED 66c8d10585d2ec8eba23c4d7661cea882711c2df67471bc59f8733e15834c5fd units=36 predictions=1368
+validated before evaluation
+OK verify seconds 2.013 RSS_KiB 508252 VRAM 0
+INDEPENDENT VERIFY 66c8d10585d2ec8eba23c4d7661cea882711c2df67471bc59f8733e15834c5fd units=36 predictions=1368 rescored=True
+archive reopened NCI1 False
+OK early refusal seconds 0.034 RSS_KiB 223160 VRAM 0
+OK early refusal seconds 0.036 RSS_KiB 223160 VRAM 0
+OK early refusal seconds 1.378 RSS_KiB 403140 VRAM 0
+OK early refusal seconds 0.038 RSS_KiB 226744 VRAM 0
+OK early refusal seconds 0.122 RSS_KiB 230428 VRAM 0
+OK early refusal seconds 0.298 RSS_KiB 230428 VRAM 0
+OK early refusal seconds 0.043 RSS_KiB 230648 VRAM 0
+OK early refusal seconds 0.049 RSS_KiB 226744 VRAM 0
+OK early refusal seconds 1.378 RSS_KiB 402528 VRAM 0
+OK early refusal seconds 1.378 RSS_KiB 402628 VRAM 0
+OK early refusal seconds 1.341 RSS_KiB 403140 VRAM 0
+OK early refusal seconds 1.375 RSS_KiB 402528 VRAM 0
+OK early refusal seconds 1.322 RSS_KiB 402628 VRAM 0
+OK early refusal seconds 0.038 RSS_KiB 226744 VRAM 0
+fresh verification of reopened archive NCI1 False
+validated before evaluation
+OK verify seconds 1.972 RSS_KiB 511524 VRAM 0
+INDEPENDENT VERIFY 66c8d10585d2ec8eba23c4d7661cea882711c2df67471bc59f8733e15834c5fd units=36 predictions=1368 rescored=True
+PASSED
+tests/test_closure.py::test_closure[cuda] NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 7f3325aa3882325c0e66a8089720ac9418fb7010f6d1d68de97536a50da131b3 concurrency 3
+OK prepare-graphs seconds 0.091 RSS_KiB 235464 VRAM 0
+OK prepare-source0 seconds 0.035 RSS_KiB 222152 VRAM 0
+OK prepare-source1 seconds 0.036 RSS_KiB 222152 VRAM 0
+OK prepare-source3 seconds 0.037 RSS_KiB 222152 VRAM 0
+OK prepare-source2 seconds 0.041 RSS_KiB 222152 VRAM 0
+receipt prepare 72e88742f1e6ab41bd9b73d11f8152e144d01804ab2942fcd107d4a7d8d3c80f
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK src0-0 seconds 3.407 RSS_KiB 964248 VRAM 73713152
+OK src1-2 seconds 3.454 RSS_KiB 962992 VRAM 73723392
+OK src3-0 seconds 3.482 RSS_KiB 963480 VRAM 73743360
+OK src2-0 seconds 3.534 RSS_KiB 961108 VRAM 73733120
+OK src3-1 seconds 3.548 RSS_KiB 960760 VRAM 73743360
+OK src2-2 seconds 3.562 RSS_KiB 962924 VRAM 73733120
+OK src2-1 seconds 3.569 RSS_KiB 963816 VRAM 73733120
+OK src0-2 seconds 3.597 RSS_KiB 962620 VRAM 73713152
+OK src0-1 seconds 3.610 RSS_KiB 963136 VRAM 73713152
+OK src3-2 seconds 3.577 RSS_KiB 962504 VRAM 73743360
+OK src1-1 seconds 3.643 RSS_KiB 961756 VRAM 73723392
+OK src1-0 seconds 3.721 RSS_KiB 963216 VRAM 73723392
+OK audit0 seconds 0.055 RSS_KiB 226760 VRAM 0
+OK audit3 seconds 0.047 RSS_KiB 226760 VRAM 0
+OK audit1 seconds 0.055 RSS_KiB 226760 VRAM 0
+OK audit2 seconds 0.051 RSS_KiB 226248 VRAM 0
+receipt source 94bb4bd1967f84c49df9949c7d2977a400989c3f1efee94fe1480c5459c31c7a
+SOURCE READY 94bb4bd1967f84c49df9949c7d2977a400989c3f1efee94fe1480c5459c31c7a
+phase source 4.102805455215275
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 10
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 5
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK pair23-2 seconds 5.576 RSS_KiB 976428 VRAM 76568064
+OK pair30-2 seconds 5.639 RSS_KiB 975316 VRAM 76537856
+OK pair23-1 seconds 5.680 RSS_KiB 973976 VRAM 76568064
+OK pair01-1 seconds 5.748 RSS_KiB 975232 VRAM 76548096
+OK pair30-1 seconds 5.715 RSS_KiB 976584 VRAM 76537856
+OK pair01-2 seconds 5.809 RSS_KiB 972832 VRAM 76548096
+OK pair12-0 seconds 5.910 RSS_KiB 975792 VRAM 76557824
+OK pair23-0 seconds 5.939 RSS_KiB 973064 VRAM 76568064
+OK pair12-2 seconds 5.974 RSS_KiB 973228 VRAM 76557824
+OK pair01-0 seconds 6.013 RSS_KiB 974008 VRAM 76548096
+OK pair12-1 seconds 6.062 RSS_KiB 972056 VRAM 76557824
+OK pair30-0 seconds 6.139 RSS_KiB 974452 VRAM 76537856
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 5
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 5
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 4
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK pair20-1 seconds 5.637 RSS_KiB 975268 VRAM 76537856
+OK pair31-2 seconds 5.642 RSS_KiB 975408 VRAM 76548096
+OK pair02-0 seconds 5.718 RSS_KiB 976268 VRAM 76557824
+OK pair02-2 seconds 5.807 RSS_KiB 971900 VRAM 76557824
+OK pair13-1 seconds 5.817 RSS_KiB 974780 VRAM 76568064
+OK pair13-2 seconds 5.850 RSS_KiB 972568 VRAM 76568064
+OK pair13-0 seconds 5.912 RSS_KiB 973644 VRAM 76568064
+OK pair31-1 seconds 5.888 RSS_KiB 974292 VRAM 76548096
+OK pair31-0 seconds 5.904 RSS_KiB 972652 VRAM 76548096
+OK pair02-1 seconds 5.976 RSS_KiB 975316 VRAM 76557824
+OK pair20-0 seconds 6.117 RSS_KiB 972724 VRAM 76537856
+OK pair20-2 seconds 6.146 RSS_KiB 970884 VRAM 76537856
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 5
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 1
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 20
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 5
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+OK pair21-2 seconds 5.644 RSS_KiB 975328 VRAM 76548096
+OK pair03-0 seconds 5.732 RSS_KiB 974348 VRAM 76568064
+OK pair32-0 seconds 5.716 RSS_KiB 975428 VRAM 76557824
+OK pair03-1 seconds 5.757 RSS_KiB 976112 VRAM 76568064
+OK pair03-2 seconds 5.822 RSS_KiB 974840 VRAM 76568064
+OK pair10-2 seconds 5.830 RSS_KiB 975264 VRAM 76537856
+OK pair10-1 seconds 5.851 RSS_KiB 975008 VRAM 76537856
+OK pair32-1 seconds 5.914 RSS_KiB 972152 VRAM 76557824
+OK pair32-2 seconds 5.934 RSS_KiB 973080 VRAM 76557824
+OK pair21-0 seconds 5.960 RSS_KiB 975560 VRAM 76548096
+OK pair10-0 seconds 6.010 RSS_KiB 974428 VRAM 76537856
+OK pair21-1 seconds 6.037 RSS_KiB 976324 VRAM 76548096
+OK audit3 seconds 0.146 RSS_KiB 230856 VRAM 0
+OK audit0 seconds 0.169 RSS_KiB 230556 VRAM 0
+OK audit1 seconds 0.173 RSS_KiB 230856 VRAM 0
+OK audit2 seconds 0.171 RSS_KiB 230856 VRAM 0
+receipt units 610186ca5e8b8e173e422f632b2d640c7758f1f4b9b1cbe292379fce9b468c83
+phase blind 22.50532603589818
+OK freeze seconds 1.688 RSS_KiB 398900 VRAM 0
+receipt freeze 3e2fa0621b06e2770a98d6183db704707617278f95b039762468fcb6344e3149
+BLIND FREEZE fc1d6fb9c0375e3df6a45515de3c90af132e07d99c4eabcf22865b7fc0afac7d
+validated before evaluation
+OK score seconds 2.019 RSS_KiB 507768 VRAM 0
+receipt score d9ee11e4fa2069d80ac37ab97baab6606d4850d45336d961a53f488e54e9f3a4
+SCORED fc1d6fb9c0375e3df6a45515de3c90af132e07d99c4eabcf22865b7fc0afac7d units=36 predictions=1368
+validated before evaluation
+OK verify seconds 1.913 RSS_KiB 507780 VRAM 0
+INDEPENDENT VERIFY fc1d6fb9c0375e3df6a45515de3c90af132e07d99c4eabcf22865b7fc0afac7d units=36 predictions=1368 rescored=True
+archive reopened NCI1 True
+OK early refusal seconds 0.036 RSS_KiB 224192 VRAM 0
+OK early refusal seconds 0.034 RSS_KiB 224192 VRAM 0
+OK early refusal seconds 1.291 RSS_KiB 403144 VRAM 0
+OK early refusal seconds 0.039 RSS_KiB 227776 VRAM 0
+OK early refusal seconds 0.119 RSS_KiB 231460 VRAM 0
+OK early refusal seconds 0.222 RSS_KiB 231460 VRAM 0
+OK early refusal seconds 0.049 RSS_KiB 231680 VRAM 0
+OK early refusal seconds 0.047 RSS_KiB 227776 VRAM 0
+OK early refusal seconds 1.370 RSS_KiB 402632 VRAM 0
+OK early refusal seconds 1.384 RSS_KiB 402632 VRAM 0
+OK early refusal seconds 1.351 RSS_KiB 403656 VRAM 0
+OK early refusal seconds 1.344 RSS_KiB 402632 VRAM 0
+OK early refusal seconds 1.395 RSS_KiB 402632 VRAM 0
+OK early refusal seconds 0.041 RSS_KiB 227776 VRAM 0
+fresh verification of reopened archive NCI1 True
+validated before evaluation
+OK verify seconds 1.993 RSS_KiB 511272 VRAM 0
+INDEPENDENT VERIFY fc1d6fb9c0375e3df6a45515de3c90af132e07d99c4eabcf22865b7fc0afac7d units=36 predictions=1368 rescored=True
+PASSED
+
+========================= 8 passed in 94.34s (0:01:34) =========================
++ echo exit=0
+exit=0
+2026-12-15T21:35:14+08:00
+exit=0
