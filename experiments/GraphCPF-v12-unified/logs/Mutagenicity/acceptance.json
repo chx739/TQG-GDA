@@ -1,0 +1,91 @@
+{
+  "commands": [
+    "GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh \"$scratch/Mutagenicity-cpu\" cpu",
+    "GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh \"$scratch/Mutagenicity-cuda\" cuda",
+    "GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh \"$scratch/Mutagenicity-bench\" bench"
+  ],
+  "dataset": "Mutagenicity",
+  "estimate": {
+    "conservative": 3306.3837475851615,
+    "extra_fixture_seconds": {
+      "bank": 0.31316014379262924,
+      "cache": 6.2757923561148345,
+      "deploy": 7.00774311972782,
+      "evaluate": 1.1180027509108186,
+      "freeze": 1.0103360689245164,
+      "predict": 1.1455721971578896,
+      "prepare-graphs": 0.3015690646134317,
+      "prepare-source-0": 0.13918514410033822,
+      "prepare-source-1": 0.0986107662320137,
+      "prepare-source-2": 0.11575394216924906,
+      "prepare-source-3": 0.09333713073283434,
+      "replay_and_dispatch": 1.4318845560774207,
+      "score": 3.208713185042143,
+      "unit": 0.9430564157664776,
+      "verify": 2.9034743197262287,
+      "wrong1": 7.240528492256999,
+      "wrong2": 6.399073912296444
+    },
+    "extra_seconds": 1347.630813085052,
+    "factor": 33.90625,
+    "median": 3281.474979368315
+  },
+  "mode": "full",
+  "sha256": {
+    "Mutagenicity-bench/accept.log": "815be87776e494521edf4329126a25f6a14f262ff78ff0b2f4481d607ea3f78b",
+    "Mutagenicity-bench/windows/benchmark.json": "c3e050cf167bf5630b64cb10cb0b41a45bae4523c46f0dc0f43f333efe9fd861",
+    "Mutagenicity-cpu/accept.log": "99f39db1b9f3617d045b12a79e8f4fe2d26178c22358026a95eda22124437e42",
+    "Mutagenicity-cpu/tests/unit_tests.log": "12f28f50c8ecac9983c4390fdae401de2c0439553c7bddbd99067a2d336aef71",
+    "Mutagenicity-cuda/accept.log": "550cce160e143ea58bbe17763f83e1991a46c909b43117264a060602dd3fcb06",
+    "Mutagenicity-cuda/tests/unit_tests.log": "a352a03650fed15a8ade1dbbf1f76b0d74d794c0a9e8189f90bf1937a11181b3"
+  },
+  "snapshot": "e41705cea066e40adbbba7a239e5a10288694ef3e8f7af6504dcb0d3f6e540a2",
+  "stages": {
+    "source": {
+      "bitwise": true,
+      "peak_mib": 3732,
+      "rates": {
+        "1": 91.06066993713118,
+        "2": 192.85773445026223,
+        "3": 280.333680110803,
+        "4": 329.68305495871425,
+        "6": 410.4322772806961,
+        "8": 471.28557538324606
+      },
+      "selected": 8
+    },
+    "target": {
+      "bitwise": true,
+      "peak_mib": 3876,
+      "rates": {
+        "1": 6.4545896072255475,
+        "2": 12.495372419959198,
+        "3": 18.51975029030639,
+        "4": 23.585919529314502,
+        "6": 31.1557636892761,
+        "8": 35.663461095786694
+      },
+      "selected": 8
+    }
+  },
+  "tests": {
+    "cpu": {
+      "blind_sha256": "f0a9edae3debb41317fa099dd74e4decd41493d98272b030d15f6e2dfce2b984",
+      "exit": 0,
+      "passed": 91,
+      "predictions": 612,
+      "public_reopen": true,
+      "skipped": 0,
+      "units": 36
+    },
+    "cuda": {
+      "blind_sha256": "e0f1444b5c32919c0ee12a0f50d9559fd6b5233dbb5684ede6c3ce733d6c95e7",
+      "exit": 0,
+      "passed": 6,
+      "predictions": 612,
+      "public_reopen": true,
+      "skipped": 0,
+      "units": 36
+    }
+  }
+}

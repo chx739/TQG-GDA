@@ -1,0 +1,102 @@
+{
+  "conservative": {
+    "seconds": 1317.2093372349627,
+    "stages": {
+      "source": {
+        "cards": [
+          1243.8999475985765,
+          1013.6073831506072,
+          978.449567861855,
+          935.382368132472
+        ],
+        "seconds": 1243.8999475985765
+      },
+      "target": {
+        "cards": [
+          65.57260580873117,
+          72.31860331678763,
+          73.30938963638619,
+          73.18033398268744
+        ],
+        "seconds": 73.30938963638619
+      }
+    },
+    "total_proxy_seconds": 1652.6050405935675
+  },
+  "dataset": "PROTEINS",
+  "max_graph_ratio": 8.71875,
+  "median": {
+    "seconds": 1302.357918708818,
+    "stages": {
+      "source": {
+        "cards": [
+          1229.6194977099076,
+          974.127459759824,
+          965.2936924360693,
+          890.8680852530524
+        ],
+        "seconds": 1229.6194977099076
+      },
+      "target": {
+        "cards": [
+          60.95684537105262,
+          71.60441192286089,
+          72.73842099891044,
+          72.43287866562605
+        ],
+        "seconds": 72.73842099891044
+      }
+    },
+    "total_proxy_seconds": 1637.7536220674228
+  },
+  "overhead_proxy_seconds": {
+    "assembly": 36.93806416132429,
+    "deployment_and_donors": 188.08053935437056,
+    "freeze": 19.14526212171768,
+    "prepare-graphs": 7.201570425284444,
+    "score": 43.22567816876108,
+    "static_and_tasks": 1.4502990303008119,
+    "verify": 39.35429009684594
+  },
+  "policy": {
+    "benchmark": "73fe35a4b31152fdbd64894c2cc896b2b017c3ad9b16c132a80440ecad729506",
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shared": true,
+    "source": 8,
+    "target": 8,
+    "worker_mib": {
+      "source": 1052,
+      "target": 1024
+    }
+  },
+  "proof": {
+    "bench": {
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh $scratch/PROTEINS-bench bench",
+      "log_sha256": "f148becd1c3327304c61ef622c6b89bb75113ad702b1ba7d9596d61b3ffba267"
+    },
+    "cpu": {
+      "blind": "fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh $scratch/PROTEINS-cpu cpu",
+      "elapsed": 257,
+      "log_sha256": "12fa55cc039e58334edd74e02fe0caaf489d720b870243056f2d826f0e8c7b23",
+      "passed": 84,
+      "skipped": 0,
+      "unit_log_sha256": "64b73f5a2308ca80b592d8c91a5e6d3183e0af865578646e25d0895a48a086d8"
+    },
+    "cuda": {
+      "blind": "763d7d2b9ce14d04a8c89f88c858edca09ff49c0a5cdf9b4bcc9f5732d0a9f29",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh $scratch/PROTEINS-cuda cuda",
+      "elapsed": 147,
+      "log_sha256": "9d5f95cf04743ff86560e5b93d05ec36fd64cbab89e9f58fcdee6e0288611d90",
+      "passed": 6,
+      "skipped": 0,
+      "unit_log_sha256": "fd2020d66de31cc54b89b26b0725a8f6ec75351592ee554bdb79f92203cd4ce6"
+    }
+  },
+  "snapshot": "5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87"
+}

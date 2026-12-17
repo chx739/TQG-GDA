@@ -1,0 +1,210 @@
+{
+  "dataset": "PROTEINS",
+  "dataset_code": 2,
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    278,
+    278,
+    278,
+    279
+  ],
+  "edge_medians": [
+    136,
+    64,
+    38,
+    18
+  ],
+  "up": "s>t",
+  "units": 36,
+  "raw_root_env": "GRAPHCPF_PROTEINS_RAW",
+  "raw_sha256": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07"
+  },
+  "node_categories": [
+    0,
+    1,
+    2
+  ],
+  "edge_categories": [],
+  "continuous": "one scalar, source population z-score, floor 1e-6",
+  "graph_classes": [
+    1,
+    2
+  ],
+  "reference": "DisRFM Table 18",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "P0->P1": 76.0,
+      "P1->P0": 82.9,
+      "P0->P2": 66.7,
+      "P2->P0": 82.0,
+      "P0->P3": 71.1,
+      "P3->P0": 81.2,
+      "P1->P2": 67.0,
+      "P2->P1": 73.2,
+      "P1->P3": 72.9,
+      "P3->P1": 71.1,
+      "P2->P3": 71.6,
+      "P3->P2": 61.7
+    },
+    "DisRFM-S": {
+      "P0->P1": 74.9,
+      "P1->P0": 84.4,
+      "P0->P2": 66.8,
+      "P2->P0": 83.4,
+      "P0->P3": 72.6,
+      "P3->P0": 81.3,
+      "P1->P2": 67.5,
+      "P2->P1": 74.0,
+      "P1->P3": 73.7,
+      "P3->P1": 72.6,
+      "P2->P3": 72.3,
+      "P3->P2": 61.3
+    },
+    "DisRFM-H": {
+      "P0->P1": 77.0,
+      "P1->P0": 85.6,
+      "P0->P2": 67.4,
+      "P2->P0": 84.3,
+      "P0->P3": 75.9,
+      "P3->P0": 83.8,
+      "P1->P2": 67.9,
+      "P2->P1": 74.9,
+      "P1->P3": 75.9,
+      "P3->P1": 74.4,
+      "P2->P3": 74.5,
+      "P3->P2": 62.9
+    }
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 73.11666666666666,
+    "DisRFM-S": 73.73333333333333,
+    "DisRFM-H": 75.375
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "role": "primary",
+  "hard_directions": [
+    "P0->P3",
+    "P1->P3",
+    "P2->P3"
+  ],
+  "outputs_per_unit": 17,
+  "predictions": 612,
+  "keys": [
+    "Strong",
+    "WL",
+    "WL_Fusion",
+    "Ensemble",
+    "Descriptor_LR",
+    "Descriptor_Fusion",
+    "Direct",
+    "AnswerDirect",
+    "BiasOnly",
+    "GraphOnly",
+    "AnswerOnly",
+    "FrozenFeature",
+    "SelfExcluded",
+    "DualScale",
+    "Wrong1",
+    "Wrong2",
+    "Full"
+  ],
+  "comparisons": 34,
+  "strong_host": {
+    "layers": 3,
+    "width": 64,
+    "message": "GIN",
+    "arm": "D3W64",
+    "head": "R1",
+    "origin": "fresh",
+    "pooling": "mean",
+    "head_dtype": "float64"
+  },
+  "shuffle_rng": [
+    "seed",
+    "source"
+  ],
+  "class_mapping": {
+    "1": 0,
+    "2": 1
+  },
+  "graph_id_base": 0,
+  "edge_count": "undirected_with_multiplicity",
+  "raw_root": "env_only",
+  "history_dependencies": [],
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "Unified fresh Mean GIN source and target, R1 plus LR, topology without edge attributes",
+      "Full matrix, isolation and replay for PROTEINS"
+    ],
+    "reuse": [],
+    "shared_tests": [
+      "tests/test_tasks.py",
+      "tests/test_transfer.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py"
+    ],
+    "dataset_tests": [
+      "tests/test_inputs.py",
+      "tests/test_source.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py"
+    ],
+    "review_tests": [
+      "tests/test_tasks.py",
+      "tests/test_transfer.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_inputs.py",
+      "tests/test_source.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py"
+    ],
+    "smoke": {
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "graphs_per_domain": 32,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "families": 12,
+      "source_epochs": 2,
+      "updates": 2,
+      "units": 36,
+      "outputs_per_unit": 17,
+      "predictions": 612
+    }
+  },
+  "pins": {
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v12/configs/plan.json": "fe3d1a37823014b931112e648c33e20af18d33eeeb612ca8d7b5b0a9d87ada54",
+    "experiments/GraphCPF-v12/docs/EXPERIMENT_DESIGN.md": "3372ecd099c44e3685489b6168577c941186b19b60e5f9bb3bbca04b6ce5a3c6",
+    "data/idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "data/idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "data/idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+    "experiments/GraphCPF-v12-unified/configs/plan.json": "884c3cc178b5921e4ab3fc1ea19f3296d8086024176c07e6472332d86109e5a1",
+    "experiments/GraphCPF-v12-unified/scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "experiments/GraphCPF-v12-unified/scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "experiments/GraphCPF-v12-unified/docs/EXPERIMENT_DESIGN.md": "0f9c42d73f545a7662c0385fabda16a1d53ebc39d598453ffe24d92a3f1ab72b"
+  }
+}

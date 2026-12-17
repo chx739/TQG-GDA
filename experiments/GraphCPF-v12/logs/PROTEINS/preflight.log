@@ -1,0 +1,11 @@
++ bash scripts/run.sh check --dataset PROTEINS
+PROTEINS Edge Shift ready
++ bash scripts/pipeline.sh snapshot
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
++ case "$mode" in
++ bash scripts/run.sh preflight --dataset PROTEINS
+PROTEINS Edge Shift ready
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+preflight {'access': {'allowed': 9, 'denied': 2}, 'dataset': 'PROTEINS', 'domains': [{'digest': '259271ccee05d5d2c9fdcd136c4164f7fd40bdb69e4577c47c4dfd228f77b143', 'edges': 47176, 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'max_edges': 1049, 'max_nodes': 620, 'median': 136.0, 'nodes': 25306, 'size': 278}, {'digest': 'caf23a4a83d648dff6bd4b56a70594e5c955bff8e0b5ec61aba2456e1c1e9653', 'edges': 18208, 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'max_edges': 87, 'max_nodes': 64, 'median': 64.0, 'nodes': 9581, 'size': 278}, {'digest': '192f0746c56333bac53aa8b4974275185066f0a9d88c11a0571f55f0b67f1264', 'edges': 10674, 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'max_edges': 49, 'max_nodes': 29, 'median': 38.0, 'nodes': 5793, 'size': 278}, {'digest': '42ddca86cda0781e53b87d8602677caa98dbef106c251fe51289a64e6e84a3e4', 'edges': 4986, 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'max_edges': 28, 'max_nodes': 23, 'median': 18.0, 'nodes': 2791, 'size': 279}], 'saturation': {'P0->P3': 279, 'P1->P3': 279, 'P2->P3': 238}, 'snapshot': '5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87', 'seconds': 0.6148723680526018, 'free': 1950978740224}

@@ -1,0 +1,260 @@
+GRAPHCPF_DEVICE=cuda GRAPHCPF_DATASET=Mutagenicity pytest -v -s -p no:cacheprovider /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_closure.py
+/home/hxchen/anaconda3/envs/bfn4jet/bin/python -B pytest=7.4.4
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v12
+collecting ... collected 6 items
+
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_policy PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_opt_in PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_query_fails_closed PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_memory_estimate PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_bitwise shared True expected extra MiB per GPU 1024 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1851, 24576, 50
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1707, 24576, 47
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1631, 24576, 39
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 1859, 24576, 37
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1614956', '1836'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1614959', '1692'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1615412', '1616'], ['GPU-91b7cede-7553-1dbe-a515-dc768498db98', '1614187', '1844']]
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1851, 24576, 43
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1707, 24576, 35
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1631, 24576, 39
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 1859, 24576, 40
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1614956', '1836'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1614959', '1692'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1615412', '1616'], ['GPU-91b7cede-7553-1dbe-a515-dc768498db98', '1614187', '1844']]
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_closure.py::test_closure fixture $scratch/Mutagenicity-cuda/tests/temp/closure/repository/experiments/GraphCPF-v12
+snapshot 77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd {'cards': [0, 1, 2, 3], 'source': 2, 'target': 2, 'shared': True}
+phase prepare-graphs seconds 0.3179865558631718
+phase prepare-source-0 seconds 0.09419077215716243
+phase prepare-source-1 seconds 0.10632333811372519
+phase prepare-source-2 seconds 0.10532867489382625
+phase prepare-source-3 seconds 0.09187599876895547
+phase bank jobs 4 cap 8 seconds 0.4310738150961697
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1851, 24576, 37
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1707, 24576, 30
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1633, 24576, 42
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1614956', '1836'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1614959', '1692'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1615412', '1618']]
+model GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 21.315125369932503, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 20.252915900666267, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 23.164891126099974, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 21.119931782130152}
+phase model jobs 8 cap 2 seconds 23.404488883912563
+SOURCE READY 271be7bb1578c5a166a94ee90e2acc9b9a4f451231af2aed62ab72bb9a7fffdd
+phase source seconds 25.921329647302628
+phase cache jobs 36 cap 8 seconds 7.506189381238073
+phase cache seconds 7.5071621891111135
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1227, 24576, 35
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1633, 24576, 39
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1633, 24576, 43
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 1229, 24576, 32
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1616002', '1212'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1615994', '1618'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1615412', '1618'], ['GPU-91b7cede-7553-1dbe-a515-dc768498db98', '1615842', '1214']]
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+adjust GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 7.509894862771034, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 8.40081450715661, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 8.303469193167984, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 8.456248060800135}
+phase adjust jobs 36 cap 2 seconds 8.615578141994774
+phase adjust seconds 8.616288777906448
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1229, 24576, 34
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1633, 24576, 46
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 6
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 1323, 24576, 54
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1616002', '1214'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1615994', '1618'], ['GPU-91b7cede-7553-1dbe-a515-dc768498db98', '1615842', '1308']]
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/site-packages/torch/autograd/graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /opt/conda/conda-bld/pytorch_1729647406761/work/aten/src/ATen/cuda/CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+train GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 7.068056534044445, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 6.848038021009415, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 7.500811176840216, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 7.694264422170818}
+phase train jobs 36 cap 2 seconds 7.846215238329023
+phase train seconds 7.847069781739265
+phase predict jobs 36 cap 8 seconds 2.144021812826395
+phase predict seconds 2.1448616827838123
+phase evaluate jobs 36 cap 8 seconds 1.646158192306757
+phase evaluate seconds 1.6470673978328705
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1229, 24576, 36
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1633, 24576, 40
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 1323, 24576, 41
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1616002', '1214'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1615994', '1618'], ['GPU-91b7cede-7553-1dbe-a515-dc768498db98', '1615842', '1308']]
+wrong1 GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 6.20203562406823, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 6.874013076070696, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 7.006295825820416, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 7.223283079918474}
+phase wrong1 jobs 36 cap 2 seconds 7.3985581821762025
+phase wrong1 seconds 7.399460544344038
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1229, 24576, 34
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1633, 24576, 42
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1385, 24576, 41
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 5
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1616002', '1214'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1615994', '1618'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1616772', '1370']]
+wrong2 GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 5.8011997868306935, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 6.246997556183487, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 5.792435799259692, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 6.0466492171399295}
+phase wrong2 jobs 36 cap 2 seconds 6.367691845167428
+phase wrong2 seconds 6.368570440914482
+shared True expected extra MiB per GPU 2048 GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 1323, 24576, 38
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 1633, 24576, 44
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 1385, 24576, 38
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute UUID PID MiB [['GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', '1616002', '1308'], ['GPU-aba9eeb5-277e-770c-962b-b80ac464d085', '1615994', '1618'], ['GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', '1616772', '1370']]
+deploy GPU queue seconds {'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37': 6.545152774080634, 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085': 6.349220053758472, 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd': 6.796946429181844, 'GPU-91b7cede-7553-1dbe-a515-dc768498db98': 6.548499067313969}
+phase deploy jobs 36 cap 2 seconds 6.9386719348840415
+phase deploy seconds 6.939609430730343
+phase unit jobs 36 cap 8 seconds 1.0854990286752582
+phase unit seconds 1.0865185451693833
+phase freeze seconds 1.126571524888277
+BLIND FREEZE f5bfa4385aaf3ee05aebe1d960d35a033be2a6cec1792839bdce82f1b4db0e0c
+validated before evaluation
+phase score seconds 3.5444459659047425
+SCORED f5bfa4385aaf3ee05aebe1d960d35a033be2a6cec1792839bdce82f1b4db0e0c units=36 predictions=612
+validated before evaluation
+INDEPENDENT VERIFY f5bfa4385aaf3ee05aebe1d960d35a033be2a6cec1792839bdce82f1b4db0e0c units=36 predictions=612 rescored=True
+phase verify seconds 3.103905038908124
+elapsed 84.80734805902466 exit=0
+
+Mutagenicity Edge Shift sealed
+
+Mutagenicity Edge Shift sealed
+snapshot 77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+validated before evaluation
+INDEPENDENT VERIFY f5bfa4385aaf3ee05aebe1d960d35a033be2a6cec1792839bdce82f1b4db0e0c units=36 predictions=612 rescored=True
+
+Mutagenicity Edge Shift sealed
+experiment: Mutagenicity: wrong blind digest or snapshot
+
+PASSED
+
+======================== 6 passed in 104.92s (0:01:44) =========================
+elapsed=106
+exit=0

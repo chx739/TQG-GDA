@@ -1,0 +1,91 @@
+{
+  "commands": [
+    "GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh \"$scratch/PROTEINS-cpu\" cpu",
+    "GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh \"$scratch/PROTEINS-cuda\" cuda",
+    "GRAPHCPF_DATASET=PROTEINS bash scripts/accept.sh \"$scratch/PROTEINS-bench\" bench"
+  ],
+  "dataset": "PROTEINS",
+  "estimate": {
+    "conservative": 1104.0595884321665,
+    "extra_fixture_seconds": {
+      "bank": 0.3175315549597144,
+      "cache": 6.147465809714049,
+      "deploy": 7.28095384221524,
+      "evaluate": 1.1641172990202904,
+      "freeze": 1.0102120791561902,
+      "predict": 1.2285928139463067,
+      "prepare-graphs": 0.3402959741652012,
+      "prepare-source-0": 0.1286486368626356,
+      "prepare-source-1": 0.09062951896339655,
+      "prepare-source-2": 0.09829967003315687,
+      "prepare-source-3": 0.09108960721641779,
+      "replay_and_dispatch": 1.3211031281389296,
+      "score": 3.1858613989315927,
+      "unit": 1.051363302860409,
+      "verify": 2.8533919639885426,
+      "wrong1": 6.838097420986742,
+      "wrong2": 7.039231616072357
+    },
+    "extra_seconds": 350.3794091496093,
+    "factor": 8.71875,
+    "median": 1087.0183493076765
+  },
+  "mode": "full",
+  "sha256": {
+    "PROTEINS-bench/accept.log": "77f3d0e9a2f79456b8e30d13e1266bdbce56bc4c9d0103a859ac82f2db10e11b",
+    "PROTEINS-bench/windows/benchmark.json": "3434be2d03d334f5c9897e7d9baa74a10df7effd2d4ed7e89a47ad70b9ba0646",
+    "PROTEINS-cpu/accept.log": "a9adcfbbc79c8b7acaf93f5837900ca7aacfb1394f17c687efa1eefbadb663dc",
+    "PROTEINS-cpu/tests/unit_tests.log": "ca3c90d200aa613d7e70da0de80b11c1f0b351685b7f34d29d2e2c21269169d9",
+    "PROTEINS-cuda/accept.log": "4a5fff4acbbd384da1963497a3d26348b8446c7390f4c84b93847a109a258d05",
+    "PROTEINS-cuda/tests/unit_tests.log": "20093145908520659465c61f8f9e9cd77c84e7d37c3f307a16d2c01f44faa65a"
+  },
+  "snapshot": "106a5e6b8ceffbe1bcb5aa06e6bed16859073a1b00cfafafb3f0e53d3f9e552f",
+  "stages": {
+    "source": {
+      "bitwise": true,
+      "peak_mib": 4052,
+      "rates": {
+        "1": 89.24122978969751,
+        "2": 162.31297399958322,
+        "3": 228.69989676395627,
+        "4": 282.15734134720765,
+        "6": 329.48498894723514,
+        "8": 387.0052764795781
+      },
+      "selected": 8
+    },
+    "target": {
+      "bitwise": true,
+      "peak_mib": 4020,
+      "rates": {
+        "1": 18.659597200623423,
+        "2": 37.43099891410442,
+        "3": 54.15686595269303,
+        "4": 66.81000119316882,
+        "6": 84.26029156256222,
+        "8": 92.70453508402103
+      },
+      "selected": 8
+    }
+  },
+  "tests": {
+    "cpu": {
+      "blind_sha256": "bdd52b8cffaca30694c0d60bcbf845d4227feb220d4b91f2ec23d59beaf8d0d3",
+      "exit": 0,
+      "passed": 91,
+      "predictions": 612,
+      "public_reopen": true,
+      "skipped": 0,
+      "units": 36
+    },
+    "cuda": {
+      "blind_sha256": "2f33b04bf52b5461683c3b3e5569a46efe6b71f9b001ad1a0d32c1d913e6fcd3",
+      "exit": 0,
+      "passed": 6,
+      "predictions": 612,
+      "public_reopen": true,
+      "skipped": 0,
+      "units": 36
+    }
+  }
+}

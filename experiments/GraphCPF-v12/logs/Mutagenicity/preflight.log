@@ -1,0 +1,11 @@
++ bash scripts/run.sh check --dataset Mutagenicity
+Mutagenicity Edge Shift ready
++ bash scripts/pipeline.sh snapshot
+snapshot 77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
++ case "$mode" in
++ bash scripts/run.sh preflight --dataset Mutagenicity
+Mutagenicity Edge Shift ready
+snapshot 77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+preflight {'access': {'allowed': 9, 'denied': 2}, 'dataset': 'Mutagenicity', 'domains': [{'digest': '914cfe789b3908becc0689b6cefa373b67946cd092da967851b7a3fa3b19080b', 'edges': 57230, 'ids': '8462b496ca376ff3bc516419664275fb253c642479df6b3b16f186a7e506b11c', 'max_edges': 112, 'max_nodes': 417, 'median': 46.0, 'nodes': 56982, 'size': 1084}, {'digest': '0e767129f1502b8dc596361ec7afea8629cde3f424b505061d1c6f8b784cc91d', 'edges': 35285, 'ids': '32d84781e145fbc017e45f7029b8806ccb6e6974c61046495889f3f52ad5afc7', 'max_edges': 38, 'max_nodes': 40, 'median': 32.0, 'nodes': 33671, 'size': 1084}, {'digest': '17e7da8e368a2cfc7e9da2b46eb50d50fd7f85d7d39ab666634edae6ef64841a', 'edges': 25651, 'ids': 'a9c0ae686ab35a10d13b4a767140b17251c928dd7dbb605c85378983d7d47f9d', 'max_edges': 28, 'max_nodes': 29, 'median': 24.0, 'nodes': 25158, 'size': 1084}, {'digest': '7ec1c7608ce38d5496c13c14c0c4279b5f2da6bc6a8b28fa037d2cfc0d510d3a', 'edges': 15281, 'ids': 'bc184ba1c51a4d7c244c76e7c4ed43d6345f521b186b5fe1a2f7e1def0603f7b', 'max_edges': 19, 'max_nodes': 21, 'median': 15.0, 'nodes': 15677, 'size': 1085}], 'saturation': {'M0->M3': 1085, 'M3->M0': 1084}, 'snapshot': '77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd', 'seconds': 1.4577736495994031, 'free': 1950974926848}

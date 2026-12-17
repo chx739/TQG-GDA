@@ -1,0 +1,288 @@
+GRAPHCPF_DEVICE=cpu GRAPHCPF_DATASET=PROTEINS pytest -v -s -p no:cacheprovider /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v12/tests
+/home/hxchen/anaconda3/envs/bfn4jet/bin/python -B pytest=7.4.4
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v12
+collecting ... collected 84 items
+
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_closure.py::test_closure fixture $scratch/PROTEINS-cpu/tests/temp/closure/repository/experiments/GraphCPF-v12
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87 {'cards': [], 'source': 2, 'target': 2, 'shared': True}
+phase prepare-graphs seconds 0.5080302217975259
+phase prepare-source-0 seconds 0.11223255516961217
+phase prepare-source-1 seconds 0.17394141014665365
+phase prepare-source-2 seconds 0.39036731189116836
+phase prepare-source-3 seconds 0.18316707480698824
+phase bank jobs 4 cap 8 seconds 0.38234053924679756
+phase model jobs 32 cap 8 seconds 40.056726057082415
+SOURCE READY 9cd13437b4990a56027cb8ed7cf2eb710b3779da450e2a8ea51afb13d310cb5b
+phase source seconds 43.41088232723996
+phase cache jobs 36 cap 8 seconds 11.42336006090045
+phase cache seconds 11.424275303259492
+phase adjust jobs 36 cap 8 seconds 5.579656159039587
+phase adjust seconds 5.580082688014954
+phase train jobs 36 cap 8 seconds 3.1044696872122586
+phase train seconds 3.105038438923657
+phase predict jobs 36 cap 8 seconds 1.6875351099297404
+phase predict seconds 1.6879180469550192
+phase evaluate jobs 36 cap 8 seconds 2.036445572040975
+phase evaluate seconds 2.037356342189014
+phase wrong1 jobs 36 cap 8 seconds 1.8081801841035485
+phase wrong1 seconds 1.8088681283406913
+phase wrong2 jobs 36 cap 8 seconds 2.9263228699564934
+phase wrong2 seconds 2.926873748190701
+phase deploy jobs 36 cap 8 seconds 2.158878041896969
+phase deploy seconds 2.159875644836575
+phase unit jobs 36 cap 8 seconds 1.4309574868530035
+phase unit seconds 1.431840690318495
+phase freeze seconds 2.3764749970287085
+BLIND FREEZE fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f
+validated before evaluation
+phase score seconds 4.961581296753138
+SCORED fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f units=36 predictions=612
+validated before evaluation
+INDEPENDENT VERIFY fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f units=36 predictions=612 rescored=True
+phase verify seconds 4.534246729221195
+elapsed 90.00558229722083 exit=0
+
+PROTEINS Edge Shift sealed
+
+PROTEINS Edge Shift sealed
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+validated before evaluation
+INDEPENDENT VERIFY fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f units=36 predictions=612 rescored=True
+
+PROTEINS Edge Shift sealed
+experiment: PROTEINS: wrong blind digest or snapshot
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_inputs.py::test_unlabelled preflight {'access': {'allowed': 9, 'denied': 2}, 'dataset': 'PROTEINS', 'domains': [{'digest': '259271ccee05d5d2c9fdcd136c4164f7fd40bdb69e4577c47c4dfd228f77b143', 'edges': 47176, 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'max_edges': 1049, 'max_nodes': 620, 'median': 136.0, 'nodes': 25306, 'size': 278}, {'digest': 'caf23a4a83d648dff6bd4b56a70594e5c955bff8e0b5ec61aba2456e1c1e9653', 'edges': 18208, 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'max_edges': 87, 'max_nodes': 64, 'median': 64.0, 'nodes': 9581, 'size': 278}, {'digest': '192f0746c56333bac53aa8b4974275185066f0a9d88c11a0571f55f0b67f1264', 'edges': 10674, 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'max_edges': 49, 'max_nodes': 29, 'median': 38.0, 'nodes': 5793, 'size': 278}, {'digest': '42ddca86cda0781e53b87d8602677caa98dbef106c251fe51289a64e6e84a3e4', 'edges': 4986, 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'max_edges': 28, 'max_nodes': 23, 'median': 18.0, 'nodes': 2791, 'size': 279}], 'saturation': {'P0->P3': 279, 'P1->P3': 279, 'P2->P3': 238}, 'snapshot': '5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87', 'seconds': 0.8306551552377641, 'free': 1949195763712}
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_inputs.py::test_pairs PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_inputs.py::test_tu_boundaries PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_inputs.py::test_same_bytes_and_coverage PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_inputs.py::test_rules_independent PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_role_access PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_minimal_roles PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_wrong_domain_order PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_held_disturbance_and_wrong_mean PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_flip fixture $scratch/PROTEINS-cpu/tests/temp/test_flip0/repository/experiments/GraphCPF-v12
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87 {'cards': [], 'source': 2, 'target': 2, 'shared': True}
+phase prepare-graphs seconds 0.8965815268456936
+phase prepare-source-0 seconds 0.2604011273942888
+phase prepare-source-1 seconds 0.2488645939156413
+phase prepare-source-2 seconds 0.2461725352331996
+phase prepare-source-3 seconds 0.23503926629200578
+phase bank jobs 4 cap 8 seconds 0.4506239187903702
+phase model jobs 32 cap 8 seconds 32.485737880226225
+SOURCE READY 4b6edad7608d455fc5b5e59091fe4ef24658eaa4f01d91f3e4bac24b2a0f38f9
+phase source seconds 36.99068808928132
+phase cache jobs 36 cap 8 seconds 10.264717793092132
+phase cache seconds 10.265617535915226
+phase adjust jobs 36 cap 8 seconds 4.833212793339044
+phase adjust seconds 4.834142042789608
+phase train jobs 36 cap 8 seconds 2.484580405987799
+phase train seconds 2.485286664683372
+phase predict jobs 36 cap 8 seconds 1.9680983261205256
+phase predict seconds 1.9688894539140165
+phase evaluate jobs 36 cap 8 seconds 1.7651003636419773
+phase evaluate seconds 1.765841122251004
+phase wrong1 jobs 36 cap 8 seconds 2.3345967610366642
+phase wrong1 seconds 2.3354933196678758
+phase wrong2 jobs 36 cap 8 seconds 1.5609646709635854
+phase wrong2 seconds 1.5614158068783581
+phase deploy jobs 36 cap 8 seconds 1.7786966590210795
+phase deploy seconds 1.7795941890217364
+phase unit jobs 36 cap 8 seconds 1.4838519720360637
+phase unit seconds 1.4846374266780913
+phase freeze seconds 2.5174028747715056
+BLIND FREEZE fa1a0c79a0a8a1eb577015fd19a2099beec74e26717236204026ef5a031ed3d5
+validated before evaluation
+phase score seconds 4.832758830394596
+SCORED fa1a0c79a0a8a1eb577015fd19a2099beec74e26717236204026ef5a031ed3d5 units=36 predictions=612
+validated before evaluation
+INDEPENDENT VERIFY fa1a0c79a0a8a1eb577015fd19a2099beec74e26717236204026ef5a031ed3d5 units=36 predictions=612 rescored=True
+phase verify seconds 4.504280703142285
+elapsed 80.84597948100418 exit=0
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_reject_before_class[receipt] PROTEINS Edge Shift sealed
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 356, in launch
+    result = encode(fn())
+                    ^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 223, in score
+    require(
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: receipt chain
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/main12.py", line 112, in <module>
+    main()
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/main12.py", line 83, in main
+    Flow(a.digest_dir, lock, policy, smoke).verify(a.blind_sha256)
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 307, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 391, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 386, in launch
+    require(not errors, str(errors))
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+experiment: Command '['bash', '$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/mirror/experiments/GraphCPF-v12/scripts/pipeline.sh', 'verify', '--snapshot', '5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87', '--digest-dir', '$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_recei0/external', '--blind-sha256', 'fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f']' returned non-zero exit status 1.
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_reject_before_class[payload] PROTEINS Edge Shift sealed
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 356, in launch
+    result = encode(fn())
+                    ^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 248, in score
+    get(self.work / k / "data", h)
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 46, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest $scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/results/PROTEINS/external/unit-0-0-1/data
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/main12.py", line 112, in <module>
+    main()
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/main12.py", line 83, in main
+    Flow(a.digest_dir, lock, policy, smoke).verify(a.blind_sha256)
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 307, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 391, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 386, in launch
+    require(not errors, str(errors))
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+experiment: Command '['bash', '$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_paylo0/mirror/experiments/GraphCPF-v12/scripts/pipeline.sh', 'verify', '--snapshot', '5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87', '--digest-dir', '$scratch/PROTEINS-cpu/tests/temp/closure/external', '--blind-sha256', 'fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f']' returned non-zero exit status 1.
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_reject_before_class[report] PROTEINS Edge Shift sealed
+experiment: PROTEINS: REPORT.md
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_isolation.py::test_reject_before_class[shard] PROTEINS Edge Shift sealed
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 356, in launch
+    result = encode(fn())
+                    ^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 266, in score
+    shard_check(self.shard(s), self.shards[str(s)], s, rosters[s])
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/jobs12.py", line 106, in shard_check
+    require(
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: shard identity
+Traceback (most recent call last):
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/main12.py", line 112, in <module>
+    main()
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/main12.py", line 83, in main
+    Flow(a.digest_dir, lock, policy, smoke).verify(a.blind_sha256)
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/flow12.py", line 307, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 391, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 386, in launch
+    require(not errors, str(errors))
+  File "$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/src/runtime12.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+snapshot 5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+experiment: Command '['bash', '$scratch/PROTEINS-cpu/tests/temp/test_reject_before_class_shard0/mirror/experiments/GraphCPF-v12/scripts/pipeline.sh', 'verify', '--snapshot', '5df86fdf9457bf04a0b71aeacb408c2a501d4aff226f15cf7e05590bd873ff87', '--digest-dir', '$scratch/PROTEINS-cpu/tests/temp/closure/external', '--blind-sha256', 'fbe4c17837d780b92f77c3204b613deb052867ebc38dd4bac72a4ecf434c813f']' returned non-zero exit status 1.
+
+PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_policy PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_opt_in PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_query_fails_closed PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_shared_memory_estimate PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_parallel.py::test_bitwise PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_gine_formula_and_initial_order[Mutagenicity] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_gine_formula_and_initial_order[NCI1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_gine_formula_and_initial_order[PROTEINS] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_amax_ties_and_mean_gradient PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_numpy_population_reductions_and_rms PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_summed_bce_central_difference_and_unpenalized_intercept PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_independent_updates_tail_order_and_replay[Mutagenicity] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_independent_updates_tail_order_and_replay[NCI1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_independent_updates_tail_order_and_replay[PROTEINS] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_full_schedule_last_update_synthetic PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_wl_rounds_multiplicity_unknown_and_continuous PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_source_single_class_static_and_descriptor[Mutagenicity] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_source_single_class_static_and_descriptor[NCI1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_source_single_class_static_and_descriptor[PROTEINS] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_source.py::test_pca_repeated_roots_sign_padding_no_whitening PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_dimensions_and_order PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_bound_seed_bootstrap_and_influence PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_wrong_is_mean_of_metrics PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_auc_ties_translation_and_weighting PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_missing_pair_denominators PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_opposite_columns_permutation_constant_and_partial PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_energy_can_exceed_alignment PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_reject_wrong_shape_identity_and_nonfinite PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_sequential_decision_and_no_substitution PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_zero_column_fallback_and_holdout_partition PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_svd_control_and_id_ties PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_direction_ties_and_seed_incompleteness PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_exact_real_size_cancellation[NCI1-514] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_exact_real_size_cancellation[PROTEINS-142] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_exact_real_size_cancellation[Mutagenicity-543] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_exact_wrong_mean_source_binding_and_large_denominators PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_touching_zero_and_exact_one_pp PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_strict_micro_signs_and_hard_auc_cancellation PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_statistics.py::test_concentration_seven_losses_tied_best_and_zero_remaining PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_descriptor_multigraph_disconnected_and_unknown PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_threshold_four_value_upper_rounding PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_threshold_adjacent_signed_scores_and_count_ties PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_threshold_ties_no_split_and_drop_entire_groups PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_source_bank_rule_replay_and_target_independence PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_constant_blocks_and_empty_task_fallback PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_task_ridge_signed_equivariance_and_exact_zero PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_tasks.py::test_permutation_refilters_true_copies_and_complements PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fast_and_explicit_leverage_and_row_deletion[2-8] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fast_and_explicit_leverage_and_row_deletion[9-8] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fast_and_explicit_leverage_and_row_deletion[23-9] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fast_and_explicit_leverage_and_row_deletion[33-8] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_exclusion_with_fixed_features_and_sign_change PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_full_gradient_including_leverage_denominator PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_two_pass_matches_single_full_graph_batch[Mutagenicity] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_two_pass_matches_single_full_graph_batch[PROTEINS] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_two_pass_matches_single_full_graph_batch[NCI1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_components_wrong_frozen_donor_and_blind_checks[Mutagenicity] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_components_wrong_frozen_donor_and_blind_checks[PROTEINS] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_components_wrong_frozen_donor_and_blind_checks[NCI1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_zero_scale_rank_deficiency_and_full_schedule PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_holdout_isolation_rebuild_and_family_equal_weight PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f0-4-0] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f1-5-0] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f2-5-0] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f3-4-1] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f4-4-0] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fallback[f5-1-0] PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_fail_closed_and_empty_target PASSED
+../../../../../research/GDA/CELA/repository/experiments/GraphCPF-v12/tests/test_transfer.py::test_full_size_synthetic_solver_and_saturated_scale PASSED
+
+======================== 84 passed in 256.40s (0:04:16) ========================
+elapsed=257
+exit=0

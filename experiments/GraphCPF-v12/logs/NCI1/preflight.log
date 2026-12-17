@@ -1,0 +1,11 @@
++ bash scripts/run.sh check --dataset NCI1
+NCI1 Edge Shift ready
++ bash scripts/pipeline.sh snapshot
+snapshot db63f8382a18b527c2fc07e25ff03282360e3f1af2392728037c927a6b35f6c4
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
++ case "$mode" in
++ bash scripts/run.sh preflight --dataset NCI1
+NCI1 Edge Shift ready
+snapshot db63f8382a18b527c2fc07e25ff03282360e3f1af2392728037c927a6b35f6c4
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+preflight {'access': {'allowed': 8, 'denied': 2}, 'dataset': 'NCI1', 'domains': [{'digest': '16f6278a04623e66f5288edc3a8478c93b8c1b387ef58608b4e859897e6136da', 'edges': 53660, 'ids': 'af08e25ce78b444c1f62dc7912f174c64bfa08fa7d137a178510e5bfbd85faad', 'max_edges': 119, 'max_nodes': 111, 'median': 46.0, 'nodes': 49158, 'size': 1027}, {'digest': '7177a251a8291e5b742e1c552d155be8a6a237162f08bc1e8704b7d024fb00c3', 'edges': 34051, 'ids': '4172691708f778654caa6c32c1b25494e58fbea8d48b9daa68a792109fa75d03', 'max_edges': 38, 'max_nodes': 41, 'median': 33.0, 'nodes': 31403, 'size': 1027}, {'digest': 'ca772d67b45b5fdf30eee90afdf7dfaf1f76caa67e18c01c1c5667035bbb83a8', 'edges': 26483, 'ids': '00075503c1bbd81aaf63ebeacad5c58d4c0398a4886336fa66984525be1fd055', 'max_edges': 29, 'max_nodes': 34, 'median': 26.0, 'nodes': 24517, 'size': 1027}, {'digest': 'b8af03a8cfc9c9f834557c5c489565e789af71acf1097539b78be551df03477a', 'edges': 18559, 'ids': 'c0bc11295e8bb9936b7e5a36925ccb9264cfda1884ddf529d49a84b906487b69', 'max_edges': 23, 'max_nodes': 26, 'median': 19.0, 'nodes': 17669, 'size': 1029}], 'saturation': {'N0->N3': 1029, 'N3->N0': 1027}, 'snapshot': 'db63f8382a18b527c2fc07e25ff03282360e3f1af2392728037c927a6b35f6c4', 'seconds': 1.2872188319452107, 'free': 1950976065536}

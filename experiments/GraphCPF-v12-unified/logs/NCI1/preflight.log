@@ -1,0 +1,11 @@
++ bash scripts/run.sh check --dataset NCI1
+NCI1 Edge Shift ready
++ bash scripts/pipeline.sh snapshot
+snapshot 70300f10cf0d47d5b32b464726017b6e265fbcd9ee3f32dfc6ea87a1843801d4
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
++ case "$mode" in
++ bash scripts/run.sh preflight --dataset NCI1
+NCI1 Edge Shift ready
+snapshot 70300f10cf0d47d5b32b464726017b6e265fbcd9ee3f32dfc6ea87a1843801d4
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+preflight {'access': {'allowed': 8, 'denied': 2}, 'dataset': 'NCI1', 'domains': [{'digest': 'eca52d054e75f2f923f6802896afd760518f11aab6f265a3bba3f205d5bd0630', 'edges': 53660, 'ids': 'af08e25ce78b444c1f62dc7912f174c64bfa08fa7d137a178510e5bfbd85faad', 'max_edges': 119, 'max_nodes': 111, 'median': 46.0, 'nodes': 49158, 'size': 1027}, {'digest': '8ed3c26181f979b8f72860a0bd373babf3770c44ceac703feba1c19c7ad88d6d', 'edges': 34051, 'ids': '4172691708f778654caa6c32c1b25494e58fbea8d48b9daa68a792109fa75d03', 'max_edges': 38, 'max_nodes': 41, 'median': 33.0, 'nodes': 31403, 'size': 1027}, {'digest': '5548deb65bb9a67cdf0a2045fe70f606d6ccb173d318c5841679e1ebf4adf20f', 'edges': 26483, 'ids': '00075503c1bbd81aaf63ebeacad5c58d4c0398a4886336fa66984525be1fd055', 'max_edges': 29, 'max_nodes': 34, 'median': 26.0, 'nodes': 24517, 'size': 1027}, {'digest': '79b9ed9b076042b8bdf91e3c70b542738bfc163fcb4a36e8af42e5f0cdfa1e54', 'edges': 18559, 'ids': 'c0bc11295e8bb9936b7e5a36925ccb9264cfda1884ddf529d49a84b906487b69', 'max_edges': 23, 'max_nodes': 26, 'median': 19.0, 'nodes': 17669, 'size': 1029}], 'saturation': {'N0->N3': 1029, 'N3->N0': 1027}, 'snapshot': '70300f10cf0d47d5b32b464726017b6e265fbcd9ee3f32dfc6ea87a1843801d4', 'seconds': 0.9492827909998596, 'free': 1932431704064}

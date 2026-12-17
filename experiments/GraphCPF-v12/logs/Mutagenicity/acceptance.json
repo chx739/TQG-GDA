@@ -1,0 +1,102 @@
+{
+  "conservative": {
+    "seconds": 3611.585980254691,
+    "stages": {
+      "source": {
+        "cards": [
+          3433.518024098128,
+          3224.0926282387227,
+          3119.0652502402663,
+          3107.1684319898486
+        ],
+        "seconds": 3433.518024098128
+      },
+      "target": {
+        "cards": [
+          165.14817771781236,
+          177.0414301189594,
+          177.60307816276327,
+          178.067956156563
+        ],
+        "seconds": 178.067956156563
+      }
+    },
+    "total_proxy_seconds": 4758.944321536779
+  },
+  "dataset": "Mutagenicity",
+  "max_graph_ratio": 33.90625,
+  "median": {
+    "seconds": 3586.983670925256,
+    "stages": {
+      "source": {
+        "cards": [
+          3410.7149624163285,
+          3206.0924741420895,
+          3090.229447106831,
+          3037.039911597967
+        ],
+        "seconds": 3410.7149624163285
+      },
+      "target": {
+        "cards": [
+          162.06953414878808,
+          175.17609327775426,
+          175.3995578198228,
+          176.26870850892738
+        ],
+        "seconds": 176.26870850892738
+      }
+    },
+    "total_proxy_seconds": 4734.342012207344
+  },
+  "overhead_proxy_seconds": {
+    "assembly": 165.4098648118088,
+    "deployment_and_donors": 702.1184328546224,
+    "freeze": 38.197815765743144,
+    "prepare-graphs": 10.78173165973567,
+    "score": 120.17887103145767,
+    "static_and_tasks": 5.429844933241839,
+    "verify": 105.24178022547858
+  },
+  "policy": {
+    "benchmark": "70cfe8f6f38f62e3eb73abce9b83c472ab75e6a99412434cfd90ec6ac79ea4c5",
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shared": true,
+    "source": 8,
+    "target": 8,
+    "worker_mib": {
+      "source": 1024,
+      "target": 1024
+    }
+  },
+  "proof": {
+    "bench": {
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh $scratch/Mutagenicity-bench bench",
+      "log_sha256": "c1e0b33239836ba536473d6fd7aa6127f8c865a34bb7e122ab6b23f425e10100"
+    },
+    "cpu": {
+      "blind": "e21f9d67672bb95778367fa70bacf2e7246ea1bcf4b481514ee76522270043f0",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh $scratch/Mutagenicity-cpu cpu",
+      "elapsed": 246,
+      "log_sha256": "e99aa3eca03ee343bc1656a1d623b4cc867a0b510cc03840140d377db8aa41f6",
+      "passed": 84,
+      "skipped": 0,
+      "unit_log_sha256": "e8d083e139bd68edf59395f1a4a36b0361dcb9f7c26b5f2f9dcaa077c46bbc3a"
+    },
+    "cuda": {
+      "blind": "f5bfa4385aaf3ee05aebe1d960d35a033be2a6cec1792839bdce82f1b4db0e0c",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=Mutagenicity bash scripts/accept.sh $scratch/Mutagenicity-cuda cuda",
+      "elapsed": 106,
+      "log_sha256": "e16ae81cd53e432e1f698efdbd20003012477ac36d9a8435e5af6ad32a5f9b8a",
+      "passed": 6,
+      "skipped": 0,
+      "unit_log_sha256": "ac17d38be905f9c26be90431a1b15431488174af54294317fb551ea099659308"
+    }
+  },
+  "snapshot": "77a41fe54c5af0c3b0f55932ec17c232822024439c8cd8ee970aa7953bcd8ddd"
+}

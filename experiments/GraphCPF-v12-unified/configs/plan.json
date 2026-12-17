@@ -1,0 +1,456 @@
+{
+  "method": "GraphCPF-v12-unified",
+  "design_version": "1.0",
+  "task": "Edge Shift",
+  "K": 0,
+  "domains": 4,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "datasets": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "primary_datasets": [
+    "NCI1",
+    "PROTEINS"
+  ],
+  "additional_datasets": [
+    "Mutagenicity"
+  ],
+  "hard_directions": {
+    "Mutagenicity": [
+      "M0->M3",
+      "M3->M0"
+    ],
+    "NCI1": [
+      "N0->N3",
+      "N3->N0"
+    ],
+    "PROTEINS": [
+      "P0->P3",
+      "P1->P3",
+      "P2->P3"
+    ]
+  },
+  "units_per_dataset": 36,
+  "outputs_per_unit": 17,
+  "predictions_per_dataset": 612,
+  "total_predictions": 1836,
+  "metric": "ACC",
+  "primary": [
+    "Full",
+    "Strong"
+  ],
+  "keys": [
+    "Strong",
+    "WL",
+    "WL_Fusion",
+    "Ensemble",
+    "Descriptor_LR",
+    "Descriptor_Fusion",
+    "Direct",
+    "AnswerDirect",
+    "BiasOnly",
+    "GraphOnly",
+    "AnswerOnly",
+    "FrozenFeature",
+    "SelfExcluded",
+    "DualScale",
+    "Wrong1",
+    "Wrong2",
+    "Full"
+  ],
+  "derived": {
+    "WrongAvg": "mean_of_two_metrics_per_unit"
+  },
+  "comparisons": [
+    [
+      "Full",
+      "Strong"
+    ],
+    [
+      "Full",
+      "WL"
+    ],
+    [
+      "Full",
+      "WL_Fusion"
+    ],
+    [
+      "Full",
+      "Ensemble"
+    ],
+    [
+      "Full",
+      "Descriptor_LR"
+    ],
+    [
+      "Full",
+      "Descriptor_Fusion"
+    ],
+    [
+      "Full",
+      "Direct"
+    ],
+    [
+      "Full",
+      "AnswerDirect"
+    ],
+    [
+      "Full",
+      "BiasOnly"
+    ],
+    [
+      "Full",
+      "GraphOnly"
+    ],
+    [
+      "Full",
+      "AnswerOnly"
+    ],
+    [
+      "Full",
+      "FrozenFeature"
+    ],
+    [
+      "Full",
+      "SelfExcluded"
+    ],
+    [
+      "Full",
+      "DualScale"
+    ],
+    [
+      "Full",
+      "Wrong1"
+    ],
+    [
+      "Full",
+      "Wrong2"
+    ],
+    [
+      "Full",
+      "WrongAvg"
+    ],
+    [
+      "WL",
+      "Strong"
+    ],
+    [
+      "WL_Fusion",
+      "Strong"
+    ],
+    [
+      "Ensemble",
+      "Strong"
+    ],
+    [
+      "Descriptor_LR",
+      "Strong"
+    ],
+    [
+      "Descriptor_Fusion",
+      "Strong"
+    ],
+    [
+      "Direct",
+      "Strong"
+    ],
+    [
+      "AnswerDirect",
+      "Strong"
+    ],
+    [
+      "BiasOnly",
+      "Strong"
+    ],
+    [
+      "GraphOnly",
+      "Strong"
+    ],
+    [
+      "AnswerOnly",
+      "Strong"
+    ],
+    [
+      "FrozenFeature",
+      "Strong"
+    ],
+    [
+      "SelfExcluded",
+      "Strong"
+    ],
+    [
+      "DualScale",
+      "Strong"
+    ],
+    [
+      "Wrong1",
+      "Strong"
+    ],
+    [
+      "Wrong2",
+      "Strong"
+    ],
+    [
+      "WrongAvg",
+      "Strong"
+    ],
+    [
+      "Direct",
+      "AnswerDirect"
+    ]
+  ],
+  "selection": {
+    "search": false,
+    "early_stopping": false,
+    "cv": false,
+    "source_fraction": 1,
+    "target_input_fraction": 1,
+    "target_class_budget": 0
+  },
+  "tasks": {
+    "families": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "b": [
+      -0.5,
+      0,
+      0.5
+    ],
+    "rng": "PCG64",
+    "seed": 12026,
+    "reset": "source",
+    "random_signs": "r then t, choice([-1,1],size=len(x))",
+    "content_tanh_weight": 0.5,
+    "descriptor_blocks": [
+      "attribute_composition",
+      "degrees_0_to_4_and_ge5",
+      "endpoint_similarity",
+      "distances_1_2_3_rest"
+    ],
+    "std_eps": 1e-08,
+    "ddof": 0,
+    "source_size": "tanh(z_source(log1p(undirected_edges)))",
+    "target_size": "z_target(log1p(undirected_edges))",
+    "target_size_keys": [
+      "DualScale"
+    ],
+    "saturation_abs_gt": 0.99,
+    "threshold": "closest_source_positive_count_lower_midpoint_tie",
+    "positive": "strictly_greater",
+    "filter": "remove_all_source_equal_or_complement_groups_and_true_copies",
+    "ridge": 1.0,
+    "exclude_same_family": true,
+    "holdout_families": [
+      11,
+      12
+    ],
+    "holdout_rebuild": true,
+    "permutations": 1000,
+    "permutation_rng": [
+      12026,
+      "dataset_code",
+      "source",
+      41
+    ],
+    "rank_rtol": 1e-12
+  },
+  "source": {
+    "origin": "fresh",
+    "task_initialization": "identical_per_source_seed",
+    "message": "GIN",
+    "dropout": 0,
+    "pretrain_pool": "Mean",
+    "pretrain_loss": "mean_CE",
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 200,
+    "batch_size": 64,
+    "drop_last": false,
+    "precision": "float32",
+    "scale_floor": 1e-06,
+    "head": {
+      "dtype": "float64",
+      "loss": "sum_BCE",
+      "intercept": "unpenalized",
+      "C": 1,
+      "solver": "L-BFGS-B",
+      "jac": "analytic",
+      "maxiter": 1000,
+      "ftol": 1e-12,
+      "gtol": 1e-06
+    },
+    "ensemble": "Strong plus M independent seeds 1000+100*i+j for j=1..M",
+    "wl_rounds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "wl_fit": "source_vocab_l2_normalized_counts_LR",
+    "fusion": 0.5,
+    "depth": 3,
+    "width": 64,
+    "readout": "R1",
+    "epsilon": 0,
+    "edge_attributes": false
+  },
+  "transfer": {
+    "message": "GIN",
+    "depth": 2,
+    "width": 64,
+    "pool": "Mean",
+    "learned_features": 7,
+    "dimensions": {
+      "Full": 8,
+      "DualScale": 9
+    },
+    "norm_floor": 1.0,
+    "ridge_per_graph": 0.05,
+    "init_seed": [
+      12026,
+      "dataset_code",
+      "source",
+      "seed",
+      51
+    ],
+    "graph_batch": 64,
+    "optimizer": "AdamW",
+    "encoder_lr": 0.001,
+    "encoder_weight_decay": 0.0001,
+    "alpha_beta_init": 0.5,
+    "alpha_beta_bounds": [
+      0,
+      1
+    ],
+    "scalar_lr": 0.01,
+    "scalar_weight_decay": 0.0,
+    "updates": 100,
+    "checkpoints": [
+      0,
+      1,
+      20,
+      50,
+      100
+    ],
+    "loss": "full_target_mean_squared_auxiliary_error",
+    "nn_precision": "float32",
+    "solver_precision": "float64",
+    "solver": "Cholesky",
+    "min_one_minus_leverage": 1e-10,
+    "normalized_residual_max": 1e-10,
+    "pca_dims": 7,
+    "wrong_donors": "ascending other domain IDs, one frozen adapter at a time",
+    "epsilon": 0,
+    "edge_attributes": false
+  },
+  "scoring": {
+    "metrics": [
+      "ACC_pct",
+      "AUC_pct",
+      "within_bin_AUC_pct",
+      "raw_MSE"
+    ],
+    "threshold": 0.5,
+    "inclusive": true,
+    "clip": false,
+    "auc_tie": 0.5,
+    "scale_bins": 3,
+    "residual_bins": 4,
+    "near_threshold_radius": 0.1,
+    "wtl_tol": 1e-12,
+    "corr_eps": 1e-12,
+    "identity_tol": 1e-10,
+    "nan_allowed": false,
+    "strata": 19,
+    "bootstrap": {
+      "seed": 81011,
+      "shape": [
+        4,
+        2000,
+        3
+      ],
+      "cluster": "source_seed",
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "method": "linear"
+    }
+  },
+  "decision": {
+    "reference_section": "Unified §3 and original V12 §8",
+    "both_primary_positive": true,
+    "primary_gain_min_pp": 1.0,
+    "primary_ci_low_gt_pp": 0,
+    "also_beat": [
+      "WL_Fusion",
+      "Ensemble"
+    ],
+    "concentration_hold": {
+      "losses_at_least": 7,
+      "mean_without_best_le_pp": 0
+    },
+    "same_dataset_required": true,
+    "attribution_beat": [
+      "Direct",
+      "Descriptor_Fusion",
+      "WrongAvg"
+    ],
+    "wrong_avg_ci_low_gt_pp": 0,
+    "ranking_positive": [
+      "hard_AUC",
+      "hard_within_bin_AUC"
+    ],
+    "allow_substitution": false
+  },
+  "resources": {
+    "cards": [
+      1,
+      2,
+      4
+    ],
+    "per_card_candidates": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "reserved_vram_fraction": 0.2,
+    "throughput_tie_fraction": 0.05,
+    "benchmark": {
+      "warmup_steps": 10,
+      "windows": 3,
+      "steps_per_window": 50
+    },
+    "max_source_gnns_per_dataset": 876,
+    "max_target_gnns_per_dataset": 144,
+    "hard_time_limit": null
+  },
+  "isolation": {
+    "landlock_abi_min": 3,
+    "source_dir_mode": "0700",
+    "label_mode": "0600",
+    "external_receipts": true,
+    "independent_score_verify": true
+  }
+}

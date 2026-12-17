@@ -1,0 +1,11 @@
++ bash scripts/run.sh check --dataset PROTEINS
+PROTEINS Edge Shift ready
++ bash scripts/pipeline.sh snapshot
+snapshot 106a5e6b8ceffbe1bcb5aa06e6bed16859073a1b00cfafafb3f0e53d3f9e552f
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
++ case "$mode" in
++ bash scripts/run.sh preflight --dataset PROTEINS
+PROTEINS Edge Shift ready
+snapshot 106a5e6b8ceffbe1bcb5aa06e6bed16859073a1b00cfafafb3f0e53d3f9e552f
+PROTEINS {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'shared': True, 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+preflight {'access': {'allowed': 9, 'denied': 2}, 'dataset': 'PROTEINS', 'domains': [{'digest': '9b86d07a1ca2759a0c8cb952e321c09ba4a9668daa3ec38ddcd12aa7797429af', 'edges': 47176, 'ids': '379ed42d2af3967300642c6ae8673ee217b36f73c6f850cfe51fedc6e8d477e7', 'max_edges': 1049, 'max_nodes': 620, 'median': 136.0, 'nodes': 25306, 'size': 278}, {'digest': 'c39564cb394631673cb9ee8ae3bd8a4fe36fbebe1bf0518780efe7e947292e9f', 'edges': 18208, 'ids': '45a4199c192d75efc3fd577cfc8e54c49add33029ffc7956c01cae136d493f1e', 'max_edges': 87, 'max_nodes': 64, 'median': 64.0, 'nodes': 9581, 'size': 278}, {'digest': '9e2acf8bdc9b9ecd2ccdde6c1439224b3a64368378f51cdefd841822a7ebbe0c', 'edges': 10674, 'ids': 'f3b47f939b3dda6e60a449526a854b646c5dc577bb79a6f1e9046faea8d7fc9f', 'max_edges': 49, 'max_nodes': 29, 'median': 38.0, 'nodes': 5793, 'size': 278}, {'digest': 'e29577db7289e11db4f6fd3b040fedeed65b1483092743fcd8e956b7a2915d82', 'edges': 4986, 'ids': 'b22e3b41340c6e3251f856273a732c95a3e2e8698a2ed1e458e2b65f174f5e07', 'max_edges': 28, 'max_nodes': 23, 'median': 18.0, 'nodes': 2791, 'size': 279}], 'saturation': {'P0->P3': 279, 'P1->P3': 279, 'P2->P3': 238}, 'snapshot': '106a5e6b8ceffbe1bcb5aa06e6bed16859073a1b00cfafafb3f0e53d3f9e552f', 'seconds': 0.6805222062394023, 'free': 1932433428480}

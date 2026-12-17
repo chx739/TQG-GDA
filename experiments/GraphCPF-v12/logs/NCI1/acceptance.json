@@ -1,0 +1,102 @@
+{
+  "conservative": {
+    "seconds": 3051.6699282713234,
+    "stages": {
+      "source": {
+        "cards": [
+          2884.8003044780344,
+          2737.62643876113,
+          2665.223911333829,
+          2603.617604771629
+        ],
+        "seconds": 2884.8003044780344
+      },
+      "target": {
+        "cards": [
+          159.51216023927554,
+          166.1333864154294,
+          164.02327969530597,
+          166.86962379328907
+        ],
+        "seconds": 166.86962379328907
+      }
+    },
+    "total_proxy_seconds": 4816.701823591953
+  },
+  "dataset": "NCI1",
+  "max_graph_ratio": 32.15625,
+  "median": {
+    "seconds": 2978.390266639646,
+    "stages": {
+      "source": {
+        "cards": [
+          2814.313641370274,
+          2712.8767145462334,
+          2443.603986828588,
+          2535.4083126066253
+        ],
+        "seconds": 2814.313641370274
+      },
+      "target": {
+        "cards": [
+          154.79833424673416,
+          162.84465004689991,
+          161.45248605730012,
+          164.07662526937202
+        ],
+        "seconds": 164.07662526937202
+      }
+    },
+    "total_proxy_seconds": 4743.422161960276
+  },
+  "overhead_proxy_seconds": {
+    "assembly": 402.25450687026023,
+    "deployment_and_donors": 991.5986078720744,
+    "freeze": 50.19974778649339,
+    "prepare-graphs": 19.54377288230171,
+    "score": 200.11019260239846,
+    "static_and_tasks": 5.634493057455984,
+    "verify": 95.69057424964558
+  },
+  "policy": {
+    "benchmark": "00dd0b7457e418eeb92178481acef5b9fa935a6c0c8fbd2b322993033af189a7",
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shared": true,
+    "source": 8,
+    "target": 8,
+    "worker_mib": {
+      "source": 1024,
+      "target": 1024
+    }
+  },
+  "proof": {
+    "bench": {
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=NCI1 bash scripts/accept.sh $scratch/NCI1-bench bench",
+      "log_sha256": "1ae17f7147e3980db74cfc8d1ac1f5add924d7e9e8fa6cc4956c2f0936925fe3"
+    },
+    "cpu": {
+      "blind": "dc23be9c5c92813959cecde693ab7ee626f6a355e7cccabae7b77a2e728af81d",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=NCI1 bash scripts/accept.sh $scratch/NCI1-cpu cpu",
+      "elapsed": 242,
+      "log_sha256": "60256c5e120fa4a9755499a1a227a971760af1187bb7b283240b05489aaca4b6",
+      "passed": 84,
+      "skipped": 0,
+      "unit_log_sha256": "f2cec7585bf8dca8995af47635e06da0446c5a83b8ee6ea2aa155e0c2d8e5a5c"
+    },
+    "cuda": {
+      "blind": "cb5ead173d230436116a09a18b2c9f3856669e38a1604e1bcf907796c8af09ab",
+      "command": "V12_SHARED_GPUS=1 V12_GPUS=0,1,2,3 GRAPHCPF_DATASET=NCI1 bash scripts/accept.sh $scratch/NCI1-cuda cuda",
+      "elapsed": 149,
+      "log_sha256": "59be379ba366a4a72f44e23a8e3e0916a7884b0a4126be87f8babc9a2ebb7d15",
+      "passed": 6,
+      "skipped": 0,
+      "unit_log_sha256": "2489686ece18758294b8f4e48a255090c9923464c40659344a8dbbed958a4005"
+    }
+  },
+  "snapshot": "db63f8382a18b527c2fc07e25ff03282360e3f1af2392728037c927a6b35f6c4"
+}
