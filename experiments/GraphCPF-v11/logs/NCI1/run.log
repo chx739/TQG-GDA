@@ -1,0 +1,144 @@
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 81d8ff9dc3c2cc160eb4e4b637e74c27c721b01164840349efca94ab89e2375b {'cards': [0, 1, 2, 3], 'evidence': '549bbf274d7b34cc3db5c5e4fb1c6dec12354f162a3fef645c5c496b97bb27bb', 'selected': {'blind_continue': 6, 'main_init': 3, 'source_continue': 6}}
+ M ../../docs/agent_workflow.md
+ M ../../docs/experiment_sop.md
+ M ../GraphCPF-v8/README.md
+ M ../GraphCPF-v8/reports/SUMMARY.md
+ M ../README.md
+ M ../_template/README.md
+ M ../_template/datasets/README.md
+ M ../_template/datasets/plan.example.json
+ M ../_template/docs/EXPERIMENT_DESIGN.md
+?? ../../build/
+?? ../../cela/
+?? ../../cela_gda.egg-info/
+?? ../GraphCPF-NCI1/
+?? ../GraphCPF-backbone/logs/.gitkeep
+?? ../GraphCPF-backbone/src/.gitkeep
+?? ../GraphCPF-backbone/tests/.gitkeep
+?? ../GraphCPF-pool-readout/reports/preapproval/new_fit_baseline.json
+?? ../GraphCPF-v10/configs/.gitkeep
+?? ../GraphCPF-v10/docs/.gitkeep
+?? ../GraphCPF-v10/logs/.gitkeep
+?? ../GraphCPF-v10/reports/.gitkeep
+?? ../GraphCPF-v10/src/.gitkeep
+?? ../GraphCPF-v10/tests/.gitkeep
+?? ./
+?? ../GraphCPF-v6/reports/.formal-admission
+?? ../GraphCPF-v8/datasets/PROTEINS-LP1/
+?? ../GraphCPF-v8/datasets/REVIEW.md
+?? ../GraphCPF-v8/extensions/
+?? ../GraphCPF-v8/logs/NCI1/cpu_final.log
+?? ../GraphCPF-v8/logs/NCI1/cuda_final.log
+?? ../GraphCPF-v8/logs/NCI1/microbench.log
+?? ../GraphCPF-v8/logs/NCI1/preflight.log
+?? ../GraphCPF-v8/logs/NCI1/preflight_import_error.log
+?? ../GraphCPF-v8/logs/NCI1/replay_initial.log
+?? ../GraphCPF-v8/logs/NCI1/unit_tests_cpu.log
+?? ../GraphCPF-v8/logs/PROTEINS-LP1/
+?? ../GraphCPF-v8/logs/PROTEINS/
+?? ../GraphCPF-v8/reports/PROTEINS-LP1/
+?? "../s10a_\350\267\257\347\272\277B\344\270\211\350\275\275\344\275\223\346\227\240\346\240\207\347\255\276\351\242\204\346\243\200\344\270\216\345\220\214\350\247\204\346\250\241\351\252\214\350\257\201_20261206/"
+?? "../s10b_\345\244\226\351\203\250\351\241\266\344\274\232\345\237\272\347\272\277\345\257\271\347\205\247_TENT_EATA_SizeShiftReg_20261206/"
+?? "../s11a_\350\247\204\346\250\241\345\267\256WL\344\270\215\345\217\230\346\255\243\345\210\231\345\211\215\347\275\256\351\252\214\350\257\201_20261206/"
+?? "../s11b_v2_\347\250\200\346\234\211\351\230\263\346\200\247\346\204\237\347\237\245\344\270\216\346\226\271\345\220\221\351\224\232\345\256\232\344\270\273\345\212\250\346\266\210\346\255\247_20261206/"
+?? "../s11b_\346\236\201\345\260\221\347\233\256\346\240\207\346\240\207\347\255\276\344\270\273\345\212\250\346\266\210\346\255\247\345\211\215\347\275\256\351\252\214\350\257\201_20261206/"
+?? "../s14_ICML\345\237\272\347\272\277\344\270\212\351\231\220\344\270\216\345\256\214\346\225\264\346\266\210\350\236\215\346\224\266\345\256\230\351\252\214\350\257\201_20261207/"
+?? "../s15_Mutagenicity\345\261\200\351\203\250\346\242\257\345\272\246\351\207\215\347\273\204\346\234\272\345\210\266\351\252\214\350\257\201_20261207/"
+?? "../s16_GINE\346\261\240\345\214\226\345\215\225\345\217\230\351\207\217\345\257\271\347\205\247\344\270\216\350\241\250\347\244\272\344\270\212\351\231\220\351\252\214\350\257\201_20261208/"
+?? "../s2_Mutagenicity\345\215\225\346\272\220P1\344\270\216\345\274\272\345\237\272\347\272\277_20261128/"
+?? "../s6_ogbg-molhiv\350\212\202\347\202\271\350\247\204\346\250\241\350\277\201\347\247\273_20261201/"
+?? "../s7_Mutagenicity\347\233\264\346\216\245\344\274\260\350\256\241\345\274\272\346\272\220\346\216\222\345\272\217\347\232\204\345\207\200\347\272\240\351\224\231_20261202/"
+?? "../s8_Mutagenicity\347\233\256\346\240\207\347\273\223\346\236\204\345\257\271\346\257\224\345\274\225\345\257\274\347\232\204\346\272\220\347\233\221\347\235\243\346\256\213\345\267\256\351\200\202\351\205\215_20261204/"
+?? "../s8b_Mutagenicity\347\272\277\346\200\247\344\270\212\351\231\220\350\247\243\345\211\226\344\270\216\346\240\270\351\224\220\345\272\246\345\217\215\344\272\213\345\256\236\350\257\212\346\226\255_20261205/"
+?? "../s8c_ogbg-molhiv\347\272\277\346\200\247\344\270\212\351\231\220\350\247\243\345\211\226\344\270\216\346\234\272\345\210\266\350\257\212\346\226\255_20261205/"
+?? "../s9_CELAv4\345\211\215\347\275\256\347\224\237\346\235\200\351\227\250\346\247\233\346\243\200\351\252\214_20261206/"
+?? ../../legacy/
+?? ../../smoke-runs/
+?? ../../tests/
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+assets {'access': {'allowed': 8, 'denied': 2}, 'domains': [{'digest': '16f6278a04623e66f5288edc3a8478c93b8c1b387ef58608b4e859897e6136da', 'domain': 0, 'max_edges': 119, 'max_nodes': 111, 'size': 1027}, {'digest': '7177a251a8291e5b742e1c552d155be8a6a237162f08bc1e8704b7d024fb00c3', 'domain': 1, 'max_edges': 38, 'max_nodes': 41, 'size': 1027}, {'digest': 'ca772d67b45b5fdf30eee90afdf7dfaf1f76caa67e18c01c1c5667035bbb83a8', 'domain': 2, 'max_edges': 29, 'max_nodes': 34, 'size': 1027}, {'digest': 'b8af03a8cfc9c9f834557c5c489565e789af71acf1097539b78be551df03477a', 'domain': 3, 'max_edges': 23, 'max_nodes': 26, 'size': 1029}]}
+preflight NCI1 replayed 36 seconds 2.998441178817302
+phase graphs seconds 0.7842024099081755
+workers 4 cap 4 access {'allowed': 8, 'denied': 72}
+phase source-spectrum seconds 1.3730365643277764
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 24 cap 3 access {'allowed': 84, 'denied': 500}
+phase main_init seconds 45.71149549679831
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 10
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 168 cap 6 access {'allowed': 840, 'denied': 11256}
+phase source_continue seconds 500.9424264486879
+SOURCE READY cedab82f2d72b822f32777332763c5c379598574a4bc8edb36b2f2b027b4d181
+workers 4 cap 4 access {'allowed': 8, 'denied': 1628}
+phase target-spectrum seconds 0.9055074076168239
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 504 cap 6 access {'allowed': 3024, 'denied': 205128}
+phase blind_continue seconds 1734.95646374207
+workers 72 cap 8 access {'allowed': 1368, 'denied': 100944}
+phase inference-including-wrong seconds 17.73096364410594
+workers 72 cap 8 access {'allowed': 360, 'denied': 107136}
+phase probe seconds 36.95425167912617
+phase freeze seconds 5.19600300071761
+BLIND FREEZE 06c2adfa71aced76d6b8a36a68beb43e81acf81013d14342db277fd333f40722
+validated before evaluation
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 305, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 473, in score
+    files = ledger11.score(C, A, rows, summary, blind)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/ledger11.py", line 224, in score
+    rows = [unit_scores(u, cfg, plan, smoke, domains) for u in ordered(units)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/ledger11.py", line 174, in unit_scores
+    history = None if mol else check_history(scores["Strong_Init"], u.get("historical"), smoke)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/ledger11.py", line 123, in check_history
+    require(errors[k] <= 1e-9, "Strong_Init historical " + k)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/stats11.py", line 13, in require
+    raise ValueError(reason)
+ValueError: Strong_Init historical auc
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 243, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 236, in main
+    blind = f.run(evidence["replay"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 586, in run
+    scores = self.timed("score", lambda: one("score", partial(self.score, blind, False)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 484, in timed
+    result = fn()
+             ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 586, in <lambda>
+    scores = self.timed("score", lambda: one("score", partial(self.score, blind, False)))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 338, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 333, in launch
+    require(not errors, str(errors))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('score', 1)]

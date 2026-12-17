@@ -1,0 +1,49 @@
+2026-12-16T16:51:00+08:00
+dataset=NCI1 cards=0,1,2,3 bash scripts/pipeline.sh fixture --digest-dir /tmp/v11flow.5tD5reP6/full2/NCI1/cuda --bench /tmp/v11flow.5tD5reP6/full2/NCI1/bench/benchmark.json --snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+2026-12-16T16:52:32+08:00
+exit=0
+2026-12-16T16:52:32+08:00
+dataset=NCI1 cards=0,1,2,3 bash scripts/pipeline.sh recheck --digest-dir /tmp/v11flow.5tD5reP6/full2/NCI1/cuda --bench /tmp/v11flow.5tD5reP6/full2/NCI1/bench/benchmark.json --snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+validated before evaluation
+INDEPENDENT VERIFY 7a4b9f02b90647224b8a0d6c8fedad76748c0cebfa21ee5a34e79ba4049ea3a1 units=36 predictions=1224 rescored=True
+2026-12-16T16:52:38+08:00
+exit=0
+2026-12-16T16:52:38+08:00
+dataset=NCI1 cards=0,1,2,3 bash scripts/pipeline.sh certify --digest-dir /tmp/v11flow.5tD5reP6/full2/NCI1/cuda --bench /tmp/v11flow.5tD5reP6/full2/NCI1/bench/benchmark.json --snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+NCI1 {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 12 cap 1 access {'allowed': 36, 'denied': 18432}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 6
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 1
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 2
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 20 cap 1 access {'allowed': 100, 'denied': 30360}
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 4
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 6
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 4
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 6
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 28 cap 1 access {'allowed': 168, 'denied': 42028}
+serial bitwise NCI1 weights and predictions [15, 15, 15, 15]
+2026-12-16T16:53:04+08:00
+exit=0

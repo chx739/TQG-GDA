@@ -1,0 +1,916 @@
+{
+  "method": "GraphCPF-v11",
+  "name": "Target-Conditioned Message Response Training",
+  "design_version": "1.3",
+  "base_revision": "279a7e7cbeb15846161680a92914a75060467623",
+  "design": "docs/EXPERIMENT_DESIGN.md",
+  "original": "docs/GraphCPF_v11_Target_Conditioned_Message_Training_CN.md",
+  "batches": {
+    "A": [
+      "Mutagenicity",
+      "NCI1",
+      "PROTEINS"
+    ],
+    "B": [
+      "molhiv"
+    ]
+  },
+  "task": "Edge Shift",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary": "Target",
+  "ordered_tests": [
+    "Target-Native",
+    "Target-Source"
+  ],
+  "default_keys": [
+    "Init",
+    "Native",
+    "Source",
+    "Target",
+    "Mean",
+    "Random",
+    "Wrong1",
+    "Wrong2"
+  ],
+  "default_pairs": [
+    [
+      "Target",
+      "Native"
+    ],
+    [
+      "Target",
+      "Source"
+    ],
+    [
+      "Target",
+      "Mean"
+    ],
+    [
+      "Target",
+      "Random"
+    ],
+    [
+      "Target",
+      "WrongAvg"
+    ],
+    [
+      "Target",
+      "Init"
+    ],
+    [
+      "Native",
+      "Init"
+    ],
+    [
+      "Source",
+      "Native"
+    ],
+    [
+      "Mean",
+      "Native"
+    ]
+  ],
+  "spectrum": {
+    "laplacian": "symmetric_normalized_isolates_zero",
+    "dtype": "float64",
+    "decomposition": "full",
+    "zero_count": "connected_components",
+    "check_atol": 1e-08,
+    "positive_group_max_span": 1e-07,
+    "group_value": "mean_keep_multiplicity",
+    "quantile": "ceil((2*l+b)*mJ/(2*mG)), 1-based",
+    "tau": "ln(2)/2",
+    "zero_gain": 1,
+    "identity": [
+      "empty_positive_spectrum",
+      "same_graph",
+      "alpha_zero",
+      "all_gains_one"
+    ],
+    "position": "neighbors_only_before_root_all_layers",
+    "mean": "mean_log_gain_positive_modes",
+    "random": "independent_sign_per_positive_group",
+    "log_gain_raw": "-kappa*tau*alpha*(donor_quantile-source_group_value)",
+    "log_gain_clip": [
+      "-alpha*ln(2)",
+      "alpha*ln(2)"
+    ],
+    "gain": "exp(clipped_log_gain)",
+    "clip_count": "strict outside; positive mode multiplicity, nonempty, nonself, alpha>0"
+  },
+  "host": {
+    "model": "GINE",
+    "root": 1,
+    "trainable_eps": false,
+    "dropout": 0,
+    "block": [
+      "linear",
+      "relu",
+      "linear",
+      "layernorm",
+      "relu"
+    ],
+    "norm_eps": 1e-05,
+    "encoder_dtype": "float32",
+    "inference": "CPU native batch 64",
+    "Main": {
+      "layers": 3,
+      "width": 64,
+      "message": "GINE",
+      "pooling": "mean",
+      "head": "mean_linear_1",
+      "head_in": 64,
+      "head_bias": true,
+      "head_dtype": "float32",
+      "origin": "random_source_supervised",
+      "pretrain": {
+        "epochs": 200,
+        "batch": 64,
+        "loss": "mean_BCEWithLogits",
+        "forwards": 1,
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "schedule": "constant",
+        "weight_decay_all": 0.0001,
+        "selection": "fixed_last",
+        "drop_last": false,
+        "streams": [
+          0,
+          1
+        ],
+        "augmentation": false,
+        "reset_optimizer_for_continuation": true
+      }
+    },
+    "Strong": {
+      "origin": "dataset_history",
+      "head_dtype": "float64",
+      "scales": "historical_fixed",
+      "backbone_pretraining_pooling": "mean_max",
+      "trainable_after_restore": true
+    }
+  },
+  "training": {
+    "epochs": 100,
+    "batch": 64,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "exclude": [
+      "bias",
+      "norm"
+    ],
+    "lr": 0.0003,
+    "end_ratio": 0.1,
+    "cosine": "step_inclusive",
+    "warmup_fraction": 0.2,
+    "alpha_max": 1,
+    "loss": "BCEWithLogits",
+    "loss_weights": [
+      0.5,
+      0.5
+    ],
+    "updates_per_step": 1,
+    "selection": "fixed_last",
+    "target_donors": "permutation_queue",
+    "source_donors": "independent_permutation_reject_entire_draw_if_any_self_match_singleton_identity",
+    "rng": "PCG64 SeedSequence([81011,11,dataset_code,seed,source,stream])",
+    "streams": [
+      "source_init",
+      "source_pretrain",
+      "batch_order",
+      "alpha",
+      "source_derangement",
+      "target_queue",
+      "random_sign"
+    ],
+    "kappa": 1
+  },
+  "search": {
+    "batch": "A",
+    "grid": [
+      {
+        "id": "L1_K1",
+        "lr": 0.0001,
+        "alpha_max": 1,
+        "kappa": 1,
+        "target": "Target_L1_K1",
+        "source": "Source_L1_K1",
+        "native": "Native_L1",
+        "primary": false
+      },
+      {
+        "id": "L1_K2",
+        "lr": 0.0001,
+        "alpha_max": 1,
+        "kappa": 2,
+        "target": "Target_L1_K2",
+        "source": "Source_L1_K2",
+        "native": "Native_L1",
+        "primary": false
+      },
+      {
+        "id": "L1_K4",
+        "lr": 0.0001,
+        "alpha_max": 1,
+        "kappa": 4,
+        "target": "Target_L1_K4",
+        "source": "Source_L1_K4",
+        "native": "Native_L1",
+        "primary": false
+      },
+      {
+        "id": "L3_K1",
+        "lr": 0.0003,
+        "alpha_max": 1,
+        "kappa": 1,
+        "target": "Target",
+        "source": "Source",
+        "native": "Native",
+        "primary": true
+      },
+      {
+        "id": "L3_K2",
+        "lr": 0.0003,
+        "alpha_max": 1,
+        "kappa": 2,
+        "target": "Target_L3_K2",
+        "source": "Source_L3_K2",
+        "native": "Native",
+        "primary": false
+      },
+      {
+        "id": "L3_K4",
+        "lr": 0.0003,
+        "alpha_max": 1,
+        "kappa": 4,
+        "target": "Target_L3_K4",
+        "source": "Source_L3_K4",
+        "native": "Native",
+        "primary": false
+      },
+      {
+        "id": "L10_K1",
+        "lr": 0.001,
+        "alpha_max": 1,
+        "kappa": 1,
+        "target": "Target_L10_K1",
+        "source": "Source_L10_K1",
+        "native": "Native_L10",
+        "primary": false
+      },
+      {
+        "id": "L10_K2",
+        "lr": 0.001,
+        "alpha_max": 1,
+        "kappa": 2,
+        "target": "Target_L10_K2",
+        "source": "Source_L10_K2",
+        "native": "Native_L10",
+        "primary": false
+      },
+      {
+        "id": "L10_K4",
+        "lr": 0.001,
+        "alpha_max": 1,
+        "kappa": 4,
+        "target": "Target_L10_K4",
+        "source": "Source_L10_K4",
+        "native": "Native_L10",
+        "primary": false
+      }
+    ],
+    "keys": [
+      "Init",
+      "Native",
+      "Source",
+      "Target",
+      "Mean",
+      "Random",
+      "Wrong1",
+      "Wrong2",
+      "Native_L1",
+      "Source_L1_K1",
+      "Target_L1_K1",
+      "Source_L1_K2",
+      "Target_L1_K2",
+      "Source_L1_K4",
+      "Target_L1_K4",
+      "Source_L3_K2",
+      "Target_L3_K2",
+      "Source_L3_K4",
+      "Target_L3_K4",
+      "Native_L10",
+      "Source_L10_K1",
+      "Target_L10_K1",
+      "Source_L10_K2",
+      "Target_L10_K2",
+      "Source_L10_K4",
+      "Target_L10_K4"
+    ],
+    "pairs": [
+      [
+        "Target",
+        "Native"
+      ],
+      [
+        "Target",
+        "Source"
+      ],
+      [
+        "Target",
+        "Mean"
+      ],
+      [
+        "Target",
+        "Random"
+      ],
+      [
+        "Target",
+        "WrongAvg"
+      ],
+      [
+        "Target",
+        "Init"
+      ],
+      [
+        "Native",
+        "Init"
+      ],
+      [
+        "Source",
+        "Native"
+      ],
+      [
+        "Mean",
+        "Native"
+      ],
+      [
+        "Native_L1",
+        "Native"
+      ],
+      [
+        "Target_L1_K1",
+        "Native_L1"
+      ],
+      [
+        "Target_L1_K1",
+        "Source_L1_K1"
+      ],
+      [
+        "Target_L1_K1",
+        "Init"
+      ],
+      [
+        "Target_L1_K1",
+        "Target"
+      ],
+      [
+        "Target_L1_K2",
+        "Native_L1"
+      ],
+      [
+        "Target_L1_K2",
+        "Source_L1_K2"
+      ],
+      [
+        "Target_L1_K2",
+        "Init"
+      ],
+      [
+        "Target_L1_K2",
+        "Target"
+      ],
+      [
+        "Target_L1_K4",
+        "Native_L1"
+      ],
+      [
+        "Target_L1_K4",
+        "Source_L1_K4"
+      ],
+      [
+        "Target_L1_K4",
+        "Init"
+      ],
+      [
+        "Target_L1_K4",
+        "Target"
+      ],
+      [
+        "Target_L3_K2",
+        "Native"
+      ],
+      [
+        "Target_L3_K2",
+        "Source_L3_K2"
+      ],
+      [
+        "Target_L3_K2",
+        "Init"
+      ],
+      [
+        "Target_L3_K2",
+        "Target"
+      ],
+      [
+        "Target_L3_K4",
+        "Native"
+      ],
+      [
+        "Target_L3_K4",
+        "Source_L3_K4"
+      ],
+      [
+        "Target_L3_K4",
+        "Init"
+      ],
+      [
+        "Target_L3_K4",
+        "Target"
+      ],
+      [
+        "Native_L10",
+        "Native"
+      ],
+      [
+        "Target_L10_K1",
+        "Native_L10"
+      ],
+      [
+        "Target_L10_K1",
+        "Source_L10_K1"
+      ],
+      [
+        "Target_L10_K1",
+        "Init"
+      ],
+      [
+        "Target_L10_K1",
+        "Target"
+      ],
+      [
+        "Target_L10_K2",
+        "Native_L10"
+      ],
+      [
+        "Target_L10_K2",
+        "Source_L10_K2"
+      ],
+      [
+        "Target_L10_K2",
+        "Init"
+      ],
+      [
+        "Target_L10_K2",
+        "Target"
+      ],
+      [
+        "Target_L10_K4",
+        "Native_L10"
+      ],
+      [
+        "Target_L10_K4",
+        "Source_L10_K4"
+      ],
+      [
+        "Target_L10_K4",
+        "Init"
+      ],
+      [
+        "Target_L10_K4",
+        "Target"
+      ]
+    ],
+    "selection": "descriptive_only",
+    "stable_dual_positive_min": 6,
+    "required_neighbors": [
+      "L1_K1",
+      "L10_K1",
+      "L3_K2"
+    ],
+    "primary_cell": "L3_K1",
+    "stable_requires_primary_dual_positive": true,
+    "dual_positive": "Target-Native > tie and Target-Source > tie",
+    "kappa_contrasts": [
+      {
+        "cell": "L1_K2",
+        "baseline": "L1_K1"
+      },
+      {
+        "cell": "L1_K4",
+        "baseline": "L1_K1"
+      },
+      {
+        "cell": "L3_K2",
+        "baseline": "L3_K1"
+      },
+      {
+        "cell": "L3_K4",
+        "baseline": "L3_K1"
+      },
+      {
+        "cell": "L10_K2",
+        "baseline": "L10_K1"
+      },
+      {
+        "cell": "L10_K4",
+        "baseline": "L10_K1"
+      }
+    ],
+    "derived_estimands": [
+      "Target[k]-Target[1]",
+      "Source[k]-Source[1]",
+      "(Target[k]-Source[k])-(Target[1]-Source[1])"
+    ],
+    "track": "Main"
+  },
+  "inference": {
+    "wrong": "same track, other two donors in ascending ID order, average per-unit metrics",
+    "threshold": "margin > 0",
+    "metrics": [
+      "ACC_pct",
+      "ROC_AUC_pct",
+      "NLL_nat",
+      "Brier",
+      "ECE10"
+    ],
+    "strata": 19,
+    "tie": 1e-12,
+    "draw_seed": 81011,
+    "draw_shape": [
+      4,
+      2000,
+      3
+    ],
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "min_gain_pp": 0.5,
+    "lower_bound_strict": 0,
+    "min_positive_directions": 7,
+    "min_positive_seeds": 2,
+    "min_TU_pass": 2,
+    "veto": "any TU Main default Q1 or Q2 upper bound < 0",
+    "require_all_TU_verified": true,
+    "tu_seed_sensitivity": "share draw[0] across four sources and omit each seed for both tracks Q1/Q2/Q6, cross-track pairs and increments, Main kappa contrasts",
+    "decision_track": "Main",
+    "decision_cell": "L3_K1",
+    "historical_improvement": "Target - Strong_Init paired lower bound > 0, per TU dataset, separate from Q6"
+  },
+  "diagnostics": {
+    "epochs": [
+      1,
+      20,
+      50,
+      100
+    ],
+    "near_threshold": 0.5,
+    "buckets": 3,
+    "scope": "per track, all continuation arms and registered cells",
+    "gradient_batch": "second batch or first when only one; retain identity",
+    "clip_by": [
+      "positive_mode_multiplicity",
+      "graph_occurrence"
+    ],
+    "clip_windows": [
+      "full_schedule",
+      "probe_epochs"
+    ],
+    "probe_fields": [
+      "raw_log_gain",
+      "clipped_log_gain",
+      "clip_lower",
+      "clip_upper",
+      "operator_rms",
+      "message_relative_change",
+      "nullspace_energy",
+      "negative_fraction",
+      "local_block_change",
+      "hidden_relative_change",
+      "graph_relative_change",
+      "margin_delta",
+      "flip_rate",
+      "bce",
+      "gradient_norm",
+      "gradient_difference_norm",
+      "gradient_cosine",
+      "combined_gradient_norm"
+    ],
+    "init_probe": {
+      "epochs": [
+        1,
+        20,
+        50,
+        100
+      ],
+      "source_target": [
+        "relative_delta_distance",
+        "delta_cosine",
+        "eta_source",
+        "eta_target"
+      ],
+      "kappa": {
+        "Main": {
+          "A": [
+            1,
+            2,
+            4
+          ],
+          "B": [
+            1
+          ]
+        },
+        "Strong": {
+          "A": [
+            1
+          ]
+        }
+      },
+      "default_controls": [
+        "Mean",
+        "Random"
+      ],
+      "reuse_across_lr": true,
+      "reuse_across_tracks": false
+    },
+    "undefined": "null_with_reason_and_count"
+  },
+  "resources": {
+    "cards": [
+      1,
+      2,
+      4
+    ],
+    "max_jobs_per_card": 8,
+    "ddp": false,
+    "landlock_min_abi": 3,
+    "batch_A_planning_hours": 10,
+    "reserve_hours": 1,
+    "hard_limit": false,
+    "per_dataset": {
+      "A": {
+        "new_init": 12,
+        "replayed_init": 12,
+        "continuations": 672,
+        "outputs_per_unit": 34,
+        "predictions": 1224,
+        "comparisons": 57,
+        "kappa_contrast_rows": 6,
+        "track_contrast_rows": 3
+      },
+      "B": {
+        "new_init": 12,
+        "replayed_init": 0,
+        "continuations": 132,
+        "outputs_per_unit": 8,
+        "predictions": 288,
+        "comparisons": 9,
+        "kappa_contrast_rows": 0,
+        "track_contrast_rows": 0
+      }
+    },
+    "total": {
+      "units": 144,
+      "new_init": 48,
+      "replayed_init": 36,
+      "continuations": 2148,
+      "predictions": 3960
+    },
+    "benchmark": {
+      "jobs_per_card": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "stages": [
+        "main_init",
+        "source_continue",
+        "blind_continue"
+      ],
+      "jobs_per_source": {
+        "A": [
+          3,
+          42,
+          126
+        ],
+        "B": [
+          3,
+          6,
+          27
+        ]
+      },
+      "independent_by": [
+        "dataset",
+        "stage"
+      ],
+      "input": "unlabeled_graphs_synthetic_classes",
+      "warmup_rounds_min": 1,
+      "measured_rounds_min": 3,
+      "complete_steps_per_process_per_round_min": 50,
+      "synchronize_cuda": true,
+      "simultaneous_active_cards": true,
+      "test_largest_batch_and_tail": true,
+      "min_free_vram_fraction_each_card": 0.2,
+      "peak_includes_all_processes": true,
+      "exclude_capacity_above_distinct_tasks": true,
+      "throughput": "min_over_cards(median_over_rounds(card_total_complete_steps / card_wall_seconds))",
+      "prefer_lower_if_speedup_lt": 0.05,
+      "selection": "min(n for n in safe_eligible if max_rate < 1.05*rate[n])",
+      "certify_selected_vs_serial_bitwise": true,
+      "lock_selected_per_dataset": true
+    },
+    "scheduling": {
+      "one_source_per_card": true,
+      "parallel_axes": [
+        "seed",
+        "track",
+        "independent_recipe",
+        "authorized_target_in_blind"
+      ],
+      "same_model_steps": "serial",
+      "merge": "canonical_task_key",
+      "repeat_formal_jobs": false
+    }
+  },
+  "tracks": {
+    "Main": {
+      "batches": [
+        "A",
+        "B"
+      ],
+      "prefix": "",
+      "initial_state": "Init",
+      "cells": {
+        "A": [
+          "L1_K1",
+          "L1_K2",
+          "L1_K4",
+          "L3_K1",
+          "L3_K2",
+          "L3_K4",
+          "L10_K1",
+          "L10_K2",
+          "L10_K4"
+        ],
+        "B": [
+          "L3_K1"
+        ]
+      },
+      "uses_history": false,
+      "primary": true
+    },
+    "Strong": {
+      "batches": [
+        "A"
+      ],
+      "prefix": "Strong_",
+      "initial_state": "Strong_Init",
+      "cells": {
+        "A": [
+          "L3_K1"
+        ]
+      },
+      "uses_history": true,
+      "primary": false,
+      "keys": [
+        "Strong_Init",
+        "Strong_Native",
+        "Strong_Source",
+        "Strong_Target",
+        "Strong_Mean",
+        "Strong_Random",
+        "Strong_Wrong1",
+        "Strong_Wrong2"
+      ],
+      "pairs": [
+        [
+          "Strong_Target",
+          "Strong_Native"
+        ],
+        [
+          "Strong_Target",
+          "Strong_Source"
+        ],
+        [
+          "Strong_Target",
+          "Strong_Mean"
+        ],
+        [
+          "Strong_Target",
+          "Strong_Random"
+        ],
+        [
+          "Strong_Target",
+          "Strong_WrongAvg"
+        ],
+        [
+          "Strong_Target",
+          "Strong_Init"
+        ],
+        [
+          "Strong_Native",
+          "Strong_Init"
+        ],
+        [
+          "Strong_Source",
+          "Strong_Native"
+        ],
+        [
+          "Strong_Mean",
+          "Strong_Native"
+        ]
+      ]
+    },
+    "paired_streams": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "reuse_between_tracks": [
+      "same_task_inputs",
+      "unlabeled_spectra",
+      "paired_schedule"
+    ],
+    "cross_track": {
+      "batches": [
+        "A"
+      ],
+      "cell": "L3_K1",
+      "pairs": [
+        [
+          "Strong_Init",
+          "Init"
+        ],
+        [
+          "Strong_Native",
+          "Native"
+        ],
+        [
+          "Strong_Source",
+          "Source"
+        ],
+        [
+          "Strong_Target",
+          "Target"
+        ],
+        [
+          "Target",
+          "Strong_Init"
+        ]
+      ],
+      "increment_order": "strong_within_pair_minus_main_within_pair",
+      "increments": [
+        {
+          "question": "Q1",
+          "strong": [
+            "Strong_Target",
+            "Strong_Native"
+          ],
+          "main": [
+            "Target",
+            "Native"
+          ]
+        },
+        {
+          "question": "Q2",
+          "strong": [
+            "Strong_Target",
+            "Strong_Source"
+          ],
+          "main": [
+            "Target",
+            "Source"
+          ]
+        },
+        {
+          "question": "Q6",
+          "strong": [
+            "Strong_Target",
+            "Strong_Init"
+          ],
+          "main": [
+            "Target",
+            "Init"
+          ]
+        }
+      ],
+      "role": "descriptive_only"
+    }
+  }
+}

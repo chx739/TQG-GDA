@@ -1,0 +1,278 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11
+collecting ... collected 20 items
+
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_graph_fixture_and_index_integrity[Mutagenicity] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_graph_fixture_and_index_integrity[NCI1] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_graph_fixture_and_index_integrity[PROTEINS] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_graph_fixture_and_index_integrity[molhiv] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_pread_only_authorized_offsets[Mutagenicity] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_pread_only_authorized_offsets[NCI1] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_pread_only_authorized_offsets[PROTEINS] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_trusted_gzip_scope_and_recipient PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_service_separate_landlock_processes PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_stage_edges_and_precision[Mutagenicity] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_stage_edges_and_precision[NCI1] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_tu_stage_edges_and_precision[PROTEINS] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_mol_local_bonds_and_categories PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_synthetic_history_all_units_and_tamper[Mutagenicity] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_synthetic_history_all_units_and_tamper[NCI1] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_synthetic_history_all_units_and_tamper[PROTEINS] PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_inputs.py::test_scoring_reference_only_pinned_unit PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_isolation.py::test_kernel_roles PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_isolation.py::test_publish PASSED
+../../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_closure.py::test_cpu_closure_flip_and_reject ['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'fixture', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ 
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f {'cards': [], 'selected': {'main_init': 3, 'source_continue': 4, 'blind_continue': 4}}
+phase graphs seconds 0.13466301374137402
+workers 4 cap 4 access {'allowed': 8, 'denied': 76}
+phase source-spectrum seconds 0.1174236349761486
+workers 24 cap 12 access {'allowed': 60, 'denied': 540}
+phase main_init seconds 0.9688472240231931
+workers 168 cap 16 access {'allowed': 840, 'denied': 11424}
+phase source_continue seconds 5.546671436168253
+SOURCE READY d1f64e347fbb02980add4513bae5c7ad50bbf3a0f34e8467750c1dd9bebb00de
+workers 4 cap 4 access {'allowed': 8, 'denied': 1632}
+phase target-spectrum seconds 0.12563152983784676
+workers 504 cap 16 access {'allowed': 3024, 'denied': 205632}
+phase blind_continue seconds 15.955355659592897
+workers 72 cap 8 access {'allowed': 1368, 'denied': 101016}
+phase inference-including-wrong seconds 2.4383904724381864
+workers 72 cap 8 access {'allowed': 360, 'denied': 107208}
+phase probe seconds 1.7646120311692357
+phase freeze seconds 1.0133569757454097
+BLIND FREEZE c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91
+validated before evaluation
+phase score seconds 3.4414924466982484
+SCORED c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224
+validated before evaluation
+INDEPENDENT VERIFY c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224 rescored=True
+phase verify seconds 3.4298635460436344
+exit=0
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'recheck', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+validated before evaluation
+INDEPENDENT VERIFY c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224 rescored=True
+ 
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f {'cards': [], 'selected': {'main_init': 3, 'source_continue': 4, 'blind_continue': 4}}
+phase graphs seconds 0.13466301374137402
+workers 4 cap 4 access {'allowed': 8, 'denied': 76}
+phase source-spectrum seconds 0.1174236349761486
+workers 24 cap 12 access {'allowed': 60, 'denied': 540}
+phase main_init seconds 0.9688472240231931
+workers 168 cap 16 access {'allowed': 840, 'denied': 11424}
+phase source_continue seconds 5.546671436168253
+SOURCE READY d1f64e347fbb02980add4513bae5c7ad50bbf3a0f34e8467750c1dd9bebb00de
+workers 4 cap 4 access {'allowed': 8, 'denied': 1632}
+phase target-spectrum seconds 0.12563152983784676
+workers 504 cap 16 access {'allowed': 3024, 'denied': 205632}
+phase blind_continue seconds 15.955355659592897
+workers 72 cap 8 access {'allowed': 1368, 'denied': 101016}
+phase inference-including-wrong seconds 2.4383904724381864
+workers 72 cap 8 access {'allowed': 360, 'denied': 107208}
+phase probe seconds 1.7646120311692357
+phase freeze seconds 1.0133569757454097
+BLIND FREEZE c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91
+validated before evaluation
+phase score seconds 3.4414924466982484
+SCORED c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224
+validated before evaluation
+INDEPENDENT VERIFY c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224 rescored=True
+phase verify seconds 3.4298635460436344
+exit=0
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'fixture', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/flipped', '--flip', '1'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ 
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f {'cards': [], 'selected': {'main_init': 3, 'source_continue': 4, 'blind_continue': 4}}
+phase graphs seconds 0.13240122701972723
+workers 4 cap 4 access {'allowed': 8, 'denied': 76}
+phase source-spectrum seconds 0.13322005281224847
+workers 24 cap 12 access {'allowed': 60, 'denied': 540}
+phase main_init seconds 0.9774693101644516
+workers 168 cap 16 access {'allowed': 840, 'denied': 11424}
+phase source_continue seconds 5.5505493469536304
+SOURCE READY c5ff99d5267e8da881d8b6bda7fb83e390037715c4228032ec345cc2a492197f
+workers 4 cap 4 access {'allowed': 8, 'denied': 1632}
+phase target-spectrum seconds 0.13759791012853384
+workers 504 cap 16 access {'allowed': 3024, 'denied': 205632}
+phase blind_continue seconds 16.00655939709395
+workers 72 cap 8 access {'allowed': 1368, 'denied': 101016}
+phase inference-including-wrong seconds 2.3587762601673603
+workers 72 cap 8 access {'allowed': 360, 'denied': 107208}
+phase probe seconds 1.66600353224203
+phase freeze seconds 1.0081444587558508
+BLIND FREEZE 99e275722d17371a628d39bb80642a560c52db48c9cfa278206564eb14540017
+validated before evaluation
+phase score seconds 3.470276455860585
+SCORED 99e275722d17371a628d39bb80642a560c52db48c9cfa278206564eb14540017 units=36 predictions=1224
+validated before evaluation
+INDEPENDENT VERIFY 99e275722d17371a628d39bb80642a560c52db48c9cfa278206564eb14540017 units=36 predictions=1224 rescored=True
+phase verify seconds 3.4763065557926893
+exit=0
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'compare', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/cpu', '--other', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/flipped', '--flip', '1'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+bitwise Mutagenicity 27
+ 
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f {'cards': [], 'selected': {'main_init': 3, 'source_continue': 4, 'blind_continue': 4}}
+phase graphs seconds 0.13466301374137402
+workers 4 cap 4 access {'allowed': 8, 'denied': 76}
+phase source-spectrum seconds 0.1174236349761486
+workers 24 cap 12 access {'allowed': 60, 'denied': 540}
+phase main_init seconds 0.9688472240231931
+workers 168 cap 16 access {'allowed': 840, 'denied': 11424}
+phase source_continue seconds 5.546671436168253
+SOURCE READY d1f64e347fbb02980add4513bae5c7ad50bbf3a0f34e8467750c1dd9bebb00de
+workers 4 cap 4 access {'allowed': 8, 'denied': 1632}
+phase target-spectrum seconds 0.12563152983784676
+workers 504 cap 16 access {'allowed': 3024, 'denied': 205632}
+phase blind_continue seconds 15.955355659592897
+workers 72 cap 8 access {'allowed': 1368, 'denied': 101016}
+phase inference-including-wrong seconds 2.4383904724381864
+workers 72 cap 8 access {'allowed': 360, 'denied': 107208}
+phase probe seconds 1.7646120311692357
+phase freeze seconds 1.0133569757454097
+BLIND FREEZE c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91
+validated before evaluation
+phase score seconds 3.4414924466982484
+SCORED c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224
+validated before evaluation
+INDEPENDENT VERIFY c2bf8baa496dbbed15822ff1b4f383cef3a59e37331be9d6649932b921ef0a91 units=36 predictions=1224 rescored=True
+phase verify seconds 3.4298635460436344
+exit=0
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'recheck', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad0/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 305, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 454, in score
+    require(data["score"] == {k: digest(self.repo / k) for k in SCORES}, "score receipt")
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: score receipt
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 243, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 211, in main
+    f.verify(read(f.repo / "archive.json")["blind_sha256"])
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 610, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 338, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 333, in launch
+    require(not errors, str(errors))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'recheck', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad1/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 305, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 451, in score
+    get(self.path(k), h)
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 46, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad1/cpu/fixture/results/Mutagenicity/cpu/pred-0-1-0-Main/data
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 243, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 211, in main
+    f.verify(read(f.repo / "archive.json")["blind_sha256"])
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 610, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 338, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 333, in launch
+    require(not errors, str(errors))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'recheck', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad2/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 305, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 425, in score
+    rec = read(p, self.chain[k])
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 51, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 36103 (char 36102)
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 243, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 211, in main
+    f.verify(read(f.repo / "archive.json")["blind_sha256"])
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 610, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 338, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 333, in launch
+    require(not errors, str(errors))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+
+['bash', '/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/scripts/pipeline.sh', 'recheck', '--digest-dir', '/tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad3/cpu'] snapshot a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'}
+ Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 305, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 448, in score
+    summary = read(reports[1], summary_h)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 51, in read
+    return json.loads(get(p, h))
+                      ^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 46, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /tmp/v11flow.5tD5reP6/full2/Mutagenicity/cpu/temp/test_cpu_closure_flip_and_reje0/bad3/cpu/fixture/reports/Mutagenicity/diagnostic_summary.json
+Traceback (most recent call last):
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 243, in <module>
+    main()
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/main11.py", line 211, in main
+    f.verify(read(f.repo / "archive.json")["blind_sha256"])
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/flow11.py", line 610, in verify
+    result = one("verify", partial(self.score, blind, True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 338, in one
+    return launch([(name, None, fn)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 333, in launch
+    require(not errors, str(errors))
+  File "/home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/src/runtime11.py", line 14, in require
+    raise ValueError(reason)
+ValueError: [('verify', 1)]
+
+PASSED
+
+======================== 20 passed in 120.28s (0:02:00) ========================
+exit=0

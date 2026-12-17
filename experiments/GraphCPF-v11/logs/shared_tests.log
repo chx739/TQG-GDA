@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11
+collecting ... collected 48 items
+
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_spectra_components_multiplicity_and_summary PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_strict_graph_and_bank_rejection PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_no_chain_merging_and_integer_quantiles PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_batched_dense_reference_spd_backward_and_components[1] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_batched_dense_reference_spd_backward_and_components[2] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_batched_dense_reference_spd_backward_and_components[4] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_identical_bypass_including_mixed_batch_and_zero_step PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_rotation_and_vertex_permutation PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_clip_exact_boundary_sign_counts_and_controls[2-1.0] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_spectrum.py::test_clip_exact_boundary_sign_counts_and_controls[4-0.5] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_main_random_seed_shapes_pretraining_and_isolation[Mutagenicity] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_main_random_seed_shapes_pretraining_and_isolation[NCI1] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_main_random_seed_shapes_pretraining_and_isolation[PROTEINS] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_main_random_seed_shapes_pretraining_and_isolation[molhiv] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_strong_native_historical_reference_and_trainable_head[Mutagenicity] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_strong_native_historical_reference_and_trainable_head[NCI1] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_strong_native_historical_reference_and_trainable_head[PROTEINS] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_pool_gradients_std_constant_and_amax_ties PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_signed_neighbor_response_and_smooth_finite_difference PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_gine_recomputes_every_layer_root_and_all_parameter_gradients PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_schedule_coverage_ramp_signs_and_repeated_permutation_queue PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_single_update_reset_tail_gradient_probe_and_native_identity PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_default_grid_paired_schedule_probe_no_rng_or_parameter_contamination PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_counterfactual_opposite_equal_norm_zero_norm_and_zero_gradient PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_benchmark_complete_steps[Init] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_benchmark_complete_steps[Source_L10_K4] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_benchmark_complete_steps[Strong_Random] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_benchmark_complete_steps[Strong_Native] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_benchmark_complete_steps[Target] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_full_schedule_on_synthetic_graphs_and_exact_zero_messages PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_training.py::test_grads_without_cache_and_default_temperature_dense_chain PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_tied_auc_grouped_ap_ece_and_zero PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_score_coverage_byte_stability_and_diagnostics[Mutagenicity] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_score_coverage_byte_stability_and_diagnostics[NCI1] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_score_coverage_byte_stability_and_diagnostics[PROTEINS] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_score_coverage_byte_stability_and_diagnostics[molhiv] PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_strict_history_and_failures PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_missing_domain_invalidates_macro PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_independent_all_strata_bootstrap PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_all_derived_rows PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_all_decision_boundaries PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_neighbors_cannot_rescue_default PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_statistics.py::test_tu_only_verified_and_veto PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_parallel.py::test_levels PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_parallel.py::test_refill_tail_and_failure PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_tracks.py::test_model_routes PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_tracks.py::test_reject_cross_track PASSED
+../../../../home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v11/tests/test_tracks.py::test_wrong_order_before_labels PASSED
+
+============================= 48 passed in 27.63s ==============================
+exit=0

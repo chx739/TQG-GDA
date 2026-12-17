@@ -1,0 +1,46 @@
+Mutagenicity {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} a69f60ab1190350f3645fb2d5075b9b6cf6853413a03014448cd815f3e10331f {'cards': [0, 1, 2, 3], 'selected': {'blind_continue': 6, 'main_init': 3, 'source_continue': 6}, 'evidence': '6d0e692f9cf7730ad8e5a2e22fbdf8213cd6f72ea776800db0f74d01e370ca66'}
+phase graphs seconds 0.1166127328760922
+workers 4 cap 4 access {'allowed': 8, 'denied': 76}
+phase source-spectrum seconds 0.10265690600499511
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute UUID PID []
+workers 24 cap 3 access {'allowed': 60, 'denied': 540}
+phase main_init seconds 2.185451347846538
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 11
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 11
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 11
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 11
+ compute UUID PID []
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute UUID PID []
+workers 168 cap 6 access {'allowed': 840, 'denied': 11424}
+phase source_continue seconds 20.575372658204287
+SOURCE READY be2e4ee8126fcf0387c17e17fd5a2607666f2fc3d05b35ae9ae6d0845f44504b
+workers 4 cap 4 access {'allowed': 8, 'denied': 1632}
+phase target-spectrum seconds 0.12284637941047549
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 12, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 12, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 12, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 12, 24576, 0
+ compute UUID PID []
+workers 504 cap 6 access {'allowed': 3024, 'denied': 205632}
+phase blind_continue seconds 53.06401756592095
+workers 72 cap 8 access {'allowed': 1368, 'denied': 101016}
+phase inference-including-wrong seconds 2.174406528007239
+workers 72 cap 8 access {'allowed': 360, 'denied': 107208}
+phase probe seconds 1.6260659182444215
+phase freeze seconds 0.9071315648034215
+BLIND FREEZE 576323bcd335941f312aec9918976397f4fe1883da2132fcf4e83c6f60e03100
+validated before evaluation
+phase score seconds 3.2925236909650266
+SCORED 576323bcd335941f312aec9918976397f4fe1883da2132fcf4e83c6f60e03100 units=36 predictions=1224
+validated before evaluation
+INDEPENDENT VERIFY 576323bcd335941f312aec9918976397f4fe1883da2132fcf4e83c6f60e03100 units=36 predictions=1224 rescored=True
+phase verify seconds 3.1987640443257987
+exit=0

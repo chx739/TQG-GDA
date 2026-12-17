@@ -1,0 +1,104 @@
+molhiv {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'batch': 64, 'domain': 'whole', 'cards': [0, 1, 2, 3], 'python': '/home/hxchen/anaconda3/envs/bfn4jet/bin/python'} 81d8ff9dc3c2cc160eb4e4b637e74c27c721b01164840349efca94ab89e2375b {'cards': [0, 1, 2, 3], 'evidence': 'f13214769fcb8837e50d9ced4d5d5444343b5679f1f774cc792b460157e0c31a', 'selected': {'blind_continue': 4, 'main_init': 3, 'source_continue': 6}}
+ M ../../docs/agent_workflow.md
+ M ../../docs/experiment_sop.md
+ M ../GraphCPF-v8/README.md
+ M ../GraphCPF-v8/reports/SUMMARY.md
+ M ../README.md
+ M ../_template/README.md
+ M ../_template/datasets/README.md
+ M ../_template/datasets/plan.example.json
+ M ../_template/docs/EXPERIMENT_DESIGN.md
+?? ../../build/
+?? ../../cela/
+?? ../../cela_gda.egg-info/
+?? ../GraphCPF-NCI1/
+?? ../GraphCPF-backbone/logs/.gitkeep
+?? ../GraphCPF-backbone/src/.gitkeep
+?? ../GraphCPF-backbone/tests/.gitkeep
+?? ../GraphCPF-pool-readout/reports/preapproval/new_fit_baseline.json
+?? ../GraphCPF-v10/configs/.gitkeep
+?? ../GraphCPF-v10/docs/.gitkeep
+?? ../GraphCPF-v10/logs/.gitkeep
+?? ../GraphCPF-v10/reports/.gitkeep
+?? ../GraphCPF-v10/src/.gitkeep
+?? ../GraphCPF-v10/tests/.gitkeep
+?? ./
+?? ../GraphCPF-v6/reports/.formal-admission
+?? ../GraphCPF-v8/datasets/PROTEINS-LP1/
+?? ../GraphCPF-v8/datasets/REVIEW.md
+?? ../GraphCPF-v8/extensions/
+?? ../GraphCPF-v8/logs/NCI1/cpu_final.log
+?? ../GraphCPF-v8/logs/NCI1/cuda_final.log
+?? ../GraphCPF-v8/logs/NCI1/microbench.log
+?? ../GraphCPF-v8/logs/NCI1/preflight.log
+?? ../GraphCPF-v8/logs/NCI1/preflight_import_error.log
+?? ../GraphCPF-v8/logs/NCI1/replay_initial.log
+?? ../GraphCPF-v8/logs/NCI1/unit_tests_cpu.log
+?? ../GraphCPF-v8/logs/PROTEINS-LP1/
+?? ../GraphCPF-v8/logs/PROTEINS/
+?? ../GraphCPF-v8/reports/PROTEINS-LP1/
+?? "../s10a_\350\267\257\347\272\277B\344\270\211\350\275\275\344\275\223\346\227\240\346\240\207\347\255\276\351\242\204\346\243\200\344\270\216\345\220\214\350\247\204\346\250\241\351\252\214\350\257\201_20261206/"
+?? "../s10b_\345\244\226\351\203\250\351\241\266\344\274\232\345\237\272\347\272\277\345\257\271\347\205\247_TENT_EATA_SizeShiftReg_20261206/"
+?? "../s11a_\350\247\204\346\250\241\345\267\256WL\344\270\215\345\217\230\346\255\243\345\210\231\345\211\215\347\275\256\351\252\214\350\257\201_20261206/"
+?? "../s11b_v2_\347\250\200\346\234\211\351\230\263\346\200\247\346\204\237\347\237\245\344\270\216\346\226\271\345\220\221\351\224\232\345\256\232\344\270\273\345\212\250\346\266\210\346\255\247_20261206/"
+?? "../s11b_\346\236\201\345\260\221\347\233\256\346\240\207\346\240\207\347\255\276\344\270\273\345\212\250\346\266\210\346\255\247\345\211\215\347\275\256\351\252\214\350\257\201_20261206/"
+?? "../s14_ICML\345\237\272\347\272\277\344\270\212\351\231\220\344\270\216\345\256\214\346\225\264\346\266\210\350\236\215\346\224\266\345\256\230\351\252\214\350\257\201_20261207/"
+?? "../s15_Mutagenicity\345\261\200\351\203\250\346\242\257\345\272\246\351\207\215\347\273\204\346\234\272\345\210\266\351\252\214\350\257\201_20261207/"
+?? "../s16_GINE\346\261\240\345\214\226\345\215\225\345\217\230\351\207\217\345\257\271\347\205\247\344\270\216\350\241\250\347\244\272\344\270\212\351\231\220\351\252\214\350\257\201_20261208/"
+?? "../s2_Mutagenicity\345\215\225\346\272\220P1\344\270\216\345\274\272\345\237\272\347\272\277_20261128/"
+?? "../s6_ogbg-molhiv\350\212\202\347\202\271\350\247\204\346\250\241\350\277\201\347\247\273_20261201/"
+?? "../s7_Mutagenicity\347\233\264\346\216\245\344\274\260\350\256\241\345\274\272\346\272\220\346\216\222\345\272\217\347\232\204\345\207\200\347\272\240\351\224\231_20261202/"
+?? "../s8_Mutagenicity\347\233\256\346\240\207\347\273\223\346\236\204\345\257\271\346\257\224\345\274\225\345\257\274\347\232\204\346\272\220\347\233\221\347\235\243\346\256\213\345\267\256\351\200\202\351\205\215_20261204/"
+?? "../s8b_Mutagenicity\347\272\277\346\200\247\344\270\212\351\231\220\350\247\243\345\211\226\344\270\216\346\240\270\351\224\220\345\272\246\345\217\215\344\272\213\345\256\236\350\257\212\346\226\255_20261205/"
+?? "../s8c_ogbg-molhiv\347\272\277\346\200\247\344\270\212\351\231\220\350\247\243\345\211\226\344\270\216\346\234\272\345\210\266\350\257\212\346\226\255_20261205/"
+?? "../s9_CELAv4\345\211\215\347\275\256\347\224\237\346\235\200\351\227\250\346\247\233\346\243\200\351\252\214_20261206/"
+?? ../../legacy/
+?? ../../smoke-runs/
+?? ../../tests/
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+assets {'access': {'allowed': 10, 'denied': 2}, 'domains': [{'digest': '4128990d944ea1326f20506f3c6e909a55fd8b7acf9e4d5597d4fd58639b0a7e', 'domain': 0, 'max_edges': 20, 'max_nodes': 22, 'size': 10281}, {'digest': '34ee1840f2c32823b9993b65b0ce4fcc5e91176df52de400ae4fa0639d66dc7d', 'domain': 1, 'max_edges': 25, 'max_nodes': 27, 'size': 10281}, {'digest': '8035f92ca4f764f877afc4ed670f036aa94fe842413f5d87b236aa0955a43cb7', 'domain': 2, 'max_edges': 32, 'max_nodes': 34, 'size': 10281}, {'digest': 'ab073594b0d1a74ab99c58f344b7751cbbc3b39d5987b42c5662d53f7b4794b0', 'domain': 3, 'max_edges': 251, 'max_nodes': 222, 'size': 10284}]}
+preflight molhiv replayed 0 seconds 5.90633950708434
+phase graphs seconds 5.903110786341131
+workers 4 cap 4 access {'allowed': 8, 'denied': 60}
+phase source-spectrum seconds 13.475323356688023
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 12 cap 3 access {'allowed': 36, 'denied': 216}
+phase main_init seconds 685.6625466346741
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 24 cap 6 access {'allowed': 120, 'denied': 960}
+phase source_continue seconds 889.224284588825
+SOURCE READY 13098785f546afb7df5489ca8b3040f965e2417894095a9472d995610ed06c3e
+workers 4 cap 4 access {'allowed': 8, 'denied': 368}
+phase target-spectrum seconds 9.990832535084337
+GPU PCI UUID model used/total MiB utilization % 0, 00000000:18:00.0, GPU-dead5896-7e10-7cb3-96f7-819bc26acb37, NVIDIA GeForce RTX 3090, 10, 24576, 0
+1, 00000000:3B:00.0, GPU-aba9eeb5-277e-770c-962b-b80ac464d085, NVIDIA GeForce RTX 3090, 10, 24576, 0
+2, 00000000:86:00.0, GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd, NVIDIA GeForce RTX 3090, 10, 24576, 0
+3, 00000000:AF:00.0, GPU-91b7cede-7553-1dbe-a515-dc768498db98, NVIDIA GeForce RTX 3090, 10, 24576, 0
+ compute UUID PID []
+workers 108 cap 4 access {'allowed': 648, 'denied': 9936}
+phase blind_continue seconds 5107.744620006997
+workers 36 cap 8 access {'allowed': 360, 'denied': 10944}
+phase inference-including-wrong seconds 47.2132847676985
+workers 36 cap 8 access {'allowed': 180, 'denied': 12420}
+phase probe seconds 143.48093727696687
+phase freeze seconds 27.783628141041845
+BLIND FREEZE 4a9adff97a850a60a7b2b66562e1ebf60499016661f1480f0c3c91ff04decd90
+validated before evaluation
+phase score seconds 7.566866000182927
+SCORED 4a9adff97a850a60a7b2b66562e1ebf60499016661f1480f0c3c91ff04decd90 units=36 predictions=288
+validated before evaluation
+INDEPENDENT VERIFY 4a9adff97a850a60a7b2b66562e1ebf60499016661f1480f0c3c91ff04decd90 units=36 predictions=288 rescored=True
+phase verify seconds 7.268118665087968
+elapsed 6956.4183447742835 exit=0

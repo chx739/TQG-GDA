@@ -1,0 +1,411 @@
+{
+  "dataset": "PROTEINS",
+  "dataset_code": 2,
+  "batch": "A",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    278,
+    278,
+    278,
+    279
+  ],
+  "edge_medians": [
+    136,
+    64,
+    38,
+    18
+  ],
+  "up": "s>t",
+  "units": 36,
+  "outputs_per_unit": 34,
+  "predictions": 1224,
+  "keys": [
+    "Init",
+    "Native",
+    "Source",
+    "Target",
+    "Mean",
+    "Random",
+    "Wrong1",
+    "Wrong2",
+    "Native_L1",
+    "Source_L1_K1",
+    "Target_L1_K1",
+    "Source_L1_K2",
+    "Target_L1_K2",
+    "Source_L1_K4",
+    "Target_L1_K4",
+    "Source_L3_K2",
+    "Target_L3_K2",
+    "Source_L3_K4",
+    "Target_L3_K4",
+    "Native_L10",
+    "Source_L10_K1",
+    "Target_L10_K1",
+    "Source_L10_K2",
+    "Target_L10_K2",
+    "Source_L10_K4",
+    "Target_L10_K4",
+    "Strong_Init",
+    "Strong_Native",
+    "Strong_Source",
+    "Strong_Target",
+    "Strong_Mean",
+    "Strong_Random",
+    "Strong_Wrong1",
+    "Strong_Wrong2"
+  ],
+  "comparisons": 57,
+  "fits": {
+    "new_init": 12,
+    "native": 36,
+    "source": 108,
+    "target": 324,
+    "mean": 36,
+    "random": 36,
+    "strong_native": 12,
+    "strong_source": 12,
+    "strong_target": 36,
+    "strong_mean": 36,
+    "strong_random": 36
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new random-initialized D3W64 GINE mean host and source supervision",
+      "V11 message response, dataset inputs and scoring",
+      "historical Strong default and paired track contrasts",
+      "Main bounded kappa grid and diagnostics",
+      "per-stage concurrency, whole-card throughput and bitwise schedule invariance"
+    ],
+    "reuse": [
+      "Strong_Init only, verify all 12 source states and 36 historical predictions"
+    ],
+    "shared_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_tracks.py"
+    ],
+    "dataset_tests": [
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py"
+    ],
+    "review_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py",
+      "tests/test_tracks.py"
+    ],
+    "smoke": {
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "graphs_per_domain": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "epochs": 2,
+      "outputs_per_unit": 34,
+      "initial_training_epochs": 2,
+      "tracks": [
+        "Main",
+        "Strong"
+      ]
+    }
+  },
+  "raw_root_env": "GRAPHCPF_PROTEINS_RAW",
+  "raw_sha256": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07"
+  },
+  "node_categories": [
+    0,
+    1,
+    2
+  ],
+  "edge_categories": [],
+  "continuous": "one scalar, source population z-score, floor 1e-6",
+  "graph_classes": [
+    1,
+    2
+  ],
+  "reference": "DisRFM Table 18",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "P0->P1": 76.0,
+      "P1->P0": 82.9,
+      "P0->P2": 66.7,
+      "P2->P0": 82.0,
+      "P0->P3": 71.1,
+      "P3->P0": 81.2,
+      "P1->P2": 67.0,
+      "P2->P1": 73.2,
+      "P1->P3": 72.9,
+      "P3->P1": 71.1,
+      "P2->P3": 71.6,
+      "P3->P2": 61.7
+    },
+    "DisRFM-S": {
+      "P0->P1": 74.9,
+      "P1->P0": 84.4,
+      "P0->P2": 66.8,
+      "P2->P0": 83.4,
+      "P0->P3": 72.6,
+      "P3->P0": 81.3,
+      "P1->P2": 67.5,
+      "P2->P1": 74.0,
+      "P1->P3": 73.7,
+      "P3->P1": 72.6,
+      "P2->P3": 72.3,
+      "P3->P2": 61.3
+    },
+    "DisRFM-H": {
+      "P0->P1": 77.0,
+      "P1->P0": 85.6,
+      "P0->P2": 67.4,
+      "P2->P0": 84.3,
+      "P0->P3": 75.9,
+      "P3->P0": 83.8,
+      "P1->P2": 67.9,
+      "P2->P1": 74.9,
+      "P1->P3": 75.9,
+      "P3->P1": 74.4,
+      "P2->P3": 74.5,
+      "P3->P2": 62.9
+    }
+  },
+  "host": {
+    "layers": 3,
+    "width": 64,
+    "message": "GINE",
+    "pooling": "mean",
+    "head": "mean_linear_1",
+    "head_in": 64,
+    "head_bias": true,
+    "head_dtype": "float32",
+    "origin": "random_source_supervised",
+    "pretrain": {
+      "epochs": 200,
+      "batch": 64,
+      "loss": "mean_BCEWithLogits",
+      "forwards": 1,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "schedule": "constant",
+      "weight_decay_all": 0.0001,
+      "selection": "fixed_last",
+      "drop_last": false,
+      "streams": [
+        0,
+        1
+      ],
+      "augmentation": false,
+      "reset_optimizer_for_continuation": true
+    }
+  },
+  "history": {
+    "root": "experiments/GraphCPF-backbone/results/PROTEINS/PROTEINS-backbone-formal.wNk4pQXZ",
+    "manifest": "experiments/GraphCPF-backbone/reports/PROTEINS/blind_manifest.json",
+    "private_sha256": {
+      "pair01/0.pred": "e2d3d9123cf7aa983f3fe6b1b14e2630c071b0caa77cdd4d2fa43f7fe1e80de5",
+      "pair01/1.pred": "664b5551cc65fda7f4b8fb762d78a2a4eeebe63425358e3f1364c95804ab0742",
+      "pair01/2.pred": "b12be6ed12c101875301057c2ccb880ea62200f19dd6c462df0f1e443bce7e3e",
+      "pair02/0.pred": "6d2ad09b4311dbeeda59cd74aae573a3070f4912dc1acde6ab0c79236449670f",
+      "pair02/1.pred": "77a91a7efdf13f1fdc4fca29b460aa3f43fa2d41a6422a4b5ebe5c0388aec907",
+      "pair02/2.pred": "7dbf798eab9068128a5938a68d5e37822882dbc9cb35fd7066136b28421a60ea",
+      "pair03/0.pred": "f0fdeaf275550614f334d5d34d54e7bdf49cbd9eedd81cb6ab9dc2e1c77413a5",
+      "pair03/1.pred": "e396dbf78b88503b154c171b526fce73371bc021ba8d817e560d10a734e6107a",
+      "pair03/2.pred": "0f8cc886c190d34c6a1282fb3aae182bf937b3297ea03bb9ef8b055684d4f677",
+      "pair10/0.pred": "7cc8e72ee4a159e89e4f6f6fc6122657528804f1ad45913d1e099f555fbfcd90",
+      "pair10/1.pred": "ed594aeb4b93bc6a35e32288f73e65a3d9b4eae0ace2499c51cf5cd0ba13d460",
+      "pair10/2.pred": "3e9cb7494508bd0b6ebd2721bc9f101415dace5609f00ccc0aa877f4b5f1667f",
+      "pair12/0.pred": "de92eaa127a37c944961ef33872c0416e82e43a3cbda1af8831bdcff2ea099b2",
+      "pair12/1.pred": "7a29b377487b3bd6ba4eb0bfb16809d678bf2636d9648479b1d8910af876203c",
+      "pair12/2.pred": "a2b103beb71cdf9b7ba83684aa29a737ab1c81a15d4dd38eac68d382360ea196",
+      "pair13/0.pred": "623bf43b9326e2746036e24b23f811e723f78e71f1346f26f742c7c49ee21e2f",
+      "pair13/1.pred": "5c25d0a6d3ab75bcfd9e6c83a84cb43aadd8f5fff21041a38209800050d471b6",
+      "pair13/2.pred": "f90b074c2f5727bb630edd038a3b1c8f3cf3eb8eb645a7e01ecdb296978451c9",
+      "pair20/0.pred": "151fc4e5e8f140fb08765f6ea509fb3b1bffd68a9f27ff5be1da89d596fd3183",
+      "pair20/1.pred": "c8fc5d60b632e86f3bd349f96faa9a74f031a54c22441cd5ba722300dc3e2f47",
+      "pair20/2.pred": "774a19a6b95b59c3f400a767d56d728dd471201cf757feb8ccc09c183245ab12",
+      "pair21/0.pred": "be02d8aa16e05eb07aa21a511f5ffd6a9c8d82d294503a20ef2bb83cd27c1d88",
+      "pair21/1.pred": "989051b8b26b14841da9bf055abd5cb7ce931edca9bb3d12d2975c2ced7522f3",
+      "pair21/2.pred": "7b027a7035066e05229a4a5bc854b6739d5fb7b3521e431977a4c503e900492c",
+      "pair23/0.pred": "7537fac7b9db9a02db70d491930397a69badfb08bf1013ed9094c9beb8e2c0df",
+      "pair23/1.pred": "c5bf09628361de13af70eace1502336d4ee6f36fc3e309f98e307210ea33a5ef",
+      "pair23/2.pred": "367e10c73334e6c0af6d7d0ef857993f35abb8c144a7ee438c956b1e28506855",
+      "pair30/0.pred": "6bec06c91fc82401155dcdb91779edd62a15835120fb9d08d0b7db98c59534f5",
+      "pair30/1.pred": "afdb1b544e8f26bcf09d1063beb097f7e5430ffddeadaf6cb5c4090686bd5a84",
+      "pair30/2.pred": "5ff6baaf1ca3d1f794bb3893140cf828801e109e6bbcbbd1a41c0a15395cf663",
+      "pair31/0.pred": "80f02eb9bf7798934d4e3539850c2e4e4e1b66567400332e7c880f8104099b4f",
+      "pair31/1.pred": "a88f7648a80c6533e0365c27016808b9deaa4424595f63e588590771ae4fd6b5",
+      "pair31/2.pred": "262595236666efc9f42757ef62920e03322a3e4ec4108b007c07c980330eac06",
+      "pair32/0.pred": "98bf6ec851e2797433e7da96326f45bbf85183a47ff8696b89e4e0f6e64eda9f",
+      "pair32/1.pred": "ff184af18ea2c64fcd20483305a2e7f0099203d6dee791c9ae72bc61dcd49e8d",
+      "pair32/2.pred": "c26941fe07c7a3e0330d34a08286f57944ce3546a83fe0bc50bf448885589237",
+      "src0/0.state": "719e90377131d3fd0a0fd9d6b78adfb881eb166a43b65f68a1eeab9869cfb435",
+      "src0/1.state": "205b8c3888c8c4c43ab56528774e5a779d30e82df7d49c8916edc103d78784c9",
+      "src0/2.state": "91387b6b82c0b93c05e66fbde8282808ca09d7c5db197f24d1baf24f23551592",
+      "src1/0.state": "cc0a97485cbf20bb6817643f3f0c47f2a1d72fb4227caf572dd1df5c2ac5b76e",
+      "src1/1.state": "10b51f4faf9ae194fd106fa87eedddf613c99bc7c781ad4778c6491c5b95cb98",
+      "src1/2.state": "abdf5e1f107430dd4ce9390778c65d2f7bfac4d13430dd549c72faed3572a25a",
+      "src2/0.state": "b242f2c2bdbd285776e3bd6e018c485cd8e90ed0fcd02d6adec90e5728218de8",
+      "src2/1.state": "09884f719f744fa51b3279f54c0a5227e9c80dfb13f017e4aebd022a17e98d1b",
+      "src2/2.state": "e505aefca12020da2afb356fc285d78cfb8c4456833ef04a371302a9f9b13ac6",
+      "src3/0.state": "7f2a63e1eb67a853ed6f862d7dffa3bee14c2e2357108217ef53b1441c201ad2",
+      "src3/1.state": "9ab0317a9808b5ec8abae8890f8a849193e3629a3ca1eb896189a2c9efd636d1",
+      "src3/2.state": "caa68cae76b93e76eed98299d95613965320991956fb127e63ef253adb8c65a5"
+    },
+    "init_key": "D3W128.R2",
+    "logit_max_abs_lt": 1e-06,
+    "metric_max_abs_le": 1e-09,
+    "track": "Strong",
+    "output_key": "Strong_Init"
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 73.11666666666666,
+    "DisRFM-S": 73.73333333333333,
+    "DisRFM-H": 75.375
+  },
+  "pins": {
+    "data/idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "data/idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "data/idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v11/docs/GraphCPF_v11_Target_Conditioned_Message_Training_CN.md": "9cae2520cec19de581f663842e21bf45a5b7972bdfd67c132f3a5a0da79ff80e",
+    "experiments/GraphCPF-v11/docs/EXPERIMENT_DESIGN.md": "e07c13f6dec6f808488ba64c4b8c8535d2c99e8b566bb932fee565262a6ae20e",
+    "experiments/GraphCPF-v11/configs/plan.json": "839e5de2cf06b2b19293bad321d7c1e20a15f79a24cd6ee722725b464afb5c23",
+    "experiments/GraphCPF-v10/reports/SUMMARY.md": "8fda1e1493fa7db84aa8e71eb90d757c6b3b1043dc54fbad76044ccc83204cb1",
+    "experiments/GraphCPF-backbone/datasets/PROTEINS/plan.json": "c61a7876f27e40fb8e5bd60318fafef767904b3b3f7b6940154f89de2ed2ebb4",
+    "experiments/GraphCPF-backbone/src/model.py": "776beafac6ebd07edabba52ba0a56585a331d2f09bdee9e1852cb5f53b04cd9d",
+    "experiments/GraphCPF-backbone/src/assets.py": "fdf1f1f750f0573af2f052323fc3d40ce44e2b4eecec6d1f92e26599664bfd9b",
+    "experiments/GraphCPF-backbone/configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "experiments/GraphCPF-pool-readout/src/graphcpf_model.py": "192e7167eb6ed5a12a97a456d2265ca81bcbfbac562ace872219755af65f3d64",
+    "experiments/GraphCPF-backbone/reports/PROTEINS/blind_manifest.json": "b8a83c3b4bb2dee867988d25dff0a08d0bfd429af273c2b872715e3dc76ac94b",
+    "experiments/GraphCPF-backbone/reports/PROTEINS/archive.json": "fd44568d807a6738af4ea48a0c86268501e23d943f11e211b74c0381c8f83123",
+    "experiments/GraphCPF-backbone/reports/PROTEINS/diagnostic_manifest.json": "d5706b574cd4e62934e2857b8d3a14a6d9a30dbb578165228e3c3208ecd638d3",
+    "experiments/GraphCPF-backbone/reports/PROTEINS/results_units.json": "dd76d07a367496b17bdc8d49ab937b7d73fac0c63345d8556a3769268e1f106b",
+    "experiments/GraphCPF-backbone/reports/PROTEINS/results_aggregate.json": "b530f4ff67f0ab98d400e3021a498bcbeeee49aba561b24180aa5ae5d6d5ad91"
+  },
+  "design_version": "1.3",
+  "primary_cell": "L3_K1",
+  "cells": [
+    "L1_K1",
+    "L1_K2",
+    "L1_K4",
+    "L3_K1",
+    "L3_K2",
+    "L3_K4",
+    "L10_K1",
+    "L10_K2",
+    "L10_K4"
+  ],
+  "kappa_contrast_rows": 6,
+  "decision_track": "Main",
+  "tracks": [
+    "Main",
+    "Strong"
+  ],
+  "track_cells": {
+    "Main": [
+      "L1_K1",
+      "L1_K2",
+      "L1_K4",
+      "L3_K1",
+      "L3_K2",
+      "L3_K4",
+      "L10_K1",
+      "L10_K2",
+      "L10_K4"
+    ],
+    "Strong": [
+      "L3_K1"
+    ]
+  },
+  "track_contrast_rows": 3,
+  "replayed_init": 12,
+  "fit_counts_by_track": {
+    "Main": 540,
+    "Strong": 132
+  },
+  "comparisons_by_track": {
+    "Main": 43,
+    "Strong": 9,
+    "cross_track": 5
+  },
+  "strong_host": {
+    "layers": 3,
+    "width": 128,
+    "message": "GINE",
+    "arm": "D3W128",
+    "head": "R2",
+    "origin": "dataset_history",
+    "pooling": "scaled_max",
+    "head_dtype": "float64"
+  },
+  "resources": {
+    "policy": "configs/plan.json#resources",
+    "eligible_jobs_per_card": {
+      "main_init": [
+        1,
+        2,
+        3
+      ],
+      "source_continue": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "blind_continue": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  "execution": {
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "evidence": "bd18473a89245a767d252ef417f2143a5151917e2c5941a9ffbad67c7531fefd",
+    "selected": {
+      "blind_continue": 3,
+      "main_init": 3,
+      "source_continue": 4
+    }
+  }
+}

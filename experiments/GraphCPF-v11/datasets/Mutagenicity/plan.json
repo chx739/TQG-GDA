@@ -1,0 +1,428 @@
+{
+  "dataset": "Mutagenicity",
+  "dataset_code": 0,
+  "batch": "A",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "edge_medians": [
+    46,
+    32,
+    24,
+    15
+  ],
+  "up": "s>t",
+  "units": 36,
+  "outputs_per_unit": 34,
+  "predictions": 1224,
+  "keys": [
+    "Init",
+    "Native",
+    "Source",
+    "Target",
+    "Mean",
+    "Random",
+    "Wrong1",
+    "Wrong2",
+    "Native_L1",
+    "Source_L1_K1",
+    "Target_L1_K1",
+    "Source_L1_K2",
+    "Target_L1_K2",
+    "Source_L1_K4",
+    "Target_L1_K4",
+    "Source_L3_K2",
+    "Target_L3_K2",
+    "Source_L3_K4",
+    "Target_L3_K4",
+    "Native_L10",
+    "Source_L10_K1",
+    "Target_L10_K1",
+    "Source_L10_K2",
+    "Target_L10_K2",
+    "Source_L10_K4",
+    "Target_L10_K4",
+    "Strong_Init",
+    "Strong_Native",
+    "Strong_Source",
+    "Strong_Target",
+    "Strong_Mean",
+    "Strong_Random",
+    "Strong_Wrong1",
+    "Strong_Wrong2"
+  ],
+  "comparisons": 57,
+  "fits": {
+    "new_init": 12,
+    "native": 36,
+    "source": 108,
+    "target": 324,
+    "mean": 36,
+    "random": 36,
+    "strong_native": 12,
+    "strong_source": 12,
+    "strong_target": 36,
+    "strong_mean": 36,
+    "strong_random": 36
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new random-initialized D3W64 GINE mean host and source supervision",
+      "V11 message response, dataset inputs and scoring",
+      "historical Strong default and paired track contrasts",
+      "Main bounded kappa grid and diagnostics",
+      "per-stage concurrency, whole-card throughput and bitwise schedule invariance"
+    ],
+    "reuse": [
+      "Strong_Init only, verify all 12 source states and 36 historical predictions"
+    ],
+    "shared_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_tracks.py"
+    ],
+    "dataset_tests": [
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py"
+    ],
+    "review_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py",
+      "tests/test_tracks.py"
+    ],
+    "smoke": {
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "graphs_per_domain": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "epochs": 2,
+      "outputs_per_unit": 34,
+      "initial_training_epochs": 2,
+      "tracks": [
+        "Main",
+        "Strong"
+      ]
+    }
+  },
+  "raw_root_env": "GRAPHCPF_MUTAGENICITY_RAW",
+  "raw_sha256": {
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "node_categories": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "edge_categories": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "continuous": "none",
+  "graph_classes": [
+    0,
+    1
+  ],
+  "reference": "DisRFM Table 22",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "M0->M1": 77.6,
+      "M1->M0": 75.5,
+      "M0->M2": 70.2,
+      "M2->M0": 75.5,
+      "M0->M3": 66.1,
+      "M3->M0": 66.8,
+      "M1->M2": 77.9,
+      "M2->M1": 82.3,
+      "M1->M3": 67.0,
+      "M3->M1": 69.9,
+      "M2->M3": 71.8,
+      "M3->M2": 74.4
+    },
+    "DisRFM-S": {
+      "M0->M1": 78.0,
+      "M1->M0": 76.6,
+      "M0->M2": 71.0,
+      "M2->M0": 75.8,
+      "M0->M3": 68.2,
+      "M3->M0": 71.5,
+      "M1->M2": 78.7,
+      "M2->M1": 83.1,
+      "M1->M3": 71.8,
+      "M3->M1": 72.8,
+      "M2->M3": 73.1,
+      "M3->M2": 75.6
+    },
+    "DisRFM-H": {
+      "M0->M1": 78.3,
+      "M1->M0": 76.3,
+      "M0->M2": 71.3,
+      "M2->M0": 76.1,
+      "M0->M3": 67.7,
+      "M3->M0": 69.2,
+      "M1->M2": 79.0,
+      "M2->M1": 83.3,
+      "M1->M3": 68.3,
+      "M3->M1": 73.0,
+      "M2->M3": 73.3,
+      "M3->M2": 76.0
+    }
+  },
+  "host": {
+    "layers": 3,
+    "width": 64,
+    "message": "GINE",
+    "pooling": "mean",
+    "head": "mean_linear_1",
+    "head_in": 64,
+    "head_bias": true,
+    "head_dtype": "float32",
+    "origin": "random_source_supervised",
+    "pretrain": {
+      "epochs": 200,
+      "batch": 64,
+      "loss": "mean_BCEWithLogits",
+      "forwards": 1,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "schedule": "constant",
+      "weight_decay_all": 0.0001,
+      "selection": "fixed_last",
+      "drop_last": false,
+      "streams": [
+        0,
+        1
+      ],
+      "augmentation": false,
+      "reset_optimizer_for_continuation": true
+    }
+  },
+  "history": {
+    "root": "experiments/GraphCPF-backbone/results/Mutagenicity/Mutagenicity-backbone-formal.wNk4pQXZ",
+    "manifest": "experiments/GraphCPF-backbone/reports/Mutagenicity/blind_manifest.json",
+    "private_sha256": {
+      "pair01/0.pred": "edde6bcf3b5afa4a42da0fcfd2f3063ac9ff6af2e8aa4824ee0625881a219096",
+      "pair01/1.pred": "4bf045af3946a25dc5072377a7b503892561dcbe9a36bc3766b67a4e835cb84a",
+      "pair01/2.pred": "0969ca8e1fbf9aa778cfd89685664f48e85593b763bd3711c27837b887dbb989",
+      "pair02/0.pred": "089bcc3f2fe6c594d9bb35538df48d05b87487e1aa3a71046aba168dca7703eb",
+      "pair02/1.pred": "496dc02298e01d4dc2ed89c6b21266030454da263eb14d56dce49f12a6ecfd7b",
+      "pair02/2.pred": "eb7430f93f8133a56253672a3b13987313ee253959fc081f626b07d62d2df6c3",
+      "pair03/0.pred": "ee0b1c5a6d149e84b4625e458f56d44383a436ab560594437203d425a7c6add9",
+      "pair03/1.pred": "f6f80df7ea9f631dd135277f990d3db5e14d305a77bf051b7d28335d35865a24",
+      "pair03/2.pred": "84a62f99ebeb27d63267e9394d54a7162cc001e12b79e699501cbfebd1ff82d5",
+      "pair10/0.pred": "ed9be20e838daefb404eef23bcaa0c21257e2a7c3fc8088bfc58e64fbab04733",
+      "pair10/1.pred": "c3e12002140a9a15a6e73e795d5cb32d3dd355c1d313db1591eb7e72cf2b2b1b",
+      "pair10/2.pred": "06cdff29f6e4c62986614e3e9f0abdca4f748563bee526a77f14ceb9fe88ebfa",
+      "pair12/0.pred": "182ab81fc75e96c1774fe0238cd39664d4cd21b90729cf75d74cc7b112e1ee7d",
+      "pair12/1.pred": "2abc222200d9359a490ec4c8f94518cefcb311cf175406f6dccf63bfb6e09fc4",
+      "pair12/2.pred": "cc2e65dbe787a9b7cfe1dbbf078609f5e5d38ee1f647983559901c947ea33c40",
+      "pair13/0.pred": "22259a88af0d5a7dbd5f38baf09c3ca5ce2a03356f837f15e9b1ff074571cc69",
+      "pair13/1.pred": "738410b804877b47ec7be5728c76b1d2b7dae3c591dbeae7bb9f791c2e446564",
+      "pair13/2.pred": "bd00a5fb567f68be39b5e890d518498f10730be327e7581f3204a0ec3f14d058",
+      "pair20/0.pred": "00d8b002aaf84fcd6c9e2665393b8a8ad9850c385b668c1c55a36553900ac044",
+      "pair20/1.pred": "6c76797d2ac27f03212b5e45f9c181c33a1152399aba7a667f8722015e605fec",
+      "pair20/2.pred": "114ece40d537d58992cf5abcf0890cebbc87a38f8d213108c8c8941f3d26e134",
+      "pair21/0.pred": "d41424d053fcd5386ff232db17026df1f266550a4b34b44729675c2f63c5255e",
+      "pair21/1.pred": "1586bdee37a09e4498510b672eedce2b4b5f7dfcc1e1180732221850b70c0dc7",
+      "pair21/2.pred": "b8f2df381f4c735020e4042d92337bfa8a8cf58e8284fa7170991f194d67d9ae",
+      "pair23/0.pred": "d72f372710177f57582309ea1ea126a1c3097089f03bf937e020bf811c375f14",
+      "pair23/1.pred": "c00566d9ab20d1e1f8682187779b07607a9f6f0a57d363844455f54b808844e8",
+      "pair23/2.pred": "f57037788ff5c6ec72130fa84baeb5c8e332d196bf54e114a3ab3e4b90671da7",
+      "pair30/0.pred": "c97fcda0cc6744e15a2bd4c99fc83ea651f9230eb3b2483f9a90739e6fa229f7",
+      "pair30/1.pred": "973e33381d3b619218e9aa28de874f4701b6b2863dab6f56c8b39f5e65da8045",
+      "pair30/2.pred": "0ff72e2d9723c95a18bb297379588da286a852f07818c51dc2d1a49c09afc19d",
+      "pair31/0.pred": "73148f49275876797b2a7c2d3546fbdd76fa780f41d1f254b168843fb62db2f2",
+      "pair31/1.pred": "cec13966228dab5b4c6f35f0c0bea036808df214288258b9bbfa64c2ffaeeb33",
+      "pair31/2.pred": "5ee83ea9e10eb612d389701c6b47926a4014fd1f7a178760713f46799150e9e2",
+      "pair32/0.pred": "6b831fbc1e6b190461728446d4ae77304bf101e3bb6dd090e34f60342ee8ec1f",
+      "pair32/1.pred": "e0467a96025407ee560939dbdeef1080db20df953574ce0f0a776c6d325d6d4b",
+      "pair32/2.pred": "5824d0a21ea242cc65716dd1892a730265fa39aa0500a8f11b69733abe271a3b",
+      "src0/0.state": "d9ec8af35407e7ec6ae7941d25a9c1d318b0007d666ce8820a63cc4334407e06",
+      "src0/1.state": "8f591ec7354f237e25fbc74f0ca116656382dc23b3e4ff615005097294ede37e",
+      "src0/2.state": "569169c74e888def5a3cd6eaa68c56ec8091e86b1ce317c44ff8d79697430a57",
+      "src1/0.state": "41067272052116298a24dd6f6719e8830dedbcff37913760bb90fefae4118981",
+      "src1/1.state": "948fb9e71f19fc554f4253048bd86de0a2ac4d6468813a7d80939e3f95d590aa",
+      "src1/2.state": "c376d2aaf9e69242700b7a4aa3cfc848e185620ddc5a47cf60e50c790ade4f37",
+      "src2/0.state": "47b4fad738c7b189c39bc18f95eb7d85582561a4f1ed8fbff16d0815f27960d3",
+      "src2/1.state": "1fcd3ddd4465ae9135bbcf0a24d8673a104f366f2e91efb67b6ec26f560f2edd",
+      "src2/2.state": "de58d0516cf785ce7391dc1f7cccd119d9065ed500d6bb06ecea5aafdbcac7a7",
+      "src3/0.state": "73758d8bfcfbe0b9dea0ca8a8d262bfa7006f45f430a2ac67d431f604cca7dfb",
+      "src3/1.state": "41b5ed0d9bf63b7dd9dfe4e055be953b59cedab2841bca55fb122306253a0bdf",
+      "src3/2.state": "f51081a95011b8f4f978b95eb8ef155a88132795f25ae8e2be0859502c330f58"
+    },
+    "init_key": "D3W64.R1",
+    "logit_max_abs_lt": 1e-06,
+    "metric_max_abs_le": 1e-09,
+    "track": "Strong",
+    "output_key": "Strong_Init"
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 72.91666666666667,
+    "DisRFM-S": 74.68333333333332,
+    "DisRFM-H": 74.31666666666666
+  },
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v11/docs/GraphCPF_v11_Target_Conditioned_Message_Training_CN.md": "9cae2520cec19de581f663842e21bf45a5b7972bdfd67c132f3a5a0da79ff80e",
+    "experiments/GraphCPF-v11/docs/EXPERIMENT_DESIGN.md": "e07c13f6dec6f808488ba64c4b8c8535d2c99e8b566bb932fee565262a6ae20e",
+    "experiments/GraphCPF-v11/configs/plan.json": "839e5de2cf06b2b19293bad321d7c1e20a15f79a24cd6ee722725b464afb5c23",
+    "experiments/GraphCPF-v10/reports/SUMMARY.md": "8fda1e1493fa7db84aa8e71eb90d757c6b3b1043dc54fbad76044ccc83204cb1",
+    "experiments/GraphCPF-backbone/datasets/Mutagenicity/plan.json": "1043f1ded563c56715bc0aef878ca3b3263dca7f92535eb5cd8f73fe35a0828a",
+    "experiments/GraphCPF-backbone/src/model.py": "776beafac6ebd07edabba52ba0a56585a331d2f09bdee9e1852cb5f53b04cd9d",
+    "experiments/GraphCPF-backbone/src/assets.py": "fdf1f1f750f0573af2f052323fc3d40ce44e2b4eecec6d1f92e26599664bfd9b",
+    "experiments/GraphCPF-backbone/configs/plan.json": "737a162008b30c69991571c322a7d88a29d285eeaef3b86492d91ea5b6bb07b0",
+    "experiments/GraphCPF-pool-readout/src/graphcpf_model.py": "192e7167eb6ed5a12a97a456d2265ca81bcbfbac562ace872219755af65f3d64",
+    "experiments/GraphCPF-backbone/reports/Mutagenicity/blind_manifest.json": "4c8b1f7593bcb043c225ecdfa7adee103a8cf47c51cf7894b96fdb781020440c",
+    "experiments/GraphCPF-backbone/reports/Mutagenicity/archive.json": "de43d83c883ac4c10e9e73bafd64dc5862d21404941984837783b2ed2ce5fe36",
+    "experiments/GraphCPF-backbone/reports/Mutagenicity/diagnostic_manifest.json": "2ed78b36eb678c4ba5439c001163f4547aa58c643df0d3a9dfaedc0b41ad30c6",
+    "experiments/GraphCPF-backbone/reports/Mutagenicity/results_units.json": "6903b4130dd4c749fb66872418f228cc774e97dfaddb9c2d32d26f4007689fdc",
+    "experiments/GraphCPF-backbone/reports/Mutagenicity/results_aggregate.json": "6d4513ef80a20382b9b8b24dcf848a2f6d5b0115c31fe7160a70c33f2166aa61"
+  },
+  "design_version": "1.3",
+  "primary_cell": "L3_K1",
+  "cells": [
+    "L1_K1",
+    "L1_K2",
+    "L1_K4",
+    "L3_K1",
+    "L3_K2",
+    "L3_K4",
+    "L10_K1",
+    "L10_K2",
+    "L10_K4"
+  ],
+  "kappa_contrast_rows": 6,
+  "decision_track": "Main",
+  "tracks": [
+    "Main",
+    "Strong"
+  ],
+  "track_cells": {
+    "Main": [
+      "L1_K1",
+      "L1_K2",
+      "L1_K4",
+      "L3_K1",
+      "L3_K2",
+      "L3_K4",
+      "L10_K1",
+      "L10_K2",
+      "L10_K4"
+    ],
+    "Strong": [
+      "L3_K1"
+    ]
+  },
+  "track_contrast_rows": 3,
+  "replayed_init": 12,
+  "fit_counts_by_track": {
+    "Main": 540,
+    "Strong": 132
+  },
+  "comparisons_by_track": {
+    "Main": 43,
+    "Strong": 9,
+    "cross_track": 5
+  },
+  "strong_host": {
+    "layers": 3,
+    "width": 64,
+    "message": "GINE",
+    "arm": "D3W64",
+    "head": "R1",
+    "origin": "dataset_history",
+    "pooling": "mean",
+    "head_dtype": "float64"
+  },
+  "resources": {
+    "policy": "configs/plan.json#resources",
+    "eligible_jobs_per_card": {
+      "main_init": [
+        1,
+        2,
+        3
+      ],
+      "source_continue": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "blind_continue": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  "execution": {
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "evidence": "6d0e692f9cf7730ad8e5a2e22fbdf8213cd6f72ea776800db0f74d01e370ca66",
+    "selected": {
+      "blind_continue": 6,
+      "main_init": 3,
+      "source_continue": 6
+    }
+  }
+}

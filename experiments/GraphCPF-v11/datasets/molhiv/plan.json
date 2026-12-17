@@ -1,0 +1,285 @@
+{
+  "dataset": "molhiv",
+  "dataset_code": 3,
+  "batch": "B",
+  "task": "Edge Shift",
+  "metric": "ROC-AUC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    10281,
+    10281,
+    10281,
+    10284
+  ],
+  "edge_medians": [
+    16,
+    22,
+    28,
+    39
+  ],
+  "up": "s<t",
+  "units": 36,
+  "outputs_per_unit": 8,
+  "predictions": 288,
+  "keys": [
+    "Init",
+    "Native",
+    "Source",
+    "Target",
+    "Mean",
+    "Random",
+    "Wrong1",
+    "Wrong2"
+  ],
+  "comparisons": 9,
+  "fits": {
+    "new_init": 12,
+    "native": 12,
+    "source": 12,
+    "target": 36,
+    "mean": 36,
+    "random": 36
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new random-initialized D3W64 GINE mean host and source supervision",
+      "V11 message response, dataset inputs and scoring",
+      "Main default only, compressed data role separation and ROC-AUC",
+      "per-stage concurrency, whole-card throughput and bitwise schedule invariance"
+    ],
+    "reuse": [],
+    "shared_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_tracks.py"
+    ],
+    "dataset_tests": [
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py"
+    ],
+    "review_tests": [
+      "tests/test_spectrum.py",
+      "tests/test_training.py",
+      "tests/test_statistics.py",
+      "tests/test_parallel.py",
+      "tests/test_inputs.py",
+      "tests/test_isolation.py",
+      "tests/test_closure.py",
+      "tests/test_tracks.py"
+    ],
+    "smoke": {
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "graphs_per_domain": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "epochs": 2,
+      "outputs_per_unit": 8,
+      "initial_training_epochs": 2,
+      "tracks": [
+        "Main"
+      ]
+    }
+  },
+  "raw_root_env": "GRAPHCPF_MOLHIV_RAW",
+  "raw_sha256": {
+    "edge-feat.csv.gz": "a59f5bcf890de811555f5d3819a96f713b4f8b6204801f286991c197afacf836",
+    "edge.csv.gz": "d279b2d408f553cdc6e8ff9712e8eb52ee8831e6f63d29431812e27bca119389",
+    "node-feat.csv.gz": "1e875d13c6442622d2b4f3763e7b0ef48cf2c769828b087ef0efe91c3bdb574b",
+    "num-edge-list.csv.gz": "fa058f23514328fd69bc9c4c31fd8f5938c4ce18726855489d0c0e2dfeaddd37",
+    "num-node-list.csv.gz": "e26f7e29de4a3985c7f47482838c62f870c90c4d01871c57bfeae1b8d993a24b"
+  },
+  "node_cardinalities": [
+    119,
+    5,
+    12,
+    12,
+    10,
+    6,
+    6,
+    2,
+    2
+  ],
+  "edge_cardinalities": [
+    5,
+    6,
+    2
+  ],
+  "graph_classes": [
+    0,
+    1
+  ],
+  "continuous": "none",
+  "reference": "DisRFM Table 24",
+  "public_comparison": "macro only",
+  "host": {
+    "layers": 3,
+    "width": 64,
+    "message": "GINE",
+    "pooling": "mean",
+    "head": "mean_linear_1",
+    "head_in": 64,
+    "head_bias": true,
+    "head_dtype": "float32",
+    "origin": "random_source_supervised",
+    "pretrain": {
+      "epochs": 200,
+      "batch": 64,
+      "loss": "mean_BCEWithLogits",
+      "forwards": 1,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "schedule": "constant",
+      "weight_decay_all": 0.0001,
+      "selection": "fixed_last",
+      "drop_last": false,
+      "streams": [
+        0,
+        1
+      ],
+      "augmentation": false,
+      "reset_optimizer_for_continuation": true
+    }
+  },
+  "public_auc_pct_table_order": {
+    "DisRFM-E": {
+      "H0->H1": 65.6,
+      "H1->H0": 64.7,
+      "H0->H2": 61.7,
+      "H2->H0": 60.6,
+      "H0->H3": 65.2,
+      "H3->H0": 59.6,
+      "H1->H2": 67.3,
+      "H2->H1": 67.9,
+      "H1->H3": 66.7,
+      "H3->H1": 65.5,
+      "H2->H3": 72.7,
+      "H3->H2": 69.9
+    },
+    "DisRFM-S": {
+      "H0->H1": 66.5,
+      "H1->H0": 66.0,
+      "H0->H2": 62.3,
+      "H2->H0": 60.8,
+      "H0->H3": 64.6,
+      "H3->H0": 61.0,
+      "H1->H2": 69.1,
+      "H2->H1": 70.6,
+      "H1->H3": 71.3,
+      "H3->H1": 66.8,
+      "H2->H3": 74.4,
+      "H3->H2": 69.6
+    },
+    "DisRFM-H": {
+      "H0->H1": 67.4,
+      "H1->H0": 66.4,
+      "H0->H2": 63.1,
+      "H2->H0": 62.2,
+      "H0->H3": 66.2,
+      "H3->H0": 60.9,
+      "H1->H2": 68.7,
+      "H2->H1": 68.4,
+      "H1->H3": 72.1,
+      "H3->H1": 67.3,
+      "H2->H3": 77.2,
+      "H3->H2": 70.5
+    }
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 65.61666666666666,
+    "DisRFM-S": 66.91666666666667,
+    "DisRFM-H": 67.53333333333333
+  },
+  "pins": {
+    "data/idx_molhiv_0.npy": "fcdd228e9e6acce6372911a64ea324c8e900fa6eacf5bbb49d5e4ae993573298",
+    "data/idx_molhiv_1.npy": "273364b8a3a2433f0b762395acadadb362a64b81e18f9d80dbeeba60f3d08032",
+    "data/idx_molhiv_2.npy": "2d35310bacf3519e00dfa447dcd9fafdd0fcce99445efe2d73c71a9aa5940687",
+    "data/idx_molhiv_3.npy": "6d8bad5158be9939b600136af252262a6b1cddd9c80d7a2ce29ea51da5b9054e",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v11/docs/GraphCPF_v11_Target_Conditioned_Message_Training_CN.md": "9cae2520cec19de581f663842e21bf45a5b7972bdfd67c132f3a5a0da79ff80e",
+    "experiments/GraphCPF-v11/docs/EXPERIMENT_DESIGN.md": "e07c13f6dec6f808488ba64c4b8c8535d2c99e8b566bb932fee565262a6ae20e",
+    "experiments/GraphCPF-v11/configs/plan.json": "839e5de2cf06b2b19293bad321d7c1e20a15f79a24cd6ee722725b464afb5c23",
+    "experiments/GraphCPF-v10/reports/SUMMARY.md": "8fda1e1493fa7db84aa8e71eb90d757c6b3b1043dc54fbad76044ccc83204cb1"
+  },
+  "design_version": "1.3",
+  "primary_cell": "L3_K1",
+  "cells": [
+    "L3_K1"
+  ],
+  "kappa_contrast_rows": 0,
+  "decision_track": "Main",
+  "tracks": [
+    "Main"
+  ],
+  "track_cells": {
+    "Main": [
+      "L3_K1"
+    ]
+  },
+  "track_contrast_rows": 0,
+  "replayed_init": 0,
+  "fit_counts_by_track": {
+    "Main": 132
+  },
+  "comparisons_by_track": {
+    "Main": 9
+  },
+  "resources": {
+    "policy": "configs/plan.json#resources",
+    "eligible_jobs_per_card": {
+      "main_init": [
+        1,
+        2,
+        3
+      ],
+      "source_continue": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "blind_continue": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  "execution": {
+    "cards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "evidence": "f13214769fcb8837e50d9ced4d5d5444343b5679f1f774cc792b460157e0c31a",
+    "selected": {
+      "blind_continue": 4,
+      "main_init": 3,
+      "source_continue": 6
+    }
+  }
+}
