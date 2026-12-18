@@ -1,0 +1,1141 @@
+{
+  "method": "GraphCPF-v14",
+  "design_version": "1.4",
+  "status": "ready",
+  "base_branch": "GraphCPF",
+  "base_commit": "8aa28a85b6f4777841ca19265f68d20d05d4b3d9",
+  "task": "Edge Shift",
+  "K": 0,
+  "domains": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "datasets": [
+    "Mutagenicity"
+  ],
+  "tracks": {
+    "S": {
+      "role": "primary",
+      "host_arch": "GINE",
+      "layers": 3,
+      "width": 64,
+      "use_edge_attr": true,
+      "pretrain_readout": "MeanMax",
+      "frozen_readout": "R1",
+      "adapter_C_uses_edge_attr": true,
+      "ensemble_size": 37,
+      "reported_prefixes": [
+        1,
+        37
+      ],
+      "primary_host": "S_E37",
+      "primary_output": "S_Full"
+    }
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "dropout": 0.0,
+    "member_seed_rule": "member 0 uses outer seed i; members j=1..36 use 1000 + 100*i + j",
+    "inner_teacher_members": 4,
+    "inner_teacher_seed_rule": "SeedSequence([14003, track_code, s, i, m]).generate_state(2, dtype=uint32), track_code: S=1",
+    "linear_head": {
+      "dtype": "float64",
+      "C": 1.0,
+      "free_intercept": true,
+      "optimizer": "L-BFGS-B",
+      "maxiter": 1000,
+      "ftol": 1e-12,
+      "gtol": 1e-06
+    },
+    "train_dtype": "float32",
+    "frozen_encode_dtype": "float32",
+    "frozen_encode_device": "cpu",
+    "frozen_encode_batch_size": 64,
+    "readout_and_lr_dtype": "float64",
+    "seed_overlap_disclosure": "Outer seed 4 members 1..21 (1401..1421) share numeric seeds with measure_seed=1401 and shuffle_seeds=1402..1421, and full-source member seeds are shared across sources to preserve exact V12/V14 reproducibility; do not claim full RNG independence."
+  },
+  "v14_invariants": {
+    "dtype": "float64",
+    "pca_dims_per_block": 2,
+    "pca_scale_floor": 0.05,
+    "pca_clip": [
+      -2.5,
+      2.5
+    ],
+    "pinv_rcond": 1e-09,
+    "measure_folds": 4,
+    "measure_seed": 1401,
+    "measure_lam_floor": 1e-12,
+    "measure_norm_floor": 1e-08,
+    "cov_shrink_weight": 0.8,
+    "cov_trace_weight": 0.1,
+    "cov_eye_floor": 1e-06,
+    "prob_clip": [
+      1e-06,
+      0.999999
+    ],
+    "b_logit_clip": 2.0,
+    "brentq_bracket": [
+      -80.0,
+      80.0
+    ],
+    "svd_keep_ratio": 0.2,
+    "trust_exact_gtol": 1e-10,
+    "trust_exact_maxiter": 100,
+    "grad_inf_tol": 1e-06,
+    "shuffle_seeds": [
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1410,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1421
+    ],
+    "measure_dual_when": "n_features >= n_fit_samples",
+    "measure_accepts_independent_channel_widths": true,
+    "nu_min": 1e-08,
+    "kappa_min": 1e-06,
+    "cholesky_lower": true,
+    "evidence_cov_jitter": 1e-09,
+    "evidence_denom_floor": 1e-12,
+    "level_zero_does_not_block_shape": true,
+    "trust_exact_init": "[b, 0, ..., 0]",
+    "trust_exact_accept_rule": "isfinite(x) and isfinite(jac) and max(|jac|) <= 1e-6",
+    "brentq_both_steps_bracket": [
+      -80.0,
+      80.0
+    ],
+    "brentq_failure_policy": "raise_ArithmeticError",
+    "sourcew_single_class_fallback": "constant_prior_float_y0_matching_host12_linear",
+    "degenerate_calibration_check_before_division": "Check single-class y_S or nu < 1e-8 before computing d=W_S^T u_y/nu, and check kappa < 1e-6 before dividing by kappa; export degenerate_calibration=True so blind-adapt returns p0.copy() without division."
+  },
+  "default_hyperparams": {
+    "grid_id": "H14",
+    "source_s0": 4.0,
+    "target_tau": 2.0,
+    "ridge_w": 0.03,
+    "w_max": 1.5
+  },
+  "hyperparam_search": {
+    "grid_size": 27,
+    "grid": [
+      {
+        "id": "H01",
+        "source_s0": 1.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H02",
+        "source_s0": 1.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H03",
+        "source_s0": 1.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H04",
+        "source_s0": 1.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H05",
+        "source_s0": 1.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H06",
+        "source_s0": 1.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H07",
+        "source_s0": 1.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H08",
+        "source_s0": 1.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H09",
+        "source_s0": 1.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H10",
+        "source_s0": 4.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H11",
+        "source_s0": 4.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H12",
+        "source_s0": 4.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H13",
+        "source_s0": 4.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H14",
+        "source_s0": 4.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": true
+      },
+      {
+        "id": "H15",
+        "source_s0": 4.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H16",
+        "source_s0": 4.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H17",
+        "source_s0": 4.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H18",
+        "source_s0": 4.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H19",
+        "source_s0": 9.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H20",
+        "source_s0": 9.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H21",
+        "source_s0": 9.0,
+        "target_tau": 1.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H22",
+        "source_s0": 9.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H23",
+        "source_s0": 9.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H24",
+        "source_s0": 9.0,
+        "target_tau": 2.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      },
+      {
+        "id": "H25",
+        "source_s0": 9.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.01,
+        "w_max": 2.5,
+        "is_default": false
+      },
+      {
+        "id": "H26",
+        "source_s0": 9.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.03,
+        "w_max": 1.5,
+        "is_default": false
+      },
+      {
+        "id": "H27",
+        "source_s0": 9.0,
+        "target_tau": 3.0,
+        "ridge_w": 0.1,
+        "w_max": 1.0,
+        "is_default": false
+      }
+    ],
+    "lock_unit": [
+      "track",
+      "source",
+      "outer_seed"
+    ],
+    "split_rule": "ascending (undirected_edge_count, original_graph_id); Vlow=first floor(n/8), Vhigh=last floor(n/8), H=middle",
+    "selection_rule": {
+      "primary_metric": "mean_ACC_pct",
+      "acc_band_pp": 0.15,
+      "tie_breakers_two_class_both_tails": [
+        "max_mean_BA_pct",
+        "max_mean_AUC_pct",
+        "min_mean_NLL_nat",
+        "prefer_H14",
+        "min_grid_index"
+      ],
+      "tie_breakers_if_either_tail_single_class": [
+        "skip_BA_and_AUC_log_reason",
+        "min_mean_NLL_nat",
+        "prefer_H14",
+        "min_grid_index"
+      ],
+      "tie_tol": 1e-12,
+      "degenerate_fallback": "H14_only_if_H_single_class_or_empty_tail"
+    },
+    "lock_records_per_track": 20,
+    "lock_records_total": 20,
+    "host_selections_total": 40,
+    "host_selection_schema": {
+      "S": [
+        "winner_E37 (via inner_E4)",
+        "winner_E1 (via inner_E1)"
+      ]
+    },
+    "tuned_resolution": {
+      "S_Tuned": "reference S_Grid_{winner_E37} (bit-for-bit identical)",
+      "S_E1_Tuned": "compute adapt(S_E1, winner_E1) directly (bit-for-bit identical to S_E1_Full when winner_E1 == H14)"
+    }
+  },
+  "outputs_per_unit": 86,
+  "keys": [
+    "S_E37",
+    "S_SourceW",
+    "S_SourceW_Mix",
+    "S_Level",
+    "S_Shape",
+    "S_Full",
+    "S_DescReplace",
+    "S_Wrong1",
+    "S_Wrong2",
+    "S_Tuned",
+    "S_Shuffle_00",
+    "S_Shuffle_01",
+    "S_Shuffle_02",
+    "S_Shuffle_03",
+    "S_Shuffle_04",
+    "S_Shuffle_05",
+    "S_Shuffle_06",
+    "S_Shuffle_07",
+    "S_Shuffle_08",
+    "S_Shuffle_09",
+    "S_Shuffle_10",
+    "S_Shuffle_11",
+    "S_Shuffle_12",
+    "S_Shuffle_13",
+    "S_Shuffle_14",
+    "S_Shuffle_15",
+    "S_Shuffle_16",
+    "S_Shuffle_17",
+    "S_Shuffle_18",
+    "S_Shuffle_19",
+    "S_Grid_H01",
+    "S_Grid_H02",
+    "S_Grid_H03",
+    "S_Grid_H04",
+    "S_Grid_H05",
+    "S_Grid_H06",
+    "S_Grid_H07",
+    "S_Grid_H08",
+    "S_Grid_H09",
+    "S_Grid_H10",
+    "S_Grid_H11",
+    "S_Grid_H12",
+    "S_Grid_H13",
+    "S_Grid_H14",
+    "S_Grid_H15",
+    "S_Grid_H16",
+    "S_Grid_H17",
+    "S_Grid_H18",
+    "S_Grid_H19",
+    "S_Grid_H20",
+    "S_Grid_H21",
+    "S_Grid_H22",
+    "S_Grid_H23",
+    "S_Grid_H24",
+    "S_Grid_H25",
+    "S_Grid_H26",
+    "S_Grid_H27",
+    "S_E1",
+    "S_E1_SourceW_Mix",
+    "S_E1_Level",
+    "S_E1_Shape",
+    "S_E1_Full",
+    "S_E1_DescReplace",
+    "S_E1_Wrong1",
+    "S_E1_Wrong2",
+    "S_E1_Tuned",
+    "S_E1_Shuffle_00",
+    "S_E1_Shuffle_01",
+    "S_E1_Shuffle_02",
+    "S_E1_Shuffle_03",
+    "S_E1_Shuffle_04",
+    "S_E1_Shuffle_05",
+    "S_E1_Shuffle_06",
+    "S_E1_Shuffle_07",
+    "S_E1_Shuffle_08",
+    "S_E1_Shuffle_09",
+    "S_E1_Shuffle_10",
+    "S_E1_Shuffle_11",
+    "S_E1_Shuffle_12",
+    "S_E1_Shuffle_13",
+    "S_E1_Shuffle_14",
+    "S_E1_Shuffle_15",
+    "S_E1_Shuffle_16",
+    "S_E1_Shuffle_17",
+    "S_E1_Shuffle_18",
+    "S_E1_Shuffle_19"
+  ],
+  "derived": {
+    "S_WrongAvg": {
+      "type": "mean_of_metrics_per_unit",
+      "members": [
+        "S_Wrong1",
+        "S_Wrong2"
+      ]
+    },
+    "S_Shuffle": {
+      "type": "mean_of_metrics_per_unit",
+      "members": [
+        "S_Shuffle_00",
+        "S_Shuffle_01",
+        "S_Shuffle_02",
+        "S_Shuffle_03",
+        "S_Shuffle_04",
+        "S_Shuffle_05",
+        "S_Shuffle_06",
+        "S_Shuffle_07",
+        "S_Shuffle_08",
+        "S_Shuffle_09",
+        "S_Shuffle_10",
+        "S_Shuffle_11",
+        "S_Shuffle_12",
+        "S_Shuffle_13",
+        "S_Shuffle_14",
+        "S_Shuffle_15",
+        "S_Shuffle_16",
+        "S_Shuffle_17",
+        "S_Shuffle_18",
+        "S_Shuffle_19"
+      ]
+    },
+    "S_E1_WrongAvg": {
+      "type": "mean_of_metrics_per_unit",
+      "members": [
+        "S_E1_Wrong1",
+        "S_E1_Wrong2"
+      ]
+    },
+    "S_E1_Shuffle": {
+      "type": "mean_of_metrics_per_unit",
+      "members": [
+        "S_E1_Shuffle_00",
+        "S_E1_Shuffle_01",
+        "S_E1_Shuffle_02",
+        "S_E1_Shuffle_03",
+        "S_E1_Shuffle_04",
+        "S_E1_Shuffle_05",
+        "S_E1_Shuffle_06",
+        "S_E1_Shuffle_07",
+        "S_E1_Shuffle_08",
+        "S_E1_Shuffle_09",
+        "S_E1_Shuffle_10",
+        "S_E1_Shuffle_11",
+        "S_E1_Shuffle_12",
+        "S_E1_Shuffle_13",
+        "S_E1_Shuffle_14",
+        "S_E1_Shuffle_15",
+        "S_E1_Shuffle_16",
+        "S_E1_Shuffle_17",
+        "S_E1_Shuffle_18",
+        "S_E1_Shuffle_19"
+      ]
+    }
+  },
+  "comparisons": [
+    [
+      "S_Full",
+      "S_E37"
+    ],
+    [
+      "S_Level",
+      "S_E37"
+    ],
+    [
+      "S_Shape",
+      "S_E37"
+    ],
+    [
+      "S_Full",
+      "S_Level"
+    ],
+    [
+      "S_Full",
+      "S_Shape"
+    ],
+    [
+      "S_Full",
+      "S_Shuffle"
+    ],
+    [
+      "S_Full",
+      "S_WrongAvg"
+    ],
+    [
+      "S_Full",
+      "S_SourceW_Mix"
+    ],
+    [
+      "S_Full",
+      "S_SourceW"
+    ],
+    [
+      "S_Full",
+      "S_DescReplace"
+    ],
+    [
+      "S_Tuned",
+      "S_Full"
+    ],
+    [
+      "S_Tuned",
+      "S_E37"
+    ],
+    [
+      "S_Tuned",
+      "S_Level"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1"
+    ],
+    [
+      "S_E1_Level",
+      "S_E1"
+    ],
+    [
+      "S_E1_Shape",
+      "S_E1"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1_Level"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1_Shuffle"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1_WrongAvg"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1_SourceW_Mix"
+    ],
+    [
+      "S_E1_Full",
+      "S_E1_DescReplace"
+    ],
+    [
+      "S_E1_Tuned",
+      "S_E1_Full"
+    ],
+    [
+      "S_E1_Tuned",
+      "S_E1"
+    ],
+    [
+      "S_E37",
+      "S_E1"
+    ]
+  ],
+  "metrics": {
+    "primary": "ACC",
+    "secondary": [
+      "AUC",
+      "within_bucket_AUC",
+      "BA",
+      "minority_recall",
+      "NLL",
+      "Brier"
+    ],
+    "threshold": 0.5,
+    "bucket_count": 3,
+    "bootstrap": {
+      "primary": {
+        "name": "source_clustered_outer_seeds",
+        "seed": 14011,
+        "shape": [
+          4,
+          2000,
+          5
+        ],
+        "replicates": 2000,
+        "cluster_by": "source",
+        "ci_quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "sensitivity": {
+        "name": "synchronized_outer_seeds",
+        "seed": 14012,
+        "shape": [
+          2000,
+          5
+        ],
+        "replicates": 2000,
+        "ci_quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "wtl_tol": 1e-12
+    },
+    "strata_count": 21,
+    "strata_ids": [
+      "macro",
+      "up",
+      "down",
+      "focus_M3_to_M0_M1",
+      "hard_M0_M3_both",
+      "source_M0",
+      "source_M1",
+      "source_M2",
+      "source_M3",
+      "dir_M0_to_M1",
+      "dir_M0_to_M2",
+      "dir_M0_to_M3",
+      "dir_M1_to_M0",
+      "dir_M1_to_M2",
+      "dir_M1_to_M3",
+      "dir_M2_to_M0",
+      "dir_M2_to_M1",
+      "dir_M2_to_M3",
+      "dir_M3_to_M0",
+      "dir_M3_to_M1",
+      "dir_M3_to_M2"
+    ],
+    "degenerate_rules": {
+      "AUC_single_class": {
+        "value": null,
+        "reason": "single_class_target"
+      },
+      "within_bucket_AUC_zero_pairs": {
+        "value": null,
+        "reason": "no_valid_pairs",
+        "denominator": 0
+      },
+      "BA_single_class": {
+        "value": null,
+        "reason": "single_class_target"
+      },
+      "minority_recall_single_class": {
+        "value": null,
+        "reason": "single_class_target"
+      },
+      "minority_recall_equal_class_counts": "min(recall_0, recall_1) with minority_class='tie_min'",
+      "null_propagation": "any required null unit metric makes stratum, CI, and dependent gate UNEVALUABLE (cannot PASS)"
+    },
+    "exact_zero_boundary": {
+      "method": "exact_integer_numerator_denominator_and_Fraction_linear_quantile_interpolation",
+      "applies_to": [
+        "ACC",
+        "BA",
+        "AUC",
+        "within_bucket_AUC",
+        "minority_recall",
+        "WrongAvg",
+        "Shuffle"
+      ],
+      "wtl_tol_only": 1e-12
+    },
+    "drop_best_dir_rule": "For paired comparison (A, B), compute 5-seed mean paired ACC diff per direction Delta_d = mean_{i=0..4}(ACC_{A,d,i} - ACC_{B,d,i}), drop the single direction maximizing Delta_d (tie-break ascending (s, t)), and average remaining 11 directions equally."
+  },
+  "hardware_budget": {
+    "gpu_count": 1,
+    "gpu_model": "NVIDIA GeForce RTX 4080 SUPER",
+    "gpu_pci_bus_id": "00000000:B2:00.0",
+    "gpu_uuid": "GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d",
+    "gpu_memory_total_mib": 32760,
+    "gpu_memory_max_used_mib": 26208,
+    "min_free_vram_fraction": 0.2,
+    "cpu_cores_available": 17,
+    "default_gpu_workers": 12,
+    "default_cpu_workers": 8,
+    "soft_stop_enabled": false,
+    "microbenchmark_required_before_formal": false,
+    "launch_script": "scripts/launch_mutagenicity.sh",
+    "private_work_root": "experiments/GraphCPF-v14/results/Mutagenicity/<run_id>",
+    "external_receipt_root": "/root/autodl-tmp/v14_receipts/Mutagenicity_<run_id>"
+  },
+  "landlock": {
+    "required_min_abi": 1,
+    "detected_abi": 1,
+    "verified_deny_read": true,
+    "cache_layout": {
+      "full_domain": "results/Mutagenicity/<run_id>/cache/S/domain_{d}.npz",
+      "inner_splits": [
+        "results/Mutagenicity/<run_id>/cache/S/domain_{d}_H.npz",
+        "results/Mutagenicity/<run_id>/cache/S/domain_{d}_Vlow.npz",
+        "results/Mutagenicity/<run_id>/cache/S/domain_{d}_Vhigh.npz"
+      ]
+    },
+    "strict_role_isolation": [
+      "prepare-graphs: writes cache/S/domain_{0..3}.npz and inner split caches domain_{0..3}_{H,Vlow,Vhigh}.npz; denies graph_labels",
+      "inner-train(S,s): reads ONLY domain_{s}_H.npz + H shard; denies domain_{s}_{Vlow,Vhigh}.npz, full domain_{s}.npz, t!=s caches, Vlow/Vhigh labels, other sources, raw labels",
+      "inner-infer(track,s,i): reads ONLY domain_{s}_{Vlow,Vhigh}.npz + inner frozen state; denies ALL label files, domain_{s}_H.npz, t!=s caches",
+      "inner-select(S,s,i): reads only frozen inner predictions and validation label shards, writes search lock and winners.json",
+      "source-train(track,s): reads ONLY domain_{s}.npz + source s shard; denies ALL t!=s caches, other sources, raw labels",
+      "blind-adapt(S,s,i) [post SOURCE READY]: reads ONLY t!=s caches + source s exported state; writes ONLY 86 S keys; denies ALL label files & shards & other sources",
+      "blind-coordinator: verifies exact S coverage of 86 keys/unit (5,160 predictions), then atomically publishes BLIND FREEZE",
+      "receipt-check and shard-check: read-only checks before score or verify, deny raw labels"
+    ]
+  },
+  "decision_gates": {
+    "null_policy": "any required null metric -> UNEVALUABLE (treated as FAIL)",
+    "Gate_1_S_E37": {
+      "requires": [],
+      "logic": "AND",
+      "clauses": [
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "ci_low",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "ACC",
+          "scope": "drop_best_dir",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "BA",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "within_bucket_AUC",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "minority_recall",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_E37"
+          ],
+          "metric": "minority_recall",
+          "scope": "count_dirs_diff_lt_0",
+          "stat": "count",
+          "op": "<",
+          "rhs": 12
+        }
+      ],
+      "on_fail": "stop_extending_default_S_Full_then_evaluate_Gate_1L"
+    },
+    "Gate_1L_S_E37_Level_Exception": {
+      "requires": [
+        "NOT Gate_1_S_E37"
+      ],
+      "logic": "AND",
+      "clauses": [
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "ci_low",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "ACC",
+          "scope": "drop_best_dir",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "BA",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "within_bucket_AUC",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "minority_recall",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Level",
+            "S_E37"
+          ],
+          "metric": "minority_recall",
+          "scope": "count_dirs_diff_lt_0",
+          "stat": "count",
+          "op": "<",
+          "rhs": 12
+        }
+      ],
+      "on_pass": "restrict_claim_to_unlabeled_prior_calibration_Level_only_stop_Shape",
+      "on_fail": "terminate_V14_layout_moment_line"
+    },
+    "Gate_2_S_E37_Rescore_Shape": {
+      "requires": [
+        "Gate_1_S_E37"
+      ],
+      "logic": "AND",
+      "clauses": [
+        {
+          "logic": "OR",
+          "branches": [
+            [
+              {
+                "pair": [
+                  "S_Full",
+                  "S_Level"
+                ],
+                "metric": "ACC",
+                "scope": "macro",
+                "stat": "ci_low",
+                "op": ">",
+                "rhs": 0
+              }
+            ],
+            [
+              {
+                "pair": [
+                  "S_Full",
+                  "S_Level"
+                ],
+                "metric": "AUC",
+                "scope": "macro",
+                "stat": "ci_low",
+                "op": ">",
+                "rhs": 0
+              },
+              {
+                "pair": [
+                  "S_Full",
+                  "S_Level"
+                ],
+                "metric": "within_bucket_AUC",
+                "scope": "macro",
+                "stat": "ci_low",
+                "op": ">",
+                "rhs": 0
+              }
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "S_Shape",
+            "S_E37"
+          ],
+          "metric": "AUC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Shape",
+            "S_E37"
+          ],
+          "metric": "within_bucket_AUC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        }
+      ]
+    },
+    "Gate_3_S_E37_Joint_Target_Info": {
+      "requires": [
+        "Gate_2_S_E37_Rescore_Shape"
+      ],
+      "logic": "AND",
+      "clauses": [
+        {
+          "pair": [
+            "S_Full",
+            "S_Shuffle"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "ci_low",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_WrongAvg"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Full",
+            "S_SourceW_Mix"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        }
+      ]
+    },
+    "Gate_4_S_E37_Layout_Uniqueness": {
+      "requires": [
+        "Gate_3_S_E37_Joint_Target_Info"
+      ],
+      "logic": "AND",
+      "clauses": [
+        {
+          "pair": [
+            "S_Full",
+            "S_DescReplace"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "ci_low",
+          "op": ">",
+          "rhs": 0
+        }
+      ]
+    },
+    "Gate_5_Companions_Independent": {
+      "S_E1": "run identical Gate 1..4 on S_E1_* arms (does not rescue S_E37)"
+    },
+    "Gate_6_Search_Realizability": {
+      "evaluated_independently_for": [
+        "S_Tuned vs S_Full/S_E37"
+      ],
+      "logic": "AND",
+      "clauses_template": [
+        {
+          "pair": [
+            "S_Tuned",
+            "S_Full"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Tuned",
+            "S_E37"
+          ],
+          "metric": "ACC",
+          "scope": "macro",
+          "stat": "point",
+          "op": ">",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Tuned",
+            "S_Full"
+          ],
+          "metric": "AUC",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        },
+        {
+          "pair": [
+            "S_Tuned",
+            "S_Full"
+          ],
+          "metric": "within_bucket_AUC",
+          "scope": "macro",
+          "stat": "ci_high",
+          "op": ">=",
+          "rhs": 0
+        }
+      ],
+      "does_not_alter_default_Full_verdict": true
+    }
+  }
+}

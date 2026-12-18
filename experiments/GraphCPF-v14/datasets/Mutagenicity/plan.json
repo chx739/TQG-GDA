@@ -1,0 +1,163 @@
+{
+  "dataset": "Mutagenicity",
+  "dataset_code": 0,
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1084,
+    1084,
+    1084,
+    1085
+  ],
+  "edge_medians": [
+    46,
+    32,
+    24,
+    15
+  ],
+  "up": "s>t",
+  "units": 60,
+  "outputs_per_unit": 86,
+  "predictions": 5160,
+  "raw_root_env": "GRAPHCPF_MUTAGENICITY_RAW",
+  "raw_root_default_note": "/root/autodl-tmp/datasets/Mutagenicity",
+  "raw_sha256": {
+    "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+    "Mutagenicity_edge_labels.txt": "bf8e783386ac22e6033bbce56d765c0a4336649bd590a6f1e467b27b549f2114",
+    "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+    "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+  },
+  "node_categories": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "edge_categories": [
+    0,
+    1,
+    2
+  ],
+  "continuous": "none",
+  "graph_classes": [
+    0,
+    1
+  ],
+  "class_mapping": {
+    "0": 0,
+    "1": 1
+  },
+  "graph_id_base": 0,
+  "edge_count": "undirected_with_multiplicity",
+  "focus_directions": [
+    "M3->M0",
+    "M3->M1"
+  ],
+  "hard_directions": [
+    "M0->M3",
+    "M3->M0"
+  ],
+  "reference": "DisRFM Table 22",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "M0->M1": 77.6,
+      "M1->M0": 75.5,
+      "M0->M2": 70.2,
+      "M2->M0": 75.5,
+      "M0->M3": 66.1,
+      "M3->M0": 66.8,
+      "M1->M2": 77.9,
+      "M2->M1": 82.3,
+      "M1->M3": 67.0,
+      "M3->M1": 69.9,
+      "M2->M3": 71.8,
+      "M3->M2": 74.4
+    },
+    "DisRFM-S": {
+      "M0->M1": 78.0,
+      "M1->M0": 76.6,
+      "M0->M2": 71.0,
+      "M2->M0": 75.8,
+      "M0->M3": 68.2,
+      "M3->M0": 71.5,
+      "M1->M2": 78.7,
+      "M2->M1": 83.1,
+      "M1->M3": 71.8,
+      "M3->M1": 72.8,
+      "M2->M3": 73.1,
+      "M3->M2": 75.6
+    },
+    "DisRFM-H": {
+      "M0->M1": 78.3,
+      "M1->M0": 76.3,
+      "M0->M2": 71.3,
+      "M2->M0": 76.1,
+      "M0->M3": 67.7,
+      "M3->M0": 69.2,
+      "M1->M2": 79.0,
+      "M2->M1": 83.3,
+      "M1->M3": 68.3,
+      "M3->M1": 73.0,
+      "M2->M3": 73.3,
+      "M3->M2": 76.0
+    }
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 72.91666666666667,
+    "DisRFM-S": 74.68333333333332,
+    "DisRFM-H": 74.31666666666666
+  },
+  "historical_cross_machine_ref_3seed_pct": {
+    "V12_S_E1": 72.54,
+    "V12_S_E37": 73.32
+  },
+  "role": "primary_single_dataset_pilot",
+  "development_exposure": "participated_in_v1_to_v13_development",
+  "pins": {
+    "data/idx_Mutagenicity_0.npy": "3851c87429bccf05241cefe1599350f0e39fa9903b35966915f6388a2dc764c9",
+    "data/idx_Mutagenicity_1.npy": "4539b47175179d94a03ac03b3499e5f259150585cce8715ca690f2f61ae8806b",
+    "data/idx_Mutagenicity_2.npy": "0cc8c27db27cd8133de90591e37f2b152460182858c65c8f66c3b1e351b3c15b",
+    "data/idx_Mutagenicity_3.npy": "dd20a9dbbcd7d083a37cf8ecf25e1313bdca88b5b24e58236841d2ae83809d48",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "docs/experiment_sop.md": "13186e874a4e621ef099dafb2c3e949d406f0691d01f0564127210a13da5fd65",
+    "experiments/GraphCPF-v14/docs/GraphCPF_V14_Graph_Label_Moments_CN.md": "9dbe9baed09f79d5de4eb1b4aa0686bc3988d9ae60f344e27d73f4bbeb9106a0",
+    "experiments/GraphCPF-v14/configs/plan.json": "623451446da4a12d79e0fdb4b540b41c223e9630bfd39a16b1b4cfedb7c415ca",
+    "experiments/GraphCPF-v14/docs/EXPERIMENT_DESIGN.md": "60764dfb7eaa287dffd79f3ed539d3fc4d2413996c045bdeb3cffcab67d65b0d",
+    "experiments/GraphCPF-v14/src/data14.py": "726a719f6320524df2cddf4cd8c06590e68d686a80cad439935307ae2a7c7c8f",
+    "experiments/GraphCPF-v14/src/host14.py": "25a1449c8f17d35814240358ce5249768567e83614601e77750820ae48749cce",
+    "experiments/GraphCPF-v14/src/landlock14.py": "44148a36494400c309bc399177a24a4114ecf60b4f0ae3e11e107787a3f88678",
+    "experiments/GraphCPF-v14/src/pipeline14.py": "d5d811b086e8d6cacd9c9e47cde0daf85c08fbea5ebb7540b86823cde34f119f",
+    "experiments/GraphCPF-v14/src/score14.py": "38d440ee428bc7b407069900c72564799d3a7b5ee7b95acc46e4781d3edea60f",
+    "experiments/GraphCPF-v14/src/v14_core.py": "9905a1a91f4e89761cb9345a2b9dbc1aae285d80403f6d1584f03be460998d22",
+    "experiments/GraphCPF-v14/tests/test_host.py": "f5b84134c73f2a9fa168f0fc72164f965a003bd639ec43bda3a33f4534984212",
+    "experiments/GraphCPF-v14/tests/test_math.py": "92c7e28c6bb45e35587ec6136b6954c50503f49cdf8a9b7e4e1603606ae3adda",
+    "experiments/GraphCPF-v14/tests/test_pipeline.py": "3c75380283c1128fef9e308cf7024af8a14992814233f531323debd5a80082f7",
+    "experiments/GraphCPF-v14/tests/test_score.py": "ee5672572b3ddf1e2e0040cdac35e3216638dafd74c241a3b96754e6418f3f65",
+    "experiments/GraphCPF-v14/scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "experiments/GraphCPF-v14/scripts/launch_mutagenicity.sh": "6026efa1155b10cd75cb8946c8a3e7ad7c64ba6957a06c90231f360211025a3f",
+    "experiments/GraphCPF-v14/scripts/pipeline.sh": "b64d3a8dbf4d1680c7edd3f9bba8e3ef4b7dc9862c19d6b90eef2e03ca915d87",
+    "experiments/GraphCPF-v14/scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4"
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh"
+}
