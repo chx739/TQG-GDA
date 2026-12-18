@@ -1,0 +1,167 @@
+{
+  "dataset": "PROTEINS",
+  "dataset_code": 2,
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "domains": 4,
+  "domain_counts": [
+    278,
+    278,
+    278,
+    279
+  ],
+  "edge_medians": [
+    136,
+    64,
+    38,
+    18
+  ],
+  "up": "s>t",
+  "units": 60,
+  "outputs_per_unit": 86,
+  "predictions": 5160,
+  "raw_root_env": "GRAPHCPF_PROTEINS_RAW",
+  "raw_root_default_note": "/root/autodl-tmp/datasets/PROTEINS",
+  "raw_sha256": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07"
+  },
+  "node_categories": [
+    0,
+    1,
+    2
+  ],
+  "edge_categories": [],
+  "continuous": "one scalar, source population z-score, floor 1e-6",
+  "graph_classes": [
+    1,
+    2
+  ],
+  "class_mapping": {
+    "1": 0,
+    "2": 1
+  },
+  "graph_id_base": 0,
+  "edge_count": "undirected_with_multiplicity",
+  "focus_directions": [
+    "P0->P2",
+    "P1->P2",
+    "P3->P2"
+  ],
+  "hard_directions": [
+    "P0->P3",
+    "P1->P3",
+    "P2->P3"
+  ],
+  "reference": "DisRFM Table 18",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "P0->P1": 76.0,
+      "P1->P0": 82.9,
+      "P0->P2": 66.7,
+      "P2->P0": 82.0,
+      "P0->P3": 71.1,
+      "P3->P0": 81.2,
+      "P1->P2": 67.0,
+      "P2->P1": 73.2,
+      "P1->P3": 72.9,
+      "P3->P1": 71.1,
+      "P2->P3": 71.6,
+      "P3->P2": 61.7
+    },
+    "DisRFM-S": {
+      "P0->P1": 74.9,
+      "P1->P0": 84.4,
+      "P0->P2": 66.8,
+      "P2->P0": 83.4,
+      "P0->P3": 72.6,
+      "P3->P0": 81.3,
+      "P1->P2": 67.5,
+      "P2->P1": 74.0,
+      "P1->P3": 73.7,
+      "P3->P1": 72.6,
+      "P2->P3": 72.3,
+      "P3->P2": 61.3
+    },
+    "DisRFM-H": {
+      "P0->P1": 77.0,
+      "P1->P0": 85.6,
+      "P0->P2": 67.4,
+      "P2->P0": 84.3,
+      "P0->P3": 75.9,
+      "P3->P0": 83.8,
+      "P1->P2": 67.9,
+      "P2->P1": 74.9,
+      "P1->P3": 75.9,
+      "P3->P1": 74.4,
+      "P2->P3": 74.5,
+      "P3->P2": 62.9
+    }
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 73.11666666666666,
+    "DisRFM-S": 73.73333333333333,
+    "DisRFM-H": 75.375
+  },
+  "historical_cross_machine_ref_3seed_pct": {
+    "V12_S_E1": 67.51,
+    "V12_S_E37": 67.7
+  },
+  "role": "primary",
+  "development_exposure": "participated_in_v1_to_v13_development",
+  "pins": {
+    "data/idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "data/idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "data/idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "docs/experiment_sop.md": "13186e874a4e621ef099dafb2c3e949d406f0691d01f0564127210a13da5fd65",
+    "experiments/GraphCPF-v14/docs/GraphCPF_V14_Graph_Label_Moments_CN.md": "9dbe9baed09f79d5de4eb1b4aa0686bc3988d9ae60f344e27d73f4bbeb9106a0",
+    "experiments/GraphCPF-v14/configs/plan.json": "623451446da4a12d79e0fdb4b540b41c223e9630bfd39a16b1b4cfedb7c415ca",
+    "experiments/GraphCPF-v14/docs/EXPERIMENT_DESIGN.md": "60764dfb7eaa287dffd79f3ed539d3fc4d2413996c045bdeb3cffcab67d65b0d",
+    "experiments/GraphCPF-v14/src/data14.py": "726a719f6320524df2cddf4cd8c06590e68d686a80cad439935307ae2a7c7c8f",
+    "experiments/GraphCPF-v14/src/host14.py": "25a1449c8f17d35814240358ce5249768567e83614601e77750820ae48749cce",
+    "experiments/GraphCPF-v14/src/landlock14.py": "44148a36494400c309bc399177a24a4114ecf60b4f0ae3e11e107787a3f88678",
+    "experiments/GraphCPF-v14/src/pipeline14.py": "14b3d52f77cbefc28f2d8c07b5695cb085b0bd033f5a6234502191a39161cdf7",
+    "experiments/GraphCPF-v14/src/score14.py": "38d440ee428bc7b407069900c72564799d3a7b5ee7b95acc46e4781d3edea60f",
+    "experiments/GraphCPF-v14/src/v14_core.py": "9905a1a91f4e89761cb9345a2b9dbc1aae285d80403f6d1584f03be460998d22",
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "experiments/GraphCPF-v14/datasets/Mutagenicity/plan.json": "3f881693559ce50d6fe13ae4764947b70730e8fc48aad0bcb33879a11a0db514",
+    "experiments/GraphCPF-v14/datasets/ext/data_ext.py": "9a57d7a7881702af8ac688ea632f9f297c2393907466ec4ffab553e6ebd71f6b",
+    "experiments/GraphCPF-v14/datasets/ext/host_ext.py": "9856bd15595cc73cd76a88190546d53223a31653ce60085831eedb5ff93dbceb",
+    "experiments/GraphCPF-v14/datasets/ext/pipeline_ext.py": "83049cb09e00496ea66d02354686ec7768a78c93b0b1550c878d18522b08885e",
+    "experiments/GraphCPF-v14/datasets/ext/test_ext.py": "1a23dacb2671b6e7a2212ca9edef0a8d2ebdeb847685b40647d3be9e187be6b3",
+    "experiments/GraphCPF-v14/datasets/ext/launch_dual_4080.sh": "daed53dc0f6873ca53d7f5d52dbda3907f8064347da99df00d0982210d2fff37",
+    "experiments/GraphCPF-v14/datasets/ext/pipeline_ext.sh": "7f2bb721d65b026a4c43ed996ccd23015b1294a8ff8d60bb85cbd39410ee14c4"
+  },
+  "status": "ready",
+  "runner": "datasets/ext/pipeline_ext.sh",
+  "tracks": [
+    "S"
+  ],
+  "primary_reference": "DisRFM-H",
+  "strong_host": {
+    "layers": 3,
+    "width": 128,
+    "message": "GINE",
+    "arm": "D3W128",
+    "head": "R2",
+    "origin": "fresh",
+    "pooling": "scaled_max",
+    "head_dtype": "float64"
+  },
+  "shuffle_rng": [
+    "seed",
+    "source"
+  ]
+}

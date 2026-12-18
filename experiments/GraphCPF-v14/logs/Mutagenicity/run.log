@@ -1,0 +1,107 @@
+runtime 2.4.6 1.17.1 posix.uname_result(sysname='Linux', nodename='gpuhub-container-r33hl00gn6-c990703d', release='5.15.0-25-generic', version='#25-Ubuntu SMP Wed Mar 30 15:54:22 UTC 2022', machine='x86_64')
+snapshot 94745224cad7cc7478e6b2773bff286c5b726a8351efb94d8f0d900c8f8a968a action assemble workers 12 16 python 3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]
+prepare-graphs Landlock allowed /root/autodl-tmp/TQG-GDA/data/idx_Mutagenicity_0.npy EACCES 2 paths
+prepare-graphs elapsed_s 5.47
+prepare-source Landlock allowed /root/autodl-tmp/TQG-GDA/data/idx_Mutagenicity_0.npy EACCES 24 paths
+prepare-source Landlock allowed /root/autodl-tmp/TQG-GDA/data/idx_Mutagenicity_0.npy EACCES 29 paths
+prepare-source Landlock allowed /root/autodl-tmp/TQG-GDA/data/idx_Mutagenicity_0.npy EACCES 34 paths
+prepare-source Landlock allowed /root/autodl-tmp/TQG-GDA/data/idx_Mutagenicity_0.npy EACCES 39 paths
+prepare-source elapsed_s 5.65
+import-sources elapsed_s 7.47
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_0_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_1_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_2_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_0_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_1_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_1_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_1_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_0_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_1_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_0_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_2_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_2_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_0_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_2_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_2_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_3_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_3_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_3_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_3_Vlow.npz EACCES 867 paths
+inner-infer Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/cache/S/domain_3_Vlow.npz EACCES 867 paths
+inner-infer elapsed_s 12.41
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_0_0/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_0_1/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_0_2/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_0_3/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_0_4/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_1_0/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_1_1/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_1_4/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_1_2/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_1_3/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_2_0/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_2_1/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_2_2/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_2_3/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_2_4/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_3_0/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_3_1/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_3_2/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_3_3/pred EACCES 891 paths
+inner-select Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/infer/S_3_4/pred EACCES 891 paths
+inner-select elapsed_s 12.94
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 894 paths
+source-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 894 paths
+source-ready Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/src/pipeline14.py EACCES 934 paths
+SOURCE READY 973b48cade0fe3fcdd7cf11ad03f94de2ca38b3dce56fd4dc571489d846cd998
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_0/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_1/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_2/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 893 paths
+blind-adapt Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/source/S_3/constants EACCES 893 paths
+blind-adapt elapsed_s 48.16
+blind-coordinator Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/blind/S_0_0/t1.npz EACCES 935 paths
+BLIND FREEZE 73b4d9266ea26cfb0b4eb905b8a16ca5ccaed08878aa5c83bd6ac29d007665ff
+receipt-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/reports/Mutagenicity/blind_manifest.json EACCES 18 paths
+shard-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/labels/0/labels_s0.npy EACCES 2 paths
+score Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/reports/Mutagenicity/blind_manifest.json EACCES 23 paths
+SCORED 73b4d9266ea26cfb0b4eb905b8a16ca5ccaed08878aa5c83bd6ac29d007665ff units=60 predictions=5160
+score elapsed_s 10.09
+receipt-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/reports/Mutagenicity/blind_manifest.json EACCES 18 paths
+shard-check Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/results/Mutagenicity/dist_final/labels/0/labels_s0.npy EACCES 2 paths
+verify Landlock allowed /root/autodl-tmp/TQG-GDA/experiments/GraphCPF-v14/reports/Mutagenicity/blind_manifest.json EACCES 23 paths
+INDEPENDENT VERIFY 73b4d9266ea26cfb0b4eb905b8a16ca5ccaed08878aa5c83bd6ac29d007665ff units=60 predictions=5160 rescored=True
+verify elapsed_s 11.56

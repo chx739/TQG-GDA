@@ -43,28 +43,31 @@ def snapshot():
     return {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in files}
 
 
-def gpu():
+def gpu(gpu_index=None):
+    idx = "0" if gpu_index is None else str(gpu_index)
+
     def query(q):
         return subprocess.check_output(
-            ["nvidia-smi", "-i", "0", "--query-" + q, "--format=csv,noheader,nounits"],
+            ["nvidia-smi", "-i", idx, "--query-" + q, "--format=csv,noheader,nounits"],
             text=True,
         ).strip()
 
     info = query("gpu=name,pci.bus_id,uuid,memory.total,memory.used,utilization.gpu")
     tasks = query("compute-apps=pid")
-    print(info, "compute", tasks or "idle", flush=True)
+    print(f"gpu[{idx}]", info, "compute", tasks or "idle", flush=True)
     name, pci, uuid, total, used, util = info.split(", ")
     h = CFG["hardware_budget"]
-    require(
-        (name, pci, uuid, int(total))
-        == tuple(
+    if gpu_index is None:
+        id_ok = (name, pci, uuid, int(total)) == tuple(
             h["gpu_" + k] for k in ("model", "pci_bus_id", "uuid", "memory_total_mib")
         )
-        and not tasks
-        and int(used) < 512
-        and int(util) == 0,
+    else:
+        id_ok = (name, int(total)) == (h["gpu_model"], h["gpu_memory_total_mib"])
+    require(
+        id_ok and not tasks and int(used) < 512 and int(util) == 0,
         "GPU identity or load",
     )
+    return uuid
 
 
 def guard(role, read, write=(), deny=()):
@@ -163,7 +166,7 @@ def seeds(track, s, i, j, inner):
     return (i if not j else 1000 + 100 * i + j,) * 2
 
 
-def train_init(track, inputs, folder, deny, inner, device):
+def train_init(track, inputs, folder, deny, inner, device, gpu_uuid=None):
     global TRAIN
     import tempfile
 
@@ -173,9 +176,10 @@ def train_init(track, inputs, folder, deny, inner, device):
     if device == "cuda":
         torch.cuda.init()
         hardware = CFG["hardware_budget"]
+        expected = (gpu_uuid or hardware["gpu_uuid"]).removeprefix("GPU-").lower()
         require(
             str(torch.cuda.get_device_properties(0).uuid).removeprefix("GPU-").lower()
-            == hardware["gpu_uuid"][4:].lower(),
+            == expected,
             "CUDA UUID",
         )
     from . import host14  # noqa: F401
@@ -224,6 +228,7 @@ def train(
     epochs=200,
     device="cuda",
     members=None,
+    gpu_uuid=None,
 ):
     jobs = [("constants", None, epochs)]
     for i in range(n):
@@ -238,7 +243,7 @@ def train(
             workers,
             device == "cuda",
             train_init,
-            (track, inputs, folder, deny, inner, device),
+            (track, inputs, folder, deny, inner, device, gpu_uuid),
         )
     )
 
@@ -474,6 +479,84 @@ def files_map(ledger, work, receipt):
     }
 
 
+def train_sources(
+    work,
+    receipt,
+    sources,
+    n=5,
+    gpu_workers=CFG["hardware_budget"]["default_gpu_workers"],
+    device="cuda",
+    epochs=200,
+    members=None,
+    gpu_uuid=None,
+):
+    for p in [work, receipt]:
+        mkdir(p)
+    ledger = {}
+
+    def cache(t, s, k=""):
+        return work / "cache" / t / f"domain_{s}{k}.npz"
+
+    def shard(s, k=""):
+        return work / "labels" / str(s) / f"labels_s{s}{k}.npy"
+
+    start = time.monotonic()
+
+    def log(stage):
+        print(stage, "elapsed_s", round(time.monotonic() - start, 2), flush=True)
+
+    def inventory():
+        return [LABEL, *IDX, *data.raw_paths("S"), *ledger]
+
+    for t in TRACKS:
+        parts, hashes = isolated([(prepare_graphs, t, mkdir(work / "cache" / t))], 1)[0]
+        ledger.update(hashes)
+    log("prepare-graphs")
+    folders = [mkdir(shard(s).parent) for s in range(4)]
+    for s in sources:
+        denied = [*inventory(), *(d for d in folders if d != folders[s])]
+        job = (
+            prepare_source,
+            s,
+            parts[s],
+            folders[s],
+            mkdir(receipt / "prepare" / str(s)),
+            denied,
+        )
+        ledger.update(isolated([job], 1)[0])
+    log("prepare-source")
+    bundles = {s: {} for s in sources}
+    for inner in [True, False]:
+        k = "_H" if inner else ""
+        for t in TRACKS:
+            for s in sources:
+                folder = mkdir(work / ("inner" if inner else "source") / f"{t}_{s}")
+                deny = inventory()
+                trained = train(
+                    t,
+                    s,
+                    subset(ledger, cache(t, s, k), shard(s, k)),
+                    folder,
+                    deny,
+                    inner,
+                    n,
+                    gpu_workers,
+                    epochs,
+                    device,
+                    members,
+                    gpu_uuid=gpu_uuid,
+                )
+                ledger.update(trained)
+                for p, h in trained.items():
+                    bundles[s][str(p.relative_to(work))] = h
+                log(str(folder.name) + " " + folder.parent.name)
+    for s in sources:
+        bpath = work / f"source_bundle_s{s}.json"
+        bsha = publish(bpath, dump(bundles[s]))
+        print(f"SOURCE_BUNDLE s={s} files={len(bundles[s])} sha256={bsha}", flush=True)
+    log("train-source-done")
+
+
 def automatic(
     work,
     receipt,
@@ -484,6 +567,8 @@ def automatic(
     device="cuda",
     epochs=200,
     members=None,
+    from_dirs=None,
+    gpu_uuid=None,
 ):
     start_sha = sha(dump(snapshot()))
     for p in [work, receipt]:
@@ -541,30 +626,29 @@ def automatic(
             denied = inventory()
             yield from isolated([(*job, denied) for job in batch], w)
 
-    for inner in [True, False]:
-        k = "_H" if inner else ""
-        for t in TRACKS:
+    if from_dirs is not None:
+        found = {}
+        for d in from_dirs:
+            d = Path(d).resolve()
             for s in range(4):
-                folder = mkdir(work / ("inner" if inner else "source") / f"{t}_{s}")
-                deny = inventory()
-                ledger.update(
-                    train(
-                        t,
-                        s,
-                        subset(ledger, cache(t, s, k), shard(s, k)),
-                        folder,
-                        deny,
-                        inner,
-                        n,
-                        gpu_workers,
-                        epochs,
-                        device,
-                        members,
-                    )
+                bf = d / f"source_bundle_s{s}.json"
+                if bf.is_file():
+                    require(s not in found, f"duplicate source bundle {s}")
+                    found[s] = (d, json.loads(bf.read_text()))
+        require(set(found) == {0, 1, 2, 3}, "missing source bundles")
+        for s in range(4):
+            src_root, bmap = found[s]
+            for rel, expected_h in bmap.items():
+                require(
+                    ".." not in Path(rel).parts
+                    and (rel.startswith(f"inner/S_{s}/") or rel.startswith(f"source/S_{s}/")),
+                    "bundle path",
                 )
-                log(str(folder.name) + " " + folder.parent.name)
-        if not inner:
-            break
+                dst = work / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                raw_bytes = checked(src_root / rel, expected_h)
+                ledger[dst] = publish(dst, raw_bytes)
+        log("import-sources")
         jobs = []
         for t, s, i in tasks:
             path = mkdir(work / "infer" / f"{t}_{s}_{i}") / "pred"
@@ -594,6 +678,61 @@ def automatic(
         for hashes in by_track(jobs):
             ledger.update(hashes)
         log("inner-select")
+    else:
+        for inner in [True, False]:
+            k = "_H" if inner else ""
+            for t in TRACKS:
+                for s in range(4):
+                    folder = mkdir(work / ("inner" if inner else "source") / f"{t}_{s}")
+                    deny = inventory()
+                    ledger.update(
+                        train(
+                            t,
+                            s,
+                            subset(ledger, cache(t, s, k), shard(s, k)),
+                            folder,
+                            deny,
+                            inner,
+                            n,
+                            gpu_workers,
+                            epochs,
+                            device,
+                            members,
+                            gpu_uuid=gpu_uuid,
+                        )
+                    )
+                    log(str(folder.name) + " " + folder.parent.name)
+            if not inner:
+                break
+            jobs = []
+            for t, s, i in tasks:
+                path = mkdir(work / "infer" / f"{t}_{s}_{i}") / "pred"
+                jobs.append(
+                    (
+                        inner_infer,
+                        t,
+                        states(t, s, i, True),
+                        subset(ledger, *(cache(t, s, v) for v in TAILS)),
+                        path,
+                    )
+                )
+            for hashes in by_track(jobs):
+                ledger.update(hashes)
+            log("inner-infer")
+            jobs = []
+            for t, s, i in tasks:
+                path = mkdir(lock(t, s, i).parent) / f"search_lock_{t}_s{s}_i{i}.json"
+                jobs.append(
+                    (
+                        inner_select,
+                        subset(ledger, work / "infer" / f"{t}_{s}_{i}" / "pred"),
+                        subset(ledger, *(shard(s, v) for v in TAILS)),
+                        path,
+                    )
+                )
+            for hashes in by_track(jobs):
+                ledger.update(hashes)
+            log("inner-select")
     # Verify every committed object in separate read-only processes before release.
     checks = []
     for t in TRACKS:
@@ -856,11 +995,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "action",
-        choices=["preflight", "automatic", "score", "verify", "snapshot", "gpu"],
+        choices=[
+            "preflight",
+            "automatic",
+            "train-source",
+            "assemble",
+            "score",
+            "verify",
+            "snapshot",
+            "gpu",
+        ],
     )
     parser.add_argument("--digest-dir", type=Path)
     parser.add_argument("--snapshot")
     parser.add_argument("--blind-sha256")
+    parser.add_argument("--gpu-index", type=int, default=None)
+    parser.add_argument("--sources", default="")
+    parser.add_argument("--from-dirs", nargs="*", type=Path)
     parser.add_argument(
         "--gpu-workers",
         type=int,
@@ -882,7 +1033,7 @@ def main():
     for key, h in PLAN["pins"].items():
         checked(data.REPO / key, h)
     if a.action == "gpu":
-        gpu()
+        gpu(a.gpu_index)
         return
     if a.action == "preflight":
         import scipy
@@ -905,15 +1056,40 @@ def main():
     work = ROOT / "results/Mutagenicity" / r.name[13:]
     report = ROOT / "reports/Mutagenicity"
     require(work.resolve() == work and report.resolve() == report, "output paths")
-    if a.action == "automatic":
+    if a.action == "train-source":
         import scipy
 
+        srcs = [int(x) for x in a.sources.split(",") if x.strip() != ""]
+        require(srcs and set(srcs).issubset({0, 1, 2, 3}) and len(srcs) == len(set(srcs)), "sources")
         print("runtime", np.__version__, scipy.__version__, os.uname(), flush=True)
-        gpu()
-        os.environ["CUDA_VISIBLE_DEVICES"] = CFG["hardware_budget"]["gpu_uuid"]
+        gpu_uuid = gpu(a.gpu_index)
+        os.environ["CUDA_VISIBLE_DEVICES"] = gpu_uuid
         print(
             "snapshot",
             digest,
+            "sources",
+            srcs,
+            "gpu_uuid",
+            gpu_uuid,
+            "workers",
+            a.gpu_workers,
+            flush=True,
+        )
+        train_sources(work, r, srcs, gpu_workers=a.gpu_workers, gpu_uuid=gpu_uuid)
+        return
+    if a.action in ("automatic", "assemble"):
+        import scipy
+
+        print("runtime", np.__version__, scipy.__version__, os.uname(), flush=True)
+        gpu_uuid = None
+        if a.action == "automatic":
+            gpu_uuid = gpu(a.gpu_index)
+            os.environ["CUDA_VISIBLE_DEVICES"] = gpu_uuid
+        print(
+            "snapshot",
+            digest,
+            "action",
+            a.action,
             "workers",
             a.gpu_workers,
             a.cpu_workers,
@@ -921,7 +1097,15 @@ def main():
             sys.version,
             flush=True,
         )
-        blind = automatic(work, r, report, w=a.cpu_workers, gpu_workers=a.gpu_workers)
+        blind = automatic(
+            work,
+            r,
+            report,
+            w=a.cpu_workers,
+            gpu_workers=a.gpu_workers,
+            from_dirs=a.from_dirs if a.action == "assemble" else None,
+            gpu_uuid=gpu_uuid,
+        )
         for action in ["score", "verify"]:
             started = time.monotonic()
             subprocess.run(
