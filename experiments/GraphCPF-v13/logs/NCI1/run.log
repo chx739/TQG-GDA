@@ -1,0 +1,52 @@
+environment {'versions': ['3.12.4', '2.5.1', '12.1', '1.26.4', '1.15.2'], 'abi': 3, 'kernel': '6.2.0-33-generic', 'cpus': 64, 'memory': 122147717120, 'disk': 1885008969728} slots {'U': [8, 3, 3]} lock e571fb01e7c86707e33f8062e9ad32690496cf1536ab604c50303695940b4973
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed graphsU 1 1 elapsed 0.7 seconds to safety cutoff 39295.0
+phase graphsU 1 0.692
+completed topologyU 1 1 elapsed 1.2 seconds to safety cutoff 39293.8
+phase topologyU 1 1.188
+completed prepare0 1 4 elapsed 0.2 seconds to safety cutoff 39293.6
+phase prepare-source 4 0.25
+completed splitinnerU3 1 4 elapsed 3.0 seconds to safety cutoff 39290.6
+phase splitinnerU 4 3.282
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed traininnerU35 1 32 elapsed 357.9 seconds to safety cutoff 38932.2
+phase traininnerU 32 385.117
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed traininnerU380 1 12 elapsed 104.4 seconds to safety cutoff 38798.5
+phase validation teachersU 12 112.119
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed controlinnerU32 1 12 elapsed 39.6 seconds to safety cutoff 38751.2
+phase controlinnerU 12 99.03
+completed validateU32 1 12 elapsed 1.5 seconds to safety cutoff 38692.4
+phase validateU 12 2.85
+completed lockU0 1 4 elapsed 0.6 seconds to safety cutoff 38690.4
+phase selectU 4 0.632
+completed historyU20 1 12 elapsed 3.9 seconds to safety cutoff 38686.4
+phase historyU 12 6.63
+completed splitfinalU3 1 4 elapsed 2.6 seconds to safety cutoff 38681.1
+phase splitfinalU 4 3.057
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed trainfinalU35 1 32 elapsed 454.5 seconds to safety cutoff 38225.9
+phase trainfinalU 32 504.77
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+completed controlfinalU32 1 12 elapsed 81.3 seconds to safety cutoff 38092.2
+phase controlfinalU 12 233.812
+completed coordinate 1 1 elapsed 1353.9 seconds to safety cutoff 37941.8
+completed ready 1 1 elapsed 0.0 seconds to safety cutoff 37941.7
+SOURCE READY edd5d6f8026de34a5f4ba68d247bd10492a671daa2eea87eee7b8e74dbc8fc13
+completed blindU012 1 36 elapsed 90.2 seconds to safety cutoff 37851.2
+phase blindU 36 286.831
+completed wrongU011 1 36 elapsed 4.5 seconds to safety cutoff 37649.8
+phase wrongU 36 14.761
+completed unitU012 1 36 elapsed 0.7 seconds to safety cutoff 37638.6
+phase unitU 36 1.869
+completed coordinate 1 1 elapsed 304.3 seconds to safety cutoff 37637.4
+completed freeze 1 1 elapsed 0.0 seconds to safety cutoff 37637.3
+BLIND FREEZE 97d932c50b2582c4e861ba474ab25820851ae15a15d41c0759980845ed0c115d
+completed integrity 1 1 elapsed 1.3 seconds to safety cutoff 37635.3
+completed score 1 1 elapsed 9.9 seconds to safety cutoff 37625.4
+SCORED 97d932c50b2582c4e861ba474ab25820851ae15a15d41c0759980845ed0c115d units=36 predictions=2520
+completed integrity 1 1 elapsed 1.3 seconds to safety cutoff 37623.6
+completed verify 1 1 elapsed 9.5 seconds to safety cutoff 37614.1
+INDEPENDENT VERIFY 97d932c50b2582c4e861ba474ab25820851ae15a15d41c0759980845ed0c115d units=36 predictions=2520 rescored=True
+seconds 1684.0941900527105 score 11.696327059995383 verify 10.91856843791902 exit_code=0

@@ -1,0 +1,1018 @@
+V13_SLOTS=8,3,3 pytest -v -s -p no:cacheprovider /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v13/tests
+/home/hxchen/anaconda3/envs/bfn4jet/bin/python -B pytest=7.4.4
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-7.4.4, pluggy-1.0.0 -- /home/hxchen/anaconda3/envs/bfn4jet/bin/python
+rootdir: /home/hxchen/research/GDA/CELA/repository/experiments/GraphCPF-v13
+collecting ... collected 121 items
+
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_crossed_rounds_and_sources PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_three_training_scales_and_fixed_costs PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_blind_target_order_and_separate_commands PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_policy_barrier PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_teacher_counts_and_calibration PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_originals PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_wall[1-1-False] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_wall[2-11000-True] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_wall[2-11500-False] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_six_width_publication phase graphsU 1 0.255
+phase prepare-source 1 0.114
+phase splitinnerU 1 1.572
+phase validation teachersU 1 0.328
+phase validation teachersU 1 0.35
+phase validation teachersU 1 0.313
+phase validation teachersU 1 0.311
+phase validation teachersU 1 0.338
+phase validation teachersU 1 0.334
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_budget.py::test_teacher_stage_projection PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cpu-NCI1] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/reports/NCI1/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+NCI1 cpu 12b15373dfd148668bdd864fbdb8c6ac0a8147b5c5710e09ef7909554ff1b739 9.986944502685219 8.992133295629174 79.25647186022252
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cpu-PROTEINS] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/reports/PROTEINS/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+PROTEINS cpu 2651d3adf564299c8717aa91f870bee6c77b13b9d21c6ae6cf7575ed01cf8c21 10.929499001707882 9.810268783941865 84.37563283229247
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cpu-Mutagenicity] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/reports/Mutagenicity/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cpu_Mutagenicity_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+Mutagenicity cpu b980233ee56366e5eaa2f800fccd82aea1e600964ffb7c3c98c917a219d99aab 9.944359689950943 8.875751861836761 77.64822342526168
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cuda-NCI1] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/results/NCI1/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/reports/NCI1/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_NCI1_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+NCI1 cuda 9b2af22870513937eab5104e3e17bbc2a74bb8343289f99780db4db0db264bd8 9.889898341149092 8.893121441826224 120.03844256466255
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cuda-PROTEINS] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/results/PROTEINS/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/reports/PROTEINS/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_PROTEINS_0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+PROTEINS cuda 2b4d5114aed8ba80d170254d7c8dd0624bdfe11405eac3f8becdb6326ad6bfeb 11.186907957307994 9.81797390524298 127.73418781068176
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_closure[cuda-Mutagenicity] Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/graphsU/2
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/lockU0/search_lock.json
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/prepare1/labels
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/splitinnerU0/low
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 158, in audit
+    get(p, files[k])
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/results/Mutagenicity/receipt/unitU012/unit
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 150, in audit
+    get(reports / k, v)
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 38, in get
+    require(h is None or sha(b) == h, "digest " + str(p))
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 14, in require
+    raise ValueError(reason)
+ValueError: digest /home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/reports/Mutagenicity/REPORT.md
+worker failure ('integrity', 1)
+Traceback (most recent call last):
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 213, in launch
+    result = encode(fn())
+                    ^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 218, in integrity
+    return audit(b, reports, receipt, h, verify)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/receipts13.py", line 140, in audit
+    scored = read(receipt / "scored.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/v13-coordination.1tKClIG0/flow/revised1/full/temp/test_closure_cuda_Mutagenicity0/repository/experiments/GraphCPF-v13/src/runtime13.py", line 43, in read
+    return json.loads(get(p, h))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hxchen/anaconda3/envs/bfn4jet/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 157 (char 156)
+worker failure ('integrity', 1)
+Mutagenicity cuda e67d4b6739125592c170a29ebdbb20f06a296a3569d949ddcfd2c83b470fc2e5 9.955103122163564 8.801215197890997 124.30613705422729
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_landlock_write_boundary_and_wrong_roster PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_inventory_rejects_compute_and_foreign_uuid PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_closure.py::test_refit_with_perturbed_shards phase graphsS 1 0.228
+phase graphsU 1 0.279
+phase synthetic 2 0.161
+phase splitinnerU 1 1.25
+phase traininnerU 8 2.334
+phase validation teachersU 3 0.53
+phase controlinnerU 3 1.381
+phase validateU 3 0.477
+phase selectU 1 0.199
+phase graphsS 1 0.286
+phase graphsU 1 0.308
+phase synthetic 2 0.145
+phase splitinnerU 1 1.277
+phase traininnerU 8 2.3
+phase validation teachersU 3 0.521
+phase controlinnerU 3 1.341
+phase validateU 3 0.482
+phase selectU 1 0.222
+phase graphsS 1 0.34
+phase graphsU 1 0.333
+phase synthetic 2 0.122
+phase splitinnerU 1 1.155
+phase traininnerU 8 2.301
+phase validation teachersU 3 0.523
+phase controlinnerU 3 1.335
+phase validateU 3 0.462
+phase selectU 1 0.196
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_native_replay_permutation_and_packed[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_native_replay_permutation_and_packed[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_native_replay_permutation_and_packed[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_native_replay_permutation_and_packed[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_blind_counterfactuals_and_complete_keys PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_readout_gradients_tied_max_flat_std PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_response_clipping_passive_and_masks PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_blocked_pair_loss_value_gradient_and_single_class PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_independent_fp64_tail_and_controller_differences PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_per_member_diagnostics[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_per_member_diagnostics[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_inference_allowlist_and_diagnostic_join PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[U-NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[U-PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[U-Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[S-NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[S-PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_controller.py::test_resident_cold_and_hot_no_loading[S-Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[PROTEINS-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[Mutagenicity-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_teacher_schedule_and_native_prefix[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[PROTEINS-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[Mutagenicity-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_archive_decode_schedule_and_replay[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[PROTEINS-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[Mutagenicity-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_allowlist_order_and_rejection[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_r16_population_scaling_and_tied_max PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_history.py::test_source_rms_and_lr_gradient PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[Mutagenicity-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[PROTEINS-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_tu_fields_and_multigraph[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_reject_invalid_tu[Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_reject_invalid_tu[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_reject_invalid_tu[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_synthetic_source_records_and_identity[Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_synthetic_source_records_and_identity[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_synthetic_source_records_and_identity[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[Mutagenicity-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[Mutagenicity-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[NCI1-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[NCI1-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[PROTEINS-U] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_answer_direct_hand_solve[PROTEINS-S] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_threshold_and_group_removal PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_fixture_view_alignment[Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_fixture_view_alignment[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_inputs.py::test_fixture_view_alignment[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g0-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g0-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g1-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g1-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g2-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g2-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g3-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g3-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g4-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g4-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g5-2] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_sparse_vs_dense_and_renaming[g5-3] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_components_direction_sign_and_denominator PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_operators.py::test_zero_simple_direction_and_invalid_edges PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cpu-NCI1] phase graphsS 1 0.308
+phase graphsU 1 0.285
+phase prepare-source 4 0.236
+phase split 2 2.6
+phase episode 8 2.702
+phase serialS 1 0.896
+phase teachersS 8 1.285
+NCI1 cpu S member 8 a7fd3ebc53617f955375df0558b9334f2af64dd4f31372cff8cae0be6469a929 None
+phase ctrlS 1 4.367
+phase controllersS 3 4.961
+NCI1 cpu S trained 3 520ef5a846ef0a2b924e89fd40cf462a12619de9cad38512319ec073dbb2f4bc {'feature_max': 4.440892098500626e-16, 'graphs': 256, 'order_changes': 0, 'probability_max': 8.343168034219417e-08, 'readout_max': 4.440892098500626e-16, 'threshold_changes': 0}
+phase replayS 1 0.623
+phase seedsS 3 0.702
+NCI1 cpu S result 3 97ace3b150283d1f12daf8411faca93ab9b553f525a7fcab54ce99a5119b6d0b None
+phase split 2 2.535
+phase episode 8 2.636
+phase serialU 1 0.858
+phase teachersU 8 1.202
+NCI1 cpu U member 8 251ff3b05e75de58effb0c95265bc04ba6dceed245c826f21824e96f5aa5cd0e None
+phase ctrlU 1 2.912
+phase controllersU 3 3.243
+NCI1 cpu U trained 3 4269a09bc11101cdcda88a935c6a70972250c4ddfc7510bd9f5f741bb7b545b6 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 3.8918032796431135e-08, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayU 1 0.413
+phase seedsU 3 0.518
+NCI1 cpu U result 3 657484fa8443b75767c7f17252486cd75b5f2c519e7d5cfc95e831c5d0c6fdaf None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cpu-PROTEINS] phase graphsS 1 0.326
+phase graphsU 1 0.328
+phase prepare-source 4 0.25
+phase split 2 2.428
+phase episode 8 3.255
+phase serialS 1 1.272
+phase teachersS 8 1.838
+PROTEINS cpu S member 8 7022e8c8eae71f68f2c89b4b7969d5f5651ee8280eac4bc76717ba4f581ecdbc None
+phase ctrlS 1 5.065
+phase controllersS 3 5.765
+PROTEINS cpu S trained 3 25085f06c754221d4df21600c7fcb2450fcc68a4032a97136aea70f5a7580443 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 9.21609275561508e-08, 'readout_max': 4.440892098500626e-16, 'threshold_changes': 0}
+phase replayS 1 0.515
+phase seedsS 3 0.572
+PROTEINS cpu S result 3 92cb56a2e9768848edca156935d48bf66039d373189fdf98cb6266c0f501863b None
+phase split 2 2.281
+phase episode 8 2.889
+phase serialU 1 0.911
+phase teachersU 8 1.272
+PROTEINS cpu U member 8 2866a10e92563dc0e6ea44885f1893bca4b00f47b5e28a30c0a0f4570f362a88 None
+phase ctrlU 1 2.863
+phase controllersU 3 3.205
+PROTEINS cpu U trained 3 bfb1db512a26bf306f3001efe37688cf77e486e563c4536f161861bc6c1bb98e {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 3.7281259857024907e-08, 'readout_max': 2.220446049250313e-16, 'threshold_changes': 0}
+phase replayU 1 0.482
+phase seedsU 3 0.532
+PROTEINS cpu U result 3 03390a60f12a6e0d5c8f1651ae0d2a5744f725eeb5f3a0d9d353e24b244f774a None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cpu-Mutagenicity] phase graphsS 1 0.595
+phase graphsU 1 0.309
+phase prepare-source 4 0.22
+phase split 2 2.389
+phase episode 8 2.859
+phase serialS 1 1.45
+phase teachersS 8 1.515
+Mutagenicity cpu S member 8 25754e3ecde5027be7aec406f67ef51326fa2b7232b060bb63bf13b0e93828e2 None
+phase ctrlS 1 2.997
+phase controllersS 3 3.249
+Mutagenicity cpu S trained 3 798997fec4fff639dcc5b6e29ee6f6b81febbf822a13be3c50640a4c8fae6df2 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 4.891554572505896e-08, 'readout_max': 2.220446049250313e-16, 'threshold_changes': 0}
+phase replayS 1 0.508
+phase seedsS 3 0.551
+Mutagenicity cpu S result 3 f270281bbe52d4045050b6dcd5e78b524556825aa0a19e116d6b8ae1ae511237 None
+phase split 2 2.466
+phase episode 8 2.472
+phase serialU 1 0.816
+phase teachersU 8 1.284
+Mutagenicity cpu U member 8 5669015c5da4eecb7f3060a711be81ae51dbb873f68e665570102e3a481923b9 None
+phase ctrlU 1 2.819
+phase controllersU 3 3.1
+Mutagenicity cpu U trained 3 ed980c80572346d7b4e5c9613ff4995bbc1320c0f0f5795f774969d5cde784bb {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 3.375099855151831e-08, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayU 1 0.438
+phase seedsU 3 0.508
+Mutagenicity cpu U result 3 77ce97eb8e1fb17846438331f51a0bde382cd32304ad274c23dd5b08b20e9c64 None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cuda-NCI1] GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase graphsS 1 0.328
+phase graphsU 1 0.294
+phase prepare-source 4 0.215
+phase split 2 2.237
+phase episode 8 2.708
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialS 1 3.218
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersS 8 7.078
+NCI1 cuda S member 8 e51cdf01a3723b199965445bfe3fcc548be8ffaf503153333e5ebb5bf5c46240 None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlS 1 6.745
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersS 3 6.995
+NCI1 cuda S trained 3 0260034ed71eecbfe9e1e4e26a331464b869db782afbcfc24f676af033007f69 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 1.414736053861887e-07, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayS 1 0.717
+phase seedsS 3 0.72
+NCI1 cuda S result 3 fedfa1afb190c2a537fa0c43063970c321470853d80ae262141dc29f8ecbfa5b None
+phase split 2 2.365
+phase episode 8 2.652
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialU 1 3.074
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersU 8 8.875
+NCI1 cuda U member 8 20ff1caa68bea2c0b44a8292b0ef971eff73bd8873c8776ac84a1501abf0854b None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlU 1 5.97
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersU 3 6.289
+NCI1 cuda U trained 3 86e331f7d4a41983e66b197d44272906b0bb04e3b8b41f266b617850ea6db4f7 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 5.911987632778448e-08, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayU 1 0.459
+phase seedsU 3 0.522
+NCI1 cuda U result 3 41caf5e8afda260e6610cf7727386b1439c8b177c7ea69f749a76517ee05be8f None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cuda-PROTEINS] GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase graphsS 1 0.34
+phase graphsU 1 0.313
+phase prepare-source 4 0.205
+phase split 2 2.408
+phase episode 8 3.098
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialS 1 4.035
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersS 8 6.41
+PROTEINS cuda S member 8 0019698791bae6f40835433e2f923b2ac9a4ab72d645b740328a4f81fb6e3286 None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlS 1 6.295
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersS 3 6.647
+PROTEINS cuda S trained 3 d413557e5fa137562454570988cb8062d883c7c004c7f6d05147c0ce060a4a7e {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 1.5941976932998259e-07, 'readout_max': 4.440892098500626e-16, 'threshold_changes': 0}
+phase replayS 1 0.53
+phase seedsS 3 0.619
+PROTEINS cuda S result 3 75d3830c7e8e7198f56d1c0cb8d7daaaceaae63cdb3652b89ab9030620ff90c5 None
+phase split 2 2.209
+phase episode 8 2.905
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialU 1 3.348
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersU 8 4.81
+PROTEINS cuda U member 8 9211afaba4388973ea56b3d8524fbee0194425838a299878895d5adad2dd4678 None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlU 1 6.084
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersU 3 6.265
+PROTEINS cuda U trained 3 ee0323fb983a8e2643d317fc4abfd5dd52f545b2e35f0147f918424e074463b9 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 4.5686227245766986e-08, 'readout_max': 2.220446049250313e-16, 'threshold_changes': 0}
+phase replayU 1 0.589
+phase seedsU 3 0.565
+PROTEINS cuda U result 3 bcf1d534ca5ed62746d10cea233c87dd58803f01ec31a3f65b1efb75fc26d72e None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_parallel.py::test_parallel[cuda-Mutagenicity] GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase graphsS 1 0.329
+phase graphsU 1 0.3
+phase prepare-source 4 0.249
+phase split 2 2.427
+phase episode 8 2.842
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialS 1 3.673
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersS 8 8.233
+Mutagenicity cuda S member 8 3806c8e7bd9105c0ab90e34644b39083a26bac6dcce29288edc07baba4d6fcfa None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlS 1 8.15
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersS 3 4.181
+Mutagenicity cuda S trained 3 dcf861771025ee390b10c3d231a1692a8ffa72181ceabdb46f93c680ba0a59dd {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 5.2974170383635055e-08, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayS 1 0.46
+phase seedsS 3 0.56
+Mutagenicity cuda S result 3 c39f352acc61945d47057af8332c673dff649d4967fed3e192b628977035bdbb None
+phase split 2 2.561
+phase episode 8 3.367
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase serialU 1 2.976
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase teachersU 8 6.582
+Mutagenicity cuda U member 8 dd16770a90500c379396f27c5cffbe51604bc898caf8e73693d64038063de9e8 None
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase ctrlU 1 8.031
+GPU gate [['0', '00000000:18:00.0', 'GPU-dead5896-7e10-7cb3-96f7-819bc26acb37', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['1', '00000000:3B:00.0', 'GPU-aba9eeb5-277e-770c-962b-b80ac464d085', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['2', '00000000:86:00.0', 'GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd', 'NVIDIA GeForce RTX 3090', '10', '24576', '0'], ['3', '00000000:AF:00.0', 'GPU-91b7cede-7553-1dbe-a515-dc768498db98', 'NVIDIA GeForce RTX 3090', '10', '24576', '0']] compute []
+phase controllersU 3 6.235
+Mutagenicity cuda U trained 3 3323e57bc423e05bc49d1c522ab9ef754cac5942ee6d3cf929a945d05abaed95 {'feature_max': 0.0, 'graphs': 256, 'order_changes': 0, 'probability_max': 6.347412401241925e-08, 'readout_max': 3.3306690738754696e-16, 'threshold_changes': 0}
+phase replayU 1 0.428
+phase seedsU 3 0.63
+Mutagenicity cuda U result 3 b7358807339224e6514d8627aff1c81a284187aab825ac4c8734da01836edd61 None
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_registration.py::test_preblind_registration_never_opens_unit_metrics Mutagenicity Edge Shift ready
+NCI1 Edge Shift ready
+PROTEINS Edge Shift ready
+NCI1 36 units, 5040 outputs planned, two historical manifests checked
+PROTEINS 36 units, 5040 outputs planned, two historical manifests checked
+Mutagenicity 36 units, 5040 outputs planned, two historical manifests checked
+DESIGN OK | grid=22 | keys/track=70 | pairs/track=142 | window=660min
+PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_registration.py::test_reject_misregistered_score_evidence[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_registration.py::test_reject_misregistered_score_evidence[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_registration.py::test_reject_misregistered_score_evidence[Mutagenicity] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_search.py::test_pcg_ties_order_and_inner_seed_streams PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_search.py::test_grid_identity_and_ties PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_search.py::test_nested_and_validation_label_isolation PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_search.py::test_single_class_and_incomplete_teachers PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_search.py::test_window_shares_production_schedule_and_discards_optimizer_state PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_empty_validation_reconstruction_keeps_all_training_ids PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_hand_calculation_threshold_wrongavg_auc_brier PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_shift_preserves_original_order_and_empty_denominator PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_exact_resampling_and_deleted_direction PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_oracle_hierarchy_and_ties PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_chain_does_not_splice_primary_or_supplement PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_history_and_canonical_encoding PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_full_synthetic_deterministic_files PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_unavailable_layer_and_strict_decision_boundaries PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_benchmark_full_only_for_explicit_synthetic[PROTEINS] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_benchmark_full_only_for_explicit_synthetic[NCI1] PASSED
+../../../../research/GDA/CELA/repository/experiments/GraphCPF-v13/tests/test_statistics.py::test_benchmark_full_only_for_explicit_synthetic[Mutagenicity] PASSED
+
+======================= 121 passed in 1162.68s (0:19:22) =======================
+elapsed=1165
+exit=0

@@ -1,0 +1,359 @@
+{
+  "dataset": "NCI1",
+  "dataset_code": 1,
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "domains": 4,
+  "domain_counts": [
+    1027,
+    1027,
+    1027,
+    1029
+  ],
+  "edge_medians": [
+    46,
+    33,
+    26,
+    19
+  ],
+  "up": "s>t",
+  "units": 36,
+  "raw_root_env": "GRAPHCPF_NCI1_RAW",
+  "raw_root": "env_only",
+  "node_categories": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "continuous": "none",
+  "graph_classes": [
+    0,
+    1
+  ],
+  "reference": "DisRFM Table 20",
+  "public_acc_pct": {
+    "DisRFM-E": {
+      "N0->N1": 69.5,
+      "N1->N0": 80.3,
+      "N0->N2": 63.2,
+      "N2->N0": 73.4,
+      "N0->N3": 63.2,
+      "N3->N0": 70.6,
+      "N1->N2": 69.7,
+      "N2->N1": 70.5,
+      "N1->N3": 64.9,
+      "N3->N1": 57.3,
+      "N2->N3": 73.4,
+      "N3->N2": 64.4
+    },
+    "DisRFM-S": {
+      "N0->N1": 70.8,
+      "N1->N0": 80.4,
+      "N0->N2": 63.3,
+      "N2->N0": 74.8,
+      "N0->N3": 63.9,
+      "N3->N0": 71.1,
+      "N1->N2": 70.4,
+      "N2->N1": 71.0,
+      "N1->N3": 65.7,
+      "N3->N1": 58.1,
+      "N2->N3": 73.6,
+      "N3->N2": 64.8
+    },
+    "DisRFM-H": {
+      "N0->N1": 70.2,
+      "N1->N0": 80.6,
+      "N0->N2": 63.9,
+      "N2->N0": 75.7,
+      "N0->N3": 64.6,
+      "N3->N0": 72.6,
+      "N1->N2": 70.7,
+      "N2->N1": 71.9,
+      "N1->N3": 68.0,
+      "N3->N1": 58.2,
+      "N2->N3": 74.4,
+      "N3->N2": 65.6
+    }
+  },
+  "public_macro_pct": {
+    "DisRFM-E": 68.36666666666666,
+    "DisRFM-S": 68.99166666666666,
+    "DisRFM-H": 69.7
+  },
+  "class_mapping": {
+    "0": 0,
+    "1": 1
+  },
+  "graph_id_base": 0,
+  "edge_count": "undirected_with_multiplicity",
+  "hard_directions": [
+    "N0->N3",
+    "N3->N0"
+  ],
+  "shuffle_rng": [
+    "seed"
+  ],
+  "status": "ready",
+  "role": "primary",
+  "runner": "scripts/pipeline.sh",
+  "tracks": {
+    "U": {
+      "host": {
+        "layers": 3,
+        "width": 64,
+        "message": "GIN",
+        "arm": "D3W64",
+        "head": "R1",
+        "origin": "fresh",
+        "pooling": "mean",
+        "head_dtype": "float64"
+      },
+      "training_pool": "Mean",
+      "edge_categories": [],
+      "raw_sha256": {
+        "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+        "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+        "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+      },
+      "historical": {
+        "method": "GraphCPF-v12-unified",
+        "manifest": "experiments/GraphCPF-v12-unified/reports/NCI1/blind_manifest.json",
+        "run_root": "experiments/GraphCPF-v12-unified/results/NCI1/NCI1-v12-unified-final.gTd5E1mY",
+        "member_pattern": "model-{s}-{i}-{key}/data",
+        "member_keys": [
+          "strong",
+          "ensemble0",
+          "ensemble1",
+          "ensemble2",
+          "ensemble3",
+          "ensemble4",
+          "ensemble5",
+          "ensemble6",
+          "ensemble7",
+          "ensemble8",
+          "ensemble9",
+          "ensemble10",
+          "ensemble11",
+          "ensemble12",
+          "ensemble13",
+          "ensemble14",
+          "ensemble15",
+          "ensemble16",
+          "ensemble17",
+          "ensemble18",
+          "ensemble19",
+          "ensemble20",
+          "ensemble21",
+          "ensemble22",
+          "ensemble23",
+          "ensemble24",
+          "ensemble25",
+          "ensemble26",
+          "ensemble27",
+          "ensemble28",
+          "ensemble29",
+          "ensemble30",
+          "ensemble31",
+          "ensemble32",
+          "ensemble33",
+          "ensemble34"
+        ],
+        "count": 432,
+        "score_only": "experiments/GraphCPF-v12-unified/reports/NCI1/results_units.json"
+      }
+    },
+    "S": {
+      "host": {
+        "layers": 2,
+        "width": 64,
+        "message": "GINE",
+        "arm": "D2W64",
+        "head": "R16",
+        "origin": "fresh",
+        "pooling": "scaled_sqrt_n_mean_plus_scaled_population_std",
+        "head_dtype": "float64"
+      },
+      "training_pool": "MeanMax",
+      "edge_categories": [],
+      "raw_sha256": {
+        "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+        "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+        "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+      },
+      "historical": {
+        "method": "GraphCPF-v12",
+        "manifest": "experiments/GraphCPF-v12/reports/NCI1/blind_manifest.json",
+        "run_root": "experiments/GraphCPF-v12/results/NCI1/NCI1-v12-shared-final.FmTas2VI",
+        "member_pattern": "model-{s}-{i}-{key}/data",
+        "member_keys": [
+          "strong",
+          "ensemble0",
+          "ensemble1",
+          "ensemble2",
+          "ensemble3",
+          "ensemble4",
+          "ensemble5",
+          "ensemble6",
+          "ensemble7",
+          "ensemble8",
+          "ensemble9",
+          "ensemble10",
+          "ensemble11",
+          "ensemble12",
+          "ensemble13",
+          "ensemble14",
+          "ensemble15",
+          "ensemble16",
+          "ensemble17",
+          "ensemble18",
+          "ensemble19",
+          "ensemble20",
+          "ensemble21",
+          "ensemble22",
+          "ensemble23",
+          "ensemble24",
+          "ensemble25",
+          "ensemble26",
+          "ensemble27",
+          "ensemble28",
+          "ensemble29",
+          "ensemble30",
+          "ensemble31",
+          "ensemble32",
+          "ensemble33",
+          "ensemble34"
+        ],
+        "count": 432,
+        "score_only": "experiments/GraphCPF-v12/reports/NCI1/results_units.json"
+      }
+    }
+  },
+  "outputs_per_unit": 70,
+  "predictions": 2520,
+  "acceptance": {
+    "mode": "full",
+    "baseline": null,
+    "changes": [
+      "new method, both tracks, nested search and paired rescore",
+      "U only. S metadata retained for prior acceptance fixtures only. Single timing round."
+    ],
+    "reuse": [],
+    "shared_tests": [
+      "tests/test_operators.py",
+      "tests/test_controller.py",
+      "tests/test_search.py",
+      "tests/test_statistics.py",
+      "tests/test_registration.py",
+      "tests/test_budget.py"
+    ],
+    "dataset_tests": [
+      "tests/test_inputs.py",
+      "tests/test_history.py",
+      "tests/test_closure.py",
+      "tests/test_parallel.py"
+    ],
+    "review_tests": [
+      "tests/test_operators.py",
+      "tests/test_controller.py",
+      "tests/test_search.py",
+      "tests/test_statistics.py",
+      "tests/test_registration.py",
+      "tests/test_budget.py",
+      "tests/test_inputs.py",
+      "tests/test_history.py",
+      "tests/test_closure.py",
+      "tests/test_parallel.py"
+    ],
+    "synthetic": {
+      "graphs_per_domain": 32,
+      "epochs": 2,
+      "steps": 2,
+      "units": 36,
+      "outputs": 2520,
+      "devices": [
+        "cpu",
+        "cuda"
+      ]
+    }
+  },
+  "pins": {
+    "scripts/experiment.py": "b9811cc1ad4027ae5d3674bb10f2e12e9e0cb852ebaf0811e7d8bd090bfceab4",
+    "docs/disrfm_baseline.md": "f49137c0f2b5a6cb6d5035768b3f486c5b184ec7a70c44a596ec46f5268d5088",
+    "experiments/GraphCPF-v13/scripts/run.sh": "6ac0854fd1ccfb8e5ab7dc1fceb9c2a5b190aaa90dcbf85c1eeea5f05299e6a3",
+    "experiments/GraphCPF-v13/scripts/formal.sh": "b70a31dbbae3853be229dc8c194b498cffdd6cbfce641830534b5441927ab470",
+    "experiments/GraphCPF-v13/configs/plan.json": "c2556d561cb6aa63a53bb0c7da7242524522d6e8f7b14a7dda6b3cf92507ac11",
+    "experiments/GraphCPF-v13/docs/EXPERIMENT_DESIGN.md": "8cf6c64fa494cd6b325d9df0d1da157b9d6efacd1a1bdd75074653889f48df8d",
+    "experiments/GraphCPF-v13/docs/GraphCPF_V13_Graph_Propagation_Adaptation_CN.md": "447697b1474c017e0f6b5b4d6fb54c81e83dc2b56260f7956e759493ed6d19bd",
+    "data/idx_NCI1_0.npy": "b4213925bcbdbc8ff8d97e73491361cea837892385a01b4eb55ad3d446eed2b8",
+    "data/idx_NCI1_1.npy": "6f78c32b047d77340659c9d0a1cd960c4f9eac6555383d368d8d412c46f0271f",
+    "data/idx_NCI1_2.npy": "4a154448c13d839cab7a4c628fc04b912ae51adc307d75d65b3b0eb1405370fa",
+    "data/idx_NCI1_3.npy": "adc00d80aceefe02334ccf635fbc553ff973d47d43527767a18555618fdcd5da",
+    "experiments/GraphCPF-v12-unified/datasets/NCI1/plan.json": "fcd396feab41a2f512a3db03a1d48938a92455b6644ecc228662a2b4a32b5d86",
+    "experiments/GraphCPF-v12-unified/docs/EXPERIMENT_DESIGN.md": "0f9c42d73f545a7662c0385fabda16a1d53ebc39d598453ffe24d92a3f1ab72b",
+    "experiments/GraphCPF-v12-unified/configs/plan.json": "884c3cc178b5921e4ab3fc1ea19f3296d8086024176c07e6472332d86109e5a1",
+    "experiments/GraphCPF-v12-unified/reports/NCI1/blind_manifest.json": "30a520dc1230cc0ef2f826c955dc86d3bda9adf7f4c5ea1223680e19f7895866",
+    "experiments/GraphCPF-v12-unified/src/inputs12.py": "053f3f36405031000e2d3f8154967b30d87d13f79d900c32e4406ec6ca88b350",
+    "experiments/GraphCPF-v12-unified/src/host12.py": "acb407187d1ce385a36c1ce6ca69f5ae0ea296a426e3dd1343584f12c763d2fc",
+    "experiments/GraphCPF-v12-unified/src/host12_linear.py": "0276cbad6fa333394761d16d0378ebf7e927652c715fe22cf4d45230fcf1e87d",
+    "experiments/GraphCPF-v12-unified/src/aux12.py": "e1b889acc15e5f4ac72b16188a2a6736bd57b1c764b8f5990e0721e5b718c8b1",
+    "experiments/GraphCPF-v12-unified/src/adapters12.py": "c40ce1a8ea3747495ea70863b1cbf94ade8bb7335368fd967c3f54481d3d7622",
+    "experiments/GraphCPF-v12-unified/src/transfer12.py": "db3696b6c7730cf39a40d154d3e68cd7b9e9b5ba584e649cc7db45d490dc7e0f",
+    "experiments/GraphCPF-v12/datasets/NCI1/plan.json": "20f05c98db706ae624cb79f458c9aed1d3635956ce5f145f68c1293999f3911a",
+    "experiments/GraphCPF-v12/docs/EXPERIMENT_DESIGN.md": "3372ecd099c44e3685489b6168577c941186b19b60e5f9bb3bbca04b6ce5a3c6",
+    "experiments/GraphCPF-v12/configs/plan.json": "fe3d1a37823014b931112e648c33e20af18d33eeeb612ca8d7b5b0a9d87ada54",
+    "experiments/GraphCPF-v12/reports/NCI1/blind_manifest.json": "19051b2ef396fbb24b1f74d9917e1b49ad736934af6e0f8275a1e38ebf4a46b1",
+    "experiments/GraphCPF-v12/src/inputs12.py": "852518b89c631774bc9942e1b125f54dc1f5c24288612cafccd25c937ec051e9",
+    "experiments/GraphCPF-v12/src/host12.py": "c843ddaa9017cdf2ef95982db3c394eff50c87ebd5a10b53fa94ea7ef7f904fa",
+    "experiments/GraphCPF-v12/src/host12_linear.py": "a963968c616cc368d983ebc8172b2d28b66c9dcb9ab4ac5a41132d3ac603e00a",
+    "experiments/GraphCPF-v12/src/aux12.py": "1666a905300e079d1ae18384dd10a1dca4ef4f4943348632a7ead5c3cf1c2536",
+    "experiments/GraphCPF-v12/src/adapters12.py": "c40ce1a8ea3747495ea70863b1cbf94ade8bb7335368fd967c3f54481d3d7622",
+    "experiments/GraphCPF-v12/src/transfer12.py": "db3696b6c7730cf39a40d154d3e68cd7b9e9b5ba584e649cc7db45d490dc7e0f"
+  },
+  "score_only_pins": {
+    "experiments/GraphCPF-v12-unified/reports/NCI1/results_units.json": "205a7ee398599d7b7b6135c98e9028fc8c7b0f72236ce3906142ccced8f1500c",
+    "experiments/GraphCPF-v12/reports/NCI1/results_units.json": "8778ab634d46cd325ca65fe1ca5e21345b0d08012ae971e6a599e3740f5eb3fd"
+  },
+  "active_tracks": [
+    "U"
+  ]
+}

@@ -1,0 +1,1090 @@
+{
+  "version": "1.1",
+  "method": "GraphCPF-v13",
+  "base_commit": "9ebc82241aee96dbbbc35051d563aca599e4c3bb",
+  "task": "Edge Shift",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dataset_order": [
+    "NCI1",
+    "PROTEINS",
+    "Mutagenicity"
+  ],
+  "primary_datasets": [
+    "NCI1",
+    "PROTEINS"
+  ],
+  "supplement": "Mutagenicity",
+  "track_prefixes": [
+    "U/"
+  ],
+  "primary": "U/Full",
+  "baseline": "U/E4",
+  "metric": "ACC_pct",
+  "backbone": {
+    "epochs": 200,
+    "batch": 64,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "eps_gin": 0,
+    "keep_tail": true,
+    "lr_head": {
+      "C": 1,
+      "fit_intercept": true,
+      "penalize_intercept": false,
+      "solver": "L-BFGS-B",
+      "maxiter": 1000,
+      "ftol": 1e-12,
+      "gtol": 1e-06
+    }
+  },
+  "episodes": {
+    "axes": [
+      "log1p_edges",
+      "zeta",
+      "rho"
+    ],
+    "tail_denominator": 4,
+    "random": 2,
+    "split_rng": 13001,
+    "final_rng": 13002,
+    "nested_rng": 13003,
+    "validation_rng": 13004,
+    "members": 4
+  },
+  "controller": {
+    "default": {
+      "epsilon": 0.25,
+      "cap": 0.4,
+      "rank": 0.5,
+      "l2": 0.001,
+      "tau": 0.05
+    },
+    "params": 17,
+    "policies": [
+      "Full",
+      "Single",
+      "DomainTopo",
+      "DomainPassive",
+      "Passive",
+      "OnlyR",
+      "OnlyD",
+      "Simple",
+      "Matched",
+      "Soft",
+      "BiProbe",
+      "Constant"
+    ],
+    "optimizer": "Adam",
+    "steps": 100,
+    "lr": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "rank_scale": 4,
+    "clip_probability": 1e-06,
+    "support_floor": 0.1,
+    "init": 0
+  },
+  "search": {
+    "candidates": {
+      "H00": {
+        "epsilon": 0.1,
+        "cap": 0.2,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H01": {
+        "epsilon": 0.1,
+        "cap": 0.2,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H02": {
+        "epsilon": 0.1,
+        "cap": 0.4,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H03": {
+        "epsilon": 0.1,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H04": {
+        "epsilon": 0.1,
+        "cap": 0.6,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H05": {
+        "epsilon": 0.1,
+        "cap": 0.6,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H06": {
+        "epsilon": 0.25,
+        "cap": 0.2,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H07": {
+        "epsilon": 0.25,
+        "cap": 0.2,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H08": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H09": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H10": {
+        "epsilon": 0.25,
+        "cap": 0.6,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H11": {
+        "epsilon": 0.25,
+        "cap": 0.6,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H12": {
+        "epsilon": 0.4,
+        "cap": 0.2,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H13": {
+        "epsilon": 0.4,
+        "cap": 0.2,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H14": {
+        "epsilon": 0.4,
+        "cap": 0.4,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H15": {
+        "epsilon": 0.4,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H16": {
+        "epsilon": 0.4,
+        "cap": 0.6,
+        "rank": 0,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H17": {
+        "epsilon": 0.4,
+        "cap": 0.6,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.05
+      },
+      "H18": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.0001,
+        "tau": 0.05
+      },
+      "H19": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.01,
+        "tau": 0.05
+      },
+      "H20": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.025
+      },
+      "H21": {
+        "epsilon": 0.25,
+        "cap": 0.4,
+        "rank": 0.5,
+        "l2": 0.001,
+        "tau": 0.1
+      }
+    },
+    "scope": [
+      "dataset",
+      "track",
+      "source"
+    ],
+    "holdout_each_tail_denominator": 8,
+    "acc_tolerance_pp": 0.15,
+    "nll_tolerance": 1e-12,
+    "tie_priority": "H09_then_ascending",
+    "fallback": "H09",
+    "locks": 24
+  },
+  "fixed_actions": {
+    "G00": [
+      -0.4,
+      -0.4
+    ],
+    "G01": [
+      -0.4,
+      -0.2
+    ],
+    "G02": [
+      -0.4,
+      0
+    ],
+    "G03": [
+      -0.4,
+      0.2
+    ],
+    "G04": [
+      -0.4,
+      0.4
+    ],
+    "G10": [
+      -0.2,
+      -0.4
+    ],
+    "G11": [
+      -0.2,
+      -0.2
+    ],
+    "G12": [
+      -0.2,
+      0
+    ],
+    "G13": [
+      -0.2,
+      0.2
+    ],
+    "G14": [
+      -0.2,
+      0.4
+    ],
+    "G20": [
+      0,
+      -0.4
+    ],
+    "G21": [
+      0,
+      -0.2
+    ],
+    "G22": [
+      0,
+      0
+    ],
+    "G23": [
+      0,
+      0.2
+    ],
+    "G24": [
+      0,
+      0.4
+    ],
+    "G30": [
+      0.2,
+      -0.4
+    ],
+    "G31": [
+      0.2,
+      -0.2
+    ],
+    "G32": [
+      0.2,
+      0
+    ],
+    "G33": [
+      0.2,
+      0.2
+    ],
+    "G34": [
+      0.2,
+      0.4
+    ],
+    "G40": [
+      0.4,
+      -0.4
+    ],
+    "G41": [
+      0.4,
+      -0.2
+    ],
+    "G42": [
+      0.4,
+      0
+    ],
+    "G43": [
+      0.4,
+      0.2
+    ],
+    "G44": [
+      0.4,
+      0.4
+    ]
+  },
+  "aliases": {
+    "H09": "Full",
+    "G22": "E4"
+  },
+  "keys_per_track": [
+    "E1",
+    "E4",
+    "E8",
+    "E16",
+    "E28",
+    "E36",
+    "AnswerDirect",
+    "E4Answer",
+    "Full",
+    "Single",
+    "DomainTopo",
+    "DomainPassive",
+    "Passive",
+    "OnlyR",
+    "OnlyD",
+    "Simple",
+    "Matched",
+    "Soft",
+    "BiProbe",
+    "Constant",
+    "Wrong1",
+    "Wrong2",
+    "BiasOnly",
+    "Centered",
+    "Tuned",
+    "H00",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "G00",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G20",
+    "G21",
+    "G23",
+    "G24",
+    "G30",
+    "G31",
+    "G32",
+    "G33",
+    "G34",
+    "G40",
+    "G41",
+    "G42",
+    "G43",
+    "G44"
+  ],
+  "pairs_per_track": [
+    [
+      "Full",
+      "E1"
+    ],
+    [
+      "Full",
+      "E4"
+    ],
+    [
+      "Full",
+      "E8"
+    ],
+    [
+      "Full",
+      "E16"
+    ],
+    [
+      "Full",
+      "E28"
+    ],
+    [
+      "Full",
+      "E36"
+    ],
+    [
+      "Full",
+      "AnswerDirect"
+    ],
+    [
+      "Full",
+      "E4Answer"
+    ],
+    [
+      "Full",
+      "Single"
+    ],
+    [
+      "Full",
+      "DomainTopo"
+    ],
+    [
+      "Full",
+      "DomainPassive"
+    ],
+    [
+      "Full",
+      "Passive"
+    ],
+    [
+      "Full",
+      "OnlyR"
+    ],
+    [
+      "Full",
+      "OnlyD"
+    ],
+    [
+      "Full",
+      "Simple"
+    ],
+    [
+      "Full",
+      "Matched"
+    ],
+    [
+      "Full",
+      "Soft"
+    ],
+    [
+      "Full",
+      "BiProbe"
+    ],
+    [
+      "Full",
+      "Constant"
+    ],
+    [
+      "Full",
+      "Wrong1"
+    ],
+    [
+      "Full",
+      "Wrong2"
+    ],
+    [
+      "Full",
+      "BiasOnly"
+    ],
+    [
+      "Full",
+      "Centered"
+    ],
+    [
+      "Full",
+      "Tuned"
+    ],
+    [
+      "Full",
+      "H00"
+    ],
+    [
+      "Full",
+      "H01"
+    ],
+    [
+      "Full",
+      "H02"
+    ],
+    [
+      "Full",
+      "H03"
+    ],
+    [
+      "Full",
+      "H04"
+    ],
+    [
+      "Full",
+      "H05"
+    ],
+    [
+      "Full",
+      "H06"
+    ],
+    [
+      "Full",
+      "H07"
+    ],
+    [
+      "Full",
+      "H08"
+    ],
+    [
+      "Full",
+      "H10"
+    ],
+    [
+      "Full",
+      "H11"
+    ],
+    [
+      "Full",
+      "H12"
+    ],
+    [
+      "Full",
+      "H13"
+    ],
+    [
+      "Full",
+      "H14"
+    ],
+    [
+      "Full",
+      "H15"
+    ],
+    [
+      "Full",
+      "H16"
+    ],
+    [
+      "Full",
+      "H17"
+    ],
+    [
+      "Full",
+      "H18"
+    ],
+    [
+      "Full",
+      "H19"
+    ],
+    [
+      "Full",
+      "H20"
+    ],
+    [
+      "Full",
+      "H21"
+    ],
+    [
+      "Full",
+      "G00"
+    ],
+    [
+      "Full",
+      "G01"
+    ],
+    [
+      "Full",
+      "G02"
+    ],
+    [
+      "Full",
+      "G03"
+    ],
+    [
+      "Full",
+      "G04"
+    ],
+    [
+      "Full",
+      "G10"
+    ],
+    [
+      "Full",
+      "G11"
+    ],
+    [
+      "Full",
+      "G12"
+    ],
+    [
+      "Full",
+      "G13"
+    ],
+    [
+      "Full",
+      "G14"
+    ],
+    [
+      "Full",
+      "G20"
+    ],
+    [
+      "Full",
+      "G21"
+    ],
+    [
+      "Full",
+      "G23"
+    ],
+    [
+      "Full",
+      "G24"
+    ],
+    [
+      "Full",
+      "G30"
+    ],
+    [
+      "Full",
+      "G31"
+    ],
+    [
+      "Full",
+      "G32"
+    ],
+    [
+      "Full",
+      "G33"
+    ],
+    [
+      "Full",
+      "G34"
+    ],
+    [
+      "Full",
+      "G40"
+    ],
+    [
+      "Full",
+      "G41"
+    ],
+    [
+      "Full",
+      "G42"
+    ],
+    [
+      "Full",
+      "G43"
+    ],
+    [
+      "Full",
+      "G44"
+    ],
+    [
+      "Full",
+      "WrongAvg"
+    ],
+    [
+      "E1",
+      "E4"
+    ],
+    [
+      "E8",
+      "E4"
+    ],
+    [
+      "E16",
+      "E4"
+    ],
+    [
+      "E28",
+      "E4"
+    ],
+    [
+      "E36",
+      "E4"
+    ],
+    [
+      "AnswerDirect",
+      "E4"
+    ],
+    [
+      "E4Answer",
+      "E4"
+    ],
+    [
+      "Single",
+      "E4"
+    ],
+    [
+      "DomainTopo",
+      "E4"
+    ],
+    [
+      "DomainPassive",
+      "E4"
+    ],
+    [
+      "Passive",
+      "E4"
+    ],
+    [
+      "OnlyR",
+      "E4"
+    ],
+    [
+      "OnlyD",
+      "E4"
+    ],
+    [
+      "Simple",
+      "E4"
+    ],
+    [
+      "Matched",
+      "E4"
+    ],
+    [
+      "Soft",
+      "E4"
+    ],
+    [
+      "BiProbe",
+      "E4"
+    ],
+    [
+      "Constant",
+      "E4"
+    ],
+    [
+      "Wrong1",
+      "E4"
+    ],
+    [
+      "Wrong2",
+      "E4"
+    ],
+    [
+      "BiasOnly",
+      "E4"
+    ],
+    [
+      "Centered",
+      "E4"
+    ],
+    [
+      "Tuned",
+      "E4"
+    ],
+    [
+      "H00",
+      "E4"
+    ],
+    [
+      "H01",
+      "E4"
+    ],
+    [
+      "H02",
+      "E4"
+    ],
+    [
+      "H03",
+      "E4"
+    ],
+    [
+      "H04",
+      "E4"
+    ],
+    [
+      "H05",
+      "E4"
+    ],
+    [
+      "H06",
+      "E4"
+    ],
+    [
+      "H07",
+      "E4"
+    ],
+    [
+      "H08",
+      "E4"
+    ],
+    [
+      "H10",
+      "E4"
+    ],
+    [
+      "H11",
+      "E4"
+    ],
+    [
+      "H12",
+      "E4"
+    ],
+    [
+      "H13",
+      "E4"
+    ],
+    [
+      "H14",
+      "E4"
+    ],
+    [
+      "H15",
+      "E4"
+    ],
+    [
+      "H16",
+      "E4"
+    ],
+    [
+      "H17",
+      "E4"
+    ],
+    [
+      "H18",
+      "E4"
+    ],
+    [
+      "H19",
+      "E4"
+    ],
+    [
+      "H20",
+      "E4"
+    ],
+    [
+      "H21",
+      "E4"
+    ],
+    [
+      "G00",
+      "E4"
+    ],
+    [
+      "G01",
+      "E4"
+    ],
+    [
+      "G02",
+      "E4"
+    ],
+    [
+      "G03",
+      "E4"
+    ],
+    [
+      "G04",
+      "E4"
+    ],
+    [
+      "G10",
+      "E4"
+    ],
+    [
+      "G11",
+      "E4"
+    ],
+    [
+      "G12",
+      "E4"
+    ],
+    [
+      "G13",
+      "E4"
+    ],
+    [
+      "G14",
+      "E4"
+    ],
+    [
+      "G20",
+      "E4"
+    ],
+    [
+      "G21",
+      "E4"
+    ],
+    [
+      "G23",
+      "E4"
+    ],
+    [
+      "G24",
+      "E4"
+    ],
+    [
+      "G30",
+      "E4"
+    ],
+    [
+      "G31",
+      "E4"
+    ],
+    [
+      "G32",
+      "E4"
+    ],
+    [
+      "G33",
+      "E4"
+    ],
+    [
+      "G34",
+      "E4"
+    ],
+    [
+      "G40",
+      "E4"
+    ],
+    [
+      "G41",
+      "E4"
+    ],
+    [
+      "G42",
+      "E4"
+    ],
+    [
+      "G43",
+      "E4"
+    ],
+    [
+      "G44",
+      "E4"
+    ],
+    [
+      "WrongAvg",
+      "E4"
+    ],
+    [
+      "Tuned",
+      "Full"
+    ],
+    [
+      "E4Answer",
+      "AnswerDirect"
+    ],
+    [
+      "DomainPassive",
+      "Single"
+    ]
+  ],
+  "statistics": {
+    "bootstrap": 2000,
+    "seed": 81011,
+    "shape": [
+      4,
+      2000,
+      3
+    ],
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "interpolation": "linear",
+    "wtl_tol": 1e-12,
+    "threshold": ">=0.5",
+    "metrics": [
+      "ACC_pct",
+      "AUC_pct",
+      "within_bin_AUC_pct",
+      "NLL",
+      "Brier"
+    ],
+    "strata": 19,
+    "wrong_avg": "metric_mean",
+    "cost_margin_pp": 0.25,
+    "min_deployment_time_saved": 0.25
+  },
+  "counts": {
+    "units_per_dataset": 36,
+    "outputs_per_unit": 70,
+    "outputs_per_dataset": 2520,
+    "total_predictions": 7560,
+    "new_gnn": 2448,
+    "reused_gnn": 1296,
+    "controllers": 1980
+  },
+  "budget": {
+    "wall_seconds": 39600,
+    "phase_minutes": [
+      40,
+      180,
+      230,
+      85,
+      45,
+      80
+    ],
+    "reserve_shutdown_seconds": 300,
+    "upper_factor": 1.15,
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "schedule": "by_source",
+    "training_jobs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "policy_jobs": [
+      1,
+      2,
+      3
+    ],
+    "blind_jobs": [
+      1,
+      2,
+      3
+    ],
+    "min_free_fraction": 0.2,
+    "min_fraction_best": 0.95,
+    "timing_rounds": 1
+  }
+}
