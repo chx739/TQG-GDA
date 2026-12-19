@@ -1,0 +1,40 @@
+{
+  "dataset": "PROTEINS",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "domains": 4,
+  "units": 60,
+  "outputs_per_unit": 12,
+  "reference": {
+    "table": 18,
+    "S": 73.73,
+    "H": 75.38
+  },
+  "pins": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d",
+    "idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643"
+  },
+  "status": "ready",
+  "runner": "run.sh",
+  "raw": "/root/autodl-tmp/datasets/PROTEINS",
+  "index": "../../data",
+  "fields": [
+    3,
+    0,
+    true
+  ]
+}

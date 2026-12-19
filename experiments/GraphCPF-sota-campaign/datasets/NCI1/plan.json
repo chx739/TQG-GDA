@@ -1,0 +1,39 @@
+{
+  "dataset": "NCI1",
+  "task": "Edge Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "domains": 4,
+  "units": 60,
+  "outputs_per_unit": 12,
+  "reference": {
+    "table": 20,
+    "S": 68.99,
+    "H": 69.7
+  },
+  "pins": {
+    "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+    "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+    "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2",
+    "idx_NCI1_0.npy": "b4213925bcbdbc8ff8d97e73491361cea837892385a01b4eb55ad3d446eed2b8",
+    "idx_NCI1_1.npy": "6f78c32b047d77340659c9d0a1cd960c4f9eac6555383d368d8d412c46f0271f",
+    "idx_NCI1_2.npy": "4a154448c13d839cab7a4c628fc04b912ae51adc307d75d65b3b0eb1405370fa",
+    "idx_NCI1_3.npy": "adc00d80aceefe02334ccf635fbc553ff973d47d43527767a18555618fdcd5da"
+  },
+  "status": "ready",
+  "runner": "run.sh",
+  "raw": "/root/autodl-tmp/datasets/NCI1",
+  "index": "../../data",
+  "fields": [
+    37,
+    0,
+    false
+  ]
+}

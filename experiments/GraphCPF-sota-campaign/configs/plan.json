@@ -1,0 +1,19 @@
+{
+  "design": "docs/EXPERIMENT_DESIGN.md",
+  "backbone": "LN_GINE_JK_SumSqrt",
+  "width": 128,
+  "layers": 3,
+  "batch_size": 128,
+  "dropout": 0,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "source_size_threshold": 500,
+  "epochs": [60, 200],
+  "members": 4,
+  "quartets": {"proxy": 2, "oof": 5, "final": 5},
+  "head_folds": 4,
+  "policies": ["fixed", "selected"],
+  "selection": "Source density tails only, before destination access",
+  "comparison": "12-direction macro ACC strictly above both displayed DisRFM averages"
+}
