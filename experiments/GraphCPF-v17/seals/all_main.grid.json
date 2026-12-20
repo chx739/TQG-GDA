@@ -1,0 +1,40 @@
+{
+  "profile": "main",
+  "shift": "edge",
+  "datasets": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "primary": "m35_w050_r100_e08",
+  "grid": {
+    "m35_w050_r100_e08": {
+      "mask": 0.35,
+      "weight": 0.5,
+      "lr": 0.0001,
+      "epochs": 8,
+      "kind": "target"
+    },
+    "src_completion": {
+      "mask": 0.35,
+      "weight": 0.5,
+      "lr": 0.0001,
+      "epochs": 8,
+      "kind": "source"
+    },
+    "shuffled_classes": {
+      "mask": 0.35,
+      "weight": 0.5,
+      "lr": 0.0001,
+      "epochs": 8,
+      "kind": "perm"
+    },
+    "source_ce": {
+      "mask": 0.35,
+      "weight": 0.0,
+      "lr": 0.0001,
+      "epochs": 8,
+      "kind": "source"
+    }
+  }
+}

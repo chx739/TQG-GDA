@@ -1,0 +1,43 @@
+# GraphCPF V17 Independent Verification & Hardware Log Excerpt
+
+Note: This file is an excerpt from remote execution logs (`tmux_all_main.log` and `tmux_proteins_full.log`). Raw per-seed outputs, manifests, and external receipts remain outside Git on the remote hosts.
+
+## 1. Run A: Three-Dataset Main Profile (`all_main`, 2 x RTX 4080 SUPER)
+- Host: AutoDL Singapore `2 * 4080s`
+- Job Dir: `/root/autodl-tmp/graphcpf-v17/job_tDqE09Y3`
+- Settings: `all both main 0,1 4 48` (GPU 0 = Node Shift, GPU 1 = Edge Shift, WORKERS=4/GPU, HOURS=48)
+- Physical GPUs logged:
+  - GPU 0: `PCI=00000000:99:00.0` `UUID=GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a`
+  - GPU 1: `PCI=00000000:B2:00.0` `UUID=GPU-725b61ba-20df-331a-1912-7949a693233c`
+- Pre-run synthetic checks: `check` (CPU synthetic checks OK), `smoke` (CPU `harness.py` 1-epoch synthetic V3+V17 deployment replay OK)
+- BLIND FREEZE digests (sealed before scoring):
+  - `2026-12-19T14:01:46Z node Mutagenicity`: `c3ae603a2696c56f4d78ac6d5682de0de4467d4bcdaf69ee78b5dab52fa85bf0`
+  - `2026-12-19T14:04:11Z edge Mutagenicity`: `18cc7aaf0afb6fc152378b922124df1eac67e7e63f93c28e55c5f2f4282d1e3c`
+  - `2026-12-19T15:55:25Z node NCI1`: `1c89c86120f4cd7eb1cff867482aa82691e45213b70f80ad7e8fcf4f15907723`
+  - `2026-12-19T15:58:28Z edge NCI1`: `db71482d6f8f154e0ad825cb1f45b94822ffb0b649fd57faa86aa1ce09ccd327`
+  - `2026-12-19T16:26:17Z node PROTEINS`: `8ad2e29e6f9d156807163e49c2b2d4cdb93ab26d16768e99eccf44c7bdab13fb`
+  - `2026-12-19T16:29:45Z edge PROTEINS`: `480a8af36cfc80aed42e757752b31104d1ce75a84300c10acb393baa53e2ff34`
+- INDEPENDENT VERIFY (6/6 rescored=True):
+  - `2026-12-19T16:29:57Z node Mutagenicity`: `INDEPENDENT VERIFY dataset=Mutagenicity rescored=True units=60 outputs=960`
+  - `2026-12-19T16:30:13Z node NCI1`: `INDEPENDENT VERIFY dataset=NCI1 rescored=True units=60 outputs=960`
+  - `2026-12-19T16:30:24Z node PROTEINS`: `INDEPENDENT VERIFY dataset=PROTEINS rescored=True units=60 outputs=960`
+  - `2026-12-19T16:30:36Z edge Mutagenicity`: `INDEPENDENT VERIFY dataset=Mutagenicity rescored=True units=60 outputs=960`
+  - `2026-12-19T16:30:53Z edge NCI1`: `INDEPENDENT VERIFY dataset=NCI1 rescored=True units=60 outputs=960`
+  - `2026-12-19T16:31:04Z edge PROTEINS`: `INDEPENDENT VERIFY dataset=PROTEINS rescored=True units=60 outputs=960`
+- Wall-clock runtime: ~4.48 hours (`elapsed ~16115s`)
+
+## 2. Run B: PROTEINS Full Hyperparameter Grid (`proteins_full`, 1 x RTX 4080 SUPER)
+- Host: AutoDL Singapore `1 * 4080`
+- Job Dir: `/root/autodl-tmp/graphcpf-v17/job_KxtcTqNv`
+- Settings: `proteins both full 0 4 48` (GPU 0 sequential Node then Edge Shift, WORKERS=4, HOURS=48)
+- Physical GPU logged:
+  - GPU 0: `PCI=00000000:B2:00.0` `UUID=GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d`
+- Pre-run synthetic check: `check` (CPU synthetic checks OK; `smoke` not run on this host)
+- BLIND FREEZE digests (sealed before scoring; per-event timestamps omitted in excerpt):
+  - `node PROTEINS`: `f0610d7eecf726164fd3672caf29b358bb6aefa38e9a1d9a91c0c7e5dbfea31e`
+  - `edge PROTEINS`: `308b454c9bb64f8205b4466ecbc3af7524a5c7c6974923310d986b66f9059098`
+- INDEPENDENT VERIFY (2/2 rescored=True):
+  - `node PROTEINS`: `INDEPENDENT VERIFY dataset=PROTEINS rescored=True units=60 outputs=3300`
+  - `edge PROTEINS`: `INDEPENDENT VERIFY dataset=PROTEINS rescored=True units=60 outputs=3300`
+- Wall-clock runtime: ~4.14 hours (`elapsed 14905.005s`)
+- Cross-host summary agreement: overlapping 5 methods (10 dataset rows and 120 direction rows) in `reports/all_main` and `reports/proteins_full` match identically in summary CSVs (e.g., primary `node 67.40240066011707%`, `edge 73.0765065367061%`); per-seed raw tensors were not locally diffed.
