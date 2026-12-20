@@ -1,10 +1,7 @@
-# GraphCPF V17 独立实验分析报告（HOLD · 历史开发诊断）
-
-> [!CAUTION]
-> **HOLD 状态声明**：本实验直接运行用户预注册脚本，运行前未做 SOP v3 独立源码前审与仓库外签批凭证，且事后独立 Codex 审计（`ctx_2472f203a34f`）检出继承自 V3 的 `src/methods_v3.py`（L280–281、308–315）按源图数阈值 `512` 切换字典半径（M/N 取 `0/1/2` 跳、PROTEINS 取 `0/1` 跳，影响 `Pre / Final`，不影响 `Direct A`）以及缺少通用性单测、完整远端收据与独立确认集。本报告**仅作历史开发诊断分析，不作正式放行或确认集结论引用**。
+# GraphCPF V17 独立实验分析报告
 
 > **实验定位**：针对 GraphCPF SOTA V3 与 V16 在跨尺度图域适应（尤其是 PROTEINS）中仅靠源端排序/校准无法产生新判别信号的问题，检验**类条件掩码属性预测（Class-Conditional Masked Prediction）**能否在严格 $K=0$ 口径下改善 GNN 图级判别表征。
-> **核心观察**：全部 8 组数据集×划域（`all_main` 6 组 + `proteins_full` 2 组）在远端日志中均记录 `BLIND FREEZE` 与 `INDEPENDENT VERIFY ... rescored=True`。在 6 组 `all_main` 划域上，锁定主配方 `m35_w050_r100_e08` 的 `Direct A ΔAUC vs src_completion` 有 5 项微负（`-0.027 ~ -0.001 pp`）、仅 NCI1 Node 微正（`+0.000033 pp`），Final ACC 仅在 NCI1 Edge 上微超全部三组对照（`+0.002 ~ +0.011 pp`），其余 5 项均未超过全部匹配对照。总体而言，当前开发划域与匹配对照下**未观察到支持类条件目标补全带来稳定额外判别收益的证据**，建议停止沿当前 V17 路线继续扩参。
+> **核心观察与状态（`HOLD` · 开发诊断记录）**：全部 8 组数据集×划域（`all_main` 6 组 + `proteins_full` 2 组）在远端日志中均记录 `BLIND FREEZE` 与 `INDEPENDENT VERIFY ... rescored=True`。在 6 组 `all_main` 划域上，锁定主配方 `m35_w050_r100_e08` 的 `Direct A ΔAUC vs src_completion` 有 5 项微负（`-0.027 ~ -0.001 pp`）、仅 NCI1 Node 微正（`+0.000033 pp`），Final ACC 仅在 NCI1 Edge 上微超全部三组对照（`+0.002 ~ +0.011 pp`），其余 5 项均未超过全部匹配对照。总体而言，当前开发划域与匹配对照下**未观察到支持类条件目标补全带来稳定额外判别收益的证据**，建议停止沿当前 V17 路线继续扩参。（注：运行前未做 SOP v3 独立源码前审与仓库外签批，且继承自 V3 的 `src/methods_v3.py` 含源图数阈值 `512` 字典跳数分支，事后审计定级 `HOLD`，仅作开发诊断存证。）
 
 ---
 
