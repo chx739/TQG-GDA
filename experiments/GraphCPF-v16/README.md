@@ -1,6 +1,7 @@
 # GraphCPF V16 · 排序与决策边界联合优化（Edge Shift & Node Shift 全量复算）
 
-> **定位**：基于 [GraphCPF_V16_Design_CN.md](docs/GraphCPF_V16_Design_CN.md) 与 [GraphCPF-sota-v3](../GraphCPF-sota-v3/README.md) 冻结源模型库（commit `c5fe9dd8` 四文件 SHA-256 逐字节锁死），严格 $K=0$ 口径下在 **Mutagenicity / NCI1 / PROTEINS** 的 **Edge Shift** 与 **Node Shift** 两套划域上完成全量 54 组超参网格 + 固定主配置（`r20_u100_l03_c40`）+ 6 组对照的 Linux Landlock 隔离盲测与独立复算（**6/6 全部 `INDEPENDENT VERIFY ... rescored=True units=60 outputs=3600`**）。  
+> **定位**：基于 [GraphCPF_V16_Design_CN.md](docs/GraphCPF_V16_Design_CN.md) 与 [GraphCPF-sota-v3](../GraphCPF-sota-v3/README.md) 冻结源模型库（commit `c5fe9dd8` 四文件 SHA-256 逐字节锁死），严格 $K=0$ 口径下在 **Mutagenicity / NCI1 / PROTEINS** 的 **Edge Shift** 与 **Node Shift** 两套划域上完成完整 54 组超参网格（含预注册固定主配置 `r20_u100_l03_c40`）+ 6 组对照（共 60 组输出）的 Linux Landlock 隔离盲测与独立复算（**6/6 全部 `INDEPENDENT VERIFY ... rescored=True units=60 outputs=3600`**）。
+>
 > **入口文档**：[独立分析报告](reports/ANALYSIS.md) · [Edge Shift 总榜](reports/edge_shift/SUMMARY.md) · [Node Shift 总榜](reports/node_shift/SUMMARY.md) · [设计文档](docs/GraphCPF_V16_Design_CN.md)
 
 ---
@@ -25,7 +26,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **`v15_sota_v3`（对照冠军）** | `73.9479` | **`69.9731`** (>S) | **`67.9642`** | **`70.6284`** | `73.1512` | `0.5996` | `-3.0049` | `+0.0277` |
 | **`stacked_sota_v3`（对照）** | `74.2338` | **`70.4776`** (≈H, >S) | `67.0908` | **`70.6007`** | `73.4327` | **`0.5977`** | `-3.0326` | `0.0000` |
-| V16 54 组最优探索（`r20_u100_l00_c20`） | **`74.4381`** | `70.0500` (>S) | `65.0286` | `69.8389` | **`73.5325`** | `0.6027` | `-3.7944` | `-0.7618` |
+| V16 54 组最优探索（`r00_u050_l00_c20`） | **`74.4197`** | `70.1699` (>S) | `64.9272` | `69.8389` | `73.3736` | `0.6014` | `-3.7944` | `-0.7618` |
 | **V16 固定主配置（`r20_u100_l03_c40`）** | **`74.3613`** | `69.1698` | `65.8586` | `69.7966` | `73.5072` | `0.6040` | `-3.8368` | `-0.8042` |
 | `v3_pre`（V3 去先验平移） | `74.2000` | `69.4520` | `64.0639` | `69.2386` | `73.4327` | `0.6030` | `-4.3947` | `-1.3621` |
 | `r16_zero`（V16 零阈值） | `74.2123` | `69.3531` | `62.8294` | `68.7983` | `73.3736` | `0.6060` | `-4.8350` | `-1.8024` |

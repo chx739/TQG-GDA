@@ -1,13 +1,13 @@
 # GraphCPF V16 独立分析报告（Edge Shift & Node Shift）
 
-> **核心结论**：V16 提出的新机制——**基于源端 OOF 经验 ROC 曲线与三情景 max-min 的“排序微调 + 决策边界”联合净收益决策器**——在 Edge Shift 与 Node Shift 两套划域上均显著优于纯源 `e6_source`（`+1.88 / +2.74 pp`）及自身零阈值基线 `r16_zero`（`+0.26 / +1.00 pp`），并在 **Mutagenicity** 上双双小幅反超 `stacked_sota_v3`（Edge `73.54% vs 73.51%`，Node `74.36% / 74.44% vs 74.23%`）。但在跨三集宏平均与 NCI1 / PROTEINS 上，V16 固定主配置及全部 54 组探索配置均未能超过 `stacked_sota_v3`（Edge `-1.15 pp`，Node `-0.80 pp`）。
+> **核心结论**：V16 提出的新机制——**基于源端 OOF 经验 ROC 曲线与三情景 max-min 的“排序微调 + 决策边界”联合净收益决策器**——在 Edge Shift 与 Node Shift 两套划域的历史三集均值上均高于纯源对照 `e6_source`（`+1.88 / +2.74 pp`）及自身零阈值基线 `r16_zero`（`+0.26 / +1.00 pp`），并在 **Mutagenicity** 上双双小幅超过 `stacked_sota_v3`（Edge 主配置 `73.54% vs 73.51%`，Node 主配置 `74.36% vs 74.23%`）。但在跨三集历史均值与 NCI1 / PROTEINS 上，V16 固定主配置及全部 54 组探索配置均未能超过 `stacked_sota_v3`（Edge `-1.15 pp`，Node `-0.80 pp`）。
 
 ---
 
 ## 一、方法机制与实验口径
 
 - **复用底层与新增机制**：V16 逐字节锁死 `GraphCPF-sota-v3`（commit `c5fe9dd8`）的 3×128 LN-GINE E6 源模型库、双视图读出（`A` 与 `U`）、三路残差特征（`L / D / O`）及 `U` 视图先验矩估计 $Q$；但在融合阶段移除了 V3 基于目标图节点数中位数的源损失重加权，并将末端阈值调整替换为联合搜索排序步长 $h \in \mathcal{H}_a$ 与正预测数 $k \in \{0,\dots,n_T\}$，最大化三情景 $\mathcal{Q}_u = \{Q + t u s_Q : t\in\{-1,0,1\}\}$ 下的最坏净收益 $J(h,k)$ 并扣除改判代价 $\lambda D_{h,k}$。
-- **统计与隔离口径**：Edge Shift 与 Node Shift 均覆盖 Mutagenicity、NCI1、PROTEINS 三集各 12 方向 × 5 种子 = 180 单元，每集同时封存主配置 `r20_u100_l03_c40`、完整 54 组超参网格与 6 组对照（共 `60 × 60 = 3,600` 条预测向量/集），严格 $K=0$、Linux Landlock 物理隔离，全部 6/6 独立复算通过（`INDEPENDENT VERIFY ... rescored=True`）。详表见 [Edge Shift SUMMARY](edge_shift/SUMMARY.md)（[all_recipes.csv](edge_shift/all_recipes.csv)）与 [Node Shift SUMMARY](node_shift/SUMMARY.md)（[all_recipes.csv](node_shift/all_recipes.csv)）。
+- **统计与隔离口径**：Edge Shift 与 Node Shift 均覆盖 Mutagenicity、NCI1、PROTEINS 三集各 12 方向 × 5 种子 = 180 单元，每集同时封存完整 54 组超参网格（含固定主配置 `r20_u100_l03_c40`）与 6 组对照（共 `60 × 60 = 3,600` 条预测向量/集），严格 $K=0$、Linux Landlock 物理隔离，全部 6/6 独立复算通过（`INDEPENDENT VERIFY ... rescored=True`）。详表见 [Edge Shift SUMMARY](edge_shift/SUMMARY.md)（[all_recipes.csv](edge_shift/all_recipes.csv)）与 [Node Shift SUMMARY](node_shift/SUMMARY.md)（[all_recipes.csv](node_shift/all_recipes.csv)）。
 
 ---
 
@@ -24,7 +24,7 @@
 | Node Shift | `v15_sota_v3` | `73.95%` | `69.97%` (>S) | **`67.96%`** | **`70.63%`** | `-1.49 / -2.50 / -3.00` |
 | Node Shift | `stacked_sota_v3` | `74.23%` | **`70.48%` (≈H, >S)** | `67.09%` | `70.60%` | `-1.52 / -2.53 / -3.03` |
 | Node Shift | **V16 主配置 (`r20_u100_l03_c40`)** | **`74.36%`** | `69.17%` | `65.86%` | `69.80%` | `-2.33 / -3.34 / -3.84` |
-| Node Shift | V16 最优探索 (`r20_u100_l00_c20`) | **`74.44%`** | `70.05%` (>S) | `65.03%` | `69.84%` | `-2.28 / -3.29 / -3.79` |
+| Node Shift | V16 最优探索 (`r00_u050_l00_c20`) | **`74.42%`** | `70.17%` (>S) | `64.93%` | `69.84%` | `-2.28 / -3.29 / -3.79` |
 
 ---
 
@@ -37,14 +37,14 @@
    - Edge Shift 上 `r16_rank`（`70.54%`）相对 `r16_zero`（`70.56%`）为 `-0.02 pp`，且 54 组探索前 10 名中有 **8/10 为 `a = 0`（`r00`，完全不动排序权重）**；仅在 Node Shift 上 `r16_rank` 较 `r16_zero` 提升 `+0.45 pp`（主要在 PROTEINS `+1.37 pp`），但叠加阈值后仍低于 V3。
 3. **改判上限 `c = 0.40` 放行过度改判（源端 ROC 曲线假设偏乐观）**：
    - 两套划域的 54 组前 10 名中，Edge Shift **10/10 全为 `c = 0.20`**，Node Shift **9/10 为 `c = 0.20`**。
-   - 典型案例是 NCI1：当上限从 `c = 0.20` 放宽至主配置的 `c = 0.40` 时，Edge Shift NCI1 从 `68.77%` 跌至 `67.21%`（`-1.56 pp`），Node Shift NCI1 从 `70.09%` 跌至 `69.17%`（`-0.92 pp`）。原因在于强类条件漂移方向上，源端折外经验 ROC 曲线高估了目标前列正类纯度。
+   - 典型案例是 NCI1：在其余参数与主配置完全一致（`r20_u100_l03`）时，仅将改判上限从 `c = 0.20` 放宽至 `c = 0.40`，Edge Shift NCI1 从 `68.67%` 跌至 `67.21%`（`-1.46 pp`），Node Shift NCI1 从 `70.09%` 跌至 `69.17%`（`-0.92 pp`）；而同一改动使 PROTEINS 反向微升（Edge `71.24% → 71.70%` `+0.46 pp`，Node `64.94% → 65.86%` `+0.92 pp`），表明不同数据集对改判上限存在明显权衡。
 4. **Mutagenicity 表现与 Node Shift 附带发现**：
-   - 在类条件排序较稳定的 Mutagenicity 上，V16 确实发挥了正收益：Edge Shift 主配置 `73.54%` 小胜 V3（`73.51%`），Node Shift 主配置 `74.36%`（探索最高 `74.44%`，距 DisRFM-H 仅 `-0.29 pp`）胜 V3（`74.23%`）。
-   - 同时本次 Node Shift 顺带首次验证了 V3 底座的跨划域泛化：`stacked_sota_v3` 在 **NCI1 Node Shift 达到 `70.48%`**（基本持平 DisRFM-H `70.49%`，超 DisRFM-S `+0.66 pp`），**Mutagenicity Node Shift 达到 `74.23%`**（超 DisRFM-E `+0.65 pp`）。
+   - 在类条件排序较稳定的 Mutagenicity 上，V16 取得正收益：Edge Shift 主配置 `73.54%` 小胜 V3（`73.51%`），Node Shift 主配置 `74.36%`（54 组单集探索最高 `r00_u050_l08_c40` 达 `74.47%`；跨三集历史均值第 1 为 `r00_u050_l00_c20` `69.83894%`，略高于第 2 `r20_u100_l00_c20` `69.83889%`）高于 V3（`74.23%`）。
+   - 同时本次 Node Shift 顺带观察了 V3 底座在换划域上的表现：`stacked_sota_v3` 在 **NCI1 Node Shift 达到 `70.48%`**（点差基本持平 DisRFM-H `70.49%`，超 DisRFM-S `+0.66 pp`），**Mutagenicity Node Shift 达到 `74.23%`**（超 DisRFM-E `+0.65 pp`）。
 
 ---
 
 ## 四、局限与后续建议
 
 - **局限**：V16 的 54 组探索排行榜共用了同一批开发方向，仅作研发诊断；此外 V16 未保留 V3 的源规模重加权，导致 `r16_zero` 起点低于 `v3_pre`。
-- **建议**：若继续沿 V16 思路改进，应**恢复 V3 的目标规模源重加权**、**收紧默认改判上限至 `c = 0.20`**，并重点解决 PROTEINS Node Shift（当前 `67.1%–68.0%` vs DisRFM-H `75.68%`）的跨规模排序退化问题。
+- **建议**：若继续沿 V16 思路改进，应**恢复 V3 的目标规模源重加权**、权衡不同数据集对 `c` 上限的敏感性，并重点解决 PROTEINS Node Shift（V16 主配置 `65.86%`，V3 对照 `67.1%–68.0%`，vs DisRFM-H `75.68%`）的跨规模排序退化问题。

@@ -1,0 +1,88 @@
+{
+  "design": "docs/GraphCPF_V18_Design_CN.md",
+  "primary_key": "v18",
+  "primary_metric": "ACC",
+  "status": "development",
+  "datasets": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "raw_path": "DATA/<ID>/",
+  "index_path": "REPO/data/",
+  "reference_order": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "folds": 4,
+  "epochs": 90,
+  "batch": 96,
+  "steps": 48,
+  "width": 128,
+  "student_width": 64,
+  "depth": 3,
+  "dim": 32,
+  "base_opt": {
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "student_opt": {
+    "lr": 0.002,
+    "weight_decay": 0.001
+  },
+  "clip": 2.0,
+  "regularization": 0.005
+}
