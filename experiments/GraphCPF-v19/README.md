@@ -4,7 +4,7 @@
 
 > **快照说明**：执行期通过独立 Tier-1 源码复核 `PASS`（`ctx_39dca3b53096`，报告见 [CODEX_TIER1_REVIEW_V19.md](seals/CODEX_TIER1_REVIEW_V19.md)）的 25 文件代码摘要为 `code_sha256=44428506adec26f2aac6172ce2306cdf2bcbe70bc2838831b845131fe000f296`（基于 `bb8220f87228617f9325ef5a63f31720d23248bb`）。归档时 `src/`、`configs/`、`datasets/`、`tests/`、`docs/` 与 `run_graphcpf_v19.sh` 均与受审执行快照逐字节一致；本 `README.md` 于运行结束后补充实验结论并随 `reports/`、`logs/`、`seals/` 一并归档（若重新正式运行须基于当前树重新计算快照摘要）。
 
-[预注册设计](docs/GraphCPF_V19_Design_CN.md) · [独立实验分析与 72 方向全表](reports/ANALYSIS.md) · [Tier-1 复核 PASS 报告](seals/CODEX_TIER1_REVIEW_V19.md) · [共同配置](configs/plan.json) · [Mutagenicity 计划](datasets/Mutagenicity/plan.json) · [NCI1 计划](datasets/NCI1/plan.json) · [PROTEINS 计划](datasets/PROTEINS/plan.json)
+[预注册设计](docs/GraphCPF_V19_Design_CN.md) · [独立实验分析与 72 方向全表](reports/ANALYSIS.md) · [超参搜索完整报告](reports/HYPERPARAM_SEARCH.md) · [Tier-1 复核 PASS 报告](seals/CODEX_TIER1_REVIEW_V19.md) · [共同配置](configs/plan.json) · [Mutagenicity 计划](datasets/Mutagenicity/plan.json) · [NCI1 计划](datasets/NCI1/plan.json) · [PROTEINS 计划](datasets/PROTEINS/plan.json)
 
 ## 核心结果摘要（6/6 `INDEPENDENT VERIFY rescored=True`）
 

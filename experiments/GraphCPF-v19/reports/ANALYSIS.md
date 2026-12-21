@@ -74,6 +74,8 @@ GraphCPF V19 按[预注册设计](../docs/GraphCPF_V19_Design_CN.md)在 **Mutage
 
 ### 3.3 超参敏感性与 PROTEINS `full` 8 角点摘要
 
+> 全部 6 单元 8 个单因素臂与 PROTEINS `full` 8 个 $2^3$ 角点（`joint_00`–`joint_07`）的完整指标全表、$2^3$ 因子主效应及典型方向拆解见独立报告 [HYPERPARAM_SEARCH.md](HYPERPARAM_SEARCH.md)。
+
 - **单调趋势一致指向“目标联合项越弱越好”（分子集）**：在 Mutagenicity 和 NCI1 上，`strength_low`（0.25）均高于 `v19`（1.0）且高于 `strength_high`（4.0）：NCI1 Edge `71.52% > 70.59% > 70.48%`，NCI1 Node `73.01% > 72.33% > 71.90%`；同时 `keep_high`（2.0）、`lr_low`、`steps_low` 在分子集上也普遍优于默认 `v19`，再次表明目标联合项在分子集上呈轻度负迁移。
 - **PROTEINS `full` 8 角点**（`joint_00`–`joint_07`）：Edge ACC 范围为 `59.94–61.47%`（AUROC `64.20–65.02%`，全 1/12 胜 H），Node ACC 范围为 `59.56–61.55%`（AUROC `64.75–65.92%`，最高仅 2/12 胜 H）。`joint_05`（`strength=4.0, keep=0.125, lr=0.0003`）在 PROTEINS Node 将 `Bal-ACC` 推至 `61.57%`、Edge `neural_AUROC` 推至 `65.47%`，但仍距 DisRFM-H 超过 14 pp，确证结构性排序上限非局部超参可突破。
 
