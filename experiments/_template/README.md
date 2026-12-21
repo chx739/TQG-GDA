@@ -15,7 +15,11 @@
 - [预注册设计](docs/EXPERIMENT_DESIGN.md)固定问题、假设、**唯一主方法键**、协议、超参及去重拟合预算、选模信息源、阈值与同预算最小对照（源单模型 / 仅核心适配 / 仅校准 / 完整方法 / 乱序或去目标对照）、止损规则与**确认集看分历史**。可选研究原稿、IDEA.md 放在 `docs/`。
 - `configs/plan.json` 保存算法和统一超参。`src/`、`scripts/`、`tests/` 分别保存共享实现、入口和测试（含 SOP §3.5 三类通用性单测与干净环境无缓存最小链重建测试）。每个 `数据集×划分` 使用独立键登记在 `datasets/<ID>/plan.json`，适配器可与其同目录。
 - 每个 `数据集×划分` 独立使用 `logs/<ID>/`、`reports/<ID>/`、`results/<ID>/<run>/` 及仓库外独立收据目录，严禁同 ID 双划分互相覆盖。结果张量、类别分片与检查点仅保存在被忽略的 `results/`。
-- `reports/SUMMARY.md` 汇总结果与失败/止损索引，`reports/<ID>/ANALYSIS.md` 独立分析。已封存的平铺报告原地登记，目录索引按 ID 提供入口，保留原链接。
+- `reports/SUMMARY.md` 汇总结果与失败/止损索引，`reports/<ID>/ANALYSIS.md` 独立分析。自 V20 起，各 `reports/<ID>/` 默认同时落盘并归档轻量聚合诊断曲线（遵循 SOP §6，不存逐图张量与检查点）：
+  - `source_curves.csv`（纯源折每轮/步长 `train_loss / val_loss / val_nll / val_auroc / val_bal_acc`、logit 绝对值均值与标准差、嵌入有效秩/平均余弦相似度，以及源样本量/少数类下限/校准系数画像）；
+  - `adapt_curves.csv`（严格 K=0 无标签适配轨迹：分项损失、`target_body_grad_norm`、`rel_body_movement`、目标 logit 分位数、`pred_pos_rate`、`corr(z, log|V|)` 与目标嵌入有效秩）；
+  - `summary.csv` / `directions.csv`（盲封存后独立评分产出，除主指标、`Bal-ACC`、`NLL`、`extreme_fraction`、`neural_AUROC` 外默认含 `ECE`）。
+- 已封存的平铺报告原地登记，目录索引按 ID 提供入口，保留原链接。
 
 ## 独立批准凭证（仓库外，实现者不可写）
 

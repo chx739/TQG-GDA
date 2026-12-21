@@ -67,4 +67,9 @@
 - [DisRFM 原始对照表](disrfm_baseline.md)保留原文，按数据集与偏移类型精确选表（Node / Edge）：**Mutagenicity `Table 21 / 22`、NCI1 `Table 19 / 20`、PROTEINS `Table 17 / 18`、ogbg-molhiv `Table 23 / 24`**（TU 主报 Accuracy %，molhiv 主报 ROC-AUC %，无精确匹配标 `N/A`）。须登记索引摘要、协议、E/S/H 主参照、方向与精度，禁止按得分临时换表。
 - **统计口径**：逐数据集逐划分先在方向内汇总配对种子，再等权汇总全部 12 方向，列出全方向与失败单元（禁止仅以幸存单元重算）。因共享源/目标导致相关，禁止把 `12 × 种子` 当独立样本；跨协议印刷表仅列点差，胜数注明精度与平局，不从 5 种子或最佳对照推断统计显著性。
 - 每个已完成数据集×划分保留 `ANALYSIS.md`、`REPORT.md`、`archive.json`、`blind_manifest.json`、`diagnostic_manifest.json`、`results_aggregate.json`、批准记录摘要、复现入口及单元/诊断台账。未通过独立源码复核（`HOLD`）的探索记录若保留存证，须在目录 `README.md` 顶部置顶 `HOLD` 警示并在[总台账](../experiments/README.md)显式标 `HOLD`，严禁作为正式 SOTA 主方法引用。
+- **诊断曲线与过程日志默认落盘规范（自 V20 起默认执行，不追溯改写历史已封存版本）**：所有新方法须在不破坏严格 K=0 与轻量化归档的前提下，将以下聚合诊断表落盘至 `reports/<ID>/` 并在 `run.log` 与 `ANALYSIS.md` 中给出关键摘要：
+  1. **源端训练曲线（`source_curves.csv`，纯源域、零目标接触，按 `unit × source × epoch` 聚合折均值，每轮或固定步长含首尾）**：记录 `train_loss`、`val_loss`、`val_nll`、`train_acc`、`val_acc`、`val_auroc`、`val_bal_acc`；过自信指标 `train_abs_logit`、`val_abs_logit`、`val_logit_std`；表征塌缩指标（验证折图嵌入有效秩 `eff_rank` 或第一奇异值占比 `top1_sv_ratio`、平均成对余弦相似度）；另按源记录小样本与校准画像（`n_total`、`pos_rate`、验证折少数类最少图数 `min_val_cls` 及源校准系数）。
+  2. **目标端无标签适配轨迹（`adapt_curves.csv`，严格 K=0、严禁接触目标标签，按 `unit × direction × method × step` 记录起/中/末步或每步）**：记录各优化分项损失曲线（如源监督项、源保留项、目标对齐项）、主干拉动监测（`target_body_grad_norm`、相对参数偏移 `rel_body_movement`）、以及目标无标签输出健康度（目标 logit 分位数 `p10/p50/p90` 与 `std`、`pred_pos_rate`、目标 logit 与图规模相关性 `corr(z, log|V|)`、目标嵌入 `eff_rank` / 平均余弦相似度）。
+  3. **独立评分补充指标（仅盲封存后由独立评分者写入 `summary.csv` / `directions.csv`）**：在既有 `ACC`、`AUROC`、`Bal-ACC`、`NLL`、`extreme_fraction`、`neural_AUROC` 基础上，默认增列 **`ECE`（期望校准误差）** 与预测正类率，用以分离排序上限与阈值/先验偏移。
+  4. **入库体积边界**：曲线表须按折/种子聚合为轻量 CSV（不存逐图张量、模型检查点或标签衍生缓存），按白名单随 `reports/<ID>/` 归档进 Git。
 - 提交前按文件白名单逐项核对 `git status` 与 `git diff`，禁止 `git add .` / `git add -A`，严禁提交 `results/`、类别分片、检查点、逐图张量、大型缓存或临时日志。仅在用户授权时推送并核对远端。
