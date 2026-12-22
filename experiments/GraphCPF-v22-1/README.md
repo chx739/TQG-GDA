@@ -4,6 +4,8 @@
 
 ## 先看实验结果
 
+[12 个迁移方向总览](reports/DIRECTIONS.md) · [六个划分 72 行 CSV](reports/directions_72.csv)
+
 | 报告 | 关键判断 |
 |---|---|
 | [主实验与机制检验](reports/ANALYSIS.md) | 逐项对照方法稿。PROTEINS Edge 的方向证据最强，但固定强度的 ACC 比源监督选强度高 0.468 点。 |
