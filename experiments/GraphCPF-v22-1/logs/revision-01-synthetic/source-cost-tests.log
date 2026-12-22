@@ -1,0 +1,28 @@
+Author Codex 01a29c94-4b60-7151-b898-9660422c6016 term_c76a62207fb2182c1331cbaa9aaace37
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" /root/miniconda3/envs/gda/bin/python -B -m unittest discover -s tests -p test_v221_{source,cost}.py -v (separate invocations)
+test_actual_batch_counts (test_v221_source.SourceTests.test_actual_batch_counts) ... ok
+test_cuda (test_v221_source.SourceTests.test_cuda) ... skipped 'explicit GPU assignment required'
+test_cv (test_v221_source.SourceTests.test_cv) ... ok
+test_equivariance (test_v221_source.SourceTests.test_equivariance) ... ok
+test_fixed_capacity_and_oov (test_v221_source.SourceTests.test_fixed_capacity_and_oov) ... ok
+test_forward_rotation_and_readout (test_v221_source.SourceTests.test_forward_rotation_and_readout) ... ok
+test_source_scope_and_checkpoint (test_v221_source.SourceTests.test_source_scope_and_checkpoint) ... ok
+test_weighting (test_v221_source.SourceTests.test_weighting) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.482s
+
+OK (skipped=1)
+test_failure_and_retry (test_v221_cost.Costs.test_failure_and_retry) ... ok
+test_interruption_and_consumer_time (test_v221_cost.Costs.test_interruption_and_consumer_time) ... ok
+test_split_equivalence (test_v221_cost.Costs.test_split_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.022s
+
+OK
+41e016fb0e8446a3527d9294fc8f534ab0ddedc7bcb5b66fddba6a34469aa41e  src/v221_source.py
+babd7a8903ee37f9c748575c1be4c6c63925ec217e6875720e5c5ed6310f43b8  src/v221_run.py
+bf89b14840404d717f1895590f95b15707c6a56e76221d103e996a3d10101e17  src/v221_cost.py
+95aadfbd09b74fe4803323657d68ded74485120b5baf7019f48198e17a11eada  tests/test_v221_source.py
+2a523414bcc9e8efdfbf0d9794ee474eb4c3c71945874b6258a31cc47849866a  tests/test_v221_cost.py

@@ -51,6 +51,10 @@ def registration(root, name):
 def check_archive(root, plan, record):
     """Check the published record without opening labels or claiming a re-score."""
     name = plan["dataset"]
+    if root.name == "GraphCPF-v22-1":
+        import runpy
+        module = runpy.run_path(str(local(root, "src/v221_archive.py")))
+        module["check_archive"](root, plan, record)
     reports = local(root, record["reports"])
     blind = record["blind_sha256"]
     require(digest(reports / "blind_manifest.json") == blind, f"{name}: blind manifest")
@@ -139,13 +143,18 @@ def main():
         plan = registration(root, name)
         archive = local(root, f"reports/{name}/archive.json")
         require(plan["status"] != "sealed" or archive.is_file(), f"{name}: missing archive")
-        state = "sealed" if archive.exists() else plan["status"]
+        archived = archive.exists()
+        if archived and args.method == "GraphCPF-v22-1":
+            record = read(archive)
+            check_archive(root, plan, record)
+        state = "sealed" if archived else plan["status"]
         print(name, plan["task"], state, flush=True)
         if args.action == "list":
             continue
-        if archive.exists():
-            record = read(archive)
-            check_archive(root, plan, record)
+        if archived:
+            if args.method != "GraphCPF-v22-1":
+                record = read(archive)
+                check_archive(root, plan, record)
             if args.action == "formal":
                 require(args.all, f"{name}: already sealed")
                 print(name, "preserving sealed output")

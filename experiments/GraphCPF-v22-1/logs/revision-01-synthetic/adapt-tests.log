@@ -1,0 +1,31 @@
+Author Codex term_8aade228b5ccfaa872265b6eb430d87a task_13602c427fcd ctx_12bbcedfa432
+/root/autodl-tmp/gcpf-v221-mxyd22gl/revision-01/repo/experiments/GraphCPF-v22-1
+907855f4e052e30451b93d92eb9f6b6690677604ed80a42c354d1ddb8fbc6619  src/v221_adapt.py
+9aae7be07af1df427f303f4c9a1e14b7fda7a6c9be8c9ad10877f080ca76ef2c  tests/test_v221_adapt.py
+40941e0899079cfb6810de0d0b24790a25b76026deb645619cef7de71f9ecd58  /root/autodl-tmp/gcpf-v221-mxyd22gl/revision-01/repo/../DIAG_API.md
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 /root/miniconda3/envs/gda/bin/python -B -m unittest discover -s tests -p test_v221_adapt.py -v
+test_controls (test_v221_adapt.Adapter.test_controls) ... ok
+test_core_grid_cv_cache (test_v221_adapt.Adapter.test_core_grid_cv_cache) ... ok
+test_counter_scope_and_alias_parity (test_v221_adapt.Adapter.test_counter_scope_and_alias_parity) ... ok
+test_frozen_gin_invariance (test_v221_adapt.Adapter.test_frozen_gin_invariance) ... ok
+test_g_summary_bounded_across_population_sizes (test_v221_adapt.Adapter.test_g_summary_bounded_across_population_sizes) ... ok
+test_identity (test_v221_adapt.Adapter.test_identity) ... ok
+test_interleaved_consumer (test_v221_adapt.Adapter.test_interleaved_consumer) ... ok
+test_mask_and_raw_moments (test_v221_adapt.Adapter.test_mask_and_raw_moments) ... ok
+test_regularized_sign_and_second_moment (test_v221_adapt.Adapter.test_regularized_sign_and_second_moment) ... ok
+test_shared_h_checkpoint_binding (test_v221_adapt.Adapter.test_shared_h_checkpoint_binding) ... ok
+test_source_only_h (test_v221_adapt.Adapter.test_source_only_h) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.647s
+
+OK
+CPU synthetic Stub parity, SHA256 of logits concatenated in yield order vs pre-edit revision-01 baseline. First seed also records costs with separate H fit.
+3405 205 3abfd6e316a2782001fa5883be9401a1a714ffee55c99a74d0eae7106edfee77 unchanged 0.5790669053848383
+H source only {'source_feature_calls': 1, 'masked_feature_calls': 4, 'direction_solves': 1, 'group_solves': 3, 'source_prediction_calls': 9, 'feature_batches': 15, 'prediction_batches': 11}
+incremental_cost Counter({'prediction_batches': 343, 'source_prediction_calls': 225, 'group_solves': 69, 'target_prediction_calls': 20, 'feature_batches': 20, 'direction_solves': 16, 'single_solves': 12, 'masked_feature_calls': 8, 'source_feature_calls': 1, 'target_feature_calls': 1})
+incremental_reuse Counter({'prediction_hits': 391, 'direction_hits': 185, 'simulation_hits': 170, 'h_hits': 1})
+3406 205 7b154a7ac5b160bec169a342e214ba1edc92ea0f1985c67fc3db98bc2895ef74 unchanged 0.5790669053848383
+3407 205 a3e3f91a7d3fb364d2c135640946b515c76f786f8039a494d0eb991aeb374b24 unchanged 0.5790669053848383
+3408 205 a3e3f91a7d3fb364d2c135640946b515c76f786f8039a494d0eb991aeb374b24 unchanged 0.5790669053848383
+3409 205 70e7c831ead6500269d65ea99f7013fe19b30244d800da5f11fd891322a565f3 unchanged 0.5790669053848383

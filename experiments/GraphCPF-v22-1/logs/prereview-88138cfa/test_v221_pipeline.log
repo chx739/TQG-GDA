@@ -1,0 +1,65 @@
+test_approval (test_v221_pipeline.Pipeline.test_approval) ... ok
+test_clean_chain (test_v221_pipeline.Pipeline.test_clean_chain) ... graphs  pid 260845 exit 0
+prepare_source  pid 260846 exit 0
+prepare_source  pid 260847 exit 0
+prepare_source  pid 260848 exit 0
+prepare_source  pid 260849 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (0, 3405, None, True) pid 260850 exit 0
+compute (0, 3405, 1, True) pid 260855 exit 0
+seal_pilot  pid 260856 exit 0
+PILOT SEALED Synthetic 937ddda6564b31b95284455ac0659675fbd281909187069ccdcb65de7a52e42c {'direction_seconds': 1.4501811927184463, 'fit_seconds': 4.013305235188454, 'preparation_seconds': 0.09062900207936764, 'seal_seconds': 0.016503351740539074, 'stages': {'H': {'completed': 1, 'counts': {'direction_solves': 1, 'feature_batches': 5, 'group_solves': 3, 'masked_feature_calls': 4, 'prediction_batches': 9, 'source_feature_calls': 1, 'source_prediction_calls': 9}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 0.029999861028045416}, 'checkpoint': {'completed': 9, 'counts': {'checkpoint_bytes': 3729213}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 0.017782995011657476}, 'family': {'completed': 2, 'counts': {'direction_hits': 3, 'direction_solves': 7, 'feature_batches': 20, 'group_solves': 15, 'h_hits': 1, 'logical_rows': 14, 'masked_feature_calls': 16, 'prediction_batches': 83, 'prediction_hits': 17, 'simulation_hits': 1, 'single_solves': 8, 'source_feature_calls': 2, 'source_prediction_calls': 70, 'target_feature_calls': 2, 'target_prediction_calls': 13}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 0.20591092761605978}, 'fit': {'completed': 1, 'counts': {'active_parameters': 101508, 'epochs': 90, 'optimizer_steps': 90, 'parameters': 101636, 'train_eval_batches': 10, 'training_batches': 90}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 0.31693134224042296}, 'fold': {'completed': 4, 'counts': {'active_parameters': 406032, 'epochs': 360, 'optimizer_steps': 360, 'parameters': 406544, 'train_eval_batches': 40, 'training_batches': 360, 'validation_batches': 40}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 1.9740898068994284}, 'job': {'completed': 2, 'counts': {'disk_bytes': 3794868, 'peak_bytes': 0}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 5.441421838942915}, 'write': {'completed': 1, 'counts': {'block_bytes': 9893}, 'failed': 0, 'gpu_stream_ms': None, 'open': 0, 'wall_seconds': 0.00958677101880312}}, 'write_seconds': 0.00958677101880312}
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (0, 3405) pid 260857 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (1, 3405) pid 260861 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (2, 3405) pid 260865 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (3, 3405) pid 260880 exit 0
+SOURCE READY a5c35c08328cb26a8ff195caeb0de0cddc1abe2bf7a756a4f8582b52150e9ac5
+compute (0, 3405, 1) pid 260884 exit 0
+compute (0, 3405, 2) pid 260885 exit 0
+compute (0, 3405, 3) pid 260888 exit 0
+compute (1, 3405, 0) pid 260890 exit 0
+compute (1, 3405, 2) pid 260892 exit 0
+compute (1, 3405, 3) pid 260895 exit 0
+compute (2, 3405, 0) pid 260896 exit 0
+compute (2, 3405, 1) pid 260897 exit 0
+compute (2, 3405, 3) pid 260900 exit 0
+compute (3, 3405, 0) pid 260902 exit 0
+compute (3, 3405, 1) pid 260903 exit 0
+compute (3, 3405, 2) pid 260906 exit 0
+UNIT SEALED Synthetic 2923792b5791026f7666e51586f6705f1e29f4d2a77ca5c619f58cda11c00913
+seal  pid 260907 exit 0
+GLOBAL FREEZE 55fe13c6371137de7b4bde773789962ef5a15aa6af5f6ec3a5e7f65b98933a5a units {'Synthetic': '2923792b5791026f7666e51586f6705f1e29f4d2a77ca5c619f58cda11c00913'}
+_global_role  pid 260908 exit 0
+score 55fe13c6371137de7b4bde773789962ef5a15aa6af5f6ec3a5e7f65b98933a5a rescored=False
+_global_role  pid 260909 exit 0
+verify 55fe13c6371137de7b4bde773789962ef5a15aa6af5f6ec3a5e7f65b98933a5a rescored=True
+_global_role  pid 260910 exit 0
+project  pid 260914 exit 0
+ok
+test_denial (test_v221_pipeline.Pipeline.test_denial) ... check  pid 260915 exit 0
+ok
+test_lineage_and_device (test_v221_pipeline.Pipeline.test_lineage_and_device) ... ok
+test_missing_external_approval (test_v221_pipeline.Pipeline.test_missing_external_approval) ... ok
+test_recipes (test_v221_pipeline.Pipeline.test_recipes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 41.101s
+
+OK

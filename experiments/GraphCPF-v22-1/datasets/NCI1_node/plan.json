@@ -1,0 +1,110 @@
+{
+  "dataset": "NCI1_node",
+  "task": "Node Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "domains": 4,
+  "units": 60,
+  "outputs_per_unit": 10,
+  "primary_key": "v22_1_full90",
+  "reference": "DisRFM-H Table 19, ACC %",
+  "pins": {
+    "data/node_NCI1_0.npy": "d7796128611b8ebec101e17ab38abe7f37d08db7ecea421276a31d8a7efd10c7",
+    "data/node_NCI1_1.npy": "7427819476f78b84c3328eac5eb7d7d06c1e4750bdb3ea72ebef50e8012ac220",
+    "data/node_NCI1_2.npy": "e4421d525fd3da5ab2932e60c313cc9af4705fc627aa35cc2c1490efe2068281",
+    "data/node_NCI1_3.npy": "a7ca85c587b65a84588369d2f8b0b28c49689fda160819203c3cd22dfa14262d",
+    "experiments/GraphCPF-v22-1/docs/METHOD_CN.md": "dc5ce42829e68b4f7e46018d6da588977686ff33b486801d169d9c3fdcfd7b53",
+    "experiments/GraphCPF-v22-1/configs/plan.json": "396a7078166a26ddc086788ef53642ef1bc3a85bddbd852ceb4d5ef0c56a49fc",
+    "experiments/GraphCPF-v22-1/docs/EXPERIMENT_DESIGN.md": "75a7cc58981aa1d3c5ab6d74a86dbfcd6d215a5bc349919aa6b557911a46750d",
+    "experiments/GraphCPF-v22-1/docs/SOURCE_EPOCH.md": "2904b3ef701db098c8eab24dc6f4854db5f1b59b9845546f776efef31eb8f467",
+    "experiments/GraphCPF-v22-1/docs/GRID.md": "cd60ec965a8e3e3112733f3801d6882881e20020e9378488ee9580ee2bb28931",
+    "experiments/GraphCPF-v22-1/docs/MECHANISM.md": "2776a5a35895bf3d1255cba64dc6c31f3df51ddc810f16b809f2ad7f258177fc"
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "evaluation": {
+    "population": "development",
+    "prior_target_results": [
+      "experiments/GraphCPF-v19/reports/NCI1_node/directions.csv",
+      "experiments/GraphCPF-v20/README.md"
+    ],
+    "unit_identity": [
+      "source_domain",
+      "target_domain",
+      "seed"
+    ],
+    "arm_outputs": "A-J",
+    "source_epoch_comparison_outputs": 0,
+    "primary_family_prediction_vectors": 600,
+    "grid_family": {
+      "units": 60,
+      "adaptation_keys_per_unit": 9216,
+      "source_keys_per_unit": 48,
+      "expected_prediction_vectors": 555840,
+      "blind_manifest": "grid/blind_manifest.json",
+      "verification": "grid/verify_receipt.json",
+      "completion": "core and grid manifests independently verified with rescored=True"
+    }
+  },
+  "inputs": {
+    "tu_dataset": "NCI1",
+    "graphs": 4110,
+    "graphs_by_domain": {
+      "0": 1027,
+      "1": 1027,
+      "2": 1027,
+      "3": 1029
+    },
+    "node_type_field": "NCI1_node_labels.txt",
+    "continuous_node_fields": [],
+    "raw_root": "/root/autodl-tmp/datasets/NCI1",
+    "raw_sha256": {
+      "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+      "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+      "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+    },
+    "index_root": "data/",
+    "provenance": "experiments/GraphCPF-v20/datasets/NCI1/plan.json"
+  },
+  "comparator": {
+    "source": "docs/disrfm_baseline.md",
+    "table": 19,
+    "row": "DisRFM-H",
+    "acc_percent_mean": 70.49,
+    "directions_in_table_order": [
+      "0->1",
+      "1->0",
+      "0->2",
+      "2->0",
+      "0->3",
+      "3->0",
+      "1->2",
+      "2->1",
+      "1->3",
+      "3->1",
+      "2->3",
+      "3->2"
+    ],
+    "acc_percent_by_direction": [
+      74.9,
+      79.2,
+      64,
+      75.7,
+      63.8,
+      73.5,
+      71.6,
+      75.6,
+      65.9,
+      59.7,
+      74.3,
+      67.7
+    ]
+  }
+}

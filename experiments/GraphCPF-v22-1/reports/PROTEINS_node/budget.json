@@ -1,0 +1,123 @@
+{
+  "stages": {
+    "H": {
+      "completed": 20,
+      "counts": {
+        "direction_solves": 20,
+        "feature_batches": 300,
+        "group_solves": 60,
+        "masked_feature_calls": 80,
+        "prediction_batches": 240,
+        "source_feature_calls": 20,
+        "source_prediction_calls": 184
+      },
+      "failed": 0,
+      "gpu_stream_ms": 13032.96078491211,
+      "open": 0,
+      "wall_seconds": 13.035137948580086
+    },
+    "checkpoint": {
+      "completed": 1080,
+      "counts": {
+        "checkpoint_bytes": 445293720
+      },
+      "failed": 0,
+      "gpu_stream_ms": null,
+      "open": 0,
+      "wall_seconds": 3.5843595135957003
+    },
+    "family": {
+      "completed": 2934,
+      "counts": {
+        "direction_hits": 484086,
+        "direction_solves": 69414,
+        "feature_batches": 116820,
+        "group_solves": 346277,
+        "h_hits": 60,
+        "logical_rows": 556560,
+        "masked_feature_calls": 23472,
+        "prediction_batches": 2186318,
+        "prediction_hits": 1052006,
+        "simulation_hits": 414756,
+        "single_solves": 16695,
+        "source_feature_calls": 2934,
+        "source_prediction_calls": 990750,
+        "target_feature_calls": 2934,
+        "target_prediction_calls": 64048
+      },
+      "failed": 0,
+      "gpu_stream_ms": 13710211.509216309,
+      "open": 0,
+      "wall_seconds": 13710.33132588258
+    },
+    "fit": {
+      "completed": 320,
+      "counts": {
+        "active_parameters": 32318720,
+        "epochs": 28800,
+        "optimizer_steps": 115200,
+        "parameters": 32359680,
+        "train_eval_batches": 12800,
+        "training_batches": 115200
+      },
+      "failed": 0,
+      "gpu_stream_ms": 2892503.4750976562,
+      "open": 0,
+      "wall_seconds": 2892.5452648214996
+    },
+    "fold": {
+      "completed": 80,
+      "counts": {
+        "active_parameters": 8079680,
+        "epochs": 7200,
+        "optimizer_steps": 21600,
+        "parameters": 8089920,
+        "train_eval_batches": 2400,
+        "training_batches": 21600,
+        "validation_batches": 800
+      },
+      "failed": 0,
+      "gpu_stream_ms": 597168.939453125,
+      "open": 0,
+      "wall_seconds": 597.1769093079492
+    },
+    "job": {
+      "completed": 82,
+      "counts": {
+        "disk_bytes": 844772079,
+        "peak_bytes": 254243840
+      },
+      "failed": 0,
+      "gpu_stream_ms": 17463857.40625,
+      "open": 0,
+      "wall_seconds": 17614.33889230294
+    },
+    "write": {
+      "completed": 61,
+      "counts": {
+        "block_bytes": 389292113
+      },
+      "failed": 0,
+      "gpu_stream_ms": null,
+      "open": 0,
+      "wall_seconds": 215.38966172607616
+    }
+  },
+  "h_fits": 20,
+  "device": {
+    "driver": "595.91.07",
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 4080 SUPER",
+    "pci": "00000000:99:00.0",
+    "total_mib": 32760,
+    "used_mib": 1,
+    "uuid": "GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a"
+  },
+  "pilot_seconds": {
+    "direction_seconds": 16.23674104223028,
+    "fit_seconds": 41.65274826390669,
+    "preparation_seconds": 0.8427681410685182,
+    "seal_seconds": 0.15279774693772197,
+    "write_seconds": 0.4120949632488191
+  }
+}

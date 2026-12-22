@@ -1,0 +1,100 @@
+TEST source
+test_cuda (test_v221_source.SourceTests.test_cuda) ... ok
+test_cv (test_v221_source.SourceTests.test_cv) ... ok
+test_equivariance (test_v221_source.SourceTests.test_equivariance) ... ok
+test_fixed_capacity_and_oov (test_v221_source.SourceTests.test_fixed_capacity_and_oov) ... ok
+test_forward_rotation_and_readout (test_v221_source.SourceTests.test_forward_rotation_and_readout) ... ok
+test_source_scope_and_checkpoint (test_v221_source.SourceTests.test_source_scope_and_checkpoint) ... ok
+test_weighting (test_v221_source.SourceTests.test_weighting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.611s
+
+OK
+TEST adapt
+test_controls (test_v221_adapt.Adapter.test_controls) ... ok
+test_core_grid_cv_cache (test_v221_adapt.Adapter.test_core_grid_cv_cache) ... ok
+test_frozen_gin_invariance (test_v221_adapt.Adapter.test_frozen_gin_invariance) ... ok
+test_identity (test_v221_adapt.Adapter.test_identity) ... ok
+test_mask_and_raw_moments (test_v221_adapt.Adapter.test_mask_and_raw_moments) ... ok
+test_regularized_sign_and_second_moment (test_v221_adapt.Adapter.test_regularized_sign_and_second_moment) ... ok
+test_shared_h_checkpoint_binding (test_v221_adapt.Adapter.test_shared_h_checkpoint_binding) ... ok
+test_source_only_h (test_v221_adapt.Adapter.test_source_only_h) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.961s
+
+OK
+TEST evidence
+test_bad_rows (test_v221_evidence.TestEvidence.test_bad_rows) ... ok
+test_chain (test_v221_evidence.TestEvidence.test_chain) ... ok
+test_cv_choice_must_be_source_only (test_v221_evidence.TestEvidence.test_cv_choice_must_be_source_only) ... ok
+test_full_grid_block (test_v221_evidence.TestEvidence.test_full_grid_block) ... ok
+test_matched_control_and_graph_order (test_v221_evidence.TestEvidence.test_matched_control_and_graph_order) ... ok
+test_metric_units_and_ties (test_v221_evidence.TestEvidence.test_metric_units_and_ties) ... ok
+test_preregistration (test_v221_evidence.TestEvidence.test_preregistration) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.728s
+
+OK
+TEST pipeline
+test_approval (test_v221_pipeline.Pipeline.test_approval) ... ok
+test_clean_chain (test_v221_pipeline.Pipeline.test_clean_chain) ... graphs  pid 256419 exit 0
+prepare_source  pid 256420 exit 0
+prepare_source  pid 256421 exit 0
+prepare_source  pid 256422 exit 0
+prepare_source  pid 256423 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (0, 3405) pid 256424 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (1, 3405) pid 256430 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (2, 3405) pid 256435 exit 0
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+compute (3, 3405) pid 256439 exit 0
+SOURCE READY 3aae2c06246fe52f37919c2bb58d20c75cff93d455009b72761889277efdf3bb
+compute (0, 3405, 1) pid 256441 exit 0
+compute (0, 3405, 2) pid 256444 exit 0
+compute (0, 3405, 3) pid 256445 exit 0
+compute (1, 3405, 0) pid 256446 exit 0
+compute (1, 3405, 2) pid 256449 exit 0
+compute (1, 3405, 3) pid 256450 exit 0
+compute (2, 3405, 0) pid 256452 exit 0
+compute (2, 3405, 1) pid 256455 exit 0
+compute (2, 3405, 3) pid 256458 exit 0
+compute (3, 3405, 0) pid 256459 exit 0
+compute (3, 3405, 1) pid 256462 exit 0
+compute (3, 3405, 2) pid 256464 exit 0
+UNIT SEALED Synthetic a2278074ecb842e5969fdd003383ad579ef6d9372a29ca2c9d0af912e0948b15
+seal  pid 256465 exit 0
+GLOBAL FREEZE e15548d7f9f1085fdb5e6320bd867e74fa7cd3685910113d518c00f9db894fcd units {'Synthetic': 'a2278074ecb842e5969fdd003383ad579ef6d9372a29ca2c9d0af912e0948b15'}
+_global_role  pid 256468 exit 0
+score e15548d7f9f1085fdb5e6320bd867e74fa7cd3685910113d518c00f9db894fcd rescored=False
+_global_role  pid 256477 exit 0
+verify e15548d7f9f1085fdb5e6320bd867e74fa7cd3685910113d518c00f9db894fcd rescored=True
+_global_role  pid 256480 exit 0
+project  pid 256481 exit 0
+ok
+test_denial (test_v221_pipeline.Pipeline.test_denial) ... check  pid 256482 exit 0
+ok
+test_missing_external_approval (test_v221_pipeline.Pipeline.test_missing_external_approval) ... ok
+test_recipes (test_v221_pipeline.Pipeline.test_recipes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 37.640s
+
+OK
+COMPLETE

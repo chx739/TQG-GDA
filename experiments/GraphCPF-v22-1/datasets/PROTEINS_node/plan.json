@@ -1,0 +1,113 @@
+{
+  "dataset": "PROTEINS_node",
+  "task": "Node Shift",
+  "metric": "ACC",
+  "K": 0,
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "domains": 4,
+  "units": 60,
+  "outputs_per_unit": 12,
+  "primary_key": "v22_1_full90",
+  "reference": "DisRFM-H Table 17, ACC %",
+  "pins": {
+    "data/node_PROTEINS_0.npy": "fb97b2096be5a6fa9bd3834fc69d3b8f35cc0fc8107ceb3bcb8a9ef440e29182",
+    "data/node_PROTEINS_1.npy": "db95f774f5470ac491d00c4c37941466ed9640529c12c0a904efc184a07f0e70",
+    "data/node_PROTEINS_2.npy": "e5b33272dbb957eb206361460b3b2de7c21500c769249c236903350f2d46b183",
+    "data/node_PROTEINS_3.npy": "fc225a2b964b703df9ee38720b61ced68a0186e88e0e2b0f7590ba93448fc349",
+    "experiments/GraphCPF-v22-1/docs/METHOD_CN.md": "dc5ce42829e68b4f7e46018d6da588977686ff33b486801d169d9c3fdcfd7b53",
+    "experiments/GraphCPF-v22-1/configs/plan.json": "396a7078166a26ddc086788ef53642ef1bc3a85bddbd852ceb4d5ef0c56a49fc",
+    "experiments/GraphCPF-v22-1/docs/EXPERIMENT_DESIGN.md": "75a7cc58981aa1d3c5ab6d74a86dbfcd6d215a5bc349919aa6b557911a46750d",
+    "experiments/GraphCPF-v22-1/docs/SOURCE_EPOCH.md": "2904b3ef701db098c8eab24dc6f4854db5f1b59b9845546f776efef31eb8f467",
+    "experiments/GraphCPF-v22-1/docs/GRID.md": "cd60ec965a8e3e3112733f3801d6882881e20020e9378488ee9580ee2bb28931",
+    "experiments/GraphCPF-v22-1/docs/MECHANISM.md": "2776a5a35895bf3d1255cba64dc6c31f3df51ddc810f16b809f2ad7f258177fc"
+  },
+  "status": "ready",
+  "runner": "scripts/pipeline.sh",
+  "evaluation": {
+    "population": "development",
+    "prior_target_results": [
+      "experiments/GraphCPF-v19/reports/PROTEINS_node/directions.csv",
+      "experiments/GraphCPF-v20/README.md"
+    ],
+    "unit_identity": [
+      "source_domain",
+      "target_domain",
+      "seed"
+    ],
+    "arm_outputs": "A-J",
+    "source_epoch_comparison_outputs": 2,
+    "primary_family_prediction_vectors": 720,
+    "grid_family": {
+      "units": 60,
+      "adaptation_keys_per_unit": 9216,
+      "source_keys_per_unit": 48,
+      "expected_prediction_vectors": 555840,
+      "blind_manifest": "grid/blind_manifest.json",
+      "verification": "grid/verify_receipt.json",
+      "completion": "core and grid manifests independently verified with rescored=True"
+    }
+  },
+  "inputs": {
+    "tu_dataset": "PROTEINS",
+    "graphs": 1113,
+    "graphs_by_domain": {
+      "0": 278,
+      "1": 278,
+      "2": 278,
+      "3": 279
+    },
+    "node_type_field": "PROTEINS_node_labels.txt",
+    "continuous_node_fields": [
+      "PROTEINS_node_attributes.txt"
+    ],
+    "raw_root": "/root/autodl-tmp/datasets/PROTEINS",
+    "raw_sha256": {
+      "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+      "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+      "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07",
+      "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d"
+    },
+    "index_root": "data/",
+    "provenance": "experiments/GraphCPF-v20/datasets/PROTEINS/plan.json"
+  },
+  "comparator": {
+    "source": "docs/disrfm_baseline.md",
+    "table": 17,
+    "row": "DisRFM-H",
+    "acc_percent_mean": 75.68,
+    "directions_in_table_order": [
+      "0->1",
+      "1->0",
+      "0->2",
+      "2->0",
+      "0->3",
+      "3->0",
+      "1->2",
+      "2->1",
+      "1->3",
+      "3->1",
+      "2->3",
+      "3->2"
+    ],
+    "acc_percent_by_direction": [
+      76.4,
+      84.1,
+      69,
+      84.3,
+      75.9,
+      83.9,
+      67.2,
+      75.5,
+      75.7,
+      74.4,
+      75.7,
+      66.1
+    ]
+  }
+}

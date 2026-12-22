@@ -1,0 +1,173 @@
+{
+  "method": "GraphCPF V22.1",
+  "status": "planned",
+  "evidence": "development",
+  "primary_key": "v22_1_full90",
+  "primary_contrast": "C minus A, matched source GIN",
+  "primary_metric": "ACC_percent",
+  "K": 0,
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "datasets": [
+    "Mutagenicity_edge",
+    "Mutagenicity_node",
+    "NCI1_edge",
+    "NCI1_node",
+    "PROTEINS_edge",
+    "PROTEINS_node"
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "direction_rule": "all ordered pairs of distinct domains",
+  "model": {
+    "layers": 3,
+    "width": 128,
+    "adapt_layer": 2,
+    "epsilon_init": 0,
+    "readout": "concat(sum/sqrt(n_nodes), layers 1..3)",
+    "optimizer": "AdamW",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-8,
+    "lr_schedule": "constant",
+    "dropout": 0,
+    "logit_threshold": 0
+  },
+  "defaults": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 96,
+    "source_loss": "balanced",
+    "epoch": 90,
+    "rank_cap": 8,
+    "angle_cap_deg": 60,
+    "lambda": 0.05,
+    "groups": 3,
+    "mask_repetitions": 2,
+    "semantic_loss": "balanced",
+    "alpha_set": "quarter"
+  },
+  "grid": {
+    "learning_rate": [
+      0.0005,
+      0.001
+    ],
+    "weight_decay": [
+      0.0001,
+      0.001
+    ],
+    "batch_size": [
+      64,
+      96
+    ],
+    "source_loss": [
+      "balanced",
+      "natural"
+    ],
+    "epoch": [
+      30,
+      60,
+      90
+    ],
+    "rank_cap": [
+      4,
+      8
+    ],
+    "angle_cap_deg": [
+      30,
+      60
+    ],
+    "lambda": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "groups": [
+      2,
+      3
+    ],
+    "mask_repetitions": [
+      1,
+      2
+    ],
+    "semantic_loss": [
+      "balanced",
+      "natural"
+    ],
+    "alpha_set": [
+      "half",
+      "quarter"
+    ]
+  },
+  "alpha_sets": {
+    "half": [
+      0,
+      0.5,
+      1
+    ],
+    "quarter": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "epoch_diagnostic": {
+    "units": [
+      "PROTEINS_edge",
+      "PROTEINS_node"
+    ],
+    "folds": 4,
+    "epochs": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "criterion": "pooled out-of-fold natural NLL",
+    "tie_tolerance": 1e-10,
+    "outputs": [
+      "A_cv",
+      "C_cv"
+    ]
+  },
+  "core_arms": {
+    "A": "source",
+    "B": "hidden_second_moment",
+    "C": "v22_1_full90",
+    "D": "full_edge_observation",
+    "E": "target_endpoint_shuffle",
+    "F": "alpha_one",
+    "G": "per_graph_supervision",
+    "H": "disjoint_source_subsets",
+    "I": "reverse_final_rotation",
+    "J": "random_plane_matched_angle"
+  },
+  "numeric": {
+    "moment_eps": 1e-12,
+    "endpoint_improvement": 1e-8,
+    "objective_improvement": 1e-8,
+    "loss_tie": 1e-10,
+    "solver_ftol": 1e-10,
+    "solver_maxiter": 200
+  },
+  "design": "docs/EXPERIMENT_DESIGN.md",
+  "budget": "docs/GRID.md"
+}
