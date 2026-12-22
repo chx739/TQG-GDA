@@ -1,0 +1,81 @@
+START cw_r2_Mutagenicity_C 2026-12-22T00:58:49+08:00 GPU=0
+gpuhub-container-r33hl00gn6-c990703d
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], pci.bus_id, uuid
+0, NVIDIA GeForce RTX 4080 SUPER, 1 MiB, 32760 MiB, 0 %, 00000000:99:00.0, GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a
+APPROVED arm=C run_id=cw_r2_Mutagenicity_C id=CW-T2-W12-cw_r2_Mutagenicity_C reviewer=/root/cw_tier1_review action=all
+APPROVED arm=C run_id=cw_r2_Mutagenicity_C id=CW-T2-W12-cw_r2_Mutagenicity_C reviewer=/root/cw_tier1_review action=run
+Landlock=1 denials=3
+verify-data units=['Mutagenicity_edge', 'Mutagenicity_node'] data_index_sha256=436cc59241fb1115 PASS
+Selected GPUs [{'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:99:00.0', 'uuid': 'GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a', 'memory_mib': 32760}]
+Landlock=1 denials=3 card={'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:99:00.0', 'uuid': 'GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a', 'memory_mib': 32760}
+torch 2.8.0+cu128 NVIDIA GeForce RTX 4080 SUPER CUDA 12.8
+Restricted CUDA probe OK card=0 (NVIDIA GeForce RTX 4080 SUPER)
+Landlock=1 denials=2
+prepare-graphs Mutagenicity_edge partitions=[1084, 1084, 1084, 1085] PASS
+Landlock=1 denials=4
+prepare-source Mutagenicity_edge s0 n=1084 shard_sha256=720e323c650d74ce PASS
+Landlock=1 denials=6
+prepare-source Mutagenicity_edge s1 n=1084 shard_sha256=8bb0e8933c4dda4e PASS
+Landlock=1 denials=8
+prepare-source Mutagenicity_edge s2 n=1084 shard_sha256=d93b4daa4d876a94 PASS
+Landlock=1 denials=10
+prepare-source Mutagenicity_edge s3 n=1085 shard_sha256=7e9e3e5a798f0d94 PASS
+Landlock=1 denials=2
+prepare-graphs Mutagenicity_node partitions=[1084, 1084, 1084, 1085] PASS
+Landlock=1 denials=4
+prepare-source Mutagenicity_node s0 n=1084 shard_sha256=acf4331d975ca48c PASS
+Landlock=1 denials=6
+prepare-source Mutagenicity_node s1 n=1084 shard_sha256=70f060e8b570cd05 PASS
+Landlock=1 denials=8
+prepare-source Mutagenicity_node s2 n=1084 shard_sha256=2749afbbb81b417b PASS
+Landlock=1 denials=10
+prepare-source Mutagenicity_node s3 n=1085 shard_sha256=3cc0f321f054a1dd PASS
+STAGE source jobs=8 parallel_workers=12
+2026-12-22 01:13:09 1/8 ('Mutagenicity_edge', 3, -1) done
+2026-12-22 01:13:38 2/8 ('Mutagenicity_node', 2, -1) done
+2026-12-22 01:14:00 3/8 ('Mutagenicity_node', 3, -1) done
+2026-12-22 01:14:09 4/8 ('Mutagenicity_node', 1, -1) done
+2026-12-22 01:14:29 5/8 ('Mutagenicity_edge', 2, -1) done
+2026-12-22 01:14:44 6/8 ('Mutagenicity_edge', 1, -1) done
+2026-12-22 01:17:14 7/8 ('Mutagenicity_node', 0, -1) done
+2026-12-22 01:17:23 8/8 ('Mutagenicity_edge', 0, -1) done
+SOURCE READY
+STAGE adapt jobs=24 parallel_workers=12
+2026-12-22 01:18:27 1/24 ('Mutagenicity_edge', 2, 3) done
+2026-12-22 01:18:29 2/24 ('Mutagenicity_edge', 3, 2) done
+2026-12-22 01:18:30 3/24 ('Mutagenicity_edge', 1, 3) done
+2026-12-22 01:18:32 4/24 ('Mutagenicity_edge', 1, 2) done
+2026-12-22 01:18:33 5/24 ('Mutagenicity_edge', 3, 1) done
+2026-12-22 01:18:35 6/24 ('Mutagenicity_edge', 0, 3) done
+2026-12-22 01:18:35 7/24 ('Mutagenicity_edge', 2, 1) done
+2026-12-22 01:18:35 8/24 ('Mutagenicity_edge', 0, 2) done
+2026-12-22 01:18:42 9/24 ('Mutagenicity_edge', 3, 0) done
+2026-12-22 01:18:42 10/24 ('Mutagenicity_edge', 0, 1) done
+2026-12-22 01:18:45 11/24 ('Mutagenicity_edge', 1, 0) done
+2026-12-22 01:18:46 12/24 ('Mutagenicity_edge', 2, 0) done
+2026-12-22 01:19:37 13/24 ('Mutagenicity_node', 0, 3) done
+2026-12-22 01:19:38 14/24 ('Mutagenicity_node', 1, 3) done
+2026-12-22 01:19:39 15/24 ('Mutagenicity_node', 1, 2) done
+2026-12-22 01:19:41 16/24 ('Mutagenicity_node', 0, 2) done
+2026-12-22 01:19:43 17/24 ('Mutagenicity_node', 2, 3) done
+2026-12-22 01:19:44 18/24 ('Mutagenicity_node', 2, 1) done
+2026-12-22 01:19:46 19/24 ('Mutagenicity_node', 0, 1) done
+2026-12-22 01:19:51 20/24 ('Mutagenicity_node', 3, 2) done
+2026-12-22 01:19:55 21/24 ('Mutagenicity_node', 3, 1) done
+2026-12-22 01:19:56 22/24 ('Mutagenicity_node', 1, 0) done
+2026-12-22 01:20:01 23/24 ('Mutagenicity_node', 2, 0) done
+2026-12-22 01:20:03 24/24 ('Mutagenicity_node', 3, 0) done
+Landlock=1 denials=11
+BLIND FREEZE 10278b9b0d1c57bcff4972e18e7765c51bdda9a2682550239ea60f578927024d /root/autodl-tmp/weightstudy-1222/runs/cw_r2_Mutagenicity_C/seal/blind_manifest.json
+APPROVED arm=C run_id=cw_r2_Mutagenicity_C id=CW-T2-W12-cw_r2_Mutagenicity_C reviewer=/root/cw_tier1_review action=score
+Mutagenicity_edge arm=C source_ce 76.073  d00_M_TT_16 76.124  delta +0.051 pp  H 74.32  ECE 0.0698  stable 2/2
+Mutagenicity_node arm=C source_ce 75.755  d00_M_TT_16 75.719  delta -0.036 pp  H 74.73  ECE 0.0709  stable 0/2
+SCORED unit=Mutagenicity_edge receipt=298b919929d7782ec8766c6005e5dd79261fe531be9104965b3296bd77bebedb
+SCORED unit=Mutagenicity_node receipt=298b919929d7782ec8766c6005e5dd79261fe531be9104965b3296bd77bebedb
+APPROVED arm=C run_id=cw_r2_Mutagenicity_C id=CW-T2-W12-cw_r2_Mutagenicity_C reviewer=/root/cw_tier1_review action=verify
+Mutagenicity_edge arm=C source_ce 76.073  d00_M_TT_16 76.124  delta +0.051 pp  H 74.32  ECE 0.0698  stable 2/2
+Mutagenicity_node arm=C source_ce 75.755  d00_M_TT_16 75.719  delta -0.036 pp  H 74.73  ECE 0.0709  stable 0/2
+INDEPENDENT VERIFY rescored=True unit=Mutagenicity_edge receipt=eddbba61cc72a409295e2544c6579f13a46d23297eccddb2f696f7afae3dddd9
+INDEPENDENT VERIFY rescored=True unit=Mutagenicity_node receipt=eddbba61cc72a409295e2544c6579f13a46d23297eccddb2f696f7afae3dddd9
+all PASS exit=0 run_id=cw_r2_Mutagenicity_C
+END cw_r2_Mutagenicity_C 2026-12-22T01:20:23+08:00

@@ -1,0 +1,52 @@
+2026-12-22T00:28:35+08:00
+gpuhub-container-denn6q3zb9-b66209ed
+STAGE source jobs=8 parallel_workers=12
+2026-12-22 00:28:36 1/8 ('synthetic_edge', 3, -1) done
+2026-12-22 00:28:36 2/8 ('synthetic_node', 3, -1) done
+2026-12-22 00:28:36 3/8 ('synthetic_edge', 0, -1) done
+2026-12-22 00:28:36 4/8 ('synthetic_edge', 1, -1) done
+2026-12-22 00:28:36 5/8 ('synthetic_edge', 2, -1) done
+2026-12-22 00:28:36 6/8 ('synthetic_node', 0, -1) done
+2026-12-22 00:28:36 7/8 ('synthetic_node', 1, -1) done
+2026-12-22 00:28:36 8/8 ('synthetic_node', 2, -1) done
+PASS synthetic dispatch source=True simultaneous=8 jobs=8 unique_seeds=24
+STAGE adapt jobs=24 parallel_workers=12
+2026-12-22 00:28:36 1/24 ('synthetic_edge', 3, 2) done
+2026-12-22 00:28:36 2/24 ('synthetic_edge', 0, 2) done
+2026-12-22 00:28:36 3/24 ('synthetic_edge', 0, 3) done
+2026-12-22 00:28:36 4/24 ('synthetic_edge', 0, 1) done
+2026-12-22 00:28:36 5/24 ('synthetic_edge', 1, 0) done
+2026-12-22 00:28:36 6/24 ('synthetic_edge', 1, 2) done
+2026-12-22 00:28:36 7/24 ('synthetic_edge', 1, 3) done
+2026-12-22 00:28:36 8/24 ('synthetic_edge', 2, 0) done
+2026-12-22 00:28:36 9/24 ('synthetic_edge', 2, 1) done
+2026-12-22 00:28:36 10/24 ('synthetic_edge', 2, 3) done
+2026-12-22 00:28:36 11/24 ('synthetic_edge', 3, 0) done
+2026-12-22 00:28:36 12/24 ('synthetic_edge', 3, 1) done
+2026-12-22 00:28:36 13/24 ('synthetic_node', 0, 1) done
+2026-12-22 00:28:36 14/24 ('synthetic_node', 3, 0) done
+2026-12-22 00:28:36 15/24 ('synthetic_node', 1, 3) done
+2026-12-22 00:28:36 16/24 ('synthetic_node', 3, 1) done
+2026-12-22 00:28:36 17/24 ('synthetic_node', 2, 1) done
+2026-12-22 00:28:36 18/24 ('synthetic_node', 1, 0) done
+2026-12-22 00:28:36 19/24 ('synthetic_node', 2, 3) done
+2026-12-22 00:28:36 20/24 ('synthetic_node', 0, 2) done
+2026-12-22 00:28:36 21/24 ('synthetic_node', 2, 0) done
+2026-12-22 00:28:36 22/24 ('synthetic_node', 0, 3) done
+2026-12-22 00:28:36 23/24 ('synthetic_node', 3, 2) done
+2026-12-22 00:28:36 24/24 ('synthetic_node', 1, 2) done
+PASS synthetic dispatch source=False simultaneous=12 jobs=24 unique_seeds=72
+Landlock=1 denials=1
+preflight Mutagenicity_edge graphs=4337 partitions=[1084, 1084, 1084, 1085] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight Mutagenicity_node graphs=4337 partitions=[1084, 1084, 1084, 1085] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight NCI1_edge graphs=4110 partitions=[1027, 1027, 1027, 1029] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight NCI1_node graphs=4110 partitions=[1027, 1027, 1027, 1029] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight PROTEINS_edge graphs=1113 partitions=[278, 278, 278, 279] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight PROTEINS_node graphs=1113 partitions=[278, 278, 278, 279] graph_labels=EACCES PASS
+PREFLIGHT PASS units=['Mutagenicity_edge', 'Mutagenicity_node', 'NCI1_edge', 'NCI1_node', 'PROTEINS_edge', 'PROTEINS_node'] code_sha256=d528d1bd35e4820c3a0a3b05115540f77adbb1dd83b225a01e53584e77073178
+2026-12-22T00:29:03+08:00

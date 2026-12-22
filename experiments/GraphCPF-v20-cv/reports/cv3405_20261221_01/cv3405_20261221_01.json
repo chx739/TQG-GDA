@@ -1,0 +1,33 @@
+{
+  "code_sha256": "e4ebab98f24d232f03943b3253c4b6d8e554cbe0ca5980fdcbd3f79aab8f9f23",
+  "data_index_sha256": "630612ea322ca9ca69303244b805fa00c9179f07a827b503201ac37cdb729447",
+  "units": [
+    "Mutagenicity_edge",
+    "Mutagenicity_node",
+    "NCI1_edge",
+    "NCI1_node",
+    "PROTEINS_edge",
+    "PROTEINS_node"
+  ],
+  "primary_key": "D",
+  "seed": 3405,
+  "allowed_actions": [
+    "source_cv"
+  ],
+  "author_session": "01a2984a-7ea0-7f92-8755-29a4e11dcb9d (/root/cv_core, /root/cv_entry, /root report+plan)",
+  "user_run_auth": "2026-12-21 user authorized pure source CV on 1 x 4080s only; no target task or push",
+  "hardware": "Single visible GeForce RTX 4080 SUPER, >=15000MiB, index 0; no compute processes, <512MiB",
+  "checks": {
+    "test_log_sha256": "46f69dbe57750bead658d8ac1816820a7b27d637ad85c2ab7a9e24e409f64e1b",
+    "preflight_log_sha256": "c1f591b62dbe06510cc5d20d91e4526ecab0aad80f6e1bb2123821a9eafc0660",
+    "sop": "4 synthetic tests, report test, 6/6 Landlock read denials and data pins, 27/27 source hashes matched",
+    "baseline": "19c17a63b2ba90201600c52cf174ac98e8e518cd",
+    "config": "README.md, 24 sources / 4 outer x (3 inner+1 outer) / 7 epochs; diagnostic only; same splits used previously for development"
+  },
+  "run_id": "cv3405_20261221_01",
+  "approval_id": "appr_cv3405_20261221_01",
+  "verdict": "PASS",
+  "reviewer_session": "/root/cv_independent_review",
+  "review": "fresh independent Codex PASS. CV README.md:3-18, run.sh:2-19, entry.py:23-59 approval,62-109 graphs,112-163 private/CV/aggregate,166-192 launch; curves.py:8-32 choices,35-76 metrics,79-147 nested CV; report.py:21-107,110-126; test_curves.py:31-114; V19 configs/plan.json:70-80, datasets/*/plan.json:2-18,35-43, src/config.py:10-22,data.py:10-13,30-96,roles.py:51-68,features.py:16-103,models.py:25-95,123-140,hardware.py:13-34,landlock.py:39-73,131-207,storage.py:9-40. No target, no cross-domain fit or conditional branches; verify 3/7/24 denials per role, 96 folds and 576 choices. Trusted parent. Counts total parameters, not gradient usage.",
+  "coordinator_signoff": "01a2984a-7ea0-7f92-8755-29a4e11dcb9d /root 2026-12-21 approved only this fresh diagnostic run on verified single GPU as nobody. Separate source workers, aggregate data only. No target score or transfer."
+}

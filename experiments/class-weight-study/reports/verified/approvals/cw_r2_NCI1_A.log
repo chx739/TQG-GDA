@@ -1,0 +1,81 @@
+START cw_r2_NCI1_A 2026-12-22T01:12:23+08:00 GPU=1
+gpuhub-container-r33hl00gn6-c990703d
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], pci.bus_id, uuid
+1, NVIDIA GeForce RTX 4080 SUPER, 1 MiB, 32760 MiB, 0 %, 00000000:B2:00.0, GPU-725b61ba-20df-331a-1912-7949a693233c
+APPROVED arm=A run_id=cw_r2_NCI1_A id=CW-T2-W12-cw_r2_NCI1_A reviewer=/root/cw_tier1_review action=all
+APPROVED arm=A run_id=cw_r2_NCI1_A id=CW-T2-W12-cw_r2_NCI1_A reviewer=/root/cw_tier1_review action=run
+Landlock=1 denials=3
+verify-data units=['NCI1_edge', 'NCI1_node'] data_index_sha256=8f8e825681166b42 PASS
+Selected GPUs [{'index': '1', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-725b61ba-20df-331a-1912-7949a693233c', 'memory_mib': 32760}]
+Landlock=1 denials=3 card={'index': '1', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-725b61ba-20df-331a-1912-7949a693233c', 'memory_mib': 32760}
+torch 2.8.0+cu128 NVIDIA GeForce RTX 4080 SUPER CUDA 12.8
+Restricted CUDA probe OK card=1 (NVIDIA GeForce RTX 4080 SUPER)
+Landlock=1 denials=2
+prepare-graphs NCI1_edge partitions=[1027, 1027, 1027, 1029] PASS
+Landlock=1 denials=4
+prepare-source NCI1_edge s0 n=1027 shard_sha256=b3d7cd754181dc35 PASS
+Landlock=1 denials=6
+prepare-source NCI1_edge s1 n=1027 shard_sha256=c8c7a8816f7e264e PASS
+Landlock=1 denials=8
+prepare-source NCI1_edge s2 n=1027 shard_sha256=bb06d411cac903ed PASS
+Landlock=1 denials=10
+prepare-source NCI1_edge s3 n=1029 shard_sha256=0f5a9340d2851ce2 PASS
+Landlock=1 denials=2
+prepare-graphs NCI1_node partitions=[1027, 1027, 1027, 1029] PASS
+Landlock=1 denials=4
+prepare-source NCI1_node s0 n=1027 shard_sha256=4a3158e8f506113e PASS
+Landlock=1 denials=6
+prepare-source NCI1_node s1 n=1027 shard_sha256=9dee04df57bb3550 PASS
+Landlock=1 denials=8
+prepare-source NCI1_node s2 n=1027 shard_sha256=ed1c372df6f08dee PASS
+Landlock=1 denials=10
+prepare-source NCI1_node s3 n=1029 shard_sha256=3d574f9630ae79b0 PASS
+STAGE source jobs=8 parallel_workers=12
+2026-12-22 01:26:21 1/8 ('NCI1_node', 2, -1) done
+2026-12-22 01:27:53 2/8 ('NCI1_edge', 1, -1) done
+2026-12-22 01:28:02 3/8 ('NCI1_edge', 2, -1) done
+2026-12-22 01:28:12 4/8 ('NCI1_node', 3, -1) done
+2026-12-22 01:28:19 5/8 ('NCI1_node', 1, -1) done
+2026-12-22 01:28:29 6/8 ('NCI1_edge', 0, -1) done
+2026-12-22 01:28:37 7/8 ('NCI1_edge', 3, -1) done
+2026-12-22 01:30:06 8/8 ('NCI1_node', 0, -1) done
+SOURCE READY
+STAGE adapt jobs=24 parallel_workers=12
+2026-12-22 01:31:06 1/24 ('NCI1_edge', 2, 3) done
+2026-12-22 01:31:07 2/24 ('NCI1_edge', 1, 3) done
+2026-12-22 01:31:08 3/24 ('NCI1_edge', 1, 2) done
+2026-12-22 01:31:10 4/24 ('NCI1_edge', 0, 3) done
+2026-12-22 01:31:10 5/24 ('NCI1_edge', 3, 2) done
+2026-12-22 01:31:11 6/24 ('NCI1_edge', 2, 1) done
+2026-12-22 01:31:12 7/24 ('NCI1_edge', 0, 2) done
+2026-12-22 01:31:13 8/24 ('NCI1_edge', 3, 1) done
+2026-12-22 01:31:18 9/24 ('NCI1_edge', 0, 1) done
+2026-12-22 01:31:19 10/24 ('NCI1_edge', 2, 0) done
+2026-12-22 01:31:20 11/24 ('NCI1_edge', 3, 0) done
+2026-12-22 01:31:22 12/24 ('NCI1_edge', 1, 0) done
+2026-12-22 01:32:10 13/24 ('NCI1_node', 0, 3) done
+2026-12-22 01:32:11 14/24 ('NCI1_node', 1, 3) done
+2026-12-22 01:32:13 15/24 ('NCI1_node', 1, 2) done
+2026-12-22 01:32:13 16/24 ('NCI1_node', 0, 2) done
+2026-12-22 01:32:17 17/24 ('NCI1_node', 0, 1) done
+2026-12-22 01:32:17 18/24 ('NCI1_node', 2, 1) done
+2026-12-22 01:32:18 19/24 ('NCI1_node', 2, 3) done
+2026-12-22 01:32:23 20/24 ('NCI1_node', 3, 2) done
+2026-12-22 01:32:23 21/24 ('NCI1_node', 3, 1) done
+2026-12-22 01:32:24 22/24 ('NCI1_node', 2, 0) done
+2026-12-22 01:32:24 23/24 ('NCI1_node', 1, 0) done
+2026-12-22 01:32:32 24/24 ('NCI1_node', 3, 0) done
+Landlock=1 denials=11
+BLIND FREEZE b8bf621e8ad3d3e80f825b4b7c31017e85c73a51fed8fe8369fbcac8be107eb5 /root/autodl-tmp/weightstudy-1222/runs/cw_r2_NCI1_A/seal/blind_manifest.json
+APPROVED arm=A run_id=cw_r2_NCI1_A id=CW-T2-W12-cw_r2_NCI1_A reviewer=/root/cw_tier1_review action=score
+NCI1_edge arm=A source_ce 72.019  d00_M_TT_16 71.997  delta -0.022 pp  H 69.70  ECE 0.0967  stable 0/2
+NCI1_node arm=A source_ce 73.307  d00_M_TT_16 73.286  delta -0.022 pp  H 70.49  ECE 0.0884  stable 0/2
+SCORED unit=NCI1_edge receipt=514556985de6550215b930fa48a25d985c0514008edd14d02d474075a7170e46
+SCORED unit=NCI1_node receipt=514556985de6550215b930fa48a25d985c0514008edd14d02d474075a7170e46
+APPROVED arm=A run_id=cw_r2_NCI1_A id=CW-T2-W12-cw_r2_NCI1_A reviewer=/root/cw_tier1_review action=verify
+NCI1_edge arm=A source_ce 72.019  d00_M_TT_16 71.997  delta -0.022 pp  H 69.70  ECE 0.0967  stable 0/2
+NCI1_node arm=A source_ce 73.307  d00_M_TT_16 73.286  delta -0.022 pp  H 70.49  ECE 0.0884  stable 0/2
+INDEPENDENT VERIFY rescored=True unit=NCI1_edge receipt=0dbf4eeca25113317692024cbbbe997fbbca52b4af79dbb3f11ac0e5b2b6f4dc
+INDEPENDENT VERIFY rescored=True unit=NCI1_node receipt=0dbf4eeca25113317692024cbbbe997fbbca52b4af79dbb3f11ac0e5b2b6f4dc
+all PASS exit=0 run_id=cw_r2_NCI1_A
+END cw_r2_NCI1_A 2026-12-22T01:32:48+08:00

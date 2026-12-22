@@ -1,0 +1,81 @@
+START cw_r2_PROTEINS_A 2026-12-22T00:19:05+08:00 GPU=0
+gpuhub-container-denn6q3zb9-b66209ed
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], pci.bus_id, uuid
+0, NVIDIA GeForce RTX 4080 SUPER, 1 MiB, 32760 MiB, 0 %, 00000000:B2:00.0, GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d
+APPROVED arm=A run_id=cw_r2_PROTEINS_A id=CW-T1-1222-cw_r2_PROTEINS_A reviewer=/root/cw_tier1_review action=all
+APPROVED arm=A run_id=cw_r2_PROTEINS_A id=CW-T1-1222-cw_r2_PROTEINS_A reviewer=/root/cw_tier1_review action=run
+Landlock=1 denials=3
+verify-data units=['PROTEINS_edge', 'PROTEINS_node'] data_index_sha256=ec68ca0ee1c61f05 PASS
+Selected GPUs [{'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d', 'memory_mib': 32760}]
+Landlock=1 denials=3 card={'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d', 'memory_mib': 32760}
+torch 2.8.0+cu128 NVIDIA GeForce RTX 4080 SUPER CUDA 12.8
+Restricted CUDA probe OK card=0 (NVIDIA GeForce RTX 4080 SUPER)
+Landlock=1 denials=2
+prepare-graphs PROTEINS_edge partitions=[278, 278, 278, 279] PASS
+Landlock=1 denials=4
+prepare-source PROTEINS_edge s0 n=278 shard_sha256=f16c1042a5a9554d PASS
+Landlock=1 denials=6
+prepare-source PROTEINS_edge s1 n=278 shard_sha256=fdca29665af19476 PASS
+Landlock=1 denials=8
+prepare-source PROTEINS_edge s2 n=278 shard_sha256=6ce1ee39f34e2745 PASS
+Landlock=1 denials=10
+prepare-source PROTEINS_edge s3 n=279 shard_sha256=f7c1b7db74d76a55 PASS
+Landlock=1 denials=2
+prepare-graphs PROTEINS_node partitions=[278, 278, 278, 279] PASS
+Landlock=1 denials=4
+prepare-source PROTEINS_node s0 n=278 shard_sha256=67069b915fc4a2c0 PASS
+Landlock=1 denials=6
+prepare-source PROTEINS_node s1 n=278 shard_sha256=9a1a98a9385bc4c5 PASS
+Landlock=1 denials=8
+prepare-source PROTEINS_node s2 n=278 shard_sha256=f300a96a2b4f3a43 PASS
+Landlock=1 denials=10
+prepare-source PROTEINS_node s3 n=279 shard_sha256=c32dc125cec03b5b PASS
+STAGE source jobs=8 parallel_workers=8
+2026-12-22 00:24:37 1/8 ('PROTEINS_node', 3, -1) done
+2026-12-22 00:24:39 2/8 ('PROTEINS_edge', 3, -1) done
+2026-12-22 00:24:50 3/8 ('PROTEINS_node', 2, -1) done
+2026-12-22 00:24:57 4/8 ('PROTEINS_node', 1, -1) done
+2026-12-22 00:25:00 5/8 ('PROTEINS_edge', 2, -1) done
+2026-12-22 00:25:04 6/8 ('PROTEINS_edge', 1, -1) done
+2026-12-22 00:25:28 7/8 ('PROTEINS_node', 0, -1) done
+2026-12-22 00:26:04 8/8 ('PROTEINS_edge', 0, -1) done
+SOURCE READY
+STAGE adapt jobs=24 parallel_workers=8
+2026-12-22 00:26:32 1/24 ('PROTEINS_edge', 1, 3) done
+2026-12-22 00:26:32 2/24 ('PROTEINS_edge', 2, 1) done
+2026-12-22 00:26:33 3/24 ('PROTEINS_edge', 1, 2) done
+2026-12-22 00:26:35 4/24 ('PROTEINS_edge', 0, 2) done
+2026-12-22 00:26:35 5/24 ('PROTEINS_edge', 0, 3) done
+2026-12-22 00:26:39 6/24 ('PROTEINS_edge', 2, 0) done
+2026-12-22 00:26:39 7/24 ('PROTEINS_edge', 0, 1) done
+2026-12-22 00:26:43 8/24 ('PROTEINS_edge', 1, 0) done
+2026-12-22 00:26:59 9/24 ('PROTEINS_edge', 2, 3) done
+2026-12-22 00:27:00 10/24 ('PROTEINS_edge', 3, 1) done
+2026-12-22 00:27:02 11/24 ('PROTEINS_edge', 3, 2) done
+2026-12-22 00:27:07 12/24 ('PROTEINS_edge', 3, 0) done
+2026-12-22 00:27:09 13/24 ('PROTEINS_node', 0, 3) done
+2026-12-22 00:27:10 14/24 ('PROTEINS_node', 0, 2) done
+2026-12-22 00:27:12 15/24 ('PROTEINS_node', 0, 1) done
+2026-12-22 00:27:21 16/24 ('PROTEINS_node', 1, 0) done
+2026-12-22 00:27:26 17/24 ('PROTEINS_node', 1, 2) done
+2026-12-22 00:27:27 18/24 ('PROTEINS_node', 1, 3) done
+2026-12-22 00:27:35 19/24 ('PROTEINS_node', 2, 3) done
+2026-12-22 00:27:36 20/24 ('PROTEINS_node', 2, 1) done
+2026-12-22 00:27:38 21/24 ('PROTEINS_node', 3, 1) done
+2026-12-22 00:27:40 22/24 ('PROTEINS_node', 2, 0) done
+2026-12-22 00:27:43 23/24 ('PROTEINS_node', 3, 0) done
+2026-12-22 00:27:47 24/24 ('PROTEINS_node', 3, 2) done
+Landlock=1 denials=11
+BLIND FREEZE b3d8250d783a14bb5c78b774fa3ee36f1cc2604138ae757d35913a68e3b02464 /root/autodl-tmp/weightstudy-1222/runs/cw_r2_PROTEINS_A/seal/blind_manifest.json
+APPROVED arm=A run_id=cw_r2_PROTEINS_A id=CW-T1-1222-cw_r2_PROTEINS_A reviewer=/root/cw_tier1_review action=score
+PROTEINS_edge arm=A source_ce 67.219  d00_M_TT_16 67.139  delta -0.080 pp  H 75.38  ECE 0.1629  stable 0/2
+PROTEINS_node arm=A source_ce 62.443  d00_M_TT_16 62.452  delta +0.010 pp  H 75.68  ECE 0.1906  stable 0/2
+SCORED unit=PROTEINS_edge receipt=402bcb80efea7fc02e9f0b50696875ab9a7c8eab0aee51f608545d43436250d5
+SCORED unit=PROTEINS_node receipt=402bcb80efea7fc02e9f0b50696875ab9a7c8eab0aee51f608545d43436250d5
+APPROVED arm=A run_id=cw_r2_PROTEINS_A id=CW-T1-1222-cw_r2_PROTEINS_A reviewer=/root/cw_tier1_review action=verify
+PROTEINS_edge arm=A source_ce 67.219  d00_M_TT_16 67.139  delta -0.080 pp  H 75.38  ECE 0.1629  stable 0/2
+PROTEINS_node arm=A source_ce 62.443  d00_M_TT_16 62.452  delta +0.010 pp  H 75.68  ECE 0.1906  stable 0/2
+INDEPENDENT VERIFY rescored=True unit=PROTEINS_edge receipt=869352047cb7b910cb7f0527ff7a26032c06447b374d4d22abbe6aaeb982cca4
+INDEPENDENT VERIFY rescored=True unit=PROTEINS_node receipt=869352047cb7b910cb7f0527ff7a26032c06447b374d4d22abbe6aaeb982cca4
+all PASS exit=0 run_id=cw_r2_PROTEINS_A
+END cw_r2_PROTEINS_A 2026-12-22T00:28:05+08:00

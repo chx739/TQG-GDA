@@ -1,0 +1,36 @@
+GraphCPF V20 | DEVELOPMENT | K=0 | ACC | primary=d00_M_TT_16
+PROTEINS_edge PROTEINS_node | seeds [3405, 3406, 3407, 3408, 3409] | steps [4, 8, 16, 32, 48] | profile full
+code_sha256=c562ee3da7089d3cc841b7178b307406e0753052d0c5d5712a7777dceae21064
+{"base_epoch_bounds": [1600, 14400], "base_fits": 160, "candidates": 215, "configs": 28, "inner_epochs": 43200, "inner_fits": 480, "inner_lr_fits": 3360, "paired_cells": 120, "reported_methods": 632, "source_gine_fits": 640, "ss_fits": 4480, "target_fits": 20640}
+id        variant    paths       rank groups width amp    lr      ridge  cap   keep  layers
+d00       normal     SS,M,TT     8      4      16     0.1    0.003  0.1    2.0    0.0    23    
+a_lora    free_lora  SS          8      4      11     0.1    0.003  0.1    2.0    0.0    23    
+a_nogrp   normal     SS,M,TT     8      1      16     0.1    0.003  0.1    2.0    0.0    23    
+a_static  static     SS,M        8      4      16     0.1    0.003  0.1    2.0    0.0    23    
+a_ind     ind        SS,M        8      4      16     0.1    0.003  0.1    2.0    0.0    23    
+a_sign    sign       SS,M        8      4      16     0.1    0.003  0.1    2.0    0.0    23    
+d01       normal     SS,M        8      4      16     0.05   0.0015 0.1    2.0    0.0    23    
+d02       normal     SS,M,TT     8      4      16     0.2    0.003  0.1    2.0    0.0    23    
+d03       normal     SS,M        8      4      16     0.1    0.001  0.1    2.0    0.0    23    
+d04       normal     SS,M        8      4      16     0.1    0.006  0.1    2.0    0.0    23    
+d05       normal     SS,M        8      4      16     0.1    0.003  0.03   3.0    0.0    23    
+d06       normal     SS,M        8      4      16     0.1    0.003  0.4    1.0    0.0    23    
+d07       normal     SS,M,TT     16     4      16     0.15   0.002  0.1    2.0    0.0    23    
+d08       normal     SS,M        4      1      16     0.1    0.003  0.1    2.0    0.0    23    
+d09       normal     SS,M,TT     8      4      16     0.2    0.003  0.1    2.0    0.25   23    
+d10       normal     SS,M        8      4      16     0.15   0.003  0.1    2.0    0.0    2     
+d11       normal     SS,M        8      4      16     0.15   0.003  0.1    2.0    0.0    3     
+d13       normal     SS,M,TT     8      8      16     0.1    0.003  0.3    2.0    0.0    23    
+d14       normal     SS,M,TT     4      4      16     0.1    0.003  0.1    2.0    0.0    23    
+d15       normal     SS,M,TT     16     4      16     0.1    0.003  0.1    2.0    0.0    23    
+d16       normal     SS,M,TT     16     4      32     0.2    0.0015 0.1    2.0    0.1    23    
+d17       normal     SS,M,TT     8      4      16     0.3    0.0015 0.1    2.0    0.5    23    
+d18       normal     SS,M,TT     8      4      16     0.25   0.005  0.3    1.0    0.25   23    
+d19       normal     SS,M,TT     8      4      16     0.1    0.003  0.1    2.0    0.25   23    
+d20       normal     SS,M,TT     8      4      16     0.05   0.003  0.1    2.0    0.0    23    
+d21       normal     SS,M,TT     8      1      16     0.2    0.001  0.1    2.0    0.0    23    
+d22       normal     SS,M,TT     12     4      16     0.15   0.003  0.03   3.0    0.1    23    
+d23       normal     SS,M,TT     12     8      16     0.25   0.0015 0.3    2.0    0.25   23    
+Modes: plan | check | smoke | preflight | run | score | verify | all | status
+REPO=/root/autodl-tmp/v20p05-20261221/r1 DATA=/root/autodl-tmp/datasets OUT=/root/autodl-tmp/v20p05-20261221/runs/v20_proteins_es05_full_01
+SCOPE=molecules/all/<dataset>  SHIFT=both/edge/node  PROFILE=quick/main/full  GPU=0,1 WORKERS=1

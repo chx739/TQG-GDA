@@ -1,0 +1,161 @@
+{"files":{"README.md":"4bc5e031aa1b06057e68f8a9645f83cc689e62c4c70a36b5e52e88bf8262ef96","curves.py":"77664845c916fcf41736d5492a75fcd7f8759159340d5b01d62945686fa53f1e","entry.py":"0e1f403fc2163bbc9f3de2f439b244b807cb7b580905abfb125b83a19e78b940","report.py":"a145b3116ad94e7c1d3c4b544700bd820ece3ef668151d832c2c56c9087de107","run.sh":"3ebce5bab6bb6a3b1a25394d4b05f57d26a5093bc2de606c3874aff901ebc69e","test_curves.py":"38c8f8f796980bf29eb3ec39e0f041ae31bd381f249dcb20c58c478e0d7beab4","v19/configs/plan.json":"08ce4b0ce9cc414b5e1c056b76219e6e8bd4d8e1a2cbaddf13c0d3505fbfa3a1","v19/datasets/Mutagenicity/plan.json":"f1f047638a14bd1892c45ace42425674580a6f932d9c36c68e6b9a5b6616c5d0","v19/datasets/NCI1/plan.json":"bc24468a4504f74c9d87e283ed00efe88ef350237ecd2d3a71a0e1ff2b29a91e","v19/datasets/PROTEINS/plan.json":"b6ec7c4fceca989b6d4e8e9a719d2f674a88c57b96f7f918dc07a8c4c1e3799f","v19/src/approval.py":"398c54476e827269479df9d2fe977b0087655585722e5cd62f54743607d1e8d2","v19/src/cli.py":"79668bacd59646837dcac06b56b567257508731d1240b093d102128a6abad191","v19/src/config.py":"9a624d5a92e3d2ae30f5bbd26c3245ccf1307df7a2b23a2736b45857b71d6c3e","v19/src/data.py":"80e760a9f359ff4854de86071777a296c2c7dda6a07276bfac555a48a2b4dce0","v19/src/dependencies.py":"a7b040a8608eafa7e6b5b72101189dbf01a1aa91df96d72501464e278e6efc2a","v19/src/diagnostics.py":"8ae9ff9f1d0793a1af170eb4939791c39b6e75d0c80bb6fbb308c7c46a312622","v19/src/eval_metrics.py":"22a0341bf9922134c30f26b03d0d25e2468bc6a40b6c77c271ceb4a7c4e5f151","v19/src/features.py":"4c5426a2734be3f09356f2958064792d383605c48b2b9037582ed99fe080f312","v19/src/hardware.py":"233926e5b55cf7bd434f64b71f3d19d79da2d586c95dcf5491fa5dee527f95b0","v19/src/kernel.py":"068a307aadadf71ae62746631b7b8eb286c3c3a2d0234f317935f0060d4beaef","v19/src/landlock.py":"39549d6b9b56f3ea6e21737b4009b3d4798ac32c0923e5348292847c92b82a1f","v19/src/ledger.py":"f68112dc287b18f8df79c9c16136cf5ea34f000b5a11c48673d07123f590ebc0","v19/src/models.py":"fa66984d3d2da1f3242d5e705011b2044923572a3d67a6ccf2f85606dbdbb4df","v19/src/pipeline.py":"c7d0e04247ca60df9cf4d6db3849a69507b64799e4672ee93082727d7043a014","v19/src/roles.py":"ef68cb264f868fab0212f9fb2aec2819bbbaca7bba1e8c4a331c5aef6f41cef1","v19/src/storage.py":"6a059b6b0823b17ddb56efa64fc2f0a0114cf3c0086dafbfaf157ea9595a11c0","v19/src/v19.py":"2849754b91929bd5eae6cc51d4557af43697c3991b254110a96cdee121438c40"},"versions":{"numpy":"2.4.6","python":"3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]","scikit-learn":"1.9.1","scipy":"1.17.1","torch":"2.8.0+cu128"}}
+graphs Mutagenicity_edge Landlock=1 denials=1
+graphs Mutagenicity_node Landlock=1 denials=1
+graphs NCI1_edge Landlock=1 denials=1
+graphs NCI1_node Landlock=1 denials=1
+graphs PROTEINS_edge Landlock=1 denials=1
+graphs PROTEINS_node Landlock=1 denials=1
+PROTEINS_node partitions=[278, 278, 278, 279] pinned PASS
+PROTEINS_edge partitions=[278, 278, 278, 279] pinned PASS
+NCI1_edge partitions=[1027, 1027, 1027, 1029] pinned PASS
+NCI1_node partitions=[1027, 1027, 1027, 1029] pinned PASS
+Mutagenicity_node partitions=[1084, 1084, 1084, 1085] pinned PASS
+Mutagenicity_edge partitions=[1084, 1084, 1084, 1085] pinned PASS
+prepare Mutagenicity_edge s0 Landlock=1 denials=3
+prepare Mutagenicity_edge s1 Landlock=1 denials=3
+prepare Mutagenicity_node s1 Landlock=1 denials=3
+prepare Mutagenicity_edge s2 Landlock=1 denials=3
+prepare Mutagenicity_node s0 Landlock=1 denials=3
+prepare Mutagenicity_edge s3 Landlock=1 denials=3
+prepare Mutagenicity_node s3 Landlock=1 denials=3
+prepare NCI1_edge s0 Landlock=1 denials=3
+prepare NCI1_edge s3 Landlock=1 denials=3
+prepare Mutagenicity_node s2 Landlock=1 denials=3
+prepare NCI1_edge s1 Landlock=1 denials=3
+prepare NCI1_edge s2 Landlock=1 denials=3
+prepare NCI1_node s1 Landlock=1 denials=3
+prepare NCI1_node s2 Landlock=1 denials=3
+prepare NCI1_node s0 Landlock=1 denials=3
+prepare PROTEINS_edge s0 Landlock=1 denials=3
+prepare PROTEINS_edge s1 Landlock=1 denials=3
+prepare NCI1_node s3 Landlock=1 denials=3
+prepare PROTEINS_edge s3 Landlock=1 denials=3
+prepare PROTEINS_edge s2 Landlock=1 denials=3
+prepare PROTEINS_node s2 Landlock=1 denials=3
+prepare PROTEINS_node s3 Landlock=1 denials=3
+prepare PROTEINS_node s0 Landlock=1 denials=3
+prepare PROTEINS_node s1 Landlock=1 denials=3
+GPU {'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d', 'memory_mib': 32760} parallel_workers=6 approval=appr_cv3405_20261221_01
+CV Mutagenicity_edge s0 Landlock=1 denials=7
+CV Mutagenicity_edge s1 Landlock=1 denials=7CV Mutagenicity_edge s2 Landlock=1 denials=7
+
+CV Mutagenicity_edge s3 Landlock=1 denials=7
+CV Mutagenicity_node s0 Landlock=1 denials=7
+CV Mutagenicity_node s1 Landlock=1 denials=7
+19:29:42 Mutagenicity_edge s3 k0 done 67.8s
+19:29:44 Mutagenicity_edge s2 k0 done 69.5s
+19:29:44 Mutagenicity_node s1 k0 done 70.8s
+19:29:46 Mutagenicity_edge s1 k0 done 71.6s
+19:29:48 Mutagenicity_edge s0 k0 done 73.2s
+19:29:48 Mutagenicity_node s0 k0 done 73.2s
+19:30:44 Mutagenicity_edge s3 k1 done 61.6s
+19:30:51 Mutagenicity_edge s2 k1 done 67.5s
+19:30:53 Mutagenicity_node s1 k1 done 68.4s
+19:30:55 Mutagenicity_edge s1 k1 done 68.5s
+19:30:59 Mutagenicity_node s0 k1 done 71.1s
+19:30:59 Mutagenicity_edge s0 k1 done 71.4s
+19:31:51 Mutagenicity_edge s3 k2 done 67.4s
+19:32:00 Mutagenicity_edge s2 k2 done 69.1s
+19:32:02 Mutagenicity_node s1 k2 done 69.7s
+19:32:05 Mutagenicity_edge s1 k2 done 70.1s
+19:32:11 Mutagenicity_node s0 k2 done 71.8s
+19:32:11 Mutagenicity_edge s0 k2 done 72.3s
+19:32:59 Mutagenicity_edge s3 k3 done 67.3s
+CV Mutagenicity_node s2 Landlock=1 denials=7
+19:33:06 Mutagenicity_edge s2 k3 done 65.0s
+CV Mutagenicity_node s3 Landlock=1 denials=7
+19:33:12 Mutagenicity_node s1 k3 done 70.0s
+CV NCI1_edge s0 Landlock=1 denials=7
+19:33:13 Mutagenicity_edge s1 k3 done 68.4s
+CV NCI1_edge s1 Landlock=1 denials=7
+19:33:20 Mutagenicity_edge s0 k3 done 68.8s
+CV NCI1_edge s2 Landlock=1 denials=7
+19:33:21 Mutagenicity_node s0 k3 done 69.9s
+CV NCI1_edge s3 Landlock=1 denials=7
+19:34:12 Mutagenicity_node s2 k0 done 66.9s
+19:34:18 Mutagenicity_node s3 k0 done 65.8s
+19:34:27 NCI1_edge s1 k0 done 67.3s
+19:34:29 NCI1_edge s0 k0 done 70.0s
+19:34:34 NCI1_edge s2 k0 done 66.8s
+19:34:37 NCI1_edge s3 k0 done 68.7s
+19:35:15 NCI1_edge s0 k1 done 45.4s
+19:35:16 Mutagenicity_node s2 k1 done 64.0s
+19:35:21 Mutagenicity_node s3 k1 done 63.1s
+19:35:31 NCI1_edge s1 k1 done 64.2s
+19:35:38 NCI1_edge s2 k1 done 64.3s
+19:35:42 NCI1_edge s3 k1 done 64.7s
+19:36:08 NCI1_edge s0 k2 done 53.6s
+19:36:24 Mutagenicity_node s2 k2 done 68.0s
+19:36:30 Mutagenicity_node s3 k2 done 69.3s
+19:36:40 NCI1_edge s1 k2 done 68.9s
+19:36:47 NCI1_edge s2 k2 done 68.2s
+19:36:50 NCI1_edge s3 k2 done 67.9s
+19:37:18 NCI1_edge s0 k3 done 70.2s
+CV NCI1_node s0 Landlock=1 denials=7
+19:37:31 Mutagenicity_node s2 k3 done 66.9s
+CV NCI1_node s1 Landlock=1 denials=7
+19:37:37 Mutagenicity_node s3 k3 done 67.0s
+CV NCI1_node s2 Landlock=1 denials=7
+19:37:46 NCI1_edge s1 k3 done 66.1s
+CV NCI1_node s3 Landlock=1 denials=7
+19:37:52 NCI1_edge s2 k3 done 65.5s
+CV PROTEINS_edge s0 Landlock=1 denials=7
+19:37:56 NCI1_edge s3 k3 done 66.1s
+CV PROTEINS_edge s1 Landlock=1 denials=7
+19:38:26 PROTEINS_edge s0 k0 done 27.3s
+19:38:32 PROTEINS_edge s1 k0 done 28.3s
+19:38:39 NCI1_node s0 k0 done 73.1s
+19:38:49 NCI1_node s1 k0 done 70.8s
+19:38:51 PROTEINS_edge s0 k1 done 24.3s
+19:38:55 PROTEINS_edge s1 k1 done 23.3s
+19:38:58 NCI1_node s2 k0 done 73.3s
+19:39:08 NCI1_node s3 k0 done 73.2s
+19:39:15 PROTEINS_edge s0 k2 done 24.1s
+19:39:19 PROTEINS_edge s1 k2 done 23.7s
+19:39:39 PROTEINS_edge s0 k3 done 24.3s
+CV PROTEINS_edge s2 Landlock=1 denials=7
+19:39:42 PROTEINS_edge s1 k3 done 23.4s
+CV PROTEINS_edge s3 Landlock=1 denials=7
+19:39:51 NCI1_node s0 k1 done 71.3s
+19:39:58 NCI1_node s1 k1 done 68.6s
+19:40:06 NCI1_node s2 k1 done 67.8s
+19:40:07 PROTEINS_edge s3 k0 done 17.9s
+19:40:12 PROTEINS_edge s2 k0 done 25.5s
+19:40:16 NCI1_node s3 k1 done 68.4s
+19:40:27 PROTEINS_edge s3 k1 done 20.1s
+19:40:35 PROTEINS_edge s2 k1 done 22.7s
+19:40:49 PROTEINS_edge s3 k2 done 22.3s
+19:40:58 PROTEINS_edge s2 k2 done 23.0s
+19:41:01 NCI1_node s0 k2 done 69.9s
+19:41:06 NCI1_node s1 k2 done 68.7s
+19:41:12 PROTEINS_edge s3 k3 done 22.2s
+CV PROTEINS_node s0 Landlock=1 denials=7
+19:41:14 NCI1_node s2 k2 done 68.0s
+19:41:20 PROTEINS_edge s2 k3 done 22.6s
+CV PROTEINS_node s1 Landlock=1 denials=7
+19:41:25 NCI1_node s3 k2 done 68.7s
+19:41:46 PROTEINS_node s0 k0 done 27.6s
+19:41:53 PROTEINS_node s1 k0 done 27.0s
+19:42:10 PROTEINS_node s0 k1 done 23.4s
+19:42:10 NCI1_node s0 k3 done 69.3s
+CV PROTEINS_node s2 Landlock=1 denials=7
+19:42:13 NCI1_node s1 k3 done 66.6s
+CV PROTEINS_node s3 Landlock=1 denials=7
+19:42:15 PROTEINS_node s1 k1 done 22.2s
+19:42:20 NCI1_node s2 k3 done 65.9s
+19:42:31 NCI1_node s3 k3 done 66.7s
+19:42:32 PROTEINS_node s0 k2 done 22.5s
+19:42:37 PROTEINS_node s1 k2 done 22.2s
+19:42:44 PROTEINS_node s2 k0 done 26.8s
+19:42:44 PROTEINS_node s3 k0 done 25.1s
+19:42:55 PROTEINS_node s0 k3 done 23.1s
+19:42:59 PROTEINS_node s1 k3 done 22.0s
+19:43:05 PROTEINS_node s3 k1 done 20.9s
+19:43:06 PROTEINS_node s2 k1 done 21.8s
+19:43:25 PROTEINS_node s3 k2 done 20.2s
+19:43:27 PROTEINS_node s2 k2 done 21.3s
+19:43:46 PROTEINS_node s3 k3 done 20.8s
+19:43:49 PROTEINS_node s2 k3 done 22.2s
+aggregate Landlock=1 denials=24
+SOURCE CV CHECK folds=96 choices_replayed=576
+SOURCE CV COMPLETE

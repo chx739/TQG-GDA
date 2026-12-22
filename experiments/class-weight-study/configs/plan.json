@@ -1,0 +1,91 @@
+{
+  "design": "docs/DESIGN.md",
+  "profile": "study",
+  "primary_arm": "A",
+  "arms": {
+    "A": [true, true, true],
+    "B": [false, true, true],
+    "C": [true, false, true],
+    "D": [true, true, false],
+    "E": [false, false, false]
+  },
+  "gpu": {"model": "RTX 4080 SUPER", "min_memory_mib": 15000},
+  "primary_key": "d00_M_TT_16",
+  "primary_metric": "ACC",
+  "status": "development",
+  "datasets": [
+    "Mutagenicity",
+    "NCI1",
+    "PROTEINS"
+  ],
+  "default_scope": "PROTEINS",
+  "molecules_datasets": [
+    "Mutagenicity",
+    "NCI1"
+  ],
+  "seeds": [
+    3405,
+    3406,
+    3407
+  ],
+  "folds": 4,
+  "epoch_selection": {
+    "rule": "E",
+    "scope": "independent stratified CV inside each source training fold S_k",
+    "folds": 3,
+    "candidates": [10, 20, 30, 45, 60, 75, 90],
+    "auc_delta_pp": 0.5,
+    "nll_digits": 9,
+    "probe_C": 8.0,
+    "criterion": "Within auc_delta_pp of best mean validation AUROC (%), minimize rounded mean validation NLL, then earliest epoch",
+    "seeds": "base=seed+100*k, inner split=base+777, inner fit=base+17*j, fresh outer fit=base"
+  },
+  "trajectory_epochs": ["round(T/3)", "round(2*T/3)", "T"],
+  "source_curve_epochs": [
+    1,
+    5,
+    10,
+    15,
+    20,
+    30,
+    40,
+    45,
+    50,
+    60,
+    70,
+    75,
+    80,
+    90
+  ],
+  "base_ce_steps": 16,
+  "defaults": {
+    "r": 8,
+    "groups": 4,
+    "width": 16,
+    "ridge": 0.1,
+    "cap": 2.0,
+    "amp": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "keep": 0.0,
+    "layers": "23",
+    "variant": "normal"
+  },
+  "cuts": [16],
+  "clip": 2.0,
+  "ece_bins": 10,
+  "v19_pins": {
+    "configs/plan.json": "f7358c389b24d8107fa85a9e4c88f05f6e1293892082c38cb8b3663f783e589a",
+    "datasets/Mutagenicity/plan.json": "1c8b6e47c45cf27ef94ba471352c3cdd8c8566a0c13688ead72507cfb676556f",
+    "datasets/NCI1/plan.json": "2de14b9e42fa29bff5c0b95adfcf92b0bd2ec05838d69dbe289e936dd276041f",
+    "datasets/PROTEINS/plan.json": "507e50089026e07351d451e2353f0026ba053948af7bb8fce9184290aa54b1e7",
+    "src/config.py": "e3dcb64af96d18bed372e3a6777e05d750cc567dd1cee8aae000ccebf8770dc0",
+    "src/data.py": "305476adcd2180d9681cd1141fcf580badebb67649bdd18f4bc13e461a3716b8",
+    "src/diagnostics.py": "748b138486b144cd2d22e47dc645a2264ad5f951dbdcc1f703cdd951321e4827",
+    "src/features.py": "991cf0f4d6e85ca5043d192ec90fb3c7620be2b6f52e860396f58c1f7c7c8b20",
+    "src/kernel.py": "8c7c29673d1e56dc0df8d919394b99d2818b029ed38386772277125febc4019e",
+    "src/landlock.py": "5e64c143f7b1cf8ac778b5a5c7afc47d3f43ee265db51b1296d92b295833a6c4",
+    "src/storage.py": "ca1473cc57e5e62de007c8d3b465650e48cd04549e1202def3fe1b0f46d468c8",
+    "src/v19.py": "327427ff2baa5d0ba2c11b37ac7320d3da057ea9e416714caf6b2dc7c0713324"
+  }
+}

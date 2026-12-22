@@ -1,0 +1,8 @@
+Landlock=1 denials=1
+preflight PROTEINS_edge graphs=1113 partitions=[278, 278, 278, 279] graph_labels=EACCES PASS
+Landlock=1 denials=1
+preflight PROTEINS_node graphs=1113 partitions=[278, 278, 278, 279] graph_labels=EACCES PASS
+Landlock=1 denials=3 card={'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d', 'memory_mib': 32760}
+torch 2.8.0+cu128 NVIDIA GeForce RTX 4080 SUPER CUDA 12.8
+Restricted CUDA probe OK card=0 (NVIDIA GeForce RTX 4080 SUPER)
+PREFLIGHT PASS units=['PROTEINS_edge', 'PROTEINS_node'] code_sha256=c562ee3da7089d3cc841b7178b307406e0753052d0c5d5712a7777dceae21064

@@ -1,0 +1,123 @@
+{
+  "approval_id": "T1-P05-FULL-20261221-c562ee3d-01",
+  "run_id": "v20_proteins_es05_full_01",
+  "tier": 1,
+  "stage": "pre-run",
+  "status": "development only; prior same-split results observed",
+  "thread_id": "01a2984a-7ea0-7f92-8755-29a4e11dcb9d",
+  "branch": "GraphCPF",
+  "base_head": "19c17a63b2ba90201600c52cf174ac98e8e518cd",
+  "checkout": "uncommitted GraphCPF-v20-es05; only the 14 declared release files and 13 pinned V19 dependencies",
+  "author_session": "/root/p05_implementation + /root/p05_tests (science code, tests); /root (preregistration, release)",
+  "reviewer_session": "/root/p05_tier1_review (fresh Codex context, fork_turns=none)",
+  "runner": "/root via tmux, dropped to nobody:nogroup",
+  "user_run_auth": "单张空闲 4080 SUPER，PROTEINS 专用，V20 纯源选轮 delta=0.5 pp，主实验和全量超参搜索，遵循 SOP；无推送授权。",
+  "allowed_actions": [
+    "formal",
+    "score",
+    "verify"
+  ],
+  "dataset_shifts": [
+    "PROTEINS_edge",
+    "PROTEINS_node"
+  ],
+  "profile": "full",
+  "device": "cuda",
+  "gpu_index": 0,
+  "workers": 8,
+  "scope": "PROTEINS",
+  "shift": "both",
+  "primary_key": "d00_M_TT_16",
+  "primary_metric": "ACC",
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "cuts": [
+    4,
+    8,
+    16,
+    32,
+    48
+  ],
+  "selection": "E / 3 stratified folds in S_k only / AUROC >= max - 0.5 pp then min (round(NLL,9),T); retrain and extract round(T/3),round(2T/3),T; balanced unchanged",
+  "budget": {
+    "configs": 28,
+    "candidates": 215,
+    "reported_methods": 632,
+    "paired_cells": 120,
+    "inner_gine": 480,
+    "outer_gine": 160,
+    "inner_lr": 3360,
+    "ss_nominal": 4480,
+    "target_fits": 20640
+  },
+  "workspace": "/root/autodl-tmp/v20p05-20261221/r1",
+  "code_sha256": "c562ee3da7089d3cc841b7178b307406e0753052d0c5d5712a7777dceae21064",
+  "data_index_sha256": "ec68ca0ee1c61f050e86120725d1c97cb50a1b0493587c83cf1e1725f55b4f15",
+  "plan_sha256": "96399f62b14197c319760938575c3bef52f265a31138f499d9961b8d573e4c66",
+  "code_files": {
+    "configs/plan.json": "b1bdbbcc5161d3b146cabb4b2f2b6a356a084d20a87c19b1c5faa3496b61057d",
+    "datasets/Mutagenicity/plan.json": "f1f047638a14bd1892c45ace42425674580a6f932d9c36c68e6b9a5b6616c5d0",
+    "datasets/NCI1/plan.json": "bc24468a4504f74c9d87e283ed00efe88ef350237ecd2d3a71a0e1ff2b29a91e",
+    "datasets/PROTEINS/plan.json": "b6ec7c4fceca989b6d4e8e9a719d2f674a88c57b96f7f918dc07a8c4c1e3799f",
+    "docs/GraphCPF_V20_Portable_Task_Operators_CN.md": "13165da176198c648fdb0fc36f95aec9243fdbe4c57df5a8e5b952b452d9f201",
+    "run_graphcpf_v20.sh": "2b09fbc31df9cf42ac5470dda513320c00e6fa9a7fc254dca5df1dbb0540a6bb",
+    "src/v20_adapt.py": "c20fd7a3033e90d760d05687f53728c58a261d9623f6ce07dd3af5d7f4f5627a",
+    "src/v20_approval.py": "c8d20b134c7eb04ccfac38186d14cb3a30bce753b44b5fd28a3948ad59b00ca8",
+    "src/v20_cli.py": "e543d764ad7fe167eed6a63b4329dca64235d23282e09c92966753cb1b0b5dd9",
+    "src/v20_config.py": "c0032eae666a3d1fcbcdd5c694ad1cfbce09037870c3758a573443398be08b9e",
+    "src/v20_metrics.py": "88b486a3fa5e3fd981c99af339ca69d59b2491a511e7f1762b53e977ebecbc73",
+    "src/v20_operators.py": "112e161da9dacbe860d59256096c5fa6ba4a74dbe179189168f06026dbb4f1d2",
+    "src/v20_pipeline.py": "6e26f62d139f79f08c1768aa21c23c76374f7e7b26faf9cf10b589f2afab3b32",
+    "tests/test_v20.py": "2a291d7b7d08e64e929d4290d1f185fcb108136a3cab2a4793b90ffa61506765"
+  },
+  "v19_normalized_sha256": {
+    "configs/plan.json": "f7358c389b24d8107fa85a9e4c88f05f6e1293892082c38cb8b3663f783e589a",
+    "datasets/Mutagenicity/plan.json": "1c8b6e47c45cf27ef94ba471352c3cdd8c8566a0c13688ead72507cfb676556f",
+    "datasets/NCI1/plan.json": "2de14b9e42fa29bff5c0b95adfcf92b0bd2ec05838d69dbe289e936dd276041f",
+    "datasets/PROTEINS/plan.json": "507e50089026e07351d451e2353f0026ba053948af7bb8fce9184290aa54b1e7",
+    "src/config.py": "e3dcb64af96d18bed372e3a6777e05d750cc567dd1cee8aae000ccebf8770dc0",
+    "src/data.py": "305476adcd2180d9681cd1141fcf580badebb67649bdd18f4bc13e461a3716b8",
+    "src/diagnostics.py": "748b138486b144cd2d22e47dc645a2264ad5f951dbdcc1f703cdd951321e4827",
+    "src/features.py": "991cf0f4d6e85ca5043d192ec90fb3c7620be2b6f52e860396f58c1f7c7c8b20",
+    "src/kernel.py": "8c7c29673d1e56dc0df8d919394b99d2818b029ed38386772277125febc4019e",
+    "src/landlock.py": "5e64c143f7b1cf8ac778b5a5c7afc47d3f43ee265db51b1296d92b295833a6c4",
+    "src/models.py": "ebd34a55722d3e1c2ab212fd62df0e3abe1b2a39d72e160869bb1b44161911c3",
+    "src/storage.py": "ca1473cc57e5e62de007c8d3b465650e48cd04549e1202def3fe1b0f46d468c8",
+    "src/v19.py": "327427ff2baa5d0ba2c11b37ac7320d3da057ea9e416714caf6b2dc7c0713324"
+  },
+  "python": "3.11.5",
+  "packages": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "torch": "2.8.0+cu128"
+  },
+  "test_evidence_sha256": {
+    "r1.plan.log": "fe8d538bba43e51ff86606f145eac48dc0173ca8cc86c93ae2623cc48226a232",
+    "r1.check.log": "dd85e4f75eb00286c7b0b2c65a94492dfd93270a8c522f66e03b67f4f1017f19",
+    "r1.snapshot.json": "b3ed770f8ac3a4d86d7314c178589a332ac2e6214bc69c35e3b37801897d121f",
+    "r1b.check.log": "eff3f62929a3033f7c83f1b894f6f5bb11628754210d6cc0583544b50898d08f",
+    "r1b.smoke.log": "df9d61645404f7a97a9f07656ce0ab0cdf764816ec8de77c90e348c79846c779",
+    "r1b.preflight.log": "8f6f4d536f2186731922d824362735752e58c6582b85fdf75da54f672fbe4d37"
+  },
+  "test_evidence": "First check: 13 passed, 1 failed because two DEPS paths were not a single directory. Isolated checkdeps contains a copy of original DEPS plus pytest 8.4.2. Unchanged code. check 14 passed/1 deselected, smoke 15 passed, both remote CPU synthetic. Original DEPS preflight on both 1113 partitions: graph_labels=EACCES x2, restricted synthetic CUDA probe PASS Landlock ABI 1. No training retry.",
+  "execution": "setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs env REPO=/root/autodl-tmp/v20p05-20261221/r1 SCOPE=PROTEINS SHIFT=both PROFILE=full DEVICE=cuda OUT=/root/autodl-tmp/v20p05-20261221/runs TMP=/root/autodl-tmp/v20p05-20261221/runs/temp TEMP=/root/autodl-tmp/v20p05-20261221/runs/temp DATA=/root/autodl-tmp/datasets PY=/root/miniconda3/envs/gda/bin/python DEPS=/root/autodl-tmp/graphcpf-sota-deps GPU=0 WORKERS=8 RUN_ID=v20_proteins_es05_full_01 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONUNBUFFERED=1 APPROVAL_JSON=/root/autodl-tmp/v20p05-20261221/approvals/v20_proteins_es05_full_01.json bash experiments/GraphCPF-v20-es05/run_graphcpf_v20.sh all",
+  "verdict": "PASS",
+  "review_scope": "Independent line-by-line review PASS by /root/p05_tier1_review for this run ID and explicit full command only. Read-only reviewer independently confirmed 14/14 and V19 13/13. Linux test evidence, data and plan digests supplied by coordinator.",
+  "review_evidence": [
+    "PASS scope: design 9-15,104-106,284-288,320-333; configs/plan.json:2-85; datasets/PROTEINS/plan.json:1-62; src/v20_config.py:121-224,318-365. 28 configs, 632 methods, 215 candidates; no grid change.",
+    "PASS unified 3x128 GINE, feature and capacity parity; no dataset, scale, semantic ID or cross-domain vocabulary routing: V19 configs/plan.json:63-85, src/data.py:30-96, features.py:32-103, kernel.py:13-78, models.py:43-120,160-220.",
+    "PASS nested CV: GraphCPF-v20-cv/curves.py:8-32,47-57,79-147 against v20_operators.py:62-160,163-198. No H_k or target in selection or fitted transforms. Rule E and seeds match.",
+    "PASS trajectory and adaptation: v20_operators.py:83-120,198-252,255-495; v20_adapt.py:22-50,111-258,301-404,407-475,483-610; v19.py:135-233. Real checkpoints, B after 16 steps, original zero threshold and four-fold average.",
+    "PASS K=0 and approval: run_graphcpf_v20.sh:1-19, v20_cli.py:98-143, v20_approval.py:8-60, v20_pipeline.py:116-160,163-277,280-346,427-473,521-585, V19 landlock.py:131-207. Raw labels and private shards denied at seal.",
+    "PASS freeze and scoring: v20_metrics.py:39-56,92-126,129-174,198-256,272-375,387-491. Validate manifest before reading target labels; separate score and bytewise verify required.",
+    "PASS synthetic tests: tests/test_v20.py:75-175,178-247,250-359,362-448,451-540,543-795,798-842. Rule E, fold perturbation, replay, generality, seal and receipt checks."
+  ],
+  "conditions": "Full explicitly pinned by coordinator command and plan hash; default main must not be used. No prior result files in release. Post-audit actual deduplication, comparators and two unit receipts. No attribution to selection alone. No publication or push.",
+  "coordinator_signoff": "/root final review PASS 2026-12-21 22:09 CST; fresh reviewer separate from authors and runner. Checked release, numerical versions, scope, plan, permissions, gates and user mandate. Approval and release root-owned outside writable output; only for this command."
+}

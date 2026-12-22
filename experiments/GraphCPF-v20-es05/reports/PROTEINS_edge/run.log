@@ -1,0 +1,25 @@
+Run v20_proteins_es05_full_01  PROTEINS_edge
+Summary assembled after verification. See ../evidence/ for the exact master log and logs/ for per-worker logs.
+START 2026-12-21T22:09:46+08:00
+approval=T1-P05-FULL-20261221-c562ee3d-01 stage=PASS code=c562ee3da7089d3cc841b7178b307406e0753052d0c5d5712a7777dceae21064 primary=d00_M_TT_16 profile=full
+source=20/20 blind=60/60 folds=80 seeds=[3405, 3406, 3407, 3408, 3409] Landlock src/adapt denials=8/7
+T histogram {10: 28, 20: 9, 30: 8, 45: 10, 60: 7, 75: 11, 90: 7} prior E(3405) mismatch []
+source_epochs=3025 ss_unique=2240 peak_worker_MiB=271.52
+Source training curves by fold coverage in source_curves.csv. Primary target adaptation curves averaged across directions below.
+SOURCE {'source': 0, 'count': 20, 'mean': 64.0, 'median': 60.0, 'n10': 0, 'n20': 1, 'n30': 0, 'n45': 5, 'n60': 5, 'n75': 5, 'n90': 4}
+SOURCE {'source': 1, 'count': 20, 'mean': 29.0, 'median': 10.0, 'n10': 11, 'n20': 1, 'n30': 3, 'n45': 1, 'n60': 0, 'n75': 3, 'n90': 1}
+SOURCE {'source': 2, 'count': 20, 'mean': 36.25, 'median': 30.0, 'n10': 7, 'n20': 2, 'n30': 3, 'n45': 2, 'n60': 2, 'n75': 3, 'n90': 1}
+SOURCE {'source': 3, 'count': 20, 'mean': 22.0, 'median': 15.0, 'n10': 10, 'n20': 5, 'n30': 2, 'n45': 2, 'n60': 0, 'n75': 0, 'n90': 1}
+ADAPT {'step': 1, 'corr_z_log_size': -0.175329, 'keep_loss': 0.0, 'param_grad_norm': 0.000853, 'pred_pos_rate': 48.841631, 'rel_param_move': 0.00602, 'src_ce_loss': 0.592216, 'tgt_avg_cos': 0.973662, 'tgt_eff_rank': 12.45069, 'tgt_inj_rms': 0.05077, 'tgt_logit_p10': -0.995412, 'tgt_logit_p50': -0.18396, 'tgt_logit_p90': 0.764296, 'tgt_logit_std': 0.735755, 'total_loss': 0.592216}
+ADAPT {'step': 4, 'corr_z_log_size': -0.175321, 'keep_loss': 0.0, 'param_grad_norm': 0.001396, 'pred_pos_rate': 48.868583, 'rel_param_move': 0.068435, 'src_ce_loss': 0.592129, 'tgt_avg_cos': 0.973649, 'tgt_eff_rank': 12.456805, 'tgt_inj_rms': 0.422366, 'tgt_logit_p10': -0.99607, 'tgt_logit_p50': -0.18428, 'tgt_logit_p90': 0.764346, 'tgt_logit_std': 0.735991, 'total_loss': 0.592129}
+ADAPT {'step': 8, 'corr_z_log_size': -0.17526, 'keep_loss': 0.0, 'param_grad_norm': 0.001859, 'pred_pos_rate': 48.841631, 'rel_param_move': 0.162156, 'src_ce_loss': 0.591856, 'tgt_avg_cos': 0.973614, 'tgt_eff_rank': 12.478199, 'tgt_inj_rms': 1.293943, 'tgt_logit_p10': -0.997388, 'tgt_logit_p50': -0.184984, 'tgt_logit_p90': 0.764608, 'tgt_logit_std': 0.736555, 'total_loss': 0.591856}
+ADAPT {'step': 16, 'corr_z_log_size': -0.174882, 'keep_loss': 0.0, 'param_grad_norm': 0.001155, 'pred_pos_rate': 48.838644, 'rel_param_move': 0.335134, 'src_ce_loss': 0.591467, 'tgt_avg_cos': 0.973555, 'tgt_eff_rank': 12.498914, 'tgt_inj_rms': 1.941602, 'tgt_logit_p10': -0.998519, 'tgt_logit_p50': -0.185117, 'tgt_logit_p90': 0.765893, 'tgt_logit_std': 0.737519, 'total_loss': 0.591467}
+ADAPT {'step': 32, 'corr_z_log_size': -0.174535, 'keep_loss': 0.0, 'param_grad_norm': 0.000931, 'pred_pos_rate': 48.754813, 'rel_param_move': 0.539195, 'src_ce_loss': 0.591027, 'tgt_avg_cos': 0.97349, 'tgt_eff_rank': 12.516706, 'tgt_inj_rms': 2.024812, 'tgt_logit_p10': -1.000523, 'tgt_logit_p50': -0.18598, 'tgt_logit_p90': 0.767487, 'tgt_logit_std': 0.738789, 'total_loss': 0.591027}
+ADAPT {'step': 48, 'corr_z_log_size': -0.174202, 'keep_loss': 0.0, 'param_grad_norm': 0.000633, 'pred_pos_rate': 48.757827, 'rel_param_move': 0.687004, 'src_ce_loss': 0.590755, 'tgt_avg_cos': 0.973464, 'tgt_eff_rank': 12.541693, 'tgt_inj_rms': 2.111487, 'tgt_logit_p10': -1.000749, 'tgt_logit_p50': -0.185983, 'tgt_logit_p90': 0.768903, 'tgt_logit_std': 0.739285, 'total_loss': 0.590755}
+BLIND FREEZE 0a390725569d2854d87f914ec679294dc25f4ebc4725d3fb77c5e6959b367fd4 /root/autodl-tmp/v20p05-20261221/runs/v20_proteins_es05_full_01/seal/blind_manifest.json
+PROTEINS_edge B 66.960  primary 66.936  delta -0.024 pp  H 75.38  ECE 0.1706  stable 9/215  max_B_drift 
+SCORED unit=PROTEINS_edge receipt=d50cb45773a237d46fae0ba73c78fbe42404e951607d171b35903a26ee8c597a
+PROTEINS_edge B 66.960  primary 66.936  delta -0.024 pp  H 75.38  ECE 0.1706  stable 9/215  max_B_drift 
+INDEPENDENT VERIFY rescored=True unit=PROTEINS_edge receipt=024e60cfd9d25b244f5144a1ffe161aa094388d106637da236a9fcaee4aeb1f9
+all PASS exit=0 run_id=v20_proteins_es05_full_01
+END 2026-12-21T23:20:08+08:00 exit=0

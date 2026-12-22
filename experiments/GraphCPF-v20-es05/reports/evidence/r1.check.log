@@ -1,0 +1,222 @@
+V19 pins 13/13 OK | code_sha256 c562ee3da7089d3cc841b7178b307406e0753052d0c5d5712a7777dceae21064
+Packages {'torch': '2.8.0+cu128', 'numpy': '2.4.6', 'scipy': '1.17.1', 'scikit-learn': '1.9.1'} device cuda
+GPUs [{'index': '0', 'model': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-72d704a6-d31b-181d-dd40-a2d8e0d2149d', 'memory_mib': 32760}]
+Linux Landlock ABI 1
+............F.                                                           [100%]
+=================================== FAILURES ===================================
+_________________ test_blind_manifest_and_verify_receipt_chain _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1ea67206d0>
+tmp_path = PosixPath('/root/autodl-tmp/v20p05-20261221/runs/temp/pytest-of-root/pytest-0/test_blind_manifest_and_verify0')
+
+    def test_blind_manifest_and_verify_receipt_chain(monkeypatch, tmp_path):
+        """Verify full score->verify approval_id chain, pre-results20 rejection, report tamper & first-source prep."""
+        import os
+        import subprocess
+        import v20_metrics as vm20
+        import v20_pipeline as vp20
+        from v20_config import SEEDS, digest as sha_file
+    
+        cfg = RunConfig(
+            repo=REPO_ROOT,
+            data=tmp_path / 'datasets',
+            out=tmp_path / 'out',
+            run_id='v20_rec_test',
+            profile='quick',
+            scope='molecules',
+            shift='edge',
+            device='cpu',
+            units=('Mutagenicity_edge',),
+        )
+        cfg.root.mkdir(parents=True)
+        snap = encode(cfg.snapshot())
+        (cfg.root / 'plan.json').write_bytes(snap)
+        dim = {'Mutagenicity_edge/0/dummy': '0' * 64}
+        vp20.data_index_file(cfg).parent.mkdir(parents=True, exist_ok=True)
+        vp20.data_index_file(cfg).write_bytes(encode(dim))
+        for i in range(4):
+            gp = vp20.graphfile(cfg, 'Mutagenicity_edge', i)
+            gp.parent.mkdir(parents=True, exist_ok=True)
+            gp.write_bytes(f'[{i}]\n'.encode())
+            rp = vp20.receiptfile(cfg, 'Mutagenicity_edge', i)
+            rp.parent.mkdir(parents=True, exist_ok=True)
+            rp.write_bytes(encode(dict(unit='Mutagenicity_edge', source=i, shard_sha256='abc')))
+        # Notice private_shards/y*.json does NOT exist yet -> manifest20 must succeed without touching private_shards
+        for is_src in (True, False):
+            for u, s, t in vp20.jobs(cfg, is_src):
+                for sd in SEEDS:
+                    put_np(vp20.pred_path(cfg, u, s, t, sd), ok=np.array([1]))
+        appr_id = 'appr_chain_01'
+        m = vp20.manifest20(cfg, approval_id=appr_id)
+        assert m['approval_id'] == appr_id
+        assert all('private_shards' not in k for k in m)
+        assert any('/source/s0/' in k for k in m)
+        assert any('/inputs/receipts/s0/' in k for k in m)
+        vp20.seal_file(cfg).parent.mkdir(parents=True, exist_ok=True)
+        vp20.seal_file(cfg).write_bytes(encode(m))
+    
+        # Stub results20 to test full positive score -> verify AND negative tampered approval_id / report checks
+        calls = {'n': 0}
+    
+        def fake_results(c, u, verify, *a, **kw):
+            calls['n'] += 1
+            tune_map = {}
+            for k in c.candidates:
+                tune_map[k] = dict(
+                    method=k, ACC=75.0, delta_source_ce=1.0, delta_AUROC=0.5, ECE=0.05,
+                    delta_ce_plus=0.5, delta_SS_SS=0.5, delta_SS_TT=0.5, delta_H=1.0,
+                    win=8, loss=4, seed_wins=4, stable=1, beats_controls=1, worst_delta=-0.5,
+                )
+            return {'summary.csv': b'unit,method,ACC\nMutagenicity_edge,d00_M_TT_16,75.0\n'}, tune_map, []
+    
+        monkeypatch.setattr(vm20, 'results20', fake_results)
+    
+        # 1. Missing score_receipt rejected BEFORE results20
+        with pytest.raises(RuntimeError, match='score_receipt'):
+            vm20.score20_all(
+                cfg, verify=True, manifest_fn=vp20.manifest20,
+                pred_loader=lambda *a: None, src_loader=lambda *a: None,
+                labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+                receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+                approval_id=appr_id, seal_path=vp20.seal_file(cfg),
+            )
+        assert calls['n'] == 0
+    
+        # 2. Positive score -> verify succeeds end-to-end
+        vm20.score20_all(
+            cfg, verify=False, manifest_fn=vp20.manifest20,
+            pred_loader=lambda *a: None, src_loader=lambda *a: None,
+            labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+            receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+            approval_id=appr_id, seal_path=vp20.seal_file(cfg),
+        )
+        assert (cfg.root / 'score_receipt.json').is_file()
+        vm20.score20_all(
+            cfg, verify=True, manifest_fn=vp20.manifest20,
+            pred_loader=lambda *a: None, src_loader=lambda *a: None,
+            labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+            receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+            approval_id=appr_id, seal_path=vp20.seal_file(cfg),
+        )
+        assert (cfg.root / 'verify_receipt.json').is_file()
+    
+        # 3. Mutate ONLY score_receipt.json approval_id -> rejected BEFORE results20!
+        calls['n'] = 0
+        orig_score = json.loads((cfg.root / 'score_receipt.json').read_bytes())
+        bad_score = dict(orig_score, approval_id='wrong_appr_id')
+        (cfg.root / 'score_receipt.json').write_bytes(encode(bad_score))
+        with pytest.raises(RuntimeError, match='score_receipt'):
+            vm20.score20_all(
+                cfg, verify=True, manifest_fn=vp20.manifest20,
+                pred_loader=lambda *a: None, src_loader=lambda *a: None,
+                labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+                receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+                approval_id=appr_id, seal_path=vp20.seal_file(cfg),
+            )
+        assert calls['n'] == 0
+    
+        # 4. Restore score_receipt, tamper summary.csv digest -> rejected by verify
+        (cfg.root / 'score_receipt.json').write_bytes(encode(orig_score))
+        sum_csv = cfg.root / 'Mutagenicity_edge' / 'reports' / 'summary.csv'
+        orig_csv = sum_csv.read_bytes()
+        sum_csv.write_bytes(orig_csv + b'#tamper\n')
+        with pytest.raises(RuntimeError, match='report differs'):
+            vm20.score20_all(
+                cfg, verify=True, manifest_fn=vp20.manifest20,
+                pred_loader=lambda *a: None, src_loader=lambda *a: None,
+                labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+                receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+                approval_id=appr_id, seal_path=vp20.seal_file(cfg),
+            )
+        sum_csv.write_bytes(orig_csv)
+    
+        # 5. Mismatched approval_id against sealed blind_manifest -> rejected BEFORE results20
+        calls['n'] = 0
+        with pytest.raises(RuntimeError, match='approval_id'):
+            vm20.score20_all(
+                cfg, verify=False, manifest_fn=vp20.manifest20,
+                pred_loader=lambda *a: None, src_loader=lambda *a: None,
+                labelfile_fn=lambda u, i: vp20.labelfile(cfg, u, i),
+                receiptfile_fn=lambda u, i: vp20.receiptfile(cfg, u, i),
+                approval_id='different_id', seal_path=vp20.seal_file(cfg),
+            )
+        assert calls['n'] == 0
+    
+        # 6. Real Linux Landlock __seal subprocess test: private shards + raw label exist -> EACCES proven!
+        if sys.platform == 'linux':
+            fake_lbl = cfg.data / 'Mutagenicity' / 'Mutagenicity_graph_labels.txt'
+            fake_lbl.parent.mkdir(parents=True, exist_ok=True)
+            fake_lbl.write_bytes(b'0\n1\n')
+            sent = vp20.sentinel_file(cfg, 'Mutagenicity_edge')
+            sent.parent.mkdir(parents=True, exist_ok=True)
+            sent.write_bytes(b'sentinel\n')
+            for i in range(4):
+                lf = vp20.labelfile(cfg, 'Mutagenicity_edge', i)
+                lf.parent.mkdir(parents=True, exist_ok=True)
+                lf.write_bytes(encode(dict(ids=[i], y=[i % 2])))
+            vp20.seal_file(cfg).unlink()
+            appr_path = tmp_path / 'ext_appr' / 'appr.json'
+            appr_path.parent.mkdir(parents=True, exist_ok=True)
+            appr_path.write_bytes(encode(dict(
+                approval_id=appr_id,
+                run_id=cfg.run_id,
+                primary_key=PRIMARY,
+                verdict='PASS',
+                allowed_actions=['formal', 'score', 'verify'],
+                dataset_shifts=['Mutagenicity_edge'],
+                code_sha256=code_sha256(),
+                data_index_sha256=sha(encode(dim)),
+                author_session='author_01',
+                reviewer_session='codex_01',
+                coordinator_signoff='coord_01',
+                user_run_auth='user_01',
+            )))
+            env = dict(os.environ)
+            env.update(
+                REPO=str(REPO_ROOT.resolve()), DATA=str(cfg.data.resolve()), OUT=str(cfg.out.resolve()),
+                RUN_ID=cfg.run_id, PROFILE='quick', SCOPE='Mutagenicity', SHIFT='edge',
+                DEVICE='cpu', APPROVAL_JSON=str(appr_path.resolve()),
+                DEPS=os.environ.get('DEPS', sys.prefix),
+                OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1',
+            )
+            r = subprocess.run(
+                [sys.executable, '-B', str(V20_ROOT / 'src' / 'v20_cli.py'), '__seal'],
+                env=env, capture_output=True, text=True, check=False,
+            )
+>           assert r.returncode == 0, f'__seal failed: {r.stdout}\n{r.stderr}'
+E           AssertionError: __seal failed: 
+E             Traceback (most recent call last):
+E               File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_cli.py", line 143, in <module>
+E                 main()
+E               File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_cli.py", line 122, in main
+E                 seal_worker(cfg)
+E               File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_pipeline.py", line 468, in seal_worker
+E                 protect_cpu(cfg, seal_file(cfg).parent, allowed, forbidden)
+E               File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_pipeline.py", line 127, in protect_cpu
+E                 version = restrict([*allowed, *v19_ro], write=write, scratch=out, log_fd=1)
+E                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v19/src/landlock.py", line 181, in restrict
+E                 fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/v20p05-20261221/testdeps:/root/autodl-tmp/graphcpf-sota-deps'
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/root/miniconda3/envs/gda/bin/python', '-B', '/root/autodl-tmp/v20p05-20261221/r1/experiments/...rno 2] No such file or directory: \'/root/autodl-tmp/v20p05-20261221/testdeps:/root/autodl-tmp/graphcpf-sota-deps\'\n').returncode
+
+experiments/GraphCPF-v20-es05/tests/test_v20.py:717: AssertionError
+----------------------------- Captured stdout call -----------------------------
+SCORED unit=Mutagenicity_edge receipt=db41e370862a28f2e080ad451d1aee3a464bc07966de1cc8037784dd5850ced4
+INDEPENDENT VERIFY rescored=True unit=Mutagenicity_edge receipt=da2045e89c680c790dc9494f542cbdb50343aca7ae424a8771b7e832b7fb6588
+=========================== short test summary info ============================
+FAILED experiments/GraphCPF-v20-es05/tests/test_v20.py::test_blind_manifest_and_verify_receipt_chain
+1 failed, 13 passed, 1 deselected in 53.88s
+Traceback (most recent call last):
+  File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_cli.py", line 143, in <module>
+    main()
+  File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_cli.py", line 129, in main
+    cmd_check(cfg)
+  File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_cli.py", line 67, in cmd_check
+    need(r.returncode == 0, f'check unit tests failed (exit={r.returncode})')
+  File "/root/autodl-tmp/v20p05-20261221/r1/experiments/GraphCPF-v20-es05/src/v20_config.py", line 41, in need
+    raise RuntimeError(msg)
+RuntimeError: check unit tests failed (exit=1)
