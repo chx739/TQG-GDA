@@ -1,0 +1,46 @@
+{"snapshot": "9f77cc25c524351fbb5e5f1d968762f6da7479f7d3f2edf45256773a47370e3e", "host": "gpuhub-container-r33hl00gn6-c990703d", "versions": {"python": "3.11.5", "torch": "2.8.0+cu128", "numpy": "2.4.6", "scikit-learn": "1.7.2", "scipy": "1.17.1", "joblib": "1.5.2", "threadpoolctl": "3.6.0"}, "cards": [{"index": "0", "name": "NVIDIA GeForce RTX 4080 SUPER", "pci": "00000000:99:00.0", "uuid": "GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a", "total": "32760", "used": "442", "util": "4"}, {"index": "1", "name": "NVIDIA GeForce RTX 4080 SUPER", "pci": "00000000:B2:00.0", "uuid": "GPU-725b61ba-20df-331a-1912-7949a693233c", "total": "32760", "used": "1", "util": "0"}]}
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/r2-node 1
+PREFLIGHT PASS Mutagenicity_node [1084, 1084, 1084, 1085]
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/r2-edge 1
+PREFLIGHT PASS Mutagenicity_edge [1084, 1084, 1084, 1085]
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/r2-score 5
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+PROTEINS      edge r0 source  src    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    target ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    proxy  ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    iso    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+DEVELOPMENT ONLY, no model or epoch selected from scores. See /root/autodl-tmp/gcpf23-1222-1425/work/r2-score/first/main-raw-632b21c46112
+PROTEINS      edge r0 source  src    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    target ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    proxy  ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    iso    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+DEVELOPMENT ONLY, no model or epoch selected from scores. See /root/autodl-tmp/gcpf23-1222-1425/work/r2-score/second/main-raw-632b21c46112
+SYNTHETIC SCORE REPLAY PASS
+0
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/test4-node 1
+PREFLIGHT PASS Mutagenicity_node [1084, 1084, 1084, 1085]
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/test4-edge 1
+PREFLIGHT PASS Mutagenicity_edge [1084, 1084, 1084, 1085]
+Landlock PASS /root/autodl-tmp/gcpf23-1222-1425/work/test4-test 4
+/root/miniconda3/envs/gda/lib/python3.11/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 13] Permission denied.  joblib will operate in serial mode
+  warnings.warn("%s.  joblib will operate in serial mode" % (e,))
+torch 2.8.0+cu128 cuda:0
+SMOKE PASS {"bound":0.0625,"paired_zero":true,"replay":true,"risk":0.09717582911252975,"synthetic_only":true,"target_gradients":[1.9034370183944702,1.8848533630371094,1.478187918663025]}
+torch 2.8.0+cu128 cuda:0
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS main r0
+torch 2.8.0+cu128 cuda:0
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS sweep r0
+SOURCE ('NCI1', 'node', 0, 3405, 'r1') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r1
+SOURCE ('NCI1', 'node', 0, 3405, 'r2') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r2
+SOURCE ('NCI1', 'node', 0, 3405, 'r3') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r3
+BOUNDARY PASS 2.8.0+cu128 torch.Size([1, 384])
+0
+6b048f5cd28c0742e5c853352a743e33e69eaed97f0315525db463cbe364bf83  r2/experiments/GraphCPF-v23/src/dispatch.py
+ce7126f40548bf091205a7b548a517d5b08e4ab21e6dde39f6e94cd39705cc46  r2/experiments/GraphCPF-v23/scripts/run_graphcpf_v23.sh
+294ca084b0406dfa0c1de2b7fc3b415171d40aa63589781e8dc30369260c8e14  r2/experiments/GraphCPF-v23/docs/GraphCPF_V23_Design_CN.md

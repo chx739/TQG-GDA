@@ -1,0 +1,42 @@
+{"snapshot": "9f77cc25c524351fbb5e5f1d968762f6da7479f7d3f2edf45256773a47370e3e", "host": "516-4gpu-pc4", "versions": {"python": "3.12.4", "torch": "2.5.1", "numpy": "1.26.4", "scikit-learn": "1.5.1", "scipy": "1.15.2", "joblib": "1.4.2", "threadpoolctl": "3.5.0"}, "cards": [{"index": "0", "name": "NVIDIA GeForce RTX 3090", "pci": "00000000:18:00.0", "uuid": "GPU-dead5896-7e10-7cb3-96f7-819bc26acb37", "total": "24576", "used": "455", "util": "9"}, {"index": "1", "name": "NVIDIA GeForce RTX 3090", "pci": "00000000:3B:00.0", "uuid": "GPU-aba9eeb5-277e-770c-962b-b80ac464d085", "total": "24576", "used": "10", "util": "0"}, {"index": "2", "name": "NVIDIA GeForce RTX 3090", "pci": "00000000:86:00.0", "uuid": "GPU-8a1d841e-6dac-8c99-2c1a-3d6671089cbd", "total": "24576", "used": "10", "util": "0"}, {"index": "3", "name": "NVIDIA GeForce RTX 3090", "pci": "00000000:AF:00.0", "uuid": "GPU-91b7cede-7553-1dbe-a515-dc768498db98", "total": "24576", "used": "10", "util": "0"}]}
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-node 1
+PREFLIGHT PASS NCI1_node [1027, 1027, 1027, 1029]
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-edge 1
+PREFLIGHT PASS NCI1_edge [1027, 1027, 1027, 1029]
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-score 5
+PROTEINS      edge r0 source  src    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    target ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    proxy  ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    iso    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+DEVELOPMENT ONLY, no model or epoch selected from scores. See /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-score/first/main-raw-632b21c46112
+PROTEINS      edge r0 source  src    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    target ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    proxy  ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+PROTEINS      edge r0 main    iso    ACC=50.045 d=+0.000 AUC=50.113 gapH=-25.335
+DEVELOPMENT ONLY, no model or epoch selected from scores. See /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-score/second/main-raw-632b21c46112
+SYNTHETIC SCORE REPLAY PASS
+0
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/test4-node 1
+PREFLIGHT PASS NCI1_node [1027, 1027, 1027, 1029]
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/test4-edge 1
+PREFLIGHT PASS NCI1_edge [1027, 1027, 1027, 1029]
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/test4-test 4
+torch 2.5.1 cuda:0
+SMOKE PASS {"bound":0.0625,"paired_zero":true,"replay":true,"risk":0.09717544168233871,"synthetic_only":true,"target_gradients":[1.9034287929534912,1.8848453760147095,1.4781816005706787]}
+torch 2.5.1 cuda:0
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS main r0
+torch 2.5.1 cuda:0
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS sweep r0
+SOURCE ('NCI1', 'node', 0, 3405, 'r1') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r1
+SOURCE ('NCI1', 'node', 0, 3405, 'r2') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r2
+SOURCE ('NCI1', 'node', 0, 3405, 'r3') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r3
+BOUNDARY PASS 2.5.1 torch.Size([1, 384])
+0
+6b048f5cd28c0742e5c853352a743e33e69eaed97f0315525db463cbe364bf83  r2/experiments/GraphCPF-v23/src/dispatch.py
+ce7126f40548bf091205a7b548a517d5b08e4ab21e6dde39f6e94cd39705cc46  r2/experiments/GraphCPF-v23/scripts/run_graphcpf_v23.sh
+294ca084b0406dfa0c1de2b7fc3b415171d40aa63589781e8dc30369260c8e14  r2/experiments/GraphCPF-v23/docs/GraphCPF_V23_Design_CN.md

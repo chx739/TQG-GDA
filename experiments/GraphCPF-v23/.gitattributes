@@ -1,0 +1,13 @@
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.log text eol=lf
+*.svg text eol=lf
+*.sha256 text eol=lf
+reports/provenance/*.csv text eol=lf
+# Preserve the bytes that the independent verifier hashed.
+reports/*/score/*/*.csv -text whitespace=cr-at-eol
+reports/*/score/receipt -text
+reports/*/verify/receipt -text
+reports/provenance/*.r2 -text whitespace=cr-at-eol
+# The reviewed log includes the empty GPU process list after a literal space.
+logs/review-9f77cc25/width12-check.log whitespace=-blank-at-eol

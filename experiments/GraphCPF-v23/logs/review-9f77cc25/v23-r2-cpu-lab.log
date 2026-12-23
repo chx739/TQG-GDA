@@ -1,0 +1,19 @@
+6b048f5cd28c0742e5c853352a743e33e69eaed97f0315525db463cbe364bf83  r2/experiments/GraphCPF-v23/src/dispatch.py
+Landlock PASS /home/hxchen/research/GDA/gcpf23-1222-1425/work/r2-cpu 4
+torch 2.5.1 cpu
+SMOKE PASS {"bound":0.0625,"paired_zero":true,"replay":true,"risk":0.0882236436009407,"synthetic_only":true,"target_gradients":[1.8968908786773682,1.6680941581726074,1.3643089532852173]}
+torch 2.5.1 cpu
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS main r0
+torch 2.5.1 cpu
+SOURCE ('NCI1', 'node', 0, 3405, 'r0') vocab 5 params 101380 views 2
+EQUIVALENCE PASS sweep r0
+SOURCE ('NCI1', 'node', 0, 3405, 'r1') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r1
+SOURCE ('NCI1', 'node', 0, 3405, 'r2') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r2
+SOURCE ('NCI1', 'node', 0, 3405, 'r3') vocab 5 params 101380 views 1
+EQUIVALENCE PASS sweep r3
+THIRD DOMAIN TRAIN + BLIND PASS
+BOUNDARY PASS 2.5.1 torch.Size([1, 384])
+0

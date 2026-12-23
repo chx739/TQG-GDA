@@ -1,0 +1,43 @@
+{
+  "run": "gcpf23-1222-1425",
+  "primary": "main/raw/main/target",
+  "K": 0,
+  "hosts": {
+    "gpuhub-container-r33hl00gn6-c990703d": "Mutagenicity",
+    "gpuhub-container-denn6q3zb9-b66209ed": "PROTEINS",
+    "516-4gpu-pc4": "NCI1"
+  },
+  "script": "ce7126f40548bf091205a7b548a517d5b08e4ab21e6dde39f6e94cd39705cc46",
+  "design": "294ca084b0406dfa0c1de2b7fc3b415171d40aa63589781e8dc30369260c8e14",
+  "main": {
+    "seeds": [
+      3405,
+      3406,
+      3407,
+      3408,
+      3409
+    ],
+    "controls": "all",
+    "configs": [
+      "main"
+    ]
+  },
+  "sweep": {
+    "seeds": [
+      3405,
+      3406
+    ],
+    "controls": "main",
+    "configs": [
+      "main",
+      "weak",
+      "strong",
+      "small",
+      "wide",
+      "tight",
+      "short",
+      "long",
+      "fast"
+    ]
+  }
+}
