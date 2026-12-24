@@ -1,0 +1,87 @@
+{
+  "dataset": "NCI1_node",
+  "task": "Node Shift",
+  "status": "ready",
+  "population": "development",
+  "wave": "B",
+  "metric": "ACC",
+  "K": 0,
+  "primary_key": "S01",
+  "comparator_key": "S00",
+  "registration": "experiments/GraphCPF-v22-1/datasets/NCI1_node/plan.json",
+  "registration_sha256": "0f987dc6bc860c1cbb184ba28192fb502f2ed1e4795bfeb88a0c116e3d7f3de4",
+  "pins": {
+    "data/node_NCI1_0.npy": "d7796128611b8ebec101e17ab38abe7f37d08db7ecea421276a31d8a7efd10c7",
+    "data/node_NCI1_1.npy": "7427819476f78b84c3328eac5eb7d7d06c1e4750bdb3ea72ebef50e8012ac220",
+    "data/node_NCI1_2.npy": "e4421d525fd3da5ab2932e60c313cc9af4705fc627aa35cc2c1490efe2068281",
+    "data/node_NCI1_3.npy": "a7ca85c587b65a84588369d2f8b0b28c49689fda160819203c3cd22dfa14262d",
+    "experiments/GraphCPF-v24/docs/ABLATIONS.md": "cf64830fa8f83286d4bfdee16454f3632e2d6c4c22a52732b962c983a781da6e",
+    "experiments/GraphCPF-v24/docs/DIAGNOSTICS.md": "7cfed45429fd5e9cbc132926a8c0e1e6e359e1d122f0867b563c216853f51ca7",
+    "experiments/GraphCPF-v24/docs/EXPERIMENT_DESIGN.md": "1f314a1f983be7c775b1a7bff79d202ff83f3d62ada6f65e13124eb2b39a1bb1",
+    "experiments/GraphCPF-v24/docs/GraphCPF_V24_Message_Passing_GDA_CN.md": "18cf8ae8339de9c131696bc0d2733b30d13242dabae4910712ec62dd0a33a2e6",
+    "experiments/GraphCPF-v24/docs/GRID.md": "3b9bd936cd14405a8807a8b46bd5c0de57e9b2cc2e63cc284c563a1d2d431a62",
+    "experiments/GraphCPF-v24/docs/PROTOCOL.md": "9f51c02543577de1fb5e04a8552de27273dc7d2c908c8319e0db8fa00cb0d73c",
+    "experiments/GraphCPF-v24/docs/TRANSPORT_CONTROLS.md": "b11665bd0338600fce5186fc1ff516aa8495928d6af081c30504b618771b73e6",
+    "experiments/GraphCPF-v24/configs/grid.csv": "8f376173ad478f3307d931365aee41c2055b9356b550be9734c25f258208a0ce",
+    "experiments/GraphCPF-v24/configs/plan.json": "6759eee85e595e4e58a92891ffd0219fe69b76301dd2eae6fbf172d6698438ec"
+  },
+  "inputs": {
+    "tu_dataset": "NCI1",
+    "graphs": 4110,
+    "graphs_by_domain": {
+      "0": 1027,
+      "1": 1027,
+      "2": 1027,
+      "3": 1029
+    },
+    "node_type_field": "NCI1_node_labels.txt",
+    "continuous_node_fields": [],
+    "raw_root": "/root/autodl-tmp/datasets/NCI1",
+    "raw_sha256": {
+      "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+      "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+      "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+    },
+    "index_root": "data/",
+    "provenance": "experiments/GraphCPF-v20/datasets/NCI1/plan.json"
+  },
+  "reference": {
+    "document": "docs/disrfm_baseline.md",
+    "table": 19,
+    "rows": [
+      "DisRFM-E",
+      "DisRFM-S",
+      "DisRFM-H"
+    ],
+    "H_avg": 70.49,
+    "primary": "DisRFM-H",
+    "direction_decimals": 1,
+    "average_decimals": 2
+  },
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "domains": 4,
+  "directions": 12,
+  "core_vectors": 3060,
+  "grid_incremental_vectors": 25680,
+  "expected_vector_keys": 28740,
+  "prior_target_results": [
+    "experiments/GraphCPF-v23/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v23/reports/NCI1_node/SEARCH_DIRECTIONS.md",
+    "experiments/GraphCPF-v22-1/reports/NCI1_node/ANALYSIS.md"
+  ],
+  "runner": "scripts/pipeline.sh",
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "units": 60,
+  "outputs_per_unit": 479
+}

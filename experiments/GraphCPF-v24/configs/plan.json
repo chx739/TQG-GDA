@@ -1,0 +1,226 @@
+{
+  "schema": "v24-design-1",
+  "status": "planned",
+  "scope": "development_only",
+  "authorization": false,
+  "source_design": "docs/GraphCPF_V24_Message_Passing_GDA_CN.md",
+  "source_sha256": "18cf8ae8339de9c131696bc0d2733b30d13242dabae4910712ec62dd0a33a2e6",
+  "reference_commit": "430054a5a42cf7949948879114f0bb3e2e34712b",
+  "primary_key": "S01",
+  "reference_key": "S00",
+  "metric": "ACC_percent",
+  "K": 0,
+  "phase_a": [
+    "Mutagenicity_node",
+    "PROTEINS_edge",
+    "NCI1_edge"
+  ],
+  "phase_b": [
+    "Mutagenicity_edge",
+    "PROTEINS_node",
+    "NCI1_node"
+  ],
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "directions": "all_ordered_nonself",
+  "release": "one_global_freeze_before_any_target_score",
+  "backbone": {
+    "input": "raw",
+    "edge_attributes": false,
+    "hidden": 128,
+    "layers": 3,
+    "readout": "concat_sum_over_sqrt_n",
+    "dropout": 0.15,
+    "epochs": 75,
+    "warmup": 25,
+    "batch_max": 96,
+    "optimizer": "AdamW",
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "grad_clip": 5,
+    "ema": 0.96,
+    "threshold_logit": 0,
+    "folds": 2
+  },
+  "actions": [
+    "identity",
+    "+1",
+    "-1",
+    "+2",
+    "-2",
+    "+3",
+    "-3"
+  ],
+  "defaults": {
+    "r": 0.25,
+    "epsilon": 0.05,
+    "rho": 0.15,
+    "c_empty": 0.5,
+    "lambda": 0.15
+  },
+  "arms": {
+    "S00": "source",
+    "S01": "full",
+    "S02": "v23_target",
+    "S03": "v23_iso",
+    "S04": "masked_original",
+    "S05": "all_original",
+    "S06": "shuffled_endpoints",
+    "S07": "no_one_case",
+    "S08": "force_action",
+    "S09": "one_group",
+    "S10": "hard_endpoint",
+    "S11": "conditional_gain",
+    "S12": "head_matched",
+    "S13": "error_kernel",
+    "S14": "class_kernel",
+    "S15": "transfer_label",
+    "S16": "same_sign",
+    "S17": "shuffle_action",
+    "S18": "source_global",
+    "S19": "source_groups",
+    "S20": "row_kernel",
+    "S21": "balanced",
+    "S22": "no_null",
+    "S23": "two_sided",
+    "S24": "two_way",
+    "S25": "joint_ot",
+    "S26": "feature_step",
+    "S27": "signed_cost",
+    "S28": "v23_proxy"
+  },
+  "calibration": [
+    "C00",
+    "C01"
+  ],
+  "teacher_base": "T00",
+  "teacher_policies": [
+    "S01",
+    "S07",
+    "S08",
+    "S09",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S27"
+  ],
+  "grid": {
+    "file": "grid.csv",
+    "axes": {
+      "r": [
+        0.125,
+        0.25,
+        0.5
+      ],
+      "epsilon": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "rho": [
+        0,
+        0.05,
+        0.15,
+        0.5
+      ],
+      "c_empty": [
+        0.25,
+        0.5,
+        1
+      ],
+      "lambda": [
+        0.05,
+        0.15,
+        0.45
+      ]
+    },
+    "order": [
+      "r",
+      "epsilon",
+      "rho",
+      "c_empty",
+      "lambda"
+    ],
+    "size": 324,
+    "policy_count": 108,
+    "student_aliases": {
+      "G148": "S20",
+      "G166": "S01"
+    },
+    "policy_aliases": {
+      "P049": "S20",
+      "P055": "S01"
+    },
+    "seeds": "all",
+    "units": "all",
+    "fidelity": "full_student",
+    "pruning": false
+  },
+  "counts": {
+    "units": 6,
+    "direction_seeds": 360,
+    "probes": 240,
+    "full_source_warmups": 120,
+    "core_continuations": 9960,
+    "grid_incremental_continuations": 115920,
+    "structural_continuation_ceiling": 125880,
+    "student_vectors": 126360,
+    "calibration_vectors": 720,
+    "teacher_vectors": 45360,
+    "total_vector_keys": 172440,
+    "outputs_per_direction_seed": 479,
+    "grid_student_vectors_including_aliases": 116640,
+    "teacher_policy_count_after_aliases": 125,
+    "training_epoch_ceiling_excluding_retries": 6315000,
+    "grid_plan_slots_including_empty": 466560
+  },
+  "evaluation": {
+    "unit": "dataset_shift",
+    "paired_by": [
+      "source",
+      "target",
+      "seed"
+    ],
+    "aggregation": [
+      "mean_over_paired_seeds",
+      "equal_mean_over_12_directions"
+    ],
+    "tie_tolerance_pp": 1e-7,
+    "positive_rule": {
+      "min_gain_pp": 0.5,
+      "min_winning_directions": 8,
+      "min_winning_seed_means": 4,
+      "worst_direction_floor_pp": -2
+    },
+    "mechanism_student_rule": {
+      "min_gain_pp": 0.1,
+      "min_winning_directions": 7
+    },
+    "selector": "preregistered_default_only",
+    "target_score_feedback": false,
+    "action_tie_tolerance": 1e-12,
+    "bootstrap": "enumerate_5^5_whole_seed_resamples_percentiles_2.5_97.5"
+  }
+}
