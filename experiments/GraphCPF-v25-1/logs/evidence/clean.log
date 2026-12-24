@@ -1,0 +1,175 @@
+/root/autodl-tmp/v251-20261224-ctrl/control/approval.json: OK
+CLEAN INPUTS 56
+index, uuid, name, memory.used [MiB], utilization.gpu [%]
+0, GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a, NVIDIA GeForce RTX 4080 SUPER, 1 MiB, 0 %
+1, GPU-725b61ba-20df-331a-1912-7949a693233c, NVIDIA GeForce RTX 4080 SUPER, 1 MiB, 0 %
+test_restricted_roles (__main__.LinuxProduction.test_restricted_roles) ... _generate (PosixPath('/root/autodl-tmp/v251-synthetic-q4781jjd'),) pid 358896 exit 0
+prepare_graphs (False,) pid 358905 exit 0
+prepare_source (0,) pid 358906 exit 0
+prepare_source (1,) pid 358907 exit 0
+prepare_source (2,) pid 358908 exit 0
+prepare_source (3,) pid 358909 exit 0
+compute (0, 3405) pid 358910 exit 0
+compute (0, 3405, 3) pid 358920 exit 0
+compute (0, 3405, 1) pid 358918 exit 0
+compute (0, 3405, 2) pid 358919 exit 0
+negative (0, 3405, 1) pid 358938 exit 0
+negative (0, 3405, 2) pid 358939 exit 0
+negative (0, 3405, 3) pid 358940 exit 0
+CHECKED BLIND FILES synthetic 3 {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/Toy_graph_labels.txt', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0'], 'pid': 358956}
+preseal (<v251_roles.Production object at 0x7fc98ad3f3d0>, True) pid 358956 exit 0
+PILOT synthetic 3cf41c1e9e20db56def3cae39cc202af097a55fd5aab8ba7d613385b7945d115
+_seal_fixture (<v251_roles.Production object at 0x7fc98ad3f3d0>, True, None) pid 358955 exit 0
+SYNTHETIC PILOT PASS {'index': 0, 'name': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:99:00.0', 'uuid': 'GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a', 'total_mib': 32760, 'used_mib': 1, 'driver': '595.91.07'}
+compute (0, 3409) pid 358960 exit 0
+compute (0, 3408) pid 358959 exit 0
+compute (1, 3407) pid 358963 exit 0
+compute (1, 3406) pid 358962 exit 0
+compute (1, 3409) pid 358965 exit 0
+compute (1, 3408) pid 358964 exit 0
+compute (0, 3406) pid 358957 exit 0
+compute (1, 3405) pid 358961 exit 0
+compute (0, 3407) pid 358958 exit 0
+compute (2, 3405) pid 358966 exit 0
+compute (2, 3406) pid 358967 exit 0
+compute (2, 3407) pid 358968 exit 0
+compute (2, 3408) pid 359032 exit 0
+compute (2, 3409) pid 359033 exit 0
+compute (3, 3405) pid 359034 exit 0
+compute (3, 3406) pid 359035 exit 0
+compute (3, 3407) pid 359036 exit 0
+compute (3, 3408) pid 359037 exit 0
+compute (3, 3409) pid 359038 exit 0
+compute (0, 3408, 2) pid 359083 exit 0
+compute (0, 3406, 3) pid 359078 exit 0
+compute (0, 3406, 2) pid 359077 exit 0
+compute (0, 3407, 1) pid 359079 exit 0
+compute (0, 3409, 1) pid 359085 exit 0
+compute (0, 3406, 1) pid 359076 exit 0
+compute (0, 3409, 3) pid 359087 exit 0
+compute (0, 3407, 3) pid 359081 exit 0
+compute (0, 3408, 3) pid 359084 exit 0
+compute (0, 3408, 1) pid 359082 exit 0
+compute (0, 3409, 2) pid 359086 exit 0
+compute (0, 3407, 2) pid 359080 exit 0
+compute (1, 3405, 0) pid 359154 exit 0
+compute (1, 3405, 3) pid 359156 exit 0
+compute (1, 3406, 2) pid 359158 exit 0
+compute (1, 3406, 3) pid 359159 exit 0
+compute (1, 3406, 0) pid 359157 exit 0
+compute (1, 3405, 2) pid 359155 exit 0
+compute (1, 3408, 2) pid 359164 exit 0
+compute (1, 3407, 0) pid 359160 exit 0
+compute (1, 3407, 3) pid 359162 exit 0
+compute (1, 3408, 3) pid 359165 exit 0
+compute (1, 3408, 0) pid 359163 exit 0
+compute (1, 3407, 2) pid 359161 exit 0
+compute (1, 3409, 2) pid 359237 exit 0
+compute (1, 3409, 0) pid 359235 exit 0
+compute (1, 3409, 3) pid 359241 exit 0
+compute (2, 3405, 3) pid 359245 exit 0
+compute (2, 3405, 1) pid 359244 exit 0
+compute (2, 3405, 0) pid 359243 exit 0
+compute (2, 3406, 0) pid 359261 exit 0
+compute (2, 3406, 1) pid 359269 exit 0
+compute (2, 3406, 3) pid 359271 exit 0
+compute (2, 3407, 1) pid 359284 exit 0
+compute (2, 3407, 3) pid 359285 exit 0
+compute (2, 3407, 0) pid 359279 exit 0
+compute (2, 3408, 0) pid 359317 exit 0
+compute (2, 3408, 1) pid 359326 exit 0
+compute (2, 3408, 3) pid 359350 exit 0
+compute (2, 3409, 3) pid 359364 exit 0
+compute (2, 3409, 0) pid 359361 exit 0
+compute (2, 3409, 1) pid 359363 exit 0
+compute (3, 3405, 2) pid 359372 exit 0
+compute (3, 3406, 1) pid 359377 exit 0
+compute (3, 3405, 0) pid 359365 exit 0
+compute (3, 3406, 0) pid 359375 exit 0
+compute (3, 3405, 1) pid 359368 exit 0
+compute (3, 3406, 2) pid 359382 exit 0
+compute (3, 3407, 0) pid 359394 exit 0
+compute (3, 3407, 1) pid 359397 exit 0
+compute (3, 3407, 2) pid 359403 exit 0
+compute (3, 3408, 0) pid 359437 exit 0
+compute (3, 3408, 1) pid 359438 exit 0
+compute (3, 3408, 2) pid 359441 exit 0
+compute (3, 3409, 2) pid 359466 exit 0
+compute (3, 3409, 0) pid 359457 exit 0
+compute (3, 3409, 1) pid 359465 exit 0
+negative (0, 3409, 2) pid 359506 exit 0
+negative (0, 3407, 2) pid 359500 exit 0
+negative (0, 3406, 3) pid 359498 exit 0
+negative (0, 3409, 3) pid 359507 exit 0
+negative (0, 3406, 1) pid 359496 exit 0
+negative (0, 3408, 3) pid 359504 exit 0
+negative (0, 3408, 2) pid 359503 exit 0
+negative (0, 3408, 1) pid 359502 exit 0
+negative (0, 3409, 1) pid 359505 exit 0
+negative (0, 3407, 3) pid 359501 exit 0
+negative (0, 3406, 2) pid 359497 exit 0
+negative (0, 3407, 1) pid 359499 exit 0
+negative (1, 3405, 2) pid 359562 exit 0
+negative (1, 3405, 0) pid 359559 exit 0
+negative (1, 3406, 2) pid 359575 exit 0
+negative (1, 3406, 0) pid 359574 exit 0
+negative (1, 3406, 3) pid 359577 exit 0
+negative (1, 3405, 3) pid 359572 exit 0
+negative (1, 3407, 0) pid 359583 exit 0
+negative (1, 3407, 2) pid 359584 exit 0
+negative (1, 3407, 3) pid 359586 exit 0
+negative (1, 3408, 2) pid 359595 exit 0
+negative (1, 3408, 3) pid 359598 exit 0
+negative (1, 3408, 0) pid 359587 exit 0
+negative (1, 3409, 0) pid 359611 exit 0
+negative (1, 3409, 3) pid 359634 exit 0
+negative (1, 3409, 2) pid 359625 exit 0
+negative (2, 3405, 1) pid 359637 exit 0
+negative (2, 3406, 1) pid 359652 exit 0
+negative (2, 3405, 3) pid 359639 exit 0
+negative (2, 3405, 0) pid 359636 exit 0
+negative (2, 3406, 0) pid 359649 exit 0
+negative (2, 3407, 1) pid 359663 exit 0
+negative (2, 3407, 0) pid 359657 exit 0
+negative (2, 3407, 3) pid 359665 exit 0
+negative (2, 3406, 3) pid 359653 exit 0
+negative (2, 3408, 1) pid 359682 exit 0
+negative (2, 3408, 3) pid 359687 exit 0
+negative (2, 3408, 0) pid 359677 exit 0
+negative (2, 3409, 0) pid 359690 exit 0
+negative (2, 3409, 3) pid 359702 exit 0
+negative (2, 3409, 1) pid 359698 exit 0
+negative (3, 3405, 0) pid 359703 exit 0
+negative (3, 3406, 0) pid 359725 exit 0
+negative (3, 3405, 1) pid 359719 exit 0
+negative (3, 3405, 2) pid 359720 exit 0
+negative (3, 3407, 2) pid 359745 exit 0
+negative (3, 3407, 1) pid 359737 exit 0
+negative (3, 3406, 2) pid 359731 exit 0
+negative (3, 3407, 0) pid 359736 exit 0
+negative (3, 3406, 1) pid 359727 exit 0
+negative (3, 3408, 0) pid 359747 exit 0
+negative (3, 3408, 1) pid 359765 exit 0
+negative (3, 3408, 2) pid 359769 exit 0
+negative (3, 3409, 2) pid 359782 exit 0
+negative (3, 3409, 0) pid 359774 exit 0
+negative (3, 3409, 1) pid 359781 exit 0
+CHECKED BLIND FILES synthetic 60 {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/Toy_graph_labels.txt', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0'], 'pid': 359812}
+preseal (<v251_roles.Production object at 0x7fc98ad3f3d0>, False) pid 359812 exit 0
+SOURCE READY synthetic b71caecd951c29dcb052a4bb1e39c91bb71b0f7c56456960c31d5752bc394693
+_seal_fixture (<v251_roles.Production object at 0x7fc98ad3f3d0>, False, '3cf41c1e9e20db56def3cae39cc202af097a55fd5aab8ba7d613385b7945d115') pid 359811 exit 0
+FROZEN CHECK {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0', '/root/autodl-tmp/v251-synthetic-q4781jjd/Toy_graph_labels.txt'], 'pid': 359813}
+scoring_phase (<v251_roles.Production object at 0x7fc98ad3f3d0>, {'original_seals': {'synthetic': 'b71caecd951c29dcb052a4bb1e39c91bb71b0f7c56456960c31d5752bc394693'}}, PosixPath('/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/score'), False) pid 359813 exit 0
+SCORER {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0'], 'pid': 359814}
+scoring_phase (<v251_roles.Production object at 0x7fc98ad3f3d0>, {'original_seals': {'synthetic': 'b71caecd951c29dcb052a4bb1e39c91bb71b0f7c56456960c31d5752bc394693'}}, PosixPath('/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/score'), True) pid 359814 exit 0
+FROZEN CHECK {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0', '/root/autodl-tmp/v251-synthetic-q4781jjd/Toy_graph_labels.txt'], 'pid': 359818}
+scoring_phase (<v251_roles.Production object at 0x7fc98ad3f3d0>, {'original_seals': {'synthetic': 'b71caecd951c29dcb052a4bb1e39c91bb71b0f7c56456960c31d5752bc394693'}}, PosixPath('/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/verify'), False) pid 359818 exit 0
+SCORER {'abi': 1, 'denied': ['/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/shards/0/y', '/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/graphs/0'], 'pid': 359821}
+scoring_phase (<v251_roles.Production object at 0x7fc98ad3f3d0>, {'original_seals': {'synthetic': 'b71caecd951c29dcb052a4bb1e39c91bb71b0f7c56456960c31d5752bc394693'}}, PosixPath('/root/autodl-tmp/v251-synthetic-q4781jjd/gpu/verify'), True) pid 359821 exit 0
+SYNTHETIC INDEPENDENT VERIFY 18 tables rescored=True
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 119.127s
+
+OK

@@ -1,0 +1,136 @@
+{
+  "method": "GraphCPF-v25-1",
+  "primary_key": "S01",
+  "reference_key": "S00",
+  "K": 0,
+  "phase_a": [
+    "Mutagenicity_node",
+    "PROTEINS_edge",
+    "NCI1_edge"
+  ],
+  "phase_b": [
+    "Mutagenicity_edge",
+    "PROTEINS_node",
+    "NCI1_node"
+  ],
+  "domains": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409
+  ],
+  "arms": {
+    "S00": "强源零起点重拟合",
+    "S01": "V25.1 联合更新",
+    "S02": "原始 EMA",
+    "S03": "纯源联合全步",
+    "S04": "纯源仅头半步",
+    "S05": "真实目标仅头",
+    "S06": "纯源方向，真实目标选步长",
+    "S07": "真实目标仅主干",
+    "S08": "头加第一层",
+    "S09": "头加第二层",
+    "S10": "头加第三层",
+    "S11": "头加源正交残差主干",
+    "S12": "纯源仅头全步",
+    "S13": "纯源联合半步",
+    "S14": "目标曲率仅保留头与三层分块对角",
+    "S15": "纯源截距一步",
+    "S16": "强源温度校准"
+  },
+  "early": [
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S05"
+  ],
+  "prefixes": [
+    "O25",
+    "A25",
+    "O75"
+  ],
+  "wrong": [
+    "S01",
+    "O25_S01"
+  ],
+  "grid": {
+    "axes": {
+      "ref": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "eta": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "head": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "body": [
+        0.05,
+        0.25,
+        1
+      ]
+    },
+    "order": [
+      "ref",
+      "eta",
+      "head",
+      "body"
+    ],
+    "aliases": {
+      "G067": "S01",
+      "G049": "S03"
+    },
+    "pruning": false
+  },
+  "defaults": {
+    "ref": 0.003,
+    "eta": 0.5,
+    "head": 0.003,
+    "body": 0.25
+  },
+  "hardware": {
+    "models": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "min_mib": 15000,
+    "max_workers_per_gpu": 8
+  },
+  "schedule": {
+    "epochs": 75,
+    "early": 25,
+    "width": 128,
+    "layers": 3,
+    "ema": 0.96,
+    "batch": 96,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "clip": 5,
+    "dropout": 0.15
+  },
+  "physical_keys": 165,
+  "group_history": "development",
+  "authorization": false,
+  "counts": {
+    "total_vector_keys": 60840,
+    "default_and_grid": 59400,
+    "wrong": 1440
+  },
+  "primary_metric": "ACC_percent",
+  "wrong_keys": 4
+}

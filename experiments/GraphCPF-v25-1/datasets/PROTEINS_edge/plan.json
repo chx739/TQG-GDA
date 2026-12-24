@@ -1,0 +1,87 @@
+{
+    "dataset":  "PROTEINS_edge",
+    "task":  "Edge Shift",
+    "status":  "ready",
+    "population":  "development",
+    "wave":  "A",
+    "metric":  "ACC",
+    "K":  0,
+    "primary_key":  "S01",
+    "comparator_key":  "S00",
+    "registration":  "experiments/GraphCPF-v22-1/datasets/PROTEINS_edge/plan.json",
+    "registration_sha256":  "688f5e37eb4c8f4d6681c72d5d5e05bab52866805b3118e57d9ecf3aaebb2c7c",
+    "pins":  {
+                 "data/idx_PROTEINS_0.npy":  "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+                 "data/idx_PROTEINS_1.npy":  "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+                 "data/idx_PROTEINS_2.npy":  "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+                 "data/idx_PROTEINS_3.npy":  "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+                 "experiments/GraphCPF-v25-1/configs/plan.json":  "c1f3f2a4f3f0b736b0ce15e22a8804ca3893581a3e83710a23b8f86b4254f760",
+                 "experiments/GraphCPF-v25-1/configs/grid.csv":  "7d1c0ce8f93da68dab0017cdea8082aa67acf48f6e4f01d5103f125ab120ea63",
+                 "experiments/GraphCPF-v25-1/docs/EXPERIMENT_DESIGN.md":  "b42362de4097fcf2034b95e6c5fb02887793637c34826239d735061a002b7543",
+                 "experiments/GraphCPF-v25-1/docs/GraphCPF_V25_1_Review_and_Design_CN.md":  "ab5710c4f9cfdac2100300d3a4ef0d52e2613b6ac403aec78c3d9c4a6a307f2a"
+             },
+    "inputs":  {
+                   "tu_dataset":  "PROTEINS",
+                   "graphs":  1113,
+                   "graphs_by_domain":  {
+                                            "0":  278,
+                                            "1":  278,
+                                            "2":  278,
+                                            "3":  279
+                                        },
+                   "node_type_field":  "PROTEINS_node_labels.txt",
+                   "continuous_node_fields":  [
+                                                  "PROTEINS_node_attributes.txt"
+                                              ],
+                   "raw_root":  "/root/autodl-tmp/datasets/PROTEINS",
+                   "raw_sha256":  {
+                                      "PROTEINS_A.txt":  "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+                                      "PROTEINS_graph_indicator.txt":  "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+                                      "PROTEINS_node_attributes.txt":  "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07",
+                                      "PROTEINS_node_labels.txt":  "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d"
+                                  },
+                   "index_root":  "data/",
+                   "provenance":  "experiments/GraphCPF-v20/datasets/PROTEINS/plan.json"
+               },
+    "reference":  {
+                      "document":  "docs/disrfm_baseline.md",
+                      "table":  18,
+                      "rows":  [
+                                   "DisRFM-E",
+                                   "DisRFM-S",
+                                   "DisRFM-H"
+                               ],
+                      "H_avg":  75.38,
+                      "primary":  "DisRFM-H",
+                      "direction_decimals":  1,
+                      "average_decimals":  2
+                  },
+    "seeds":  [
+                  3405,
+                  3406,
+                  3407,
+                  3408,
+                  3409
+              ],
+    "domains":  4,
+    "directions":  12,
+    "core_vectors":  1920,
+    "grid_incremental_vectors":  7980,
+    "expected_vector_keys":  10140,
+    "prior_target_results":  [
+                                 "experiments/GraphCPF-v24/reports/PROTEINS_edge/ANALYSIS.md",
+                                 "experiments/GraphCPF-v23/reports/PROTEINS_edge/ANALYSIS.md",
+                                 "experiments/GraphCPF-v23/reports/PROTEINS_edge/SEARCH_DIRECTIONS.md",
+                                 "experiments/GraphCPF-v22-1/reports/PROTEINS_edge/ANALYSIS.md"
+                             ],
+    "runner":  "scripts/pipeline.sh",
+    "domain_ids":  [
+                       0,
+                       1,
+                       2,
+                       3
+                   ],
+    "units":  60,
+    "outputs_per_unit":  169,
+    "negative_control_vectors":  240
+}

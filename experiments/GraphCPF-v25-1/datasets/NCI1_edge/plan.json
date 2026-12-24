@@ -1,0 +1,86 @@
+{
+    "dataset":  "NCI1_edge",
+    "task":  "Edge Shift",
+    "status":  "ready",
+    "population":  "development",
+    "wave":  "A",
+    "metric":  "ACC",
+    "K":  0,
+    "primary_key":  "S01",
+    "comparator_key":  "S00",
+    "registration":  "experiments/GraphCPF-v22-1/datasets/NCI1_edge/plan.json",
+    "registration_sha256":  "e2b682ffa85f5066c62f85d5e3e4c272f85e10ea8ba786ffbe5285c5ac28d6dd",
+    "pins":  {
+                 "data/idx_NCI1_0.npy":  "b4213925bcbdbc8ff8d97e73491361cea837892385a01b4eb55ad3d446eed2b8",
+                 "data/idx_NCI1_1.npy":  "6f78c32b047d77340659c9d0a1cd960c4f9eac6555383d368d8d412c46f0271f",
+                 "data/idx_NCI1_2.npy":  "4a154448c13d839cab7a4c628fc04b912ae51adc307d75d65b3b0eb1405370fa",
+                 "data/idx_NCI1_3.npy":  "adc00d80aceefe02334ccf635fbc553ff973d47d43527767a18555618fdcd5da",
+                 "experiments/GraphCPF-v25-1/configs/plan.json":  "c1f3f2a4f3f0b736b0ce15e22a8804ca3893581a3e83710a23b8f86b4254f760",
+                 "experiments/GraphCPF-v25-1/configs/grid.csv":  "7d1c0ce8f93da68dab0017cdea8082aa67acf48f6e4f01d5103f125ab120ea63",
+                 "experiments/GraphCPF-v25-1/docs/EXPERIMENT_DESIGN.md":  "b42362de4097fcf2034b95e6c5fb02887793637c34826239d735061a002b7543",
+                 "experiments/GraphCPF-v25-1/docs/GraphCPF_V25_1_Review_and_Design_CN.md":  "ab5710c4f9cfdac2100300d3a4ef0d52e2613b6ac403aec78c3d9c4a6a307f2a"
+             },
+    "inputs":  {
+                   "tu_dataset":  "NCI1",
+                   "graphs":  4110,
+                   "graphs_by_domain":  {
+                                            "0":  1027,
+                                            "1":  1027,
+                                            "2":  1027,
+                                            "3":  1029
+                                        },
+                   "node_type_field":  "NCI1_node_labels.txt",
+                   "continuous_node_fields":  [
+
+                                              ],
+                   "raw_root":  "/root/autodl-tmp/datasets/NCI1",
+                   "raw_sha256":  {
+                                      "NCI1_A.txt":  "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+                                      "NCI1_graph_indicator.txt":  "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+                                      "NCI1_node_labels.txt":  "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+                                  },
+                   "index_root":  "data/",
+                   "provenance":  "experiments/GraphCPF-v20/datasets/NCI1/plan.json"
+               },
+    "reference":  {
+                      "document":  "docs/disrfm_baseline.md",
+                      "table":  20,
+                      "rows":  [
+                                   "DisRFM-E",
+                                   "DisRFM-S",
+                                   "DisRFM-H"
+                               ],
+                      "H_avg":  69.7,
+                      "primary":  "DisRFM-H",
+                      "direction_decimals":  1,
+                      "average_decimals":  2
+                  },
+    "seeds":  [
+                  3405,
+                  3406,
+                  3407,
+                  3408,
+                  3409
+              ],
+    "domains":  4,
+    "directions":  12,
+    "core_vectors":  1920,
+    "grid_incremental_vectors":  7980,
+    "expected_vector_keys":  10140,
+    "prior_target_results":  [
+                                 "experiments/GraphCPF-v24/reports/NCI1_edge/ANALYSIS.md",
+                                 "experiments/GraphCPF-v23/reports/NCI1_edge/ANALYSIS.md",
+                                 "experiments/GraphCPF-v23/reports/NCI1_edge/SEARCH_DIRECTIONS.md",
+                                 "experiments/GraphCPF-v22-1/reports/NCI1_edge/ANALYSIS.md"
+                             ],
+    "runner":  "scripts/pipeline.sh",
+    "domain_ids":  [
+                       0,
+                       1,
+                       2,
+                       3
+                   ],
+    "units":  60,
+    "outputs_per_unit":  169,
+    "negative_control_vectors":  240
+}
