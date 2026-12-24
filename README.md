@@ -1,0 +1,31 @@
+# GraphCPF · 图分类的无监督域适配
+
+这个分支研究一个问题。给定一个有标签的源域和一个**没有可用标签的目标域**，当目标图的规模发生变化时，能否提高图分类准确率？
+
+[实验台账](experiments/README.md) · [数据划分](data/README.md) · [实验协议](docs/experiment_sop.md) · [外部基准](docs/disrfm_baseline.md)
+
+## V25.1 的主要发现
+
+[GraphCPF V25.1](experiments/GraphCPF-v25-1/README.md) 先用源域标签重新拟合 GIN 分类头，再用目标图估计一次参数更新会怎样改变预测。下表只看**第二步**给准确率带来的变化，单位为百分点。每项覆盖 12 个迁移方向和 5 个配对种子。
+
+| 数据集 | 按节点数划分 | 按边数划分 | 如何理解 |
+|---|---:|---:|---|
+| Mutagenicity | −0.023 | −0.166 | 重拟合带来的收益被后续更新部分抵消 |
+| PROTEINS | +3.477 | +3.657 | 平均收益最大，主要集中在源域 0 发出的方向 |
+| NCI1 | +0.666 | +0.786 | 大部分总收益来自源端重拟合，两个极端方向仍退化 |
+
+**六个划分都没有同时满足预先设定的四项稳定性条件。** 其中 PROTEINS Edge 在 12 个方向里赢了 8 个，但最差方向下降 2.086 个百分点，低于 −2 的下限。这些划分参与过方法开发，结果用于判断设计取舍。
+
+| 想了解的问题 | 阅读入口 |
+|---|---|
+| 方法怎样工作，和哪些基线比较？ | [设计与实现](experiments/GraphCPF-v25-1/README.md) · [预注册](experiments/GraphCPF-v25-1/docs/EXPERIMENT_DESIGN.md) |
+| 哪些方向改善，哪些方向退化？ | [实验报告](experiments/GraphCPF-v25-1/reports/ANALYSIS.md) · [72 项方向结果](experiments/GraphCPF-v25-1/reports/MAIN_DIRECTIONS.md) |
+| 只更新分类头是否足够？训练多久合适？ | [消融和轮次](experiments/GraphCPF-v25-1/reports/ABLATION_RESULTS.md) · [诊断](experiments/GraphCPF-v25-1/reports/DIAGNOSTICS.md) |
+| 135 组参数都跑了吗？最高分是否稳定？ | [全量搜索](experiments/GraphCPF-v25-1/reports/HYPERPARAM_SEARCH.md) · [分划分原表](experiments/GraphCPF-v25-1/reports/SUMMARY.md) |
+| 如何查证和复现？ | [运行与依赖](experiments/GraphCPF-v25-1/reports/IMPLEMENTATION_CHECKS.md) · [封存与复算](experiments/GraphCPF-v25-1/reports/EVIDENCE.md) |
+
+## 阅读历史实验
+
+每个版本在 `experiments/` 中独立登记。可从 [V22.1](experiments/GraphCPF-v22-1/README.md)、[V23](experiments/GraphCPF-v23/README.md)、[V24](experiments/GraphCPF-v24/README.md) 回看设计演进。不同版本的参照模型和计算预算有差异，跨版本比较前请先核对各自的预注册和 [实验状态](experiments/README.md)。
+
+Git 保存划分索引、实现、配置、测试、汇总表和核验记录。真实训练还需要远端数据与独立运行凭证。目标类别仅用于联合盲封后的独立评分，逐图预测、模型权重和类别分片保留在实验环境中。

@@ -2,7 +2,15 @@
 
 [主报告](ANALYSIS.md) · [消融](ABLATION_RESULTS.md) · [网格](HYPERPARAM_SEARCH.md)
 
-每行先在相同方向配对五个种子。ACC 为百分数，Δ 为百分点。重拟合为 S00−S02，主比较为 S01−S00，纯源更新、仅头和错域三列分别为 S01 减 S03、S05、两个错域各自评分后的均值。最后两列为 S01 相对强源的平衡准确率和交叉熵差，交叉熵越低越好。
+每行代表一个迁移方向，箭头从源域指向目标域。Node 按节点数分域，Edge 按边数分域。[域 0 的图最大、域 3 最小](../../../docs/disrfm_baseline.md)。每行配对种子 3405–3409，图中每格都来自下方同名划分的“主比较”列。
+
+![六个划分的准确率差。绿色为提升，橙色为下降。三个深橙色单元格分别对应 PROTEINS Edge 的 3→1 和 NCI1 两项的 0→3。](direction_gains.svg)
+
+**读表。** 原始 S02、强源 S00、主方法 S01 三列是 ACC（%）。重拟合为 S00−S02，主比较为 S01−S00。对纯源更新、仅头和错域三列依次为 S01 减 S03、S05、两个错域分别评分后的指标均值。ACC 和平衡准确率 BACC 的差用百分点表示。最后两列都比较 S01 与 S00，其中 ΔBCE 为交叉熵之差，负值更好。先配对后舍入，显示值直接相减有时相差 0.001。
+
+**同一方向，基线不同，结论也会变化。** 在 [PROTEINS Edge](PROTEINS_edge/mechanism_directions.csv) 的 0→1，S01 对强源提高 23.741 pp，和纯源全步、错域均值比却都低 3.237 pp。在 0→3，S01 对纯源全步提高 26.022 pp，却低于强源 0.932 pp、低于错域均值 1.147 pp。只报告其中一个对照会掩盖另一种解释。
+
+[Mutagenicity Node](#mutagenicity-node) · [Mutagenicity Edge](#mutagenicity-edge) · [PROTEINS Node](#proteins-node) · [PROTEINS Edge](#proteins-edge) · [NCI1 Node](#nci1-node) · [NCI1 Edge](#nci1-edge)
 
 ## Mutagenicity Node
 
