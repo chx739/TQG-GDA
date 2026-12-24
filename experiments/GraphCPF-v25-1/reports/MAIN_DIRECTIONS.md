@@ -1,10 +1,12 @@
 # 十二方向的主结果
 
-[主报告](ANALYSIS.md) · [消融](ABLATION_RESULTS.md) · [网格](HYPERPARAM_SEARCH.md)
+[主报告](ANALYSIS.md) · [对比 DisRFM-H](DISRFM_H.md) · [消融](ABLATION_RESULTS.md) · [网格](HYPERPARAM_SEARCH.md)
 
 每行代表一个迁移方向，箭头从源域指向目标域。Node 按节点数分域，Edge 按边数分域。[域 0 的图最大、域 3 最小](../../../docs/disrfm_baseline.md)。每行配对种子 3405–3409，图中每格都来自下方同名划分的“主比较”列。
 
 ![六个划分的准确率差。绿色为提升，橙色为下降。三个深橙色单元格分别对应 PROTEINS Edge 的 3→1 和 NCI1 两项的 0→3。](direction_gains.svg)
+
+上图以强源 S00 为参照。以 PROTEINS Edge 0→1 为例，S01 比强源高 23.741 pp，比外部基准 DisRFM-H 低 8.655 pp。[查看同一批方向相对 H 的点差图](DISRFM_H.md)
 
 **读表。** 原始 S02、强源 S00、主方法 S01 三列是 ACC（%）。重拟合为 S00−S02，主比较为 S01−S00。对纯源更新、仅头和错域三列依次为 S01 减 S03、S05、两个错域分别评分后的指标均值。ACC 和平衡准确率 BACC 的差用百分点表示。最后两列都比较 S01 与 S00，其中 ΔBCE 为交叉熵之差，负值更好。先配对后舍入，显示值直接相减有时相差 0.001。
 

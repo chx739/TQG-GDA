@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="810" viewBox="0 0 1120 810" role="img" aria-labelledby="title desc">
+  <title id="title">V25.1 主方法 S01 与 DisRFM-H 的准确率差</title>
+  <desc id="desc">箭头从源域指向目标域。每格为 S01 的准确率减去 DisRFM-H，单位为百分点。橙色表示 S01 较低，绿色表示 S01 较高。两种协议不配对，准确率和标准差见 DISRFM_H.md。</desc>
+  <rect width="1120" height="810" fill="#ffffff"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#162e41" text-anchor="middle">
+    <text x="30" y="47" font-size="28" font-weight="700" fill="#162e41" text-anchor="start">Δ ACC   /   S01 − DisRFM-H</text>
+    <text x="30" y="75" font-size="17" font-weight="400" fill="#476276" text-anchor="start">Cross-protocol comparison   ·   percentage points</text>
+    <text x="612" y="49" font-size="17" font-weight="600" fill="#903b26" text-anchor="end">H higher</text>
+    <text x="1010" y="49" font-size="17" font-weight="600" fill="#08675f" text-anchor="start">S01 higher</text>
+    <rect x="628" y="33" width="60" height="19" fill="#a23d25" rx="2"/>
+    <rect x="690" y="33" width="60" height="19" fill="#f3b991" rx="2"/>
+    <rect x="752" y="33" width="60" height="19" fill="#ffebdc" rx="2"/>
+    <rect x="814" y="33" width="60" height="19" fill="#def3ed" rx="2"/>
+    <rect x="876" y="33" width="60" height="19" fill="#8ed6c8" rx="2"/>
+    <rect x="938" y="33" width="60" height="19" fill="#08675f" rx="2"/>
+    <text x="689" y="75" font-size="16" font-weight="500" fill="#425b6d" text-anchor="middle">−8</text>
+    <text x="751" y="75" font-size="16" font-weight="500" fill="#425b6d" text-anchor="middle">−2</text>
+    <text x="813" y="75" font-size="16" font-weight="500" fill="#425b6d" text-anchor="middle">0</text>
+    <text x="875" y="75" font-size="16" font-weight="500" fill="#425b6d" text-anchor="middle">+2</text>
+    <text x="937" y="75" font-size="16" font-weight="500" fill="#425b6d" text-anchor="middle">+8</text>
+    <rect x="30" y="96" width="1060" height="1" fill="#d3dce2" rx="0"/>
+    <text x="92" y="144" font-size="16" font-weight="600" fill="#476276" text-anchor="middle">Source → Target</text>
+    <text x="326" y="132" font-size="23" font-weight="700" fill="#162e41" text-anchor="middle">Mutagenicity</text>
+    <text x="251" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Node</text>
+    <text x="401" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Edge</text>
+    <text x="634" y="132" font-size="23" font-weight="700" fill="#162e41" text-anchor="middle">PROTEINS</text>
+    <text x="559" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Node</text>
+    <text x="709" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Edge</text>
+    <text x="942" y="132" font-size="23" font-weight="700" fill="#162e41" text-anchor="middle">NCI1</text>
+    <text x="867" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Node</text>
+    <text x="1017" y="161" font-size="18" font-weight="600" fill="#476276" text-anchor="middle">Edge</text>
+    <text x="92" y="207" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">0  →  1</text>
+    <g><title>Mutagenicity Node 0→1 -2.180 pp</title>
+    <rect x="178" y="177" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="251" y="207" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.180</text>
+    </g>
+    <g><title>Mutagenicity Edge 0→1 -2.175 pp</title>
+    <rect x="328" y="177" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="207" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.175</text>
+    </g>
+    <g><title>PROTEINS Node 0→1 -8.630 pp</title>
+    <rect x="486" y="177" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="559" y="207" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−8.630</text>
+    </g>
+    <g><title>PROTEINS Edge 0→1 -8.655 pp</title>
+    <rect x="636" y="177" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="709" y="207" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−8.655</text>
+    </g>
+    <g><title>NCI1 Node 0→1 -6.526 pp</title>
+    <rect x="794" y="177" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="867" y="207" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−6.526</text>
+    </g>
+    <g><title>NCI1 Edge 0→1 -1.125 pp</title>
+    <rect x="944" y="177" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="1017" y="207" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.125</text>
+    </g>
+    <text x="92" y="256" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">0  →  2</text>
+    <g><title>Mutagenicity Node 0→2 -0.408 pp</title>
+    <rect x="178" y="226" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="256" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.408</text>
+    </g>
+    <g><title>Mutagenicity Edge 0→2 -1.300 pp</title>
+    <rect x="328" y="226" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="401" y="256" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.300</text>
+    </g>
+    <g><title>PROTEINS Node 0→2 -5.835 pp</title>
+    <rect x="486" y="226" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="559" y="256" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.835</text>
+    </g>
+    <g><title>PROTEINS Edge 0→2 -5.458 pp</title>
+    <rect x="636" y="226" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="256" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.458</text>
+    </g>
+    <g><title>NCI1 Node 0→2 +0.693 pp</title>
+    <rect x="794" y="226" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="867" y="256" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+0.693</text>
+    </g>
+    <g><title>NCI1 Edge 0→2 -0.453 pp</title>
+    <rect x="944" y="226" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="1017" y="256" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.453</text>
+    </g>
+    <text x="92" y="305" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">0  →  3</text>
+    <g><title>Mutagenicity Node 0→3 -1.815 pp</title>
+    <rect x="178" y="275" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="305" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.815</text>
+    </g>
+    <g><title>Mutagenicity Edge 0→3 -2.502 pp</title>
+    <rect x="328" y="275" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="305" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.502</text>
+    </g>
+    <g><title>PROTEINS Node 0→3 +0.301 pp</title>
+    <rect x="486" y="275" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="559" y="305" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+0.301</text>
+    </g>
+    <g><title>PROTEINS Edge 0→3 -2.280 pp</title>
+    <rect x="636" y="275" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="305" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.280</text>
+    </g>
+    <g><title>NCI1 Node 0→3 -1.370 pp</title>
+    <rect x="794" y="275" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="867" y="305" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.370</text>
+    </g>
+    <g><title>NCI1 Edge 0→3 -4.639 pp</title>
+    <rect x="944" y="275" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="1017" y="305" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−4.639</text>
+    </g>
+    <text x="92" y="364" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">1  →  0</text>
+    <g><title>Mutagenicity Node 1→0 +1.242 pp</title>
+    <rect x="178" y="334" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="251" y="364" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.242</text>
+    </g>
+    <g><title>Mutagenicity Edge 1→0 -0.562 pp</title>
+    <rect x="328" y="334" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="401" y="364" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.562</text>
+    </g>
+    <g><title>PROTEINS Node 1→0 -20.575 pp</title>
+    <rect x="486" y="334" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="559" y="364" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−20.575</text>
+    </g>
+    <g><title>PROTEINS Edge 1→0 -5.960 pp</title>
+    <rect x="636" y="334" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="364" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.960</text>
+    </g>
+    <g><title>NCI1 Node 1→0 +0.255 pp</title>
+    <rect x="794" y="334" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="867" y="364" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+0.255</text>
+    </g>
+    <g><title>NCI1 Edge 1→0 -0.444 pp</title>
+    <rect x="944" y="334" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="1017" y="364" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.444</text>
+    </g>
+    <text x="92" y="413" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">1  →  2</text>
+    <g><title>Mutagenicity Node 1→2 -3.978 pp</title>
+    <rect x="178" y="383" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="251" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−3.978</text>
+    </g>
+    <g><title>Mutagenicity Edge 1→2 -1.232 pp</title>
+    <rect x="328" y="383" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="401" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.232</text>
+    </g>
+    <g><title>PROTEINS Node 1→2 -3.891 pp</title>
+    <rect x="486" y="383" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="559" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−3.891</text>
+    </g>
+    <g><title>PROTEINS Edge 1→2 -3.727 pp</title>
+    <rect x="636" y="383" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−3.727</text>
+    </g>
+    <g><title>NCI1 Node 1→2 -1.960 pp</title>
+    <rect x="794" y="383" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="867" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.960</text>
+    </g>
+    <g><title>NCI1 Edge 1→2 -5.228 pp</title>
+    <rect x="944" y="383" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="1017" y="413" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.228</text>
+    </g>
+    <text x="92" y="462" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">1  →  3</text>
+    <g><title>Mutagenicity Node 1→3 -0.426 pp</title>
+    <rect x="178" y="432" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="462" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.426</text>
+    </g>
+    <g><title>Mutagenicity Edge 1→3 -2.217 pp</title>
+    <rect x="328" y="432" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="462" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.217</text>
+    </g>
+    <g><title>PROTEINS Node 1→3 -42.367 pp</title>
+    <rect x="486" y="432" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="559" y="462" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−42.367</text>
+    </g>
+    <g><title>PROTEINS Edge 1→3 -25.792 pp</title>
+    <rect x="636" y="432" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="709" y="462" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−25.792</text>
+    </g>
+    <g><title>NCI1 Node 1→3 -1.196 pp</title>
+    <rect x="794" y="432" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="867" y="462" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.196</text>
+    </g>
+    <g><title>NCI1 Edge 1→3 +0.844 pp</title>
+    <rect x="944" y="432" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="1017" y="462" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+0.844</text>
+    </g>
+    <text x="92" y="521" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">2  →  0</text>
+    <g><title>Mutagenicity Node 2→0 -1.749 pp</title>
+    <rect x="178" y="491" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="521" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.749</text>
+    </g>
+    <g><title>Mutagenicity Edge 2→0 -2.152 pp</title>
+    <rect x="328" y="491" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="521" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.152</text>
+    </g>
+    <g><title>PROTEINS Node 2→0 +1.024 pp</title>
+    <rect x="486" y="491" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="559" y="521" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.024</text>
+    </g>
+    <g><title>PROTEINS Edge 2→0 +3.038 pp</title>
+    <rect x="636" y="491" width="146" height="45" fill="#8ed6c8" rx="5"/>
+    <text x="709" y="521" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+3.038</text>
+    </g>
+    <g><title>NCI1 Node 2→0 +1.768 pp</title>
+    <rect x="794" y="491" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="867" y="521" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.768</text>
+    </g>
+    <g><title>NCI1 Edge 2→0 +1.301 pp</title>
+    <rect x="944" y="491" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="1017" y="521" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.301</text>
+    </g>
+    <text x="92" y="570" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">2  →  1</text>
+    <g><title>Mutagenicity Node 2→1 -1.540 pp</title>
+    <rect x="178" y="540" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.540</text>
+    </g>
+    <g><title>Mutagenicity Edge 2→1 -2.857 pp</title>
+    <rect x="328" y="540" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.857</text>
+    </g>
+    <g><title>PROTEINS Node 2→1 -5.140 pp</title>
+    <rect x="486" y="540" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="559" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.140</text>
+    </g>
+    <g><title>PROTEINS Edge 2→1 -3.389 pp</title>
+    <rect x="636" y="540" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−3.389</text>
+    </g>
+    <g><title>NCI1 Node 2→1 -7.285 pp</title>
+    <rect x="794" y="540" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="867" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−7.285</text>
+    </g>
+    <g><title>NCI1 Edge 2→1 -4.792 pp</title>
+    <rect x="944" y="540" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="1017" y="570" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−4.792</text>
+    </g>
+    <text x="92" y="619" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">2  →  3</text>
+    <g><title>Mutagenicity Node 2→3 -1.521 pp</title>
+    <rect x="178" y="589" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="251" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.521</text>
+    </g>
+    <g><title>Mutagenicity Edge 2→3 -1.871 pp</title>
+    <rect x="328" y="589" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="401" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.871</text>
+    </g>
+    <g><title>PROTEINS Node 2→3 -5.234 pp</title>
+    <rect x="486" y="589" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="559" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.234</text>
+    </g>
+    <g><title>PROTEINS Edge 2→3 -3.962 pp</title>
+    <rect x="636" y="589" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−3.962</text>
+    </g>
+    <g><title>NCI1 Node 2→3 -2.677 pp</title>
+    <rect x="794" y="589" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="867" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.677</text>
+    </g>
+    <g><title>NCI1 Edge 2→3 -2.291 pp</title>
+    <rect x="944" y="589" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="1017" y="619" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.291</text>
+    </g>
+    <text x="92" y="678" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">3  →  0</text>
+    <g><title>Mutagenicity Node 3→0 -8.926 pp</title>
+    <rect x="178" y="648" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="251" y="678" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−8.926</text>
+    </g>
+    <g><title>Mutagenicity Edge 3→0 -9.883 pp</title>
+    <rect x="328" y="648" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="401" y="678" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−9.883</text>
+    </g>
+    <g><title>PROTEINS Node 3→0 -0.519 pp</title>
+    <rect x="486" y="648" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="559" y="678" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.519</text>
+    </g>
+    <g><title>PROTEINS Edge 3→0 -2.793 pp</title>
+    <rect x="636" y="648" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="678" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.793</text>
+    </g>
+    <g><title>NCI1 Node 3→0 -1.562 pp</title>
+    <rect x="794" y="648" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="867" y="678" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.562</text>
+    </g>
+    <g><title>NCI1 Edge 3→0 -0.662 pp</title>
+    <rect x="944" y="648" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="1017" y="678" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.662</text>
+    </g>
+    <text x="92" y="727" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">3  →  1</text>
+    <g><title>Mutagenicity Node 3→1 -11.155 pp</title>
+    <rect x="178" y="697" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="251" y="727" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−11.155</text>
+    </g>
+    <g><title>Mutagenicity Edge 3→1 -12.963 pp</title>
+    <rect x="328" y="697" width="146" height="45" fill="#a23d25" rx="5"/>
+    <text x="401" y="727" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">−12.963</text>
+    </g>
+    <g><title>PROTEINS Node 3→1 -5.911 pp</title>
+    <rect x="486" y="697" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="559" y="727" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.911</text>
+    </g>
+    <g><title>PROTEINS Edge 3→1 -5.695 pp</title>
+    <rect x="636" y="697" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="709" y="727" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−5.695</text>
+    </g>
+    <g><title>NCI1 Node 3→1 +1.021 pp</title>
+    <rect x="794" y="697" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="867" y="727" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.021</text>
+    </g>
+    <g><title>NCI1 Edge 3→1 +3.786 pp</title>
+    <rect x="944" y="697" width="146" height="45" fill="#8ed6c8" rx="5"/>
+    <text x="1017" y="727" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+3.786</text>
+    </g>
+    <text x="92" y="776" font-size="22" font-weight="600" fill="#162e41" text-anchor="middle">3  →  2</text>
+    <g><title>Mutagenicity Node 3→2 -7.237 pp</title>
+    <rect x="178" y="746" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="251" y="776" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−7.237</text>
+    </g>
+    <g><title>Mutagenicity Edge 3→2 -2.753 pp</title>
+    <rect x="328" y="746" width="146" height="45" fill="#f3b991" rx="5"/>
+    <text x="401" y="776" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−2.753</text>
+    </g>
+    <g><title>PROTEINS Node 3→2 -1.352 pp</title>
+    <rect x="486" y="746" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="559" y="776" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−1.352</text>
+    </g>
+    <g><title>PROTEINS Edge 3→2 +2.280 pp</title>
+    <rect x="636" y="746" width="146" height="45" fill="#8ed6c8" rx="5"/>
+    <text x="709" y="776" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+2.280</text>
+    </g>
+    <g><title>NCI1 Node 3→2 -0.884 pp</title>
+    <rect x="794" y="746" width="146" height="45" fill="#ffebdc" rx="5"/>
+    <text x="867" y="776" font-size="22" font-weight="500" fill="#6c2a1c" text-anchor="middle">−0.884</text>
+    </g>
+    <g><title>NCI1 Edge 3→2 +1.820 pp</title>
+    <rect x="944" y="746" width="146" height="45" fill="#def3ed" rx="5"/>
+    <text x="1017" y="776" font-size="22" font-weight="500" fill="#084b47" text-anchor="middle">+1.820</text>
+    </g>
+  </g>
+</svg>

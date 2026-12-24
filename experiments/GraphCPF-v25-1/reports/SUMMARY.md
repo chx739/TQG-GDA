@@ -1,6 +1,6 @@
 # V25.1 实验台账
 
-[主报告](ANALYSIS.md) · [方向表](MAIN_DIRECTIONS.md) · [预注册](../docs/EXPERIMENT_DESIGN.md) · [实现与复核](IMPLEMENTATION_CHECKS.md) · [证据](EVIDENCE.md)
+[主报告](ANALYSIS.md) · [方向表](MAIN_DIRECTIONS.md) · [对比 DisRFM-H](DISRFM_H.md) · [预注册](../docs/EXPERIMENT_DESIGN.md) · [实现与复核](IMPLEMENTATION_CHECKS.md) · [证据](EVIDENCE.md)
 
 运行 `v251-dev-20261224-01` 已完成。六个划分均已封存和独立复算。开发探索，默认主方法无一达到预注册的四项稳定性条件。M、P、N 分别代表 Mutagenicity、PROTEINS、NCI1。ACC 以百分数计，点差为 pp。重拟合指 S00−S02，主比较为 S01−S00。
 

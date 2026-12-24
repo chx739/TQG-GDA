@@ -1,6 +1,6 @@
 # GraphCPF V25.1 · 无标签目标图能为强源模型增加多少收益？
 
-[实验报告](reports/ANALYSIS.md) · [12 方向明细](reports/MAIN_DIRECTIONS.md) · [135 组超参搜索](reports/HYPERPARAM_SEARCH.md) · [六个划分的表格](reports/SUMMARY.md) · [实验台账](../README.md)
+[实验报告](reports/ANALYSIS.md) · [12 方向明细](reports/MAIN_DIRECTIONS.md) · [对比 DisRFM-H](reports/DISRFM_H.md) · [135 组超参搜索](reports/HYPERPARAM_SEARCH.md) · [六个划分的表格](reports/SUMMARY.md) · [实验台账](../README.md)
 
 **开发探索，2026-12-24 完成。** 在同一个 GIN 上，先重拟合源分类头，再使用目标图的预测曲率调整参数。第二步在 PROTEINS 和 NCI1 上提高了平均准确率，在 Mutagenicity 上略有下降。六项均未同时满足预注册稳定性条件。
 
@@ -32,6 +32,21 @@
 ![六个划分的 12 方向准确率差。PROTEINS 在源域 0 到域 1、2 的改善最大，NCI1 两项在 0 到 3 均退化超过 2 个百分点。](reports/direction_gains.svg)
 
 [图中全部数值与对照](reports/MAIN_DIRECTIONS.md) · [配对种子和逐源分析](reports/SENSITIVITY.md)
+
+## 与 DisRFM-H 比较
+
+**相对强源提升最多的划分，与外部基准仍有差距。** PROTEINS Edge 比 S00 提高 3.657 pp，平均准确率仍比 DisRFM-H 低 5.204 pp。NCI1 Edge 与 H 相差不到 1 pp，但在 1→2 方向低 5.228 pp。
+
+| 划分 | V25.1 S01 (%) | DisRFM-H (%) | S01−H (百分点) |
+|---|---:|---:|---:|
+| [Mutagenicity Node](reports/DISRFM_H.md#mutagenicity-node) | 71.417 | 74.73 | −3.313 |
+| [Mutagenicity Edge](reports/DISRFM_H.md#mutagenicity-edge) | 70.778 | 74.32 | −3.542 |
+| [PROTEINS Node](reports/DISRFM_H.md#proteins-node) | 67.506 | 75.68 | −8.174 |
+| [PROTEINS Edge](reports/DISRFM_H.md#proteins-edge) | 70.176 | 75.38 | −5.204 |
+| [NCI1 Node](reports/DISRFM_H.md#nci1-node) | 68.848 | 70.49 | −1.642 |
+| [NCI1 Edge](reports/DISRFM_H.md#nci1-edge) | 68.710 | 69.70 | −0.990 |
+
+[逐方向对照与点差图](reports/DISRFM_H.md)列出双方各自的均值和标准差。H 取自[基准表 17–22](../../docs/disrfm_baseline.md)，与 S01 跨协议比较，只报告点差。上面的预注册稳定性判据只适用于 S01 与 S00 的配对比较。
 
 ## 哪些设计值得保留
 

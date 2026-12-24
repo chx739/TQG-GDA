@@ -16,6 +16,23 @@
 
 **六个划分都没有同时满足预先设定的四项稳定性条件。** 其中 PROTEINS Edge 在 12 个方向里赢了 8 个，但最差方向下降 2.086 个百分点，低于 −2 的下限。这些划分参与过方法开发，结果用于判断设计取舍。
 
+## V25.1 与 DisRFM-H 的差距
+
+固定主方法 S01 在六个划分的平均准确率均低于 DisRFM-H。NCI1 Edge 最接近，两者相差 0.990 个百分点。下表按划分等权汇总各自的 12 个方向。两侧实验协议不同，点差仅作参考。
+
+| 划分 | V25.1 S01 (%) | DisRFM-H (%) | S01−H (百分点) |
+|---|---:|---:|---:|
+| [Mutagenicity Node](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#mutagenicity-node) | 71.417 | 74.73 | −3.313 |
+| [Mutagenicity Edge](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#mutagenicity-edge) | 70.778 | 74.32 | −3.542 |
+| [PROTEINS Node](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#proteins-node) | 67.506 | 75.68 | −8.174 |
+| [PROTEINS Edge](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#proteins-edge) | 70.176 | 75.38 | −5.204 |
+| [NCI1 Node](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#nci1-node) | 68.848 | 70.49 | −1.642 |
+| [NCI1 Edge](experiments/GraphCPF-v25-1/reports/DISRFM_H.md#nci1-edge) | 68.710 | 69.70 | −0.990 |
+
+[72 个方向的准确率、标准差和点差图](experiments/GraphCPF-v25-1/reports/DISRFM_H.md) · [DisRFM 基准原表](docs/disrfm_baseline.md)
+
+## 实验报告与数据
+
 | 想了解的问题 | 阅读入口 |
 |---|---|
 | 方法怎样工作，和哪些基线比较？ | [设计与实现](experiments/GraphCPF-v25-1/README.md) · [预注册](experiments/GraphCPF-v25-1/docs/EXPERIMENT_DESIGN.md) |
