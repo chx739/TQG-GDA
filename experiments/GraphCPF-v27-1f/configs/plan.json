@@ -1,0 +1,326 @@
+{
+  "method": "GraphCPF-v27-1f",
+  "deployment_order": "factored_fp64_pjm", "blind_codec": "V271F1", "projection_input": "h / max(l2(h), 1e-9)",
+  "parent_freeze": "d6b48132160b0e93d756787df9827c9882a7d997cb812a1d72d7fddd713b9a83",
+  "status": "ready",
+  "population": "development",
+  "K": 0,
+  "metric": "ACC",
+  "primary_key": "R0.A01",
+  "comparator_key": "F01",
+  "dataset_ids": [
+    "Mutagenicity_node",
+    "Mutagenicity_edge",
+    "NCI1_node",
+    "NCI1_edge",
+    "PROTEINS_node",
+    "PROTEINS_edge"
+  ],
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "full_seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3410,
+    3411,
+    3412,
+    3413,
+    3414
+  ],
+  "simulation": {
+    "R0": {
+      "split": 27,
+      "gin": 3405
+    },
+    "R1": {
+      "split": 28,
+      "gin": 3406
+    },
+    "R2": {
+      "split": 29,
+      "gin": 3407
+    }
+  },
+  "arms": {
+    "F00": "原决策 d0",
+    "F01": "固定 β0 联合",
+    "F02": "固定 β0 只调阈值",
+    "F03": "固定 β0 锁 k0",
+    "F04": "原始 GIN",
+    "F05": "模式核 m",
+    "F06": "联合核 j",
+    "F07": "投影 p",
+    "A01": "混合风险联合",
+    "A02": "混合风险只调阈值",
+    "A03": "混合风险锁 k0",
+    "A04": "逐图回归联合",
+    "A05": "逐图回归只调阈值",
+    "A06": "逐图回归锁 k0",
+    "A07": "Q 对角联合",
+    "A08": "Q 对角只调阈值",
+    "A09": "Q 对角锁 k0",
+    "A10": "纯决策损失",
+    "A11": "无收缩",
+    "A12": "目标批次矩替为源先验",
+    "A13": "关闭未见比例并重拟合",
+    "A14": "部署仅批次项",
+    "A15": "逐图符号",
+    "A16": "风险排序同约束",
+    "A17": "训练及部署均 15 方向",
+    "A18": "同预算结构分半",
+    "A19": "打乱目标覆盖率",
+    "A20": "同输入逐图逻辑回归",
+    "A21": "留分半保守集成",
+    "A22": "模拟验证选固定源头"
+  },
+  "defaults": {
+    "splits": 5,
+    "events": 96,
+    "alpha": 0.9,
+    "lambda": 0.002,
+    "g_scale": 0.4,
+    "o_power": 1,
+    "rho": 0.5,
+    "floor": 0.05,
+    "deploy_W": 7,
+    "updates": 140,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "kernel": 0.2,
+    "projection": 0.001
+  },
+  "backbone": {
+    "layers": 2,
+    "width": 64,
+    "self_weight": 1.5,
+    "WL": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "direction_numerators": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "denominator": 4,
+    "beta0": [
+      0.5,
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "replace_epsilon": 1e-8,
+    "min_valid_splits": 3
+  },
+  "grids": {
+    "G": {
+      "csv": "configs/grid.csv",
+      "axes": {
+        "splits": [
+          3,
+          5
+        ],
+        "events": [
+          48,
+          96,
+          192
+        ],
+        "alpha": [
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "lambda": [
+          0.0002,
+          0.002,
+          0.02
+        ],
+        "g_scale": [
+          0,
+          0.4,
+          1
+        ],
+        "o_power": [
+          0.5,
+          1,
+          2
+        ],
+        "rho": [
+          0,
+          0.5,
+          1
+        ],
+        "floor": [
+          0.01,
+          0.05,
+          0.1
+        ],
+        "deploy_W": [
+          1,
+          7,
+          15
+        ]
+      },
+      "rows": 17496,
+      "repeats": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "train_W": 7,
+      "aliases_per_repeat": {
+        "G13486": "A01",
+        "G13485": "A02",
+        "G12028": "A04",
+        "G12027": "A05",
+        "G14215": "A10",
+        "G13477": "A11"
+      }
+    },
+    "F": {
+      "csv": "configs/grid_fixed.csv",
+      "axes": {
+        "events": [
+          48,
+          96,
+          192
+        ],
+        "o_power": [
+          0.5,
+          1,
+          2
+        ],
+        "rho": [
+          0,
+          0.5,
+          1
+        ],
+        "floor": [
+          0.01,
+          0.05,
+          0.1
+        ],
+        "deploy_W": [
+          1,
+          7,
+          15
+        ]
+      },
+      "rows": 243,
+      "aliases": {
+        "F121": "F01",
+        "F120": "F02"
+      }
+    },
+    "S": {
+      "csv": "configs/grid_source.csv",
+      "axes": {
+        "updates": [
+          70,
+          140,
+          210
+        ],
+        "lr": [
+          0.001,
+          0.003,
+          0.009
+        ],
+        "weight_decay": [
+          0,
+          0.0001,
+          0.001
+        ],
+        "kernel": [
+          0.05,
+          0.2,
+          0.8
+        ],
+        "projection": [
+          0.0001,
+          0.001,
+          0.01
+        ]
+      },
+      "rows": 243,
+      "heads": [
+        "F00",
+        "F01",
+        "R0.A04",
+        "R0.A01"
+      ],
+      "alias_row": "S121"
+    }
+  },
+  "budget": {
+    "units_per_registration": 120,
+    "core_keys": 74,
+    "logical_per_unit": 53777,
+    "exact_aliases": 24,
+    "outputs_per_unit": 53753,
+    "canonical_per_registration": 6450360,
+    "canonical_total": 38702160,
+    "gin_full_per_source_max": 270,
+    "gin_half_per_source_max": 320,
+    "gin_fits_total_max": 14160,
+    "gin_updates_total_max": 1982400
+  },
+  "verdict": {
+    "tie_pp": 1e-7,
+    "primary_R0_min_delta_pp": 0.2,
+    "min_winning_directions": 8,
+    "min_positive_full_seeds": 7,
+    "min_direction_delta_pp": -2,
+    "require_positive_R1_and_R2": true,
+    "mechanism_delta_pp": 0.1,
+    "mechanism_min_wins": 7
+  },
+  "docs": [
+    "docs/EXPERIMENT_DESIGN.md",
+    "../GraphCPF-v27/docs/METHOD_CONTRACT.md",
+    "../GraphCPF-v27/docs/SEARCH.md",
+    "../GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md"
+  ]
+}

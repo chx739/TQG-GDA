@@ -1,0 +1,42 @@
+{
+    "kind":  "post_verification_archive",
+    "run_id":  "v27full-24369-01",
+    "dataset":  "PROTEINS_edge",
+    "scope":  "development",
+    "snapshot":  "74e692907783b7acaa95e1dd550a87167e0153378329c949852abec88ee28b11",
+    "primary_key":  "R0.A01",
+    "comparator":  "F01",
+    "approval_sha256":  "9da3adf55b69436089b7d2475492ebe4c3cbf52ced5db5b2500e4b19e82aa74d",
+    "release_sha256":  "a62a42f2b2e5251cb47dd15cff59d0372d21a83bc67d549e650d3d16534389a4",
+    "global_freeze_sha256":  "d6b48132160b0e93d756787df9827c9882a7d997cb812a1d72d7fddd713b9a83",
+    "receipt_file_count":  144,
+    "csv_files_retained":  20,
+    "score_exit":  0,
+    "verify_exit":  0,
+    "rescored":  true,
+    "source_log_sha256":  {
+                              "dispatch":  "08423f64ca88554b1afcc35a491dfcb8ff947d1678c969e94415ce7a97968f08",
+                              "verification":  "d68cc029a4025c332218f0baa7a5bfa0469bb2ad44f79611d9da446ca919e86a"
+                          },
+    "cost":  {
+                 "ledger":  "fit_cost.csv",
+                 "unique_key":  "dataset, source, schedule, id",
+                 "fits":  2360,
+                 "updates":  330400,
+                 "params_min":  12801,
+                 "params_max":  12865
+             },
+    "files_sha256":  {
+                         "ANALYSIS.md":  "39298183bddbb06e1f27fc5e499a420424d5df911bb9eadb1fe98c1c61bc7070",
+                         "REPORT.md":  "dc77f42d78036f0b3727adee1caf26a0ff8ed6c1ebbfe48e30b7b8fc62bf41e2",
+                         "blind_manifest.json":  "5bde7a7fef743e4f61c06db04a1c04d4c87925619c0b77ca8539c37965811c3b",
+                         "diagnostic_manifest.json":  "de45097a7bf3910c3d2c1d5f724bc35b4ebdae16e464bd1a379d19db95a967c8",
+                         "results_aggregate.json":  "5c9ed03e6bf9ed84c49fa9b2a88dde6bb133888548a598930cadd2e7d7a19278",
+                         "score-receipt.json":  "85a9d5a7bba6c9e6a3dc9db0fda4cb913d540d7f087eab4fcf5a5c4fdab62bee",
+                         "verify-receipt.json":  "023eafc20744a5d3abe84453f80d89e768c1aa9874301ffb2b39a6089a7271a2",
+                         "../approval_summary.json":  "263d195459451227a5ceb42b9a5926c5dfe0d10e1f8a77417800e5ebb1698b5b",
+                         "../../datasets/PROTEINS_edge/plan.json":  "d328148e85ce0228ab9f18a59a99742af1a9d08c4c5d53db0b0532c35f6b775d",
+                         "../../logs/PROTEINS_edge/run.log":  "01651473e87b7f9415048839a3f7106354a16ca1ec821d35ebed0dd53589b851"
+                     },
+    "reproduction":  "../IMPLEMENTATION_CHECKS.md"
+}

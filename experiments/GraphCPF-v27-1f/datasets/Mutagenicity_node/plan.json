@@ -1,0 +1,96 @@
+{
+  "dataset": "Mutagenicity_node",
+  "task": "Node Shift",
+  "status": "ready",
+  "population": "development",
+  "metric": "ACC",
+  "K": 0,
+  "primary_key": "R0.A01",
+  "comparator_key": "F01",
+  "registration": "experiments/GraphCPF-v27/datasets/Mutagenicity_node/plan.json",
+  "registration_sha256": "d9427ec46e9addc0ccc50637a3e9b1b7d5c806895d5613fdd664eb49b5a21ac5",
+  "pins": {
+    "experiments/GraphCPF-v27-1f/configs/plan.json": "c1d86a9946eaffe86ad485ebc0d67fa50ea7274ca91150dfc195463e924d8c94",
+    "experiments/GraphCPF-v27-1f/docs/EXPERIMENT_DESIGN.md": "38f667c760fcbac5844c54060203e3f49c60defe226b7a8cf7186f0f57388fca",
+    "data/node_Mutagenicity_0.npy": "b6804472907b37e130d0cbedc77de605318c33eee5db5195bb57c7133c75d3f1",
+    "data/node_Mutagenicity_1.npy": "3a5569c89e03b9ecb6f4be3bd1bc3b3f1750b40c8c09a4140adb5f10580e3733",
+    "data/node_Mutagenicity_2.npy": "b156a351074c0abd60dd4b7783ecc078ff6f243a61c5c64f63c481d718b2ddf9",
+    "data/node_Mutagenicity_3.npy": "6b2eded025bbc59a8f34943778266a7e023cc5d5257dfae74e2efa881e681af8",
+    "experiments/GraphCPF-v27/configs/plan.json": "4f6083df4aec06fb6173e29317cc0bf7df8d9187d304537f7db380b90c2802a4",
+    "experiments/GraphCPF-v27/configs/grid.csv": "b9745b843519bec21d37c6e0e360631225b8a4e1f2ea90c3abdfffa0d390e891",
+    "experiments/GraphCPF-v27/configs/grid_fixed.csv": "ff2165b15f753664f50aaa60e3c40a4631d0a6feb98b5673e9b67bbc46dd4fc1",
+    "experiments/GraphCPF-v27/configs/grid_source.csv": "466eb082095ff7e45dad254f3e0ab71742f75bb2a35eb8aae22b375083eccd92",
+    "experiments/GraphCPF-v27/docs/EXPERIMENT_DESIGN.md": "8ce1629b07179033e502a1d1ca567b6568aab49f97251e2dfc51a0058eab4544",
+    "experiments/GraphCPF-v27/docs/METHOD_CONTRACT.md": "c88c61814e0cfd7d13972cd893521d0b5b5f11f04b1fd7cb03563344d94a5856",
+    "experiments/GraphCPF-v27/docs/SEARCH.md": "d5165758b152166bf2be31ff9d15697b9f1c8ecfc1ac20ba8e4618b358541964",
+    "experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md": "fc1552594ba0a13351eb081afdff0239226cc0db86977090a18b84ea26c5abde",
+    "docs/disrfm_baseline.md": "792c0ac4e4b035c259121b8b3ba0c0a55df17cb6c1721511b96e1f9ff2470243"
+  },
+  "inputs": {
+    "tu_dataset": "Mutagenicity",
+    "graphs": 4337,
+    "graphs_by_domain": {
+      "0": 1084,
+      "1": 1084,
+      "2": 1084,
+      "3": 1085
+    },
+    "node_type_field": "Mutagenicity_node_labels.txt",
+    "continuous_node_fields": [],
+    "raw_root": "/root/autodl-tmp/datasets/Mutagenicity",
+    "raw_sha256": {
+      "Mutagenicity_A.txt": "ae85e22b4b898ebd819d2ed3adc8f06a7bf1cda746b333086472d19b36711145",
+      "Mutagenicity_graph_indicator.txt": "88b2d83ff10fad75b3280654061e965976f74e75620058c371ed23567236b4bc",
+      "Mutagenicity_node_labels.txt": "b429ec418c831d02dc3088b2fe08d11214627850d2bbdacfa9797c0510e70ae7"
+    },
+    "index_root": "data/"
+  },
+  "reference": {
+    "document": "docs/disrfm_baseline.md",
+    "table": 21,
+    "rows": [
+      "DisRFM-E",
+      "DisRFM-S",
+      "DisRFM-H"
+    ],
+    "H_avg": 74.73,
+    "primary": "DisRFM-H",
+    "direction_decimals": 1,
+    "average_decimals": 2
+  },
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3410,
+    3411,
+    3412,
+    3413,
+    3414
+  ],
+  "domains": 4,
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "directions": 12,
+  "units": 120,
+  "outputs_per_unit": 53753,
+  "logical_per_unit": 53777,
+  "exact_aliases_per_unit": 24,
+  "expected_vector_keys": 6450360,
+  "prior_target_results": [
+    "experiments/GraphCPF-v27/reports/Mutagenicity_node/ANALYSIS.md",
+    "experiments/GraphCPF-v25-1/reports/Mutagenicity_node/ANALYSIS.md",
+    "experiments/GraphCPF-v24/reports/Mutagenicity_node/ANALYSIS.md",
+    "experiments/GraphCPF-v23/reports/Mutagenicity_node/ANALYSIS.md",
+    "experiments/GraphCPF-v23/reports/Mutagenicity_node/SEARCH_DIRECTIONS.md",
+    "experiments/GraphCPF-v22-1/reports/Mutagenicity_node/ANALYSIS.md",
+    "experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md"
+  ],
+  "runner": "scripts/pipeline.sh"
+}

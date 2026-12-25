@@ -1,0 +1,96 @@
+{
+  "dataset": "NCI1_node",
+  "task": "Node Shift",
+  "status": "ready",
+  "population": "development",
+  "metric": "ACC",
+  "K": 0,
+  "primary_key": "R0.A01",
+  "comparator_key": "F01",
+  "registration": "experiments/GraphCPF-v27/datasets/NCI1_node/plan.json",
+  "registration_sha256": "3fee48fa8d679a41d3e87714d8e7328faaed3b33f4daf720a2c1eb9c58f579b8",
+  "pins": {
+    "experiments/GraphCPF-v27-1/configs/plan.json": "23ffca54e69a1e2ca5a38cf3bbbd7c817776598d8f5650f8b357589e00504b2a",
+    "experiments/GraphCPF-v27-1/docs/EXPERIMENT_DESIGN.md": "09aeb1e1e57d8879117901972425940e7dab2e189273c019bf1005c64f950df7",
+    "data/node_NCI1_0.npy": "d7796128611b8ebec101e17ab38abe7f37d08db7ecea421276a31d8a7efd10c7",
+    "data/node_NCI1_1.npy": "7427819476f78b84c3328eac5eb7d7d06c1e4750bdb3ea72ebef50e8012ac220",
+    "data/node_NCI1_2.npy": "e4421d525fd3da5ab2932e60c313cc9af4705fc627aa35cc2c1490efe2068281",
+    "data/node_NCI1_3.npy": "a7ca85c587b65a84588369d2f8b0b28c49689fda160819203c3cd22dfa14262d",
+    "experiments/GraphCPF-v27/configs/plan.json": "4f6083df4aec06fb6173e29317cc0bf7df8d9187d304537f7db380b90c2802a4",
+    "experiments/GraphCPF-v27/configs/grid.csv": "b9745b843519bec21d37c6e0e360631225b8a4e1f2ea90c3abdfffa0d390e891",
+    "experiments/GraphCPF-v27/configs/grid_fixed.csv": "ff2165b15f753664f50aaa60e3c40a4631d0a6feb98b5673e9b67bbc46dd4fc1",
+    "experiments/GraphCPF-v27/configs/grid_source.csv": "466eb082095ff7e45dad254f3e0ab71742f75bb2a35eb8aae22b375083eccd92",
+    "experiments/GraphCPF-v27/docs/EXPERIMENT_DESIGN.md": "8ce1629b07179033e502a1d1ca567b6568aab49f97251e2dfc51a0058eab4544",
+    "experiments/GraphCPF-v27/docs/METHOD_CONTRACT.md": "c88c61814e0cfd7d13972cd893521d0b5b5f11f04b1fd7cb03563344d94a5856",
+    "experiments/GraphCPF-v27/docs/SEARCH.md": "d5165758b152166bf2be31ff9d15697b9f1c8ecfc1ac20ba8e4618b358541964",
+    "experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md": "fc1552594ba0a13351eb081afdff0239226cc0db86977090a18b84ea26c5abde",
+    "docs/disrfm_baseline.md": "792c0ac4e4b035c259121b8b3ba0c0a55df17cb6c1721511b96e1f9ff2470243"
+  },
+  "inputs": {
+    "tu_dataset": "NCI1",
+    "graphs": 4110,
+    "graphs_by_domain": {
+      "0": 1027,
+      "1": 1027,
+      "2": 1027,
+      "3": 1029
+    },
+    "node_type_field": "NCI1_node_labels.txt",
+    "continuous_node_fields": [],
+    "raw_root": "/root/autodl-tmp/datasets/NCI1",
+    "raw_sha256": {
+      "NCI1_A.txt": "2c028eda59a5fe96e2265a63d9ac236901bd9a7dc658498be13cd704a703076d",
+      "NCI1_graph_indicator.txt": "ffe5acfa754b057d5ce0dc725c5aadb631628161886cc040d38c719635257dc5",
+      "NCI1_node_labels.txt": "dc0a22b6cbff0c939de00373e823977ba32b358f560e4288d7602f7b51407ee2"
+    },
+    "index_root": "data/"
+  },
+  "reference": {
+    "document": "docs/disrfm_baseline.md",
+    "table": 19,
+    "rows": [
+      "DisRFM-E",
+      "DisRFM-S",
+      "DisRFM-H"
+    ],
+    "H_avg": 70.49,
+    "primary": "DisRFM-H",
+    "direction_decimals": 1,
+    "average_decimals": 2
+  },
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3410,
+    3411,
+    3412,
+    3413,
+    3414
+  ],
+  "domains": 4,
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "directions": 12,
+  "units": 120,
+  "outputs_per_unit": 53753,
+  "logical_per_unit": 53777,
+  "exact_aliases_per_unit": 24,
+  "expected_vector_keys": 6450360,
+  "prior_target_results": [
+    "experiments/GraphCPF-v27/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v25-1/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v24/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v23/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v23/reports/NCI1_node/SEARCH_DIRECTIONS.md",
+    "experiments/GraphCPF-v22-1/reports/NCI1_node/ANALYSIS.md",
+    "experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md"
+  ],
+  "runner": "scripts/pipeline.sh"
+}

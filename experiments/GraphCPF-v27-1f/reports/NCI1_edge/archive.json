@@ -1,0 +1,46 @@
+{
+    "kind":  "post_verification_archive",
+    "run_id":  "v271ffull-24369-01",
+    "dataset":  "NCI1_edge",
+    "scope":  "development",
+    "snapshot":  "2a1745cc411a849f1fe83cf408129d2812fe88430bc0e3d469f60c1445e5dfc0",
+    "primary_key":  "R0.A01",
+    "comparator":  "F01",
+    "approval_sha256":  "9dc87f86bef6a17aca7eb0f80bedbbc743dbb58142c558017e7b0eeaf673f7d8",
+    "release_sha256":  "36e6412b6dd0a07ba1adfa709b19105a5ce5413aaecacb38950318b3a6505b99",
+    "global_freeze_sha256":  "132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae",
+    "receipt_file_count":  144,
+    "csv_files_retained":  20,
+    "score_exit":  0,
+    "verify_exit":  0,
+    "rescored":  true,
+    "source_log_sha256":  {
+                              "dispatch":  "dada2e9c67c53c86568a3f3b6d1f585314b0b42a9668aabdda87637dae425ffa",
+                              "verification":  "a690f2a800cb7b97f851ec5223da7e61bdcf8eb7d7f11beb7a3f6f0501ce04ef"
+                          },
+    "cost":  {
+                 "ledger":  "fit_cost.csv",
+                 "unique_key":  "dataset, source, schedule, id",
+                 "fits":  2360,
+                 "updates":  330400,
+                 "params_min":  13377,
+                 "params_max":  14337
+             },
+    "files_sha256":  {
+                         "ANALYSIS.md":  "6a29e7de31ed9d86d289391f3a8ea14278771318dee9465b4bc1a025e786fb38",
+                         "REPORT.md":  "74da146fcce5a6bbdbd2f90f9e300e5a623e55c66104d624cc28f7794dfbf4a5",
+                         "blind_manifest.json":  "4685ecba3067e6ca046bf134f2fcec9b23871e43d8da6f3d094993c5dd1f9d85",
+                         "diagnostic_manifest.json":  "38beb5222541182a64e1ece9b8d86332b367dd1aa7f62470175492a481e76353",
+                         "results_aggregate.json":  "00d3d311880392b8615a43a2afa40f742e8b4231dcea385136dafd89e5dc79cd",
+                         "score-receipt.json":  "a7559c483d175de6d9ae500f6c1650c6b55084f55b9f8a854fda9c8d6300083b",
+                         "verify-receipt.json":  "5765c2c55c60512700b867946cd6bb032a53c92fe0f98f8bec9e408241df28ac",
+                         "../approval_summary.json":  "1364a1277d80de236447ec89f39d06800bdc78744c6cc933dd9d703272b03ef2",
+                         "../../datasets/NCI1_edge/plan.json":  "b8d1da567e65444a21802eb2bd738a0947a1b765fed05c623c717c2b6552f110",
+                         "../../logs/NCI1_edge/run.log":  "badd29be42a3cb1af38b6c87a083ee308f5d38c96fc177bfe6f4c9dd0d3ce82d",
+                         "../cross_version.csv":  "4b5524bfcd3c9410a168b3f7bd937c828582e58809eb226e8879652fcc286176",
+                         "../cross_directions.csv":  "d4ab7398363373c3b17d75d9623a994f400257eabaf7752d7282acf101a7c062",
+                         "../cross_seeds.csv":  "dea409f80614f24a2c10a60dad7a8f7975b7cbcd6cea254d41f8ad6b5cdbeb11",
+                         "../size_correlation.csv":  "7bdd73a28c12e5d62b8ebfb9eab8e5237d93fd2ce6a05df76baed20d1818bc6e"
+                     },
+    "reproduction":  "../IMPLEMENTATION_CHECKS.md"
+}

@@ -1,0 +1,38 @@
+2026-12-25T01:51:40+08:00
+DEVICES [{'index': 0, 'name': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:99:00.0', 'uuid': 'GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a', 'total_mib': 32760, 'used_mib': 1, 'driver': '595.91.07'}, {'index': 1, 'name': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-725b61ba-20df-331a-1912-7949a693233c', 'total_mib': 32760, 'used_mib': 1, 'driver': '595.91.07'}] workers 1
+AVAILABLE BYTES 10586210304
+SOURCE READY pilot
+AVAILABLE BYTES 10542243840
+COMPLETED pilot be3a0827125059542b0ea1cd75d9c515f56599aae82052241961a4c2bf884b89
+2026-12-25T01:54:52+08:00
+2026-12-25T01:55:21+08:00
+DEVICES [{'index': 0, 'name': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:99:00.0', 'uuid': 'GPU-10c0d59b-0b69-49be-a3d9-87cbd538f81a', 'total_mib': 32760, 'used_mib': 1, 'driver': '595.91.07'}, {'index': 1, 'name': 'NVIDIA GeForce RTX 4080 SUPER', 'pci': '00000000:B2:00.0', 'uuid': 'GPU-725b61ba-20df-331a-1912-7949a693233c', 'total_mib': 32760, 'used_mib': 1, 'driver': '595.91.07'}] workers 12
+AVAILABLE BYTES 10499059712
+SOURCE READY main
+AVAILABLE BYTES 9345413120
+COMPLETED bulk 8398ef347603286a4e675dd099038dd0458e5a39b19c6dc4bb93a5574b84f5ab
+BLIND FREEZE 132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae
+2026-12-25T02:21:53+08:00
+2026-12-25T02:26:35+08:00
+independent (PosixPath('/root/autodl-tmp/v271f-night-20261225-01/v271ffull-24369-01'), 'Mutagenicity_edge', 'score', '9dc87f86bef6a17aca7eb0f80bedbbc743dbb58142c558017e7b0eeaf673f7d8', '132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae', PosixPath('/root/autodl-tmp/v271f-night-20261225-01/v271ffull-24369-01/Mutagenicity_edge/score')) pid 384944 exit 0
+RELEASE Mutagenicity_edge 36e6412b6dd0a07ba1adfa709b19105a5ce5413aaecacb38950318b3a6505b99
+SCORED 132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae units=120 predictions=6450360
+2026-12-25T02:28:19+08:00
+independent (PosixPath('/root/autodl-tmp/v271f-night-20261225-01/v271ffull-24369-01'), 'Mutagenicity_edge', 'verify', '9dc87f86bef6a17aca7eb0f80bedbbc743dbb58142c558017e7b0eeaf673f7d8', '132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae', PosixPath('/root/autodl-tmp/v271f-night-20261225-01/v271ffull-24369-01/Mutagenicity_edge/verify')) pid 385097 exit 0
+RELEASE Mutagenicity_edge 36e6412b6dd0a07ba1adfa709b19105a5ce5413aaecacb38950318b3a6505b99
+INDEPENDENT VERIFY 132e886e0e98c6fde041d558edc5e098f226946674dd589e6552438d48d176ae units=120 predictions=6450360 rescored=True
+2026-12-25T02:30:02+08:00
+
+# Archive excerpts from verified aggregate CSV files
+# source_curves.csv
+source,group,simulation,epoch,active_params,calibration_slope,continuous_features,depth,edge_features,eff_rank,lr,mean_cosine,min_val_cls,n_total,params,pos_rate,train_abs_logit,train_acc,train_loss,val_abs_logit,val_acc,val_auroc,val_bal_acc,val_logit_std,val_loss,val_nll,val_pos_rate,views,vocab,width
+0,random,R0,140,13441.0,0.8679712749790832,0.0,2.0,0.0,11.82922306809523,3.7764758624020407e-07,0.9849510675017733,252,542.0,13441.0,0.48616236162361626,1.2725630032223378,76.47601476014759,0.49372599252578925,1.2833117942208496,73.70848708487085,80.56192883604422,73.73556599924743,1.5646699644972462,0.5501147918042368,0.5505391478092438,0.4861623616236163,1.0,12.0,64.0
+# adapt_curves.csv
+corr_log_size,eff_rank,mean_cosine,merge_error,method,p10,p50,p90,pred_pos_rate,rel_body_movement,seed,source,std,step,target,target_body_grad_norm
+0.24541543394621776,19.06187578801889,0.9776144008483042,0.0,F00,-0.9726452960067344,-0.25835836519509886,0.6776099715694696,0.37084870848708484,0,3405,0,0.6388662546161971,start,1,
+0.18617718735684624,19.06187578801889,0.9776144008483042,0.0,R0.A01,-1.0794767113582695,-0.27774684057602794,0.794654201073407,0.36900369003690037,0,3405,0,0.709006424255608,end,1,
+0.2455953325337178,19.512933803624698,0.9780819110886263,0.0,F00,-1.0196166064102743,-0.228580383633751,0.7400591494665857,0.3800738007380074,0,3406,0,0.6705653205570207,start,1,
+0.18812670800728415,19.512933803624698,0.9780819110886263,0.0,R0.A01,-1.0602347747451955,-0.25359189993708564,0.8508936315533221,0.38099630996309963,0,3406,0,0.7193965217092776,end,1,
+# primary.csv
+method,comparator,delta_pp,seed_std_pp,positive_seeds,wins,ties,losses,worst_pp,best_pp,drop_source_min_pp,drop_source_max_pp,drop_target_min_pp,drop_target_max_pp,n_valid,valid_subset_pp,BACC_pp,AUROC_pp,extreme_pp,class_risk,binary_coverage_complete,meets_net_win,R1_pp,R2_pp,stable,net_win_A22
+R0.A01,F01,0.582519938102608,0.136101567178062,10,10,0,2,-0.682656826568265,2.90590405904059,0.218062664497613,0.740917086590221,0.489954899548996,0.679317277043739,120,0.582519938102608,0.608449669463994,0.352470327865817,0,0,1,1,0.560247929668237,0.710134422772799,1,0

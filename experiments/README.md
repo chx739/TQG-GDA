@@ -6,8 +6,13 @@
 
 首个实验 GraphCPF-v1 的研究问题与方法见 [GraphCPF v1 设计](../docs/GraphCPF_v1_Design_CN_Condensed.md)。
 
+**[V27 系列联合报告](GraphCPF-v27/reports/COMPARISON.md)** 汇总两轮主实验、消融和搜索，并按 72 个迁移方向并列展示 V27、V27.1-F 与 DisRFM-H。
+
 | 实验 | 目录 | 范围 | 状态与核心结论 |
 |---|---|---|---|
+| GraphCPF V27.1-F | [GraphCPF-v27-1f](GraphCPF-v27-1f/README.md) | 单位向量投影与固定分块求值 | 开发探索。rc03 独立复核 PASS，六项已独立复算。同版四项达稳定门槛，跨版 NCI1 Node/Edge 下降 5.076/4.932 pp，PROTEINS 两项未通过退化缓解判据。[报告](GraphCPF-v27-1f/reports/SUMMARY.md) · [全量搜索](GraphCPF-v27-1f/reports/SEARCH.md) · [证据](GraphCPF-v27-1f/reports/EVIDENCE.md) |
+| GraphCPF V27.1 | [GraphCPF-v27-1](GraphCPF-v27-1/README.md) | 单位向量投影与跨域偏差，六项配对复验 | **HOLD**。盲适配硬判不一致中止，未评分。[预注册](GraphCPF-v27-1/docs/EXPERIMENT_DESIGN.md) · [运行记录](GraphCPF-v27-1/reports/SUMMARY.md) |
+| GraphCPF V27 | [GraphCPF-v27](GraphCPF-v27/README.md) | 源内模拟风险、分类方向与阈值联合选择，三个数据集的 Node 和 Edge | 开发探索。rc02 独立复核 PASS，六项均已独立复算。相对 F01，Mutagenicity Node/Edge 与 NCI1 Node 稳定增益，NCI1 Edge 仅 7 个方向为正，PROTEINS Node/Edge 分别下降 0.923/0.508 pp。[主报告](GraphCPF-v27/reports/SUMMARY.md) · [72 方向](GraphCPF-v27/reports/directions_72.csv) · [搜索](GraphCPF-v27/reports/SEARCH.md) |
 | GraphCPF V25.1 | [GraphCPF-v25-1](GraphCPF-v25-1/README.md) | 强源重拟合与目标曲率，三个数据集 Node 和 Edge，四个训练状态、错域与每划分 135 格搜索 | 开发探索。六项已封存并独立复算 `rescored=True`。相对强源，PROTEINS +3.477/+3.657 pp、NCI1 +0.666/+0.786 pp、Mutagenicity −0.023/−0.166 pp。默认方法未在任一划分满足全部稳定条件，联合主干未净胜仅头。[主报告](GraphCPF-v25-1/reports/ANALYSIS.md) · [方向](GraphCPF-v25-1/reports/MAIN_DIRECTIONS.md) · [消融](GraphCPF-v25-1/reports/ABLATION_RESULTS.md) · [搜索](GraphCPF-v25-1/reports/HYPERPARAM_SEARCH.md) · [证据](GraphCPF-v25-1/reports/EVIDENCE.md) |
 | GraphCPF V24 | [GraphCPF-v24](GraphCPF-v24/README.md) | 消息调整与两折教师，三个数据集 Node 和 Edge，29 个学生臂及每划分 324 格全量搜索 | 开发探索。6/6 划分联合封存并独立复算 `rescored=True`。相对纯源仅 Mutagenicity Node +0.063 pp，PROTEINS Edge 持平，其余四项下降。默认与搜索均无稳定获益。[主报告](GraphCPF-v24/reports/ANALYSIS.md) · [方向](GraphCPF-v24/reports/MAIN_DIRECTIONS.md) · [消融](GraphCPF-v24/reports/ABLATION_RESULTS.md) · [搜索](GraphCPF-v24/reports/HYPERPARAM_SEARCH.md) · [证据](GraphCPF-v24/reports/EVIDENCE.md) |
 | GraphCPF V23 | [GraphCPF-v23](GraphCPF-v23/README.md) | 纯 GIN，三个数据集 Node 与 Edge，四臂主实验和九配置搜索 | 开发实验已完成，三机独立复算 `rescored=True`。PROTEINS Node、Edge 和 NCI1 Node 提高 0.83、1.31 和 0.50 pp，其他三划分下降。源约束选向未稳定胜过 iso。[设计对照](GraphCPF-v23/reports/DESIGN_REVIEW.md) · [主实验](GraphCPF-v23/reports/ANALYSIS.md) · [12 方向](GraphCPF-v23/reports/MAIN_DIRECTIONS.md) · [搜索](GraphCPF-v23/reports/HYPERPARAM_SEARCH.md) · [证据](GraphCPF-v23/reports/EVIDENCE.md) |

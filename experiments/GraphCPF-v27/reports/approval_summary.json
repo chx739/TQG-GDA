@@ -1,0 +1,45 @@
+{
+    "kind":  "post_verification_archive_reference_only",
+    "run_id":  "v27full-24369-01",
+    "approval_id":  "v27full-24369-01-approval-rc02",
+    "tier":  "Tier-1",
+    "verdict":  "PASS",
+    "reviewer_session":  "/root/tier1_v27",
+    "author_sessions":  [
+                            "01a29c87-7cce-76d1-818a-0d7c1d7862bc:/root",
+                            "/root/source27",
+                            "/root/risk27",
+                            "/root/score27"
+                        ],
+    "primary_key":  "R0.A01",
+    "versions":  {
+                     "numpy":  "2.4.6",
+                     "python":  "3.11.5",
+                     "scipy":  "1.17.1",
+                     "torch":  "2.8.0+cu128"
+                 },
+    "snapshot":  "74e692907783b7acaa95e1dd550a87167e0153378329c949852abec88ee28b11",
+    "data_index_sha256":  "8a1bb6ddae2e3bc9b4116f0bf28de0869b663a8017c31a97b5cb0ba360a0c092",
+    "review_sha256":  "d0b658f8ad7a8351d9daac1c074c958ad3f10dc2e12e4d8ec8808ca7169ca592",
+    "approval_sha256":  "9da3adf55b69436089b7d2475492ebe4c3cbf52ced5db5b2500e4b19e82aa74d",
+    "global_freeze_sha256":  "d6b48132160b0e93d756787df9827c9882a7d997cb812a1d72d7fddd713b9a83",
+    "release_sha256":  "a62a42f2b2e5251cb47dd15cff59d0372d21a83bc67d549e650d3d16534389a4",
+    "release_reference":  "release-rc02b.json",
+    "phases":  {
+                   "main":  "cff1fddccb7092a89586732ea7175d7aa39293c258db30bd4c907c2cb3edac46",
+                   "pilot":  "29661d97e393ef46f97d1389148407f844eb27477fe1d6aa6851719e573f7c37"
+               },
+    "tests":  {
+                  "suite":  "17cd78ca6717d41c495f84303f8c18732503915ba23acff08a785154ab7420da",
+                  "gpu":  "a91c66b4985a592f2c5834b8434b86c8576738f686f4d2a37b418134f0ba6d39",
+                  "roles":  "65caa7bf730d5ba64c229199309c02120918ecfd4371f0ad25601d0b2f61d342"
+              },
+    "scope":  [
+                  "Mutagenicity_node",
+                  "Mutagenicity_edge",
+                  "NCI1_node",
+                  "NCI1_edge",
+                  "PROTEINS_node",
+                  "PROTEINS_edge"
+              ]
+}

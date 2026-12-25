@@ -1,0 +1,42 @@
+{
+    "kind":  "post_verification_archive",
+    "run_id":  "v27full-24369-01",
+    "dataset":  "Mutagenicity_edge",
+    "scope":  "development",
+    "snapshot":  "74e692907783b7acaa95e1dd550a87167e0153378329c949852abec88ee28b11",
+    "primary_key":  "R0.A01",
+    "comparator":  "F01",
+    "approval_sha256":  "9da3adf55b69436089b7d2475492ebe4c3cbf52ced5db5b2500e4b19e82aa74d",
+    "release_sha256":  "a62a42f2b2e5251cb47dd15cff59d0372d21a83bc67d549e650d3d16534389a4",
+    "global_freeze_sha256":  "d6b48132160b0e93d756787df9827c9882a7d997cb812a1d72d7fddd713b9a83",
+    "receipt_file_count":  144,
+    "csv_files_retained":  20,
+    "score_exit":  0,
+    "verify_exit":  0,
+    "rescored":  true,
+    "source_log_sha256":  {
+                              "dispatch":  "08423f64ca88554b1afcc35a491dfcb8ff947d1678c969e94415ce7a97968f08",
+                              "verification":  "f12aa0df1fb4ccf5eacf591c03187958abf9ec02c2da00faa2c7de5969d3f7e7"
+                          },
+    "cost":  {
+                 "ledger":  "fit_cost.csv",
+                 "unique_key":  "dataset, source, schedule, id",
+                 "fits":  2360,
+                 "updates":  330400,
+                 "params_min":  13249,
+                 "params_max":  13505
+             },
+    "files_sha256":  {
+                         "ANALYSIS.md":  "9c092c31d88670c4b7ad45c06d89641cd0ce76f6bf85b3137c8eba041f516158",
+                         "REPORT.md":  "5d6dd5933d3dbd26b128c91407ce731cd3c4a8439a1f70fb82808748937aaffa",
+                         "blind_manifest.json":  "235ead2714d4a57c7e59f6f2067980ee6e9060f647aa119639dacec56e17fa85",
+                         "diagnostic_manifest.json":  "b2d54fb57ebc41db6053faddda29eebc2d2ddfe354a916fca93334e8c4a8d8de",
+                         "results_aggregate.json":  "de8b02494b63e9552e887acf07428fbba13678dd84400f2cabed4f6f3b695c7a",
+                         "score-receipt.json":  "08aa22622add473d3b17136c1e5be8063637d21ce4440304f57625a0415651e5",
+                         "verify-receipt.json":  "c432f1be46d191cd6599626e885b0b8c270f2434ff54561ee77b2e7a4562e6b8",
+                         "../approval_summary.json":  "263d195459451227a5ceb42b9a5926c5dfe0d10e1f8a77417800e5ebb1698b5b",
+                         "../../datasets/Mutagenicity_edge/plan.json":  "d1940c11fe79e594277aae1acbc2d4beb8fd8e92061b7edb74a9a57b8033a33e",
+                         "../../logs/Mutagenicity_edge/run.log":  "e866c1ce51da6e73b510c7bd35a00c246b59167eaf220eb2f11c2a9e1dc51866"
+                     },
+    "reproduction":  "../IMPLEMENTATION_CHECKS.md"
+}

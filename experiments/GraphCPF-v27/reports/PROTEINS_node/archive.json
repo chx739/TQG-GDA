@@ -1,0 +1,42 @@
+{
+    "kind":  "post_verification_archive",
+    "run_id":  "v27full-24369-01",
+    "dataset":  "PROTEINS_node",
+    "scope":  "development",
+    "snapshot":  "74e692907783b7acaa95e1dd550a87167e0153378329c949852abec88ee28b11",
+    "primary_key":  "R0.A01",
+    "comparator":  "F01",
+    "approval_sha256":  "9da3adf55b69436089b7d2475492ebe4c3cbf52ced5db5b2500e4b19e82aa74d",
+    "release_sha256":  "a62a42f2b2e5251cb47dd15cff59d0372d21a83bc67d549e650d3d16534389a4",
+    "global_freeze_sha256":  "d6b48132160b0e93d756787df9827c9882a7d997cb812a1d72d7fddd713b9a83",
+    "receipt_file_count":  144,
+    "csv_files_retained":  20,
+    "score_exit":  0,
+    "verify_exit":  0,
+    "rescored":  true,
+    "source_log_sha256":  {
+                              "dispatch":  "08423f64ca88554b1afcc35a491dfcb8ff947d1678c969e94415ce7a97968f08",
+                              "verification":  "de17e65dd597d63150d4847ba624f2eea205433fa2b8e10a0b9d5d2b2836554d"
+                          },
+    "cost":  {
+                 "ledger":  "fit_cost.csv",
+                 "unique_key":  "dataset, source, schedule, id",
+                 "fits":  2360,
+                 "updates":  330400,
+                 "params_min":  12865,
+                 "params_max":  12865
+             },
+    "files_sha256":  {
+                         "ANALYSIS.md":  "01e032ec62ae3a115db12dfe0bbd04f9ad567d2d141bf213b84c40ac07637b3c",
+                         "REPORT.md":  "ff40eb8e1dc0e0f04a3df3750aa395928717aa189f19b67a0a4044a3244f5c2d",
+                         "blind_manifest.json":  "7d5884a60867a7ba707bff23685bc4e80303917f6a41f76e592e0dfd06379d35",
+                         "diagnostic_manifest.json":  "28849eccfc1003ff015d501ed535443d629d0130141d9e4c7561cecd98e6aef5",
+                         "results_aggregate.json":  "b469e8ba18a8d7dd3d6761f21a378cba17ebbca615b138025a2a69b159210600",
+                         "score-receipt.json":  "3a4c67172837202bbf04253294dbdd10fb59e6069890a34710f3cdb1449d71db",
+                         "verify-receipt.json":  "d69d1c4c14c54ad243bcef1f4d351f3bf97b578d01fd24daa3db3d6a32b99aa0",
+                         "../approval_summary.json":  "263d195459451227a5ceb42b9a5926c5dfe0d10e1f8a77417800e5ebb1698b5b",
+                         "../../datasets/PROTEINS_node/plan.json":  "6a038e98505051e8270184dd974d07d226c9681073843f50191c6fb719522993",
+                         "../../logs/PROTEINS_node/run.log":  "cb57c6c7be7da4ed0b4bb5d42357d28a77e7f29879fdeae97902db3cdc962290"
+                     },
+    "reproduction":  "../IMPLEMENTATION_CHECKS.md"
+}
