@@ -1,5 +1,7 @@
 # GraphCPF V27 系列联合报告
 
+[V27 的三个假设与七个问题](MECHANISMS.md) · [复验的三个竞争解释](../archive/experiments/GraphCPF-v27-1f/reports/MECHANISMS.md) · [两轮最高分与复查排名](SEARCH_PEAKS.md) · [全部并列配置](search_peaks.csv)
+
 **建议保留 V27 原始投影。** V27 的风险学习在六个划分中有三个取得稳定增益。V27.1-F 将投影输入改成单位向量后，相对同版固定系数达标的划分增加到四个，但这四项的准确率都低于 V27。NCI1 的损失最明显。
 
 [仓库首页](../../../README.md) · [原始设计稿](../docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [方法与消融](../docs/METHOD_CONTRACT.md) · [搜索设计](../docs/SEARCH.md) · [跨版本原表](../archive/experiments/GraphCPF-v27-1f/reports/cross_version.csv)

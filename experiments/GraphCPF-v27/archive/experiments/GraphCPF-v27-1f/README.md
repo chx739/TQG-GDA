@@ -1,5 +1,7 @@
 # GraphCPF V27.1-F · 去掉投影中的图表示模长
 
+[复验机制与退化判据](reports/MECHANISMS.md) · [两轮最高分和超参配置](../../../reports/SEARCH_PEAKS.md)
+
 [V27 系列联合报告与 72 个方向对照](../../../reports/COMPARISON.md) · [V27 母版](../../../README.md)
 
 **开发探索 · rc03 独立 Tier-1 PASS，六项全量实验已封存并通过独立复算。**

@@ -1,5 +1,9 @@
 # V27 全量搜索 · 封后诊断
 
+**[两轮全部峰值与九轴参数](SEARCH_PEAKS.md)** · [并列配置及配对指标](search_peaks.csv) · [机制判断](MECHANISMS.md)
+
+V27 的 R0.G 最高 ACC 代表键中，Mutagenicity 和 NCI1 的四项均通过稳定要求，PROTEINS 两项未通过。PROTEINS Node 只有一个稳定键 G01868，ACC 为 69.247%。Edge 最高分 G14508 在 R2 仍排第一，但对匹配固定系数的 R1 增益为 −0.069 pp。准确率排名和相对固定系数的收益回答不同问题。
+
 [预注册搜索方案](../docs/SEARCH.md) · [全部 96 行分榜摘要](grid_summary.csv) · [唯一主比较](SUMMARY.md) · [成本与证据](EVIDENCE.md)
 
 **搜索不能改变默认点的裁决。** Mutagenicity 两项与 NCI1 Node 有超过半数的 G 配置通过预注册稳定要求。NCI1 Edge 不到四分之一。PROTEINS Node 只有约 0.0057%，Edge 为零。这里考察的是同一划分上大量相依配置的响应，不解释为成功概率。
