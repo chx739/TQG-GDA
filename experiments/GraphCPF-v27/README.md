@@ -1,12 +1,23 @@
-# GraphCPF V27 · 学习风险系数能否改善目标分类？
+# GraphCPF V27 · 风险学习与投影归一化
 
-[V27 系列联合报告与 72 个方向对照](reports/COMPARISON.md) · [V27.1-F 复验](../GraphCPF-v27-1f/README.md) · [从 Git 导出历史快照](reports/REBUILD.md)
+**[两轮联合报告与 72 个方向对照](reports/COMPARISON.md)** · [设计稿](docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [归档说明](archive/README.md) · [导出历史快照](reports/REBUILD.md)
+
+V27 系列的两轮完整实验和一次中止记录都收在本目录。两轮均使用 6 个开发划分、每划分 12 个方向和 10 个配对种子。建议保留原始投影。单位向量投影降低了 PROTEINS 的近单类比例，但 NCI1 Node 和 Edge 的准确率分别下降 5.076 和 4.932 个百分点。
+
+| 研究问题 | 设计与实现 | 主实验与消融 | 全量搜索 | 封存与复算 |
+|---|---|---|---|---|
+| V27 能否从源内模拟学到有效的风险系数？ | [预注册](docs/EXPERIMENT_DESIGN.md) · [代码](src/) | [分项报告](reports/SUMMARY.md) | [G、F、S](reports/SEARCH.md) | [六项通过](reports/EVIDENCE.md) |
+| V27.1-F 去掉图表示的模长后会改善迁移吗？ | [预注册](archive/experiments/GraphCPF-v27-1f/docs/EXPERIMENT_DESIGN.md) · [代码](archive/experiments/GraphCPF-v27-1f/src/) | [分项报告](archive/experiments/GraphCPF-v27-1f/reports/SUMMARY.md) | [G、F、S](archive/experiments/GraphCPF-v27-1f/reports/SEARCH.md) | [六项通过](archive/experiments/GraphCPF-v27-1f/reports/EVIDENCE.md) |
+
+**[V27.1 中止记录](archive/experiments/GraphCPF-v27-1/reports/SUMMARY.md) · HOLD**。合并头逐图判决不一致，未封存、未评分。V27.1-F 经单独预注册和复核后从头训练。
+
+## V27 主实验
 
 **开发探索，六项已联合盲封并通过独立复算。** 在相同的源模型、七个候选方向和阈值规则下，每源增加十次半源训练，Mutagenicity 的两项和 NCI1 Node 达到预注册稳定门槛。NCI1 Edge 改善了 7 个方向，少于要求的 8 个。PROTEINS 两项在三轮中均低于固定系数，且相对原模型有类别退化风险。没有一个划分同时净胜逐图和对角损失对照，尚不能把增益归给改判样本间的交叉项。
 
 [主报告](reports/SUMMARY.md) · [全部 72 个方向](reports/directions_72.csv) · [搜索结果](reports/SEARCH.md) · [复算与成本](reports/EVIDENCE.md) · [复核与复现](reports/IMPLEMENTATION_CHECKS.md)
 
-## 唯一主比较
+### V27 的唯一主比较
 
 表中分数为方向等权 ACC %。主差为 `R0.A01−F01`，比较学习系数与固定系数。F00 为未适配原模型。DisRFM-H 引自[公开表](../../docs/disrfm_baseline.md)，仅列跨协议点差。
 
@@ -19,7 +30,7 @@
 | [PROTEINS Node](reports/PROTEINS_node/ANALYSIS.md) | 71.09 | 72.01 | -0.923 | 1/6/5 | 未达标 | 63.34 | 75.68 | -4.594 |
 | [PROTEINS Edge](reports/PROTEINS_edge/ANALYSIS.md) | 72.52 | 73.03 | -0.508 | 3/2/7 | 未达标 | 66.09 | 75.38 | -2.857 |
 
-## 实验范围
+### V27 的实验范围
 
 源内五次随机分半，每次双向模拟，在隐藏半部学习五个风险系数。目标阶段只看当前无标签图，允许保留原判或改用一个共有的分类头与阈值。所有划分均用二层 64 维 GIN 与源内 WL 词表，K=0。
 

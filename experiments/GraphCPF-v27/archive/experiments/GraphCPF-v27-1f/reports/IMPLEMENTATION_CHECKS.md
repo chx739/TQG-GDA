@@ -1,6 +1,6 @@
 # V27.1-F 运行前证据与复现
 
-使用 [Git 导出说明](../../GraphCPF-v27/reports/REBUILD.md)准备独立副本，再按[本版重建步骤](../README.md)补齐母版文件。
+使用 [Git 导出说明](../../../../reports/REBUILD.md)准备独立副本，再按[本版重建步骤](../README.md)补齐母版文件。
 
 ## 限定
 
@@ -25,7 +25,7 @@ V27.1-F rc02 的一项合成测试漏填 source_key，导致测试失败。未�
 
 ## 清洁重建顺序
 
-在远端干净 Linux 工作树执行 [stage.sh](../scripts/stage.sh)，使用 Python 3.11.5、NumPy 2.4.6、SciPy 1.17.1、PyTorch 2.8.0+cu128。母版只提供代码、测试和网格，明确排除本版本的 source、score 模块及其测试。核对实际 Linux 清单。使用 `bash scripts/run.sh check --all`、`bash scripts/pipeline.sh preflight`，以及[母版合成测试命令](../../GraphCPF-v27/reports/IMPLEMENTATION_CHECKS.md)。重建须重新核验审批范围和新收据根。
+在远端干净 Linux 工作树执行 [stage.sh](../scripts/stage.sh)，使用 Python 3.11.5、NumPy 2.4.6、SciPy 1.17.1、PyTorch 2.8.0+cu128。母版只提供代码、测试和网格，明确排除本版本的 source、score 模块及其测试。核对实际 Linux 清单。使用 `bash scripts/run.sh check --all`、`bash scripts/pipeline.sh preflight`，以及[母版合成测试命令](../../../../reports/IMPLEMENTATION_CHECKS.md)。重建须重新核验审批范围和新收据根。
 
 按 `pilot` → `bulk --pilot-pin` → `freeze --pilot-pin … --main-pin …` 调度。各步固定 `--snapshot`，首批双卡各一进程，全量每卡 12 个单线程进程。metadata 拒读私有分片。首批凭证必须由原始日志锚定，禁止把突变后的当前文件作为原件。核对 26 份源收据和 78 份盲收据后，由主控签发绑定快照、批准、联合封存摘要和六个划分的独立评分放行。逐项执行 `score` 和全新进程 `verify`，每次必须提供对应的 `--dataset` 和 `--blind-sha256`。归档不含可执行批准、类别、模型、逐图预测或完整大表。
 

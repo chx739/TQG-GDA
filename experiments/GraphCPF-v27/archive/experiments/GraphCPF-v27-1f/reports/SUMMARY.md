@@ -4,7 +4,7 @@
 
 **建议保留 V27 的投影，停止将单位向量投影作为统一升级方案。** 归一化后，风险学习相对本轮固定系数在四个划分达到稳定门槛。但这四项的主方法准确率都低于 V27。尤其是 NCI1，基线退化得更多，使相对增量显得更大。PROTEINS 的平衡准确率和 AUROC 均有改善，两个划分仍分别未通过预注册的退化缓解标准。
 
-[预注册](../docs/EXPERIMENT_DESIGN.md) · [V27 母版](../../GraphCPF-v27/reports/SUMMARY.md) · [72 方向及公开参照](directions_72.csv) · [搜索](SEARCH.md) · [生产和复算证据](EVIDENCE.md)
+[预注册](../docs/EXPERIMENT_DESIGN.md) · [V27 母版](../../../../reports/SUMMARY.md) · [72 方向及公开参照](directions_72.csv) · [搜索](SEARCH.md) · [生产和复算证据](EVIDENCE.md)
 
 ## 1　跨版本与本轮主比较
 

@@ -6,11 +6,11 @@
 
 ## V27 系列 · 学习风险系数和归一化投影分别有什么用？
 
-**[两轮实验对照与全部 72 个方向](experiments/GraphCPF-v27/reports/COMPARISON.md)** · [原始设计稿](experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [V27 全量搜索](experiments/GraphCPF-v27/reports/SEARCH.md) · [V27.1-F 全量搜索](experiments/GraphCPF-v27-1f/reports/SEARCH.md)
+**[两轮实验对照与全部 72 个方向](experiments/GraphCPF-v27/reports/COMPARISON.md)** · [原始设计稿](experiments/GraphCPF-v27/docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [V27 全量搜索](experiments/GraphCPF-v27/reports/SEARCH.md) · [V27.1-F 全量搜索](experiments/GraphCPF-v27/archive/experiments/GraphCPF-v27-1f/reports/SEARCH.md)
 
-[V27](experiments/GraphCPF-v27/README.md) 用源域模拟迁移来学习风险系数。相对固定系数，Mutagenicity 的两个划分和 NCI1 Node 达到稳定增益门槛，PROTEINS 的两个划分都出现下降。[V27.1-F](experiments/GraphCPF-v27-1f/README.md) 将投影输入归一化后，PROTEINS Edge 的近单类预测比例从 49.17% 降至 30.00%，NCI1 两个划分的准确率却各损失约 5 个百分点。**后续开发建议保留原投影，分开检验排序与阈值调整。**
+[V27](experiments/GraphCPF-v27/README.md) 用源域模拟迁移来学习风险系数。相对固定系数，Mutagenicity 的两个划分和 NCI1 Node 达到稳定增益门槛，PROTEINS 的两个划分都出现下降。[V27.1-F](experiments/GraphCPF-v27/archive/experiments/GraphCPF-v27-1f/README.md) 将投影输入归一化后，PROTEINS Edge 的近单类预测比例从 49.17% 降至 30.00%，NCI1 两个划分的准确率却各损失约 5 个百分点。**后续开发建议保留原投影，分开检验排序与阈值调整。**
 
-两轮均为开发探索，按划分报告 12 个方向和 10 个配对种子的结果，均已联合盲封、独立评分并复算。中间的 [V27.1 记录](experiments/GraphCPF-v27-1/reports/SUMMARY.md) 保留 **HOLD** 状态，未评分。
+两轮均为开发探索，按划分报告 12 个方向和 10 个配对种子的结果，均已联合盲封、独立评分并复算。中间的 [V27.1 记录](experiments/GraphCPF-v27/archive/experiments/GraphCPF-v27-1/reports/SUMMARY.md) 保留 **HOLD** 状态，未评分。
 
 ## V25.1 的主要发现
 

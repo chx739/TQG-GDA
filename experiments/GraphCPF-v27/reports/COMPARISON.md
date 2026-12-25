@@ -2,16 +2,16 @@
 
 **建议保留 V27 原始投影。** V27 的风险学习在六个划分中有三个取得稳定增益。V27.1-F 将投影输入改成单位向量后，相对同版固定系数达标的划分增加到四个，但这四项的准确率都低于 V27。NCI1 的损失最明显。
 
-[仓库首页](../../../README.md) · [原始设计稿](../docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [方法与消融](../docs/METHOD_CONTRACT.md) · [搜索设计](../docs/SEARCH.md) · [跨版本原表](../../GraphCPF-v27-1f/reports/cross_version.csv)
+[仓库首页](../../../README.md) · [原始设计稿](../docs/GraphCPF_V27_ICML_Risk_Design_CN.md) · [方法与消融](../docs/METHOD_CONTRACT.md) · [搜索设计](../docs/SEARCH.md) · [跨版本原表](../archive/experiments/GraphCPF-v27-1f/reports/cross_version.csv)
 
 ## 两轮实验分别回答了什么问题？
 
 | 实验 | 预注册问题 | 主报告 | 超参搜索 | 复算与成本 |
 |---|---|---|---|---|
 | [V27](../README.md) | [源内模拟学习风险系数有用吗？](../docs/EXPERIMENT_DESIGN.md) | [原始投影](SUMMARY.md) | [三组搜索](SEARCH.md) | [六项通过](EVIDENCE.md) |
-| [V27.1-F](../../GraphCPF-v27-1f/README.md) | [去掉投影输入的模长能否缓解类别退化？](../../GraphCPF-v27-1f/docs/EXPERIMENT_DESIGN.md) | [单位向量投影](../../GraphCPF-v27-1f/reports/SUMMARY.md) | [三组搜索](../../GraphCPF-v27-1f/reports/SEARCH.md) | [六项通过](../../GraphCPF-v27-1f/reports/EVIDENCE.md) |
+| [V27.1-F](../archive/experiments/GraphCPF-v27-1f/README.md) | [去掉投影输入的模长能否缓解类别退化？](../archive/experiments/GraphCPF-v27-1f/docs/EXPERIMENT_DESIGN.md) | [单位向量投影](../archive/experiments/GraphCPF-v27-1f/reports/SUMMARY.md) | [三组搜索](../archive/experiments/GraphCPF-v27-1f/reports/SEARCH.md) | [六项通过](../archive/experiments/GraphCPF-v27-1f/reports/EVIDENCE.md) |
 
-中间版本 [V27.1 运行记录](../../GraphCPF-v27-1/reports/SUMMARY.md) 为 **HOLD**。扁平合并头在 PROTEINS Edge 1→3 触发逐图硬判不一致，未封存、未评分。V27.1-F 重新登记、独立复核并从头训练，采用固定顺序分块仿射求值。逐图一致性结论仅限当前批次及登记的求值顺序。
+中间版本 [V27.1 运行记录](../archive/experiments/GraphCPF-v27-1/reports/SUMMARY.md) 为 **HOLD**。扁平合并头在 PROTEINS Edge 1→3 触发逐图硬判不一致，未封存、未评分。V27.1-F 重新登记、独立复核并从头训练，采用固定顺序分块仿射求值。逐图一致性结论仅限当前批次及登记的求值顺序。
 
 ## 主实验
 
@@ -49,11 +49,11 @@ NCI1 两项的第二轮峰值仍未达到第一轮默认分数。PROTEINS Node �
 
 每行标明源域 → 目标域，Node 和 Edge 各有 12 个方向。Δ 为 V27.1-F 减 V27 的 ACC 点差。H 为 [DisRFM-H 原表](../../../docs/disrfm_baseline.md) 的一位小数方向值，主实验表采用论文给出的两位小数均值。外部协议不同，仅作数值对照。
 
-[第一轮 CSV](directions_72.csv) · [第二轮 CSV](../../GraphCPF-v27-1f/reports/directions_72.csv) · [逐方向分臂对照](../../GraphCPF-v27-1f/reports/cross_directions.csv) · [配对种子](../../GraphCPF-v27-1f/reports/cross_seeds.csv)
+[第一轮 CSV](directions_72.csv) · [第二轮 CSV](../archive/experiments/GraphCPF-v27-1f/reports/directions_72.csv) · [逐方向分臂对照](../archive/experiments/GraphCPF-v27-1f/reports/cross_directions.csv) · [配对种子](../archive/experiments/GraphCPF-v27-1f/reports/cross_seeds.csv)
 
 ### Mutagenicity
 
-[V27 Node](Mutagenicity_node/ANALYSIS.md) · [V27 Edge](Mutagenicity_edge/ANALYSIS.md) · [V27.1-F Node](../../GraphCPF-v27-1f/reports/Mutagenicity_node/ANALYSIS.md) · [V27.1-F Edge](../../GraphCPF-v27-1f/reports/Mutagenicity_edge/ANALYSIS.md)
+[V27 Node](Mutagenicity_node/ANALYSIS.md) · [V27 Edge](Mutagenicity_edge/ANALYSIS.md) · [V27.1-F Node](../archive/experiments/GraphCPF-v27-1f/reports/Mutagenicity_node/ANALYSIS.md) · [V27.1-F Edge](../archive/experiments/GraphCPF-v27-1f/reports/Mutagenicity_edge/ANALYSIS.md)
 
 | 方向 | Node V27 | Node V27.1-F | Δ | Node H | Edge V27 | Edge V27.1-F | Δ | Edge H |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -72,7 +72,7 @@ NCI1 两项的第二轮峰值仍未达到第一轮默认分数。PROTEINS Node �
 
 ### NCI1
 
-[V27 Node](NCI1_node/ANALYSIS.md) · [V27 Edge](NCI1_edge/ANALYSIS.md) · [V27.1-F Node](../../GraphCPF-v27-1f/reports/NCI1_node/ANALYSIS.md) · [V27.1-F Edge](../../GraphCPF-v27-1f/reports/NCI1_edge/ANALYSIS.md)
+[V27 Node](NCI1_node/ANALYSIS.md) · [V27 Edge](NCI1_edge/ANALYSIS.md) · [V27.1-F Node](../archive/experiments/GraphCPF-v27-1f/reports/NCI1_node/ANALYSIS.md) · [V27.1-F Edge](../archive/experiments/GraphCPF-v27-1f/reports/NCI1_edge/ANALYSIS.md)
 
 | 方向 | Node V27 | Node V27.1-F | Δ | Node H | Edge V27 | Edge V27.1-F | Δ | Edge H |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -91,7 +91,7 @@ NCI1 两项的第二轮峰值仍未达到第一轮默认分数。PROTEINS Node �
 
 ### PROTEINS
 
-[V27 Node](PROTEINS_node/ANALYSIS.md) · [V27 Edge](PROTEINS_edge/ANALYSIS.md) · [V27.1-F Node](../../GraphCPF-v27-1f/reports/PROTEINS_node/ANALYSIS.md) · [V27.1-F Edge](../../GraphCPF-v27-1f/reports/PROTEINS_edge/ANALYSIS.md)
+[V27 Node](PROTEINS_node/ANALYSIS.md) · [V27 Edge](PROTEINS_edge/ANALYSIS.md) · [V27.1-F Node](../archive/experiments/GraphCPF-v27-1f/reports/PROTEINS_node/ANALYSIS.md) · [V27.1-F Edge](../archive/experiments/GraphCPF-v27-1f/reports/PROTEINS_edge/ANALYSIS.md)
 
 | 方向 | Node V27 | Node V27.1-F | Δ | Node H | Edge V27 | Edge V27.1-F | Δ | Edge H |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -114,4 +114,4 @@ NCI1 两项的第二轮峰值仍未达到第一轮默认分数。PROTEINS Node �
 
 两轮均按 K=0 执行。每轮共 14,160 次 GIN 拟合，先联合盲封六项，再单独放行评分。每项的 144 个文件均通过独立复算比对，`rescored=True`。复算验证冻结输入上的评分一致性。两个版本使用过这些开发划分的历史结果，未在独立确认集上验证。
 
-从同一提交检出整个仓库，保留三个方法目录的相对位置。V27.1-F 的 [重建脚本](../../GraphCPF-v27-1f/scripts/stage.sh) 按 [固定清单](../../GraphCPF-v27-1f/configs/parent-rc02.json) 校验 V27，再补齐共用模块和网格。具体环境及流程见 [V27 复现说明](IMPLEMENTATION_CHECKS.md)、[V27.1-F 复现说明](../../GraphCPF-v27-1f/reports/IMPLEMENTATION_CHECKS.md) 和 [实验 SOP](../../../docs/experiment_sop.md)。真实数据、独立运行凭证、模型和逐图预测保留在实验环境，仓库只提供实现、登记、测试、聚合结果及核验记录。
+两次后续实验现已收进 [V27 归档](../archive/README.md)。先在独立导出目录恢复运行时的同级路径，再执行 V27.1-F 的 [重建脚本](../archive/experiments/GraphCPF-v27-1f/scripts/stage.sh)。脚本按[固定清单](../archive/experiments/GraphCPF-v27-1f/configs/parent-rc02.json)校验 V27，再补齐共用模块和网格。具体环境及流程见 [V27 复现说明](IMPLEMENTATION_CHECKS.md)、[V27.1-F 复现说明](../archive/experiments/GraphCPF-v27-1f/reports/IMPLEMENTATION_CHECKS.md) 和 [实验 SOP](../../../docs/experiment_sop.md)。真实数据、独立运行凭证、模型和逐图预测保留在实验环境，仓库只提供实现、登记、测试、聚合结果及核验记录。

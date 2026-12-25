@@ -1,6 +1,6 @@
 # V27.1-F 全量搜索与敏感性
 
-[主报告](SUMMARY.md) · [全榜摘要](grid_summary.csv) · [搜索定义](../../GraphCPF-v27/docs/SEARCH.md) · [参数表 G](../../GraphCPF-v27/configs/grid.csv) · [F](../../GraphCPF-v27/configs/grid_fixed.csv) · [S](../../GraphCPF-v27/configs/grid_source.csv)
+[主报告](SUMMARY.md) · [全榜摘要](grid_summary.csv) · [搜索定义](../../../../docs/SEARCH.md) · [参数表 G](../../../../configs/grid.csv) · [F](../../../../configs/grid_fixed.csv) · [S](../../../../configs/grid_source.csv)
 
 每项独立搜索三个预注册网格。G 为 17,496 格 × 三次模拟，F 为 243 个固定系数设置，S 为 243 种源配置 × 四种头。每格包含全部 12 个方向和 10 个全源种子。三个网格不再彼此相乘。默认 G13486、F121 与 S121 分别按登记映射到相应核心结果。所有最优值均来自封后目标评分，不可用于替代主方法。
 
