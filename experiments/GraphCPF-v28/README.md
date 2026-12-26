@@ -27,11 +27,11 @@ PROTEINS 的 A01 相对同头零阈值 B01 提高了约 10–11 pp 的准确率�
 
 ## 12 个方向速查
 
-M、N、P 分别代表 Mutagenicity、NCI1、PROTEINS。每格是该方向 10 个种子的平均 ACC（%）。**加粗**表示未舍入的 ACC 高于 [DisRFM-H](../../docs/disrfm_baseline.md) 对应方向的论文刊载值。表尾的 x/12 统计严格高于指定对照的方向数，平局不计。不同协议下的点差仅供参考。
+每格是该方向 10 个种子的平均 ACC（%）。**加粗**表示未舍入的 ACC 高于 [DisRFM-H](../../docs/disrfm_baseline.md) 对应方向的论文刊载值。表尾的 x/12 统计严格高于指定对照的方向数，平局不计。不同协议下的点差仅供参考。
 
 ### 默认主方法 A01
 
-| 源→目标 | M Node | M Edge | N Node | N Edge | P Node | P Edge |
+| 源→目标 | Mutagenicity Node | Mutagenicity Edge | NCI1 Node | NCI1 Edge | PROTEINS Node | PROTEINS Edge |
 |---|---:|---:|---:|---:|---:|---:|
 | 0→1 | **83.19** | **81.08** | **76.64** | **75.23** | 72.59 | 72.70 |
 | 0→2 | **74.73** | **72.82** | **68.06** | **66.53** | 66.33 | 63.27 |
@@ -56,7 +56,7 @@ A02 用部署排序直接估数，A04 按参考分数排序，B01 使用部署�
 <details>
 <summary>展开查看统一参数 R0.G114882 + S121 的 12 个方向（事后探索）</summary>
 
-| 源→目标 | M Node | M Edge | N Node | N Edge | P Node | P Edge |
+| 源→目标 | Mutagenicity Node | Mutagenicity Edge | NCI1 Node | NCI1 Edge | PROTEINS Node | PROTEINS Edge |
 |---|---:|---:|---:|---:|---:|---:|
 | 0→1 | **83.05** | **80.91** | **76.48** | **75.22** | 72.55 | 72.77 |
 | 0→2 | **74.75** | **72.80** | **67.60** | **66.47** | 54.75 | 53.60 |
