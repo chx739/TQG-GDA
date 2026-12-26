@@ -1,0 +1,92 @@
+{
+  "dataset": "PROTEINS_edge",
+  "task": "Edge Shift",
+  "status": "ready",
+  "population": "development",
+  "metric": "ACC",
+  "K": 0,
+  "primary_key": "R0.A01",
+  "comparator_key": "R0.A02",
+  "seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3410,
+    3411,
+    3412,
+    3413,
+    3414
+  ],
+  "domains": 4,
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "directions": 12,
+  "units": 120,
+  "outputs_per_unit": 1170325,
+  "expected_vector_keys": 140439000,
+  "accounting": "logical_keys_including_aliases",
+  "reference": {
+    "document": "docs/disrfm_baseline.md",
+    "table": 18,
+    "rows": [
+      "DisRFM-E",
+      "DisRFM-S",
+      "DisRFM-H"
+    ],
+    "H_avg": 75.38,
+    "primary": "DisRFM-H",
+    "direction_decimals": 1,
+    "average_decimals": 2
+  },
+  "inputs": {
+    "tu_dataset": "PROTEINS",
+    "graphs": 1113,
+    "graphs_by_domain": {
+      "0": 278,
+      "1": 278,
+      "2": 278,
+      "3": 279
+    },
+    "node_type_field": "PROTEINS_node_labels.txt",
+    "continuous_node_fields": [],
+    "raw_root": "/root/autodl-tmp/datasets/PROTEINS",
+    "raw_sha256": {
+      "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+      "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+      "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d"
+    },
+    "index_root": "data/"
+  },
+  "v19_only_extra_inputs": [
+    "PROTEINS_node_attributes.txt"
+  ],
+  "v19_raw_sha256": {
+    "PROTEINS_A.txt": "4c4b33e272fc95cac6d27ed6d5d12b9a852c8610e91fff59f8f0dbdd5a20df67",
+    "PROTEINS_graph_indicator.txt": "8d4ff1e852a5c28561e9bffb44cf9490bc552b13a3b6156dd12dc7f44e9afc4a",
+    "PROTEINS_node_attributes.txt": "54eef829abb37e458a5fbf3a3c581e48e5810e220463c2cd951856b9ceb08f07",
+    "PROTEINS_node_labels.txt": "f758e8ad3d6e3c026b50833d75f6f90735b94eb3345e4243707f495ca8afea8d"
+  },
+  "registration": "experiments/GraphCPF-v27/datasets/PROTEINS_edge/plan.json",
+  "strong_source_registration": "experiments/GraphCPF-v19/datasets/PROTEINS/plan.json",
+  "pins": {
+    "data/idx_PROTEINS_0.npy": "15efc5669142619fcde99efadd676c39a64230fa527920ebad6b295b9eae0363",
+    "data/idx_PROTEINS_1.npy": "f56835ca9f8705f1c57eae8907146b94bfdb0358732eac081cc00b44a31771a0",
+    "data/idx_PROTEINS_2.npy": "96885b7aea84d74a9cd7dd996c444dd23dc6e985d481cbe9bd852ae317e7eb0d",
+    "data/idx_PROTEINS_3.npy": "1e403ed63dd28ddf9658bb8452ce11a38f98ff8290e5c004c165859ef1a4b643",
+    "experiments/GraphCPF-v28/configs/plan.json": "a9cab29c473d4f5ba8abff3310f68d2ec6c7185a5af5a1537e9302983b593db5",
+    "experiments/GraphCPF-v28/docs/EXPERIMENT_DESIGN.md": "4a8972d2b63857df0441b151848d6ee9a308372ffe152656c6638deebe8a9c34",
+    "experiments/GraphCPF-v28/docs/GraphCPF_V28_ICML_Design_CN.md": "23b037cdf859ac355f3e1454b13cb752077889d730657fc8fa7a5c69732335ca",
+    "docs/disrfm_baseline.md": "792c0ac4e4b035c259121b8b3ba0c0a55df17cb6c1721511b96e1f9ff2470243",
+    "experiments/GraphCPF-v27/datasets/PROTEINS_edge/plan.json": "d328148e85ce0228ab9f18a59a99742af1a9d08c4c5d53db0b0532c35f6b775d",
+    "experiments/GraphCPF-v19/datasets/PROTEINS/plan.json": "b6ec7c4fceca989b6d4e8e9a719d2f674a88c57b96f7f918dc07a8c4c1e3799f",
+    "experiments/GraphCPF-v19/configs/plan.json": "08ce4b0ce9cc414b5e1c056b76219e6e8bd4d8e1a2cbaddf13c0d3505fbfa3a1",
+    "experiments/GraphCPF-v27/docs/METHOD_CONTRACT.md": "c88c61814e0cfd7d13972cd893521d0b5b5f11f04b1fd7cb03563344d94a5856"
+  },
+  "runner": "scripts/pipeline.sh"
+}

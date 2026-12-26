@@ -1,0 +1,366 @@
+{
+  "method": "GraphCPF-v28",
+  "status": "ready",
+  "population": "development",
+  "baseline_commit": "951331b92ea1c2757fa1bbdeef6c6d1ac0ccba6d",
+  "metric": "ACC",
+  "K": 0,
+  "primary_key": "R0.A01",
+  "comparator_key": "R0.A02",
+  "dataset_ids": [
+    "Mutagenicity_node",
+    "Mutagenicity_edge",
+    "NCI1_node",
+    "NCI1_edge",
+    "PROTEINS_node",
+    "PROTEINS_edge"
+  ],
+  "domain_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "full_seeds": [
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3410,
+    3411,
+    3412,
+    3413,
+    3414
+  ],
+  "simulation": {
+    "R0": {
+      "split": 27,
+      "gin": 3405
+    },
+    "R1": {
+      "split": 28,
+      "gin": 3406
+    },
+    "R2": {
+      "split": 29,
+      "gin": 3407
+    }
+  },
+  "arms": {
+    "B00": "f_zero",
+    "B01": "w_zero",
+    "B02": "v19_source_ce_zero",
+    "R0.A01": "f_prefix_f_anchor_w_deploy",
+    "R0.A02": "w_prefix_f_anchor_w_deploy",
+    "R0.A03": "w_prefix_w_anchor_w_deploy",
+    "R0.A04": "f_at_A01_count",
+    "R0.A05": "V27_R0_G13486_on_shared_source",
+    "R0.A06": "v19_source_ce_at_A01_count",
+    "R0.A07": "v19_source_ce_direct_own_anchor"
+  },
+  "defaults": {
+    "m_weight": 0.5,
+    "batch_power": 1,
+    "o_power": 1,
+    "events": 96,
+    "rho": 0.5,
+    "alpha": 0.9,
+    "ridge": 0.002,
+    "g_scale": 0.4,
+    "splits": 5,
+    "floor": 0.05,
+    "updates": 140,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "kernel": 0.2,
+    "projection": 0.001
+  },
+  "source": {
+    "layers": 2,
+    "width": 64,
+    "self_weight": 1.5,
+    "wl_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "unseen_level": 2,
+    "adamw_cosine_floor": 0.1,
+    "gin_precision": "fp32",
+    "risk_precision": "fp64",
+    "use_edge_types": false,
+    "use_continuous_attributes": false
+  },
+  "strong_source": {
+    "reference": "GraphCPF-v19/source_ce",
+    "folds": 4,
+    "epochs": 90,
+    "batch": 96,
+    "ce_steps": 16,
+    "depth": 3,
+    "width": 128,
+    "input_policy": "registered_fields_with_missing_masks",
+    "refit": true,
+    "calibration": "joint_only"
+  },
+  "risk": {
+    "beta0": [
+      0.5,
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "prefixes": [
+      "f",
+      "p",
+      "j",
+      "m",
+      "(p+m)/2",
+      "(j+m)/2",
+      "(f+m)/2"
+    ],
+    "min_valid_splits": 3,
+    "gain_epsilon": 1e-8
+  },
+  "grids": {
+    "indexing": "zero_based_rightmost_fastest",
+    "G": {
+      "axes": {
+        "m_weight": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "batch_power": [
+          0,
+          0.5,
+          1,
+          2
+        ],
+        "o_power": [
+          0.5,
+          1,
+          2
+        ],
+        "events": [
+          48,
+          96,
+          192
+        ],
+        "rho": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "alpha": [
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "ridge": [
+          0.0002,
+          0.002,
+          0.02
+        ],
+        "g_scale": [
+          0,
+          0.4,
+          1
+        ],
+        "splits": [
+          3,
+          5
+        ],
+        "floor": [
+          0.01,
+          0.05,
+          0.1
+        ]
+      },
+      "rows": 194400,
+      "repeats": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "default_id": "G102088",
+      "axis_order": [
+        "m_weight",
+        "batch_power",
+        "o_power",
+        "events",
+        "rho",
+        "alpha",
+        "ridge",
+        "g_scale",
+        "splits",
+        "floor"
+      ]
+    },
+    "D": {
+      "axes_from": "G",
+      "rows": 194400,
+      "repeats": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "default_id": "D102088",
+      "axis_order": [
+        "m_weight",
+        "batch_power",
+        "o_power",
+        "events",
+        "rho",
+        "alpha",
+        "ridge",
+        "g_scale",
+        "splits",
+        "floor"
+      ]
+    },
+    "F": {
+      "axes": {
+        "m_weight": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "batch_power": [
+          0,
+          0.5,
+          1,
+          2
+        ],
+        "o_power": [
+          0.5,
+          1,
+          2
+        ],
+        "events": [
+          48,
+          96,
+          192
+        ],
+        "rho": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "floor": [
+          0.01,
+          0.05,
+          0.1
+        ]
+      },
+      "rows": 2700,
+      "default_id": "F1417",
+      "axis_order": [
+        "m_weight",
+        "batch_power",
+        "o_power",
+        "events",
+        "rho",
+        "floor"
+      ]
+    },
+    "S": {
+      "axes": {
+        "updates": [
+          70,
+          140,
+          210
+        ],
+        "lr": [
+          0.001,
+          0.003,
+          0.009
+        ],
+        "weight_decay": [
+          0,
+          0.0001,
+          0.001
+        ],
+        "kernel": [
+          0.05,
+          0.2,
+          0.8
+        ],
+        "projection": [
+          0.0001,
+          0.001,
+          0.01
+        ]
+      },
+      "rows": 243,
+      "keys": [
+        "B00",
+        "B01",
+        "fixed_beta",
+        "R0.A02",
+        "R0.A01"
+      ],
+      "default_id": "S121",
+      "axis_order": [
+        "updates",
+        "lr",
+        "weight_decay",
+        "kernel",
+        "projection"
+      ]
+    }
+  },
+  "budget": {
+    "accounting": "logical_keys_including_aliases",
+    "units_per_registration": 120,
+    "core_keys": 10,
+    "outputs_per_unit": 1170325,
+    "outputs_per_registration": 140439000,
+    "outputs_total": 842634000,
+    "v28_gin_full_max": 6480,
+    "v28_gin_half_max": 6960,
+    "v28_gin_updates_max": 1881600,
+    "v19_gine_fits": 960,
+    "v19_continuations": 960,
+    "v19_steps": 620160
+  },
+  "verdict": {
+    "tie_pp": 1e-7,
+    "stable_pp": 0.2,
+    "stable_min_wins": 8,
+    "stable_min_seeds": 7,
+    "stable_min_direction_pp": -2,
+    "require_positive_R1_and_R2": true,
+    "mechanism_pp": 0.1,
+    "mechanism_min_wins": 7,
+    "strict_coverage_per_direction": 9,
+    "extreme_strict_outside": [
+      0.06,
+      0.94
+    ]
+  },
+  "exploratory_selection": {
+    "candidates": 194642,
+    "pools": [
+      "R0.G*",
+      "S*.R0.A01 except S121"
+    ],
+    "rule": "lexicographic_minimum_descending_six_ACC_ranks_then_G_before_S_then_index"
+  },
+  "docs": [
+    "docs/EXPERIMENT_DESIGN.md",
+    "docs/GraphCPF_V28_ICML_Design_CN.md"
+  ]
+}
